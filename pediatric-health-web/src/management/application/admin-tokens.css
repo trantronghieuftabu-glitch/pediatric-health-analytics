@@ -1,0 +1,39 @@
+/* Graduation-owned tokens, shared by Login and every management workspace.
+   The alias keeps Parent's existing font families and font loading unchanged. */
+@font-face {
+  font-family: "Graduation Admin";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/nunito/Nunito-Variable.ttf") format("truetype");
+}
+.mc-app {
+  --mc-font-body: "Graduation Admin", "Segoe UI", sans-serif;
+  --mc-font-heading: var(--mc-font-body);
+  --mc-weight-regular: 400;
+  --mc-weight-medium: 500;
+  --mc-weight-semibold: 600;
+  --mc-weight-bold: 700;
+  --mc-type-page: 1.5rem;
+  --mc-type-section: 1.0625rem;
+  --mc-type-card: 1rem;
+  --mc-type-body: .875rem;
+  --mc-type-control: .875rem;
+  --mc-type-label: .8125rem;
+  --mc-type-caption: .8125rem;
+  --mc-type-meta: .75rem;
+  --mc-type-chart: .8125rem;
+  --mc-type-table: .875rem;
+  --mc-type-kpi: 1.75rem;
+  --mc-type-metric-text: 1.25rem;
+  --mc-leading-body: 1.6;
+  --mc-leading-heading: 1.35;
+  --mc-control-height: 44px;
+  --mc-control-compact: 36px;
+  --mc-control-radius: 9px;
+  --mc-panel-padding: 20px;
+  --mc-space-field: 7px;
+  --mc-space-form: 16px;
+  --mc-space-panel: 20px;
+  --mc-space-heading: 16px;
+}

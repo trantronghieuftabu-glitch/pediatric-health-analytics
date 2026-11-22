@@ -1,0 +1,161 @@
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { ChartDataDetails } from "../interface/ChartDataDetails";
+import { RecordGrid } from "../interface/RecordGrid";
+import { backend, countResult, mount, prepareDom, response } from "./backendScenario";
+import { openChartData } from "./chartDetailsScenario";
+
+beforeEach(prepareDom);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+const chartTables = [
+  ["dashboard", "Lượt bệnh viện theo kỳ", "Periods"],
+  ["dashboard", "Lượt bệnh viện theo năm", "Years"],
+  ["dashboard", "Kết quả Forecast đã lưu", "Saved forecasts"],
+  ["seasonal", "Phân bố nhóm bệnh theo mùa", "Season observations"],
+  ["age-analysis", "Nhóm bệnh theo độ tuổi", "Age observations"],
+  ["monthly-disease-analysis", "So sánh với tháng trước", "Monthly change"],
+  ["gender-analysis", "Phân bố giới tính", "Gender totals"],
+  ["gender-analysis", "Giới tính theo nhóm bệnh", "Disease gender"],
+  ["disease-trend-analysis", "Xu hướng theo kỳ", "Trend observations"],
+  ["areas", "Lượt bệnh viện theo địa phương", "Regional records"],
+  ["forecast", "Lượt bệnh viện trước và sau dự báo", "Forecast groups"],
+  ["reports", "Bảng báo cáo", "Bảng báo cáo"],
+];
+
+it.each(chartTables)("%s: %s starts collapsed and toggles without refetch or lost search", async (page, label, title) => {
+  const requests = backend(); mount(page);
+  const button = await screen.findByRole("button", { name: `Xem số liệu · ${label}` });
+  expect(button).toHaveAttribute("type", "button");
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+  expect(panel).toHaveAttribute("hidden");
+  expect(screen.queryByRole("table", { name: title })).toBeNull();
+  await waitFor(() => expect(screen.queryAllByText("Đang tải dữ liệu…")).toHaveLength(0));
+  const count = requests.mock.calls.length;
+  fireEvent.click(button);
+  expect(screen.getByRole("table", { name: title })).toBeVisible();
+  expect(panel).not.toHaveAttribute("hidden");
+  const search = screen.getByLabelText(`Tìm trong ${title}`);
+  fireEvent.change(search, { target: { value: "no-match" } });
+  fireEvent.click(button);
+  expect(button).toHaveTextContent("Xem số liệu");
+  expect(search).not.toBeVisible();
+  fireEvent.click(button);
+  expect(search).toHaveValue("no-match");
+  expect(button).toHaveTextContent("Thu gọn số liệu");
+  expect(requests.mock.calls.length).toBe(count);
+  expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
+});
+
+it("a large detail table keeps sort, page size and current page across collapse, and exports every filtered row", async () => {
+  const rows = Array.from({ length: 64 }, (_, index) => ({ name: `Group ${String(index + 1).padStart(2, "0")}`, cases: 64 - index }));
+  let exported: Blob | undefined;
+  const revoke = vi.fn();
+  const OriginalURL = URL;
+  vi.stubGlobal("URL", class extends OriginalURL {
+    static createObjectURL(blob: Blob) { exported = blob; return "blob:details-export"; }
+    static revokeObjectURL = revoke;
+  });
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  render(<div className="mc-workspace"><ChartDataDetails title="Long series">
+    <RecordGrid title="Long series" records={rows} columns={[{ key: "name", label: "Nhóm" }, { key: "cases", label: "Lượt" }]} />
+  </ChartDataDetails></div>);
+  expect(screen.queryByRole("table")).toBeNull();
+  const toggle = await openChartData("Long series");
+  const table = screen.getByRole("table");
+  expect(within(table).getAllByRole("row")).toHaveLength(21);
+  fireEvent.change(screen.getByLabelText("Long series · Số dòng mỗi trang"), { target: { value: "10" } });
+  fireEvent.click(within(table).getByRole("button", { name: "Lượt" }));
+  fireEvent.click(screen.getByRole("button", { name: "Trang sau" }));
+  expect(within(table).getAllByRole("row")[1]).toHaveTextContent("Group 54");
+  fireEvent.click(toggle); fireEvent.click(toggle);
+  expect(screen.getByLabelText("Long series · Số dòng mỗi trang")).toHaveValue("10");
+  expect(within(table).getAllByRole("row")).toHaveLength(11);
+  expect(within(table).getAllByRole("row")[1]).toHaveTextContent("Group 54");
+  expect(within(table).getByRole("columnheader", { name: "Lượt" })).toHaveAttribute("aria-sort", "ascending");
+  fireEvent.change(screen.getByLabelText("Tìm trong Long series"), { target: { value: "Group" } });
+  fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+  const content = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = reject; reader.readAsText(exported!);
+  });
+  expect(content.split("\r\n")).toHaveLength(65);
+  expect(content).toContain('"Group 01","64"');
+  expect(content).toContain('"Group 64","1"');
+  await waitFor(() => expect(revoke).toHaveBeenCalledWith("blob:details-export"));
+});
+
+it.each([
+  ["users", "Account directory"],
+  ["parent-disease-eligibility", "Count disease policies"],
+  ["medical-knowledge", "Reference topics"],
+  ["seasonal", "Season peaks"],
+  ["areas", "Backend local risks"],
+])("standalone %s table stays visible and bounded", async (page, title) => {
+  backend(); mount(page);
+  const table = await screen.findByRole("table", { name: title });
+  expect(table).toBeVisible();
+  expect(table.closest(".mc-chart-data")).toBeNull();
+  expect(within(table).getAllByRole("row").length).toBeLessThanOrEqual(21);
+  expect(screen.getByLabelText(`${title} · Số dòng mỗi trang`)).toBeVisible();
+});
+
+it("Forecast age-detail actions remain available after revealing the chart data", async () => {
+  const requests = backend(); mount("forecast");
+  await openChartData("Lượt bệnh viện trước và sau dự báo");
+  fireEvent.click(screen.getByRole("button", { name: "Theo độ tuổi" }));
+  expect(screen.getByRole("table", { name: "Exact Forecast age detail" })).toBeVisible();
+  expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
+});
+
+it("Age period-detail actions preserve the selected group without another request", async () => {
+  const requests = backend(); mount("age-analysis");
+  await openChartData("Nhóm bệnh theo độ tuổi");
+  const count = requests.mock.calls.length;
+  fireEvent.click(screen.getByRole("button", { name: "Theo kỳ" }));
+  expect(screen.getByRole("region", { name: "Nhóm kiểm thử A" })).toBeVisible();
+  const toggle = screen.getByRole("button", { name: "Thu gọn số liệu · Nhóm bệnh theo độ tuổi" });
+  fireEvent.click(toggle); fireEvent.click(toggle);
+  expect(screen.getByRole("figure", { name: "Age period distribution" })).toBeVisible();
+  expect(requests.mock.calls.length).toBe(count);
+});
+
+it("Weather ranking stays visible while its 45-factor chart detail is collapsed and paginated", async () => {
+  const requests = backend((url) => url.pathname === "/api/weather-ai/count/preview" ? response(countResult()) : undefined);
+  mount("weather-risk"); await screen.findByRole("form", { name: "AI thời tiết" });
+  fireEvent.change(screen.getByLabelText("Vĩ độ"), { target: { value: "10.8" } });
+  fireEvent.change(screen.getByLabelText("Kinh độ"), { target: { value: "106.6" } });
+  fireEvent.submit(screen.getByRole("form", { name: "AI thời tiết" }));
+  expect(await screen.findByRole("table", { name: "Xếp hạng nhóm bệnh" })).toBeVisible();
+  expect(screen.queryByRole("table", { name: "Toàn bộ 45 yếu tố" })).toBeNull();
+  const count = requests.mock.calls.length;
+  await openChartData("Yếu tố ảnh hưởng");
+  const table = screen.getByRole("table", { name: "Toàn bộ 45 yếu tố" });
+  expect(within(table).getAllByRole("row")).toHaveLength(21);
+  fireEvent.change(screen.getByLabelText("Toàn bộ 45 yếu tố · Số dòng mỗi trang"), { target: { value: "50" } });
+  expect(within(table).getAllByRole("row")).toHaveLength(46);
+  expect(requests.mock.calls.length).toBe(count);
+});
+
+it("report rows without a corresponding chart remain standalone", async () => {
+  backend((url) => url.pathname === "/api/dashboard/top-disease-groups" ? response([{ disease_group: "Group A", note: "No numeric series" }]) : undefined);
+  mount("reports");
+  fireEvent.change(await screen.findByLabelText("Loại báo cáo"), { target: { value: "leading" } });
+  expect(await screen.findByRole("table", { name: "Bảng báo cáo" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Xem số liệu · Bảng báo cáo" })).toBeNull();
+});
+
+it("the English disclosure keeps its accessible relationships and chart choice", async () => {
+  const requests = backend(); mount("dashboard", "en");
+  const toggle = await screen.findByRole("button", { name: "View data · Hospital encounters by year" });
+  const choice = screen.getByLabelText("Chart type · Hospital encounters by year");
+  fireEvent.change(choice, { target: { value: "line" } });
+  await waitFor(() => expect(screen.queryAllByText("Loading records…")).toHaveLength(0));
+  const count = requests.mock.calls.length;
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAccessibleName("Hide data · Hospital encounters by year");
+  expect(screen.getByRole("table", { name: "Years" })).toBeVisible();
+  fireEvent.click(toggle);
+  expect(choice).toHaveValue("line");
+  expect(requests.mock.calls.length).toBe(count);
+});

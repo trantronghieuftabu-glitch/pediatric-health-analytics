@@ -1,0 +1,11 @@
+.mc-workspace .mc-chart-data { margin-top: 16px; min-width: 0; }
+.mc-workspace button.mc-chart-data-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 8px; margin-left: -8px; border-color: transparent; background: transparent; color: var(--mc-green); font-size: 13px; font-weight: 500; line-height: 1.5; text-align: left; }
+.mc-workspace button.mc-chart-data-toggle:hover { background: var(--mc-soft); color: var(--mc-green-dark); }
+.mc-workspace button.mc-chart-data-toggle:focus-visible { outline: 2px solid var(--mc-focus); outline-offset: 2px; }
+.mc-workspace .mc-chart-data-toggle[aria-expanded="true"] > svg { transform: rotate(90deg); }
+.mc-workspace .mc-chart-data > [hidden] { display: none; }
+.mc-workspace .mc-chart-data .mc-records { margin-top: 12px; }
+.mc-workspace .mc-report-export { display: flex; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
+@media print {
+  .mc-workspace .mc-chart-data-toggle { display: none; }
+}

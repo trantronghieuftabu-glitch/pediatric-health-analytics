@@ -1,0 +1,186 @@
+{
+  "workspace": "weather_disease_ai_count_v2",
+  "phase": 1,
+  "training_enabled": false,
+  "patient_file": "data/raw/patient/train_history.xlsx",
+  "weather_file": "data/raw/weather/weather_hcm_history.csv",
+  "patient_sheet": "DS-BenhNhan",
+  "disease_sheet": "DS-MaBenh",
+  "timezone_contract": "Asia/Ho_Chi_Minh",
+  "raw_weather_timezone": "Asia/Bangkok (UTC+7, equivalent dates in this source)",
+  "feature_order": [
+    "age_group",
+    "gender",
+    "month",
+    "season",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "weather_code_current",
+    "temperature_mean_current",
+    "temperature_max_current",
+    "temperature_min_current",
+    "humidity_mean_current",
+    "humidity_max_current",
+    "humidity_min_current",
+    "wind_speed_mean_current",
+    "wind_speed_max_current",
+    "precipitation_sum_current",
+    "rain_sum_current",
+    "wind_gust_max_current",
+    "rain_day_current",
+    "temperature_mean_3d",
+    "temperature_max_3d",
+    "temperature_min_3d",
+    "humidity_mean_3d",
+    "humidity_max_3d",
+    "humidity_min_3d",
+    "wind_speed_mean_3d",
+    "wind_speed_max_3d",
+    "precipitation_sum_3d",
+    "rain_sum_3d",
+    "rain_days_3d",
+    "rain_max_daily_3d",
+    "wind_gust_max_3d",
+    "temperature_mean_7d",
+    "temperature_max_7d",
+    "temperature_min_7d",
+    "humidity_mean_7d",
+    "humidity_max_7d",
+    "humidity_min_7d",
+    "wind_speed_mean_7d",
+    "wind_speed_max_7d",
+    "precipitation_sum_7d",
+    "rain_sum_7d",
+    "rain_days_7d",
+    "rain_max_daily_7d",
+    "wind_gust_max_7d"
+  ],
+  "category_mappings": {
+    "age_group": {
+      "1-5 tuổi": 0,
+      "11-15 tuổi": 1,
+      "6-10 tuổi": 2,
+      "Dưới 1 tuổi": 3,
+      "Không rõ": 4,
+      "Trên 15 tuổi": 5
+    },
+    "gender": {
+      "Nam": 0,
+      "Nữ": 1
+    },
+    "season": {
+      "Mùa khô": 0,
+      "Mùa mưa": 1
+    }
+  },
+  "lookback_days": [
+    3,
+    7
+  ],
+  "horizon_days": 14,
+  "target_includes_anchor_day": true,
+  "split_protocol": "exact_v3_ids_with_chronological_h14_purge",
+  "split_ratio": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "purge_gap_days": 13,
+  "candidate_disease_universe": "all 311 canonical mapping groups; no clinical filtering in Phase 1",
+  "target_storage": "sparse_positive_counts_missing_valid_query_disease_pair_is_zero",
+  "raw_and_split_provenance": [
+    {
+      "local_path": "data/raw/patient/train_history.xlsx",
+      "source_sha256": "ae148fdadbcc901a3ade4bff9281bc856f34fc24906fa0c561a2cb09a3f28c78",
+      "copy_sha256": "ae148fdadbcc901a3ade4bff9281bc856f34fc24906fa0c561a2cb09a3f28c78",
+      "source_read_only": true
+    },
+    {
+      "local_path": "data/raw/weather/weather_hcm_history.csv",
+      "source_sha256": "d40d4931966e89778a959598ec5b4ecb701f8f67b0ae3356d89c6c164797ae82",
+      "copy_sha256": "d40d4931966e89778a959598ec5b4ecb701f8f67b0ae3356d89c6c164797ae82",
+      "source_read_only": true
+    },
+    {
+      "local_path": "data/splits/train_query_ids.csv",
+      "source_sha256": "181a8a84be64b2fc64ceab744adefddd4877433da390c487fa4674067b8c4443",
+      "copy_sha256": "181a8a84be64b2fc64ceab744adefddd4877433da390c487fa4674067b8c4443",
+      "source_read_only": true
+    },
+    {
+      "local_path": "data/splits/validation_query_ids.csv",
+      "source_sha256": "f09171ac42c6b68efc1cb7b2ce4069a80d4db35d29ecba1d561a3ddf2c0a8bd8",
+      "copy_sha256": "f09171ac42c6b68efc1cb7b2ce4069a80d4db35d29ecba1d561a3ddf2c0a8bd8",
+      "source_read_only": true
+    },
+    {
+      "local_path": "data/splits/test_query_ids.csv",
+      "source_sha256": "2c536a615db278f381c1d13ad3a8cb90e8a92286a5646806d5574e763d76d986",
+      "copy_sha256": "2c536a615db278f381c1d13ad3a8cb90e8a92286a5646806d5574e763d76d986",
+      "source_read_only": true
+    },
+    {
+      "local_path": "data/splits/split_metadata.json",
+      "source_sha256": "bc90fbbe483ac73945806d176ecc285486a3a4d8a97d41ddc082d750704a4723",
+      "copy_sha256": "bc90fbbe483ac73945806d176ecc285486a3a4d8a97d41ddc082d750704a4723",
+      "source_read_only": true
+    }
+  ],
+  "historical_validation_references": {
+    "data/processed/contexts.csv.gz": {
+      "path": "private_research/contexts.csv.gz",
+      "sha256": "6559eafc8a73809d509e712ed2b5744827c37beedfab8bde4c38b6349cfc0659"
+    },
+    "data/processed/daily_cases.csv.gz": {
+      "path": "private_research/daily_cases.csv.gz",
+      "sha256": "40a2ccbd5cc7767e22265d782a3af192f3d2686e65d9f195c15ba5a8421f0124"
+    },
+    "data/processed/targets.csv.gz": {
+      "path": "private_research/targets.csv.gz",
+      "sha256": "a05d8930cf77203fdf25141fb08613442b35cf7041c1b8bc0235ae6616c09895"
+    },
+    "data/processed/disease_catalog.csv": {
+      "path": "private_research/disease_catalog.csv",
+      "sha256": "734f99eb5fe6a4a7a90f7eb6118d2c3da9f90b076cdc96be0fd8d4cb4b17299a"
+    },
+    "data/processed/dataset_metadata.json": {
+      "path": "private_research/dataset_metadata.json",
+      "sha256": "168c3e288a84d872b47bed5298d3b8d522af1229039423b85b5e837e217825df"
+    }
+  },
+  "frozen_contract_source": {
+    "path": "private_research/data_pipeline.py",
+    "sha256": "4699fcad830ea947fdd4acd2629885481bb2d5d0eedce876d1ac4e77227a8b37",
+    "unchanged_function_hashes": {
+      "prepare_patient_data": {
+        "normalize_icd_series": "e5e829b6654494081b8157f029387aeaa3ed5a8895b4ab6ddd9521460f433b5b",
+        "normalize_identifier_series": "f4c7db14402ed1a826ffa7184aa6c3f5efee8134fdda3b2263fe160d66ed1d16",
+        "parse_mixed_date_series": "4b034c18ecb7ac04915e97610194c6c0f61c34472dd2ea400ccd0fa9770e1530",
+        "_fold_text": "c99d1b40c47185ede33323e753c1bd1c3323f206ba2bf1dba1d17c4026047da6",
+        "normalize_gender": "787505fa5310dba82c96bcfa19765a7d753c7fad6f8f7d442a702984dec6c7eb",
+        "age_to_group": "dc7c1588d3752d21bb328dc6682411157ad79782f260a3d342cd67d70b3d0f7d",
+        "_require_columns": "4c86ce5dea98b0eb89dfbbbe6ea846c0b453a693988b3c36c80ec3516b85e56a",
+        "prepare_catalog": "b4d81f23ed71e5fd84953c3dd57bbb587c5a237e905ef143a5f196acfeb6ada9",
+        "_canonical_group_catalog": "69000038c8222d9596220c1cc1ce5a0f344b305f01977c062d9ae0d58caee0b3",
+        "build_daily_cases_from_frames": "d82e09e41100f4ba0add2ccb1dda643910be969a2948a4c6e0875a67755c677c"
+      },
+      "prepare_weather_data": {
+        "_weather_header_row": "aff276ea420f5c329092d81074977553416b8578a76dafeaebf282b8f8b890ae",
+        "_canonical_weather_name": "5070d335d538b9f16fab3936adeebeb92dfda5f6b74b03ffda089a751adfa0a2",
+        "read_weather_hourly": "fa50faf96ebf7cf7a35ed94b1f84092ec363dbb70673d8ba20b5f56102b05f8b",
+        "_mode_or_nan": "c0ac771823c3ed3f67c12a4bfce2e95b4baefd88efcad8527d7335ce5d9c15de",
+        "build_daily_weather": "c94b0654376034a2465e4372da2997252aa73d27bb8b64b1af766aeb2f673fe2"
+      },
+      "build_features": {
+        "month_to_season": "28a2e92d5419e3179bedc1bb4ccf0d1fb824580ad34c712ce51d356994c6f629",
+        "build_weather_features": "403ae911552c2a1e669e277abd9b38e233b8501f3bcb7f453c5d623c2cf282fe",
+        "add_calendar_features": "acf627717e85818c9c23919fd271def2064522be2d6b3d071c491707b0044084",
+        "build_contexts": "8f9adfa12b17496ce172b727314ca3a75f2fa7a8413930f3fb77ebaa6b803a3e"
+      },
+      "split_data": {
+        "split_anchor_dates_with_purge": "794e658a56cdd3e46c5ed257b6df34c1b035529ea1b88bafcddff85439eca91a",
+        "build_split_query_ids": "d00d18bdd792a5b74610800a0c2969065d7f9b75071f6db793ef1f04e62a8564"
+      }
+    }
+  }
+}

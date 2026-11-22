@@ -1,0 +1,2 @@
+# Preserve reviewed file bytes, including frozen SQL checksums.
+* -text

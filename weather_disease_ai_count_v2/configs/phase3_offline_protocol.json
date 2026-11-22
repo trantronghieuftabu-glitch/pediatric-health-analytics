@@ -1,0 +1,33 @@
+{
+  "phase": 3,
+  "research_only": true,
+  "training_allowed": false,
+  "ranking_metric": "predicted_case_count_h14_desc",
+  "tie_break": "stable exact disease order from Phase2 final manifest",
+  "disease_filter": "none; retain all 221",
+  "evaluation_k": [3, 5, 10],
+  "validation_predictions": "Phase2 TRAIN-only Poisson candidate; out-of-fit VALIDATION, reused for exploratory research",
+  "test_predictions": "Phase2 final TRAIN+VALIDATION models; stored TEST predictions; load only after Phase3 ranking rule lock",
+  "historical_test_disclosure": "TEST was already evaluated in Phase2 and earlier audits; Phase3 is not a new untouched holdout",
+  "ranking_research_gate": {
+    "require": "finite nonnegative counts, exact IDs; validation NDCG@5/@10 and CountCapture@5/@10 exceed TRAIN-mean baseline",
+    "meaning": "pragmatic offline research acceptance only; no statistical significance or production readiness claim",
+    "if_fail": "NEEDS_RESEARCH; do not open TEST or invent another formula"
+  },
+  "zero_actual_query": "exclude from NDCG, overlap, capture, top1 actual-rank and Spearman averages; report count and predictions separately",
+  "ndcg_gain": "linear actual count",
+  "capture": "mean per-valid-query captured actual count / total; also report pooled count-weighted capture",
+  "top1_actual_rank": "competition rank 1 + number of diseases with strictly greater actual count; also report stable ordinal rank",
+  "spearman": "average ranks for ties; omit all-zero actual queries and constant-prediction queries; secondary only",
+  "false_high_diagnostic": "predicted Top5 with actual=0; descriptive only, no exclusion or clinical inference",
+  "shap_models": "all 221 unchanged final Phase2 models",
+  "shap_validation_queries": "all 2748; these rows were in final fit, so SHAP describes fitted models, not holdout performance",
+  "shap_algorithm": "LightGBM native pred_contrib exact TreeSHAP; no background or sampling approximation",
+  "raw_additivity_absolute_tolerance": 0.000001,
+  "count_link_relative_tolerance": 0.000000001,
+  "determinism_absolute_tolerance": 0.000000000001,
+  "group_importance": "mean over query/model of sum(abs(feature SHAP)) within disjoint group; weather_all aggregates three weather groups and is not added again to denominator",
+  "group_net_importance": "also report mean(abs(sum(feature SHAP within group))) to expose cancellation",
+  "no_post_test_rule_change": true,
+  "no_production_integration": true
+}

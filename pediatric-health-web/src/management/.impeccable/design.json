@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-14T09:19:55.377273+00:00",
+  "title": "Design System: Graduation Admin",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15% 0.0230 187.98)",
+          "oklch(27% 0.0506 187.98)",
+          "oklch(39% 0.0736 187.98)",
+          "oklch(51% 0.0921 187.98)",
+          "oklch(63% 0.0921 187.98)",
+          "oklch(75% 0.0736 187.98)",
+          "oklch(87% 0.0414 187.98)",
+          "oklch(95% 0.0138 187.98)"
+        ],
+        "description": "Tonal ramps are synthetic preview metadata derived from each source color; the application does not define or consume these ramps."
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0200 186.70)",
+          "oklch(27% 0.0441 186.70)",
+          "oklch(39% 0.0641 186.70)",
+          "oklch(51% 0.0801 186.70)",
+          "oklch(63% 0.0801 186.70)",
+          "oklch(75% 0.0641 186.70)",
+          "oklch(87% 0.0360 186.70)",
+          "oklch(95% 0.0120 186.70)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "tonalRamp": [
+          "oklch(15% 0.0011 214.33)",
+          "oklch(27% 0.0025 214.33)",
+          "oklch(39% 0.0036 214.33)",
+          "oklch(51% 0.0045 214.33)",
+          "oklch(63% 0.0045 214.33)",
+          "oklch(75% 0.0036 214.33)",
+          "oklch(87% 0.0020 214.33)",
+          "oklch(95% 0.0007 214.33)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(27% 0.0000 89.88)",
+          "oklch(39% 0.0000 89.88)",
+          "oklch(51% 0.0000 89.88)",
+          "oklch(63% 0.0000 89.88)",
+          "oklch(75% 0.0000 89.88)",
+          "oklch(87% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0088 238.06)",
+          "oklch(27% 0.0193 238.06)",
+          "oklch(39% 0.0280 238.06)",
+          "oklch(51% 0.0351 238.06)",
+          "oklch(63% 0.0351 238.06)",
+          "oklch(75% 0.0280 238.06)",
+          "oklch(87% 0.0158 238.06)",
+          "oklch(95% 0.0053 238.06)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0086 236.28)",
+          "oklch(27% 0.0190 236.28)",
+          "oklch(39% 0.0276 236.28)",
+          "oklch(51% 0.0345 236.28)",
+          "oklch(63% 0.0345 236.28)",
+          "oklch(75% 0.0276 236.28)",
+          "oklch(87% 0.0155 236.28)",
+          "oklch(95% 0.0052 236.28)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(15% 0.0029 217.55)",
+          "oklch(27% 0.0063 217.55)",
+          "oklch(39% 0.0092 217.55)",
+          "oklch(51% 0.0115 217.55)",
+          "oklch(63% 0.0115 217.55)",
+          "oklch(75% 0.0092 217.55)",
+          "oklch(87% 0.0052 217.55)",
+          "oklch(95% 0.0017 217.55)"
+        ]
+      },
+      "mint": {
+        "role": "neutral",
+        "displayName": "Mint",
+        "tonalRamp": [
+          "oklch(15% 0.0047 180.27)",
+          "oklch(27% 0.0103 180.27)",
+          "oklch(39% 0.0150 180.27)",
+          "oklch(51% 0.0187 180.27)",
+          "oklch(63% 0.0187 180.27)",
+          "oklch(75% 0.0150 180.27)",
+          "oklch(87% 0.0084 180.27)",
+          "oklch(95% 0.0028 180.27)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0021 188.11)",
+          "oklch(27% 0.0047 188.11)",
+          "oklch(39% 0.0069 188.11)",
+          "oklch(51% 0.0086 188.11)",
+          "oklch(63% 0.0086 188.11)",
+          "oklch(75% 0.0069 188.11)",
+          "oklch(87% 0.0039 188.11)",
+          "oklch(95% 0.0013 188.11)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Input",
+        "tonalRamp": [
+          "oklch(15% 0.0006 228.78)",
+          "oklch(27% 0.0014 228.78)",
+          "oklch(39% 0.0020 228.78)",
+          "oklch(51% 0.0025 228.78)",
+          "oklch(63% 0.0025 228.78)",
+          "oklch(75% 0.0020 228.78)",
+          "oklch(87% 0.0011 228.78)",
+          "oklch(95% 0.0004 228.78)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Page title",
+        "purpose": "Admin page heading."
+      },
+      "card": {
+        "displayName": "Panel heading",
+        "purpose": "15px Card header override; generic h3 remains 16px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Shared reading text; the local font alias requires the application font-face declarations."
+      },
+      "kpi": {
+        "displayName": "KPI",
+        "purpose": "Tabular summary numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "none",
+        "purpose": "Ordinary bordered reading surfaces."
+      },
+      {
+        "name": "menu",
+        "value": "0 12px 32px rgb(25 48 65 / 12%)",
+        "purpose": "Existing menus and dialogs."
+      },
+      {
+        "name": "selected-segment",
+        "value": "0 1px 3px rgb(20 44 53 / 10%)",
+        "purpose": "Selected segmented control only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out",
+        "purpose": "Button state changes; disabled by prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-content-min",
+        "value": "1600px"
+      },
+      {
+        "name": "laptop-max",
+        "value": "1280px"
+      },
+      {
+        "name": "report-stack-max",
+        "value": "1180px"
+      },
+      {
+        "name": "analysis-stack-max",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile-shell-max",
+        "value": "820px"
+      },
+      {
+        "name": "small-screen-max",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Existing primary Admin action; Healthcare theme snapshot.",
+      "html": "<button class=\"ds-primary\">L?u thay ??i</button>",
+      "css": ".ds-primary{font:500 14px/1.45 \"Graduation Admin\", \"Segoe UI\", sans-serif;min-height:38px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out,color 160ms ease-out;padding:8px 16px;background:#087f78;color:#fff;border:1px solid #087f78;}.ds-primary:hover:not(:disabled){background:#086962;border-color:#086962;}.ds-primary:focus-visible{outline:2px solid #087f78;outline-offset:3px;}.ds-primary:disabled{background:#eef6f5;border-color:#dbe5e8;color:#536977;cursor:not-allowed;}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none;}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Existing bordered secondary control.",
+      "html": "<button class=\"ds-secondary\">H?y</button>",
+      "css": ".ds-secondary{font:500 14px/1.45 \"Graduation Admin\", \"Segoe UI\", sans-serif;min-height:38px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out,color 160ms ease-out;padding:8px 12px;background:#fff;color:#1c303d;border:1px solid #dbe5e8;}.ds-secondary:hover:not(:disabled){background:#eef6f5;border-color:#adc7b7;}.ds-secondary:focus-visible{outline:2px solid #087f78;outline-offset:3px;}.ds-secondary:disabled{opacity:.55;cursor:not-allowed;}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none;}}"
+    },
+    {
+      "name": "Filter field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Existing label and text field treatment.",
+      "html": "<label class=\"ds-field\">T?m ki?m<input class=\"ds-input\" placeholder=\"Nh?p t? kh?a\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;color:#1c303d;font:500 13px/1.6 \"Graduation Admin\", \"Segoe UI\", sans-serif;}.ds-input{min-width:0;min-height:38px;padding:8px 12px;border:1px solid #dbe5e8;border-radius:8px;background:#f9fbfc;color:#1c303d;font:400 14px/1.6 \"Graduation Admin\", \"Segoe UI\", sans-serif;caret-color:#087f78;}.ds-input::placeholder{color:#536977;opacity:1;}.ds-input:hover:not(:disabled){border-color:#536977;}.ds-input:focus{background:#fff;}.ds-input:focus-visible{outline:2px solid #087f78;outline-offset:3px;}"
+    },
+    {
+      "name": "Selected navigation",
+      "kind": "nav",
+      "refersTo": "nav-selected",
+      "description": "Existing active link in the persistent rail.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#overview\" aria-current=\"page\">T?ng quan</a></nav>",
+      "css": ".ds-nav{padding:4px 12px 16px;}.ds-nav-link{display:flex;align-items:center;gap:10px;min-height:42px;padding:9px 10px;border-radius:8px;font:500 13px/1.55 \"Graduation Admin\", \"Segoe UI\", sans-serif;color:#086962;background:#e1f2ee;text-decoration:none;}.ds-nav-link:focus-visible{outline:2px solid #087f78;outline-offset:3px;}.ds-nav-link:hover{background:#e1f2ee;color:#086962;}"
+    },
+    {
+      "name": "Reading panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Existing Card surface with its Admin heading override.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Ph?n t?ch d? li?u</h2><p class=\"ds-panel-description\">Theo d?i d? li?u v? xu h??ng.</p></section>",
+      "css": ".ds-panel{padding:22px;border:1px solid #dbe5e8;border-radius:14px;box-shadow:none;background:#fff;color:#1c303d;font:400 14px/1.6 \"Graduation Admin\", \"Segoe UI\", sans-serif;}.ds-panel-title{margin:0;font-size:15px;line-height:1.45;font-weight:600;letter-spacing:-.015em;}.ds-panel-description{margin:5px 0 0;color:#536977;font-size:12px;line-height:1.6;max-width:68ch;}"
+    },
+    {
+      "name": "KPI ribbon",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Existing divided summary ribbon, shown with illustrative labels and values.",
+      "html": "<dl class=\"ds-ribbon\"><div class=\"ds-cell\"><dt class=\"ds-label\">T?ng s?</dt><dd class=\"ds-value\">128</dd></div><div class=\"ds-cell\"><dt class=\"ds-label\">?? c?p nh?t</dt><dd class=\"ds-value\">96</dd></div><div class=\"ds-cell\"><dt class=\"ds-label\">Khu v?c</dt><dd class=\"ds-value\">12</dd></div><div class=\"ds-cell\"><dt class=\"ds-label\">Ngu?n d? li?u</dt><dd class=\"ds-value\">4</dd></div></dl>",
+      "css": ".ds-ribbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:4px;border:1px solid #dbe5e8;border-radius:14px;background:#fff;font:400 14px/1.6 \"Graduation Admin\", \"Segoe UI\", sans-serif;font-variant-numeric:tabular-nums;}.ds-cell{padding:18px 20px;min-width:0;}.ds-cell+.ds-cell{border-inline-start:1px solid #dbe5e8;}.ds-label{color:#536977;font-size:12px;}.ds-value{margin:8px 0 0;color:#1c303d;font-size:30px;font-weight:600;line-height:1.3;letter-spacing:-.02em;}@media(max-width:1100px){.ds-ribbon{grid-template-columns:repeat(2,minmax(0,1fr));}.ds-cell:nth-child(3){border-inline-start:0;}.ds-cell:nth-child(n+3){border-top:1px solid #dbe5e8;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Future Healthcare Intelligence",
+    "overview": "A calm, data-led Admin workspace with the balanced density confirmed by the user. Existing components carry the visual system; this document records the implemented Healthcare theme rather than introducing a parallel system.\n\nDirection is code-led and brief-pinned (reference seed `seed:1f71c3788a05ced2`), not an approved visual composition. Verification is source-only because the browser host was unavailable; rendered layout and computed contrast are not certified.",
+    "keyCharacteristics": [
+      "Teal selection, slate typography, and quiet white reading surfaces.",
+      "A persistent rail, shared controls, and divided data summaries.",
+      "Local typography, restrained transitions, and preserved reduced-motion support."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Color Rule",
+        "body": "Keep the existing success, warning, unknown, error, and chart polarity tokens independent of theme accents. Minimal and Ocean remain selectable themes; these frontmatter values describe Healthcare.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** apply this system only inside the Admin workspace and reuse its existing components.",
+      "**Do** preserve visible keyboard focus, semantic data colors, and reduced-motion behavior.",
+      "**Do** use balanced density and the module-owned responsive compositions."
+    ],
+    "donts": [
+      "**Don't** apply these styles to Parent or Login, or change API, business, permission, or navigation behavior as a visual update.",
+      "**Don't** add a parallel component system, new libraries, or new custom assets for this direction.",
+      "**Don't** treat source checks or the reference seed as rendered visual approval or computed contrast verification."
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+.mc-workspace .mc-bibliography-controls, .mc-workspace .mc-bibliography-topic-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mc-workspace .mc-bibliography-controls > p { flex: 1 1 320px; max-width: 72ch; margin: 0; color: var(--mc-muted); }
+.mc-workspace .mc-bibliography-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-workspace .mc-bibliography-topic-controls { padding-block: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--mc-line); }
+.mc-workspace .mc-bibliography-topic-controls strong { font-weight: 500; }
+.mc-workspace .mc-bibliography-topic-controls p { font-size: 13px; margin: 4px 0 0; color: var(--mc-muted); }
+.mc-workspace .mc-bibliography-history { padding-inline-start: 20px; font-size: 13px; color: var(--mc-muted); line-height: 1.8; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .mc-workspace .mc-bibliography-actions { width: 100%; } .mc-workspace .mc-bibliography-actions button { flex: 1 1 160px; justify-content: center; } }

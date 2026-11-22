@@ -1,0 +1,4 @@
+.mc-workspace .mc-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.mc-workspace .mc-page-size { display: flex; align-items: center; gap: 10px; color: var(--mc-muted); font-size: 13px; }
+.mc-workspace .mc-page-size select { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+.mc-workspace .mc-pagination > .mc-pager { padding: 0; }

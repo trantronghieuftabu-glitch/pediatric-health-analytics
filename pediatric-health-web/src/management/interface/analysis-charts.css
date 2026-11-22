@@ -1,0 +1,27 @@
+.mc-workspace .mc-analysis-view-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.mc-workspace .mc-analysis-view-tools .mc-field { min-width: 180px; max-width: 300px; }
+.mc-workspace .mc-small-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.mc-workspace .mc-small-panel { min-width: 0; padding: 16px 12px 8px; border: 1px solid var(--mc-line); border-radius: 12px; }
+.mc-workspace .mc-small-panel h3 { margin: 0 0 8px; font-size: 15px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.mc-workspace .mc-small-panel figure { height: 190px; margin: 0; min-width: 0; }
+.mc-workspace .mc-multiple-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.mc-workspace .mc-multiple-toolbar p { margin: 0; }
+.mc-workspace .mc-multiple-range { margin-top: 16px; }
+.mc-workspace .mc-focus-canvas .mc-small-panel figure { height: 230px; }
+.mc-workspace .mc-heatmap-scroll { overflow-x: auto; }
+.mc-workspace .mc-heatmap { width: 100%; min-width: 660px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.mc-workspace .mc-heatmap :is(th,td) { min-width: 0; padding: 0; border: 0; text-align: center; background: none; }
+.mc-workspace .mc-heatmap th { font-size: 12px; font-weight: 500; padding: 8px 0; }
+.mc-workspace .mc-heatmap button { width: 100%; min-width: 0; min-height: 40px; padding: 4px 0; font-size: 12px; font-weight: 400; border: 1px solid var(--mc-line); border-radius: 5px; font-variant-numeric: tabular-nums; }
+.mc-workspace .mc-heatmap button[data-state="observed"] { background: color-mix(in srgb,var(--mc-green) var(--heat-intensity),var(--mc-surface)); color: var(--mc-ink); }
+.mc-workspace .mc-heatmap button[data-strong="true"] { color: var(--mc-surface); }
+.mc-workspace .mc-heatmap button[data-state="missing"] { background: var(--mc-soft); color: var(--mc-muted); }
+.mc-workspace .mc-heatmap button[data-state="excluded"] { background: var(--mc-surface); color: var(--mc-muted); border-color: transparent; }
+.mc-workspace .mc-heatmap-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; color: var(--mc-muted); font-size: 12px; margin: 12px 0; }
+.mc-workspace .mc-heatmap-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.mc-workspace .mc-heatmap-legend i { display: inline-block; width: 16px; height: 12px; border-radius: 2px; }
+.mc-workspace .mc-heatmap-description { min-height: 52px; margin-top: 12px; }
+@media (max-width: 800px) {
+  .mc-workspace .mc-small-grid { grid-template-columns: minmax(0,1fr); }
+  .mc-workspace .mc-analysis-view-tools { width: 100%; }
+}

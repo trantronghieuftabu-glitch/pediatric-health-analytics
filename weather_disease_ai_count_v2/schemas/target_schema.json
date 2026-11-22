@@ -1,0 +1,31 @@
+{
+  "columns": [
+    {
+      "dtype": "string",
+      "name": "query_id"
+    },
+    {
+      "dtype": "string",
+      "name": "disease_group_id"
+    },
+    {
+      "dtype": "int64",
+      "minimum": 0,
+      "name": "case_count_h14"
+    }
+  ],
+  "counts_are_not_independent_over_windows": "Adjacent anchors share 13 target days; an encounter can contribute to up to 14 labels",
+  "description_vi": "Số lượt encounter được ghi nhận trong dữ liệu bệnh viện trong 14 ngày; giữ nguyên 0,1,4,100, không chuyển boolean. Không phải số trẻ duy nhất, incidence cộng đồng hay xác suất trẻ mắc bệnh.",
+  "expansion_helper": "src/build_targets.py:expand_count_targets",
+  "formula": "SUM(case_count_day) for same age_group + gender + disease_group_id",
+  "missing_observations_caveat_vi": "Không có encounter ghi nhận được mã hóa là zero theo dữ liệu; không chứng minh không có bệnh trong cộng đồng.",
+  "missing_valid_pair_means": 0,
+  "primary_key": [
+    "query_id",
+    "disease_group_id"
+  ],
+  "storage": "sparse_positive_counts",
+  "unknown_identity_behavior": "ERROR, not zero",
+  "window": "D..D+13, both endpoints inclusive",
+  "zero_universe": "contexts.query_id × disease_catalog.disease_group_id"
+}

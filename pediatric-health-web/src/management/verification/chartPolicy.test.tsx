@@ -1,0 +1,147 @@
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { Plot } from "../interface/Plot";
+import { calendarRecords, compositionRecords } from "../interface/chartPolicy";
+import { SeasonOverview, monthlyYearSeries, type SeasonProfile } from "../analytics/SeasonOverview";
+import { wholeMonthCounts } from "../analytics/WholeMonthComposition";
+import { ScreenStateScope, screenStorageKey } from "../state/screenState";
+import { prepareDom, backend, mount, response } from "./backendScenario";
+import { openChartData } from "./chartDetailsScenario";
+
+beforeEach(prepareDom);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+const dimensions = [{ key: "cases", label: "Số lượt" }];
+const groups = Array.from({ length: 14 }, (_, index) => ({ label: `Group ${index + 1}`, cases: 100 - index }));
+
+it("orders the whole calendar and inserts null gaps without mutating observed zeros", () => {
+  const records = [{ label: "2025-03", cases: 7 }, { label: "2025-01", cases: 0 }];
+  const before = JSON.stringify(records);
+  expect(calendarRecords({ categoryKind: "period", records, dimensions })).toEqual([
+    { label: "2025-01", cases: 0 }, { label: "2025-02", cases: null }, { label: "2025-03", cases: 7 },
+  ]);
+  expect(JSON.stringify(records)).toBe(before);
+  const months = calendarRecords({ categoryKind: "month", records: [{ label: 12, cases: 9 }, { label: 1, cases: 0 }], dimensions });
+  expect(months).toHaveLength(12);
+  expect(months[1].cases).toBeNull();
+  expect(months.map(row => Number(row.label))).toEqual(Array.from({ length: 12 }, (_, index) => index + 1));
+});
+
+it("shows months 1–12 and all five years in both seasonal previews and details with missing-month gaps", () => {
+  const monthly = Array.from({ length: 5 }, (_, index) => 2022 + index).flatMap(year =>
+    Array.from({ length: year === 2026 ? 2 : 12 }, (_, index) => ({ year, month: index + 1, case_count: index + 1 }))
+      .filter(row => row.year !== 2024 || row.month !== 6));
+  const data: SeasonProfile = { monthly, total_cases: 0, observed_periods: monthly.length, seasons: [], ages: [], groups: [], contrast: [], peaks: [] };
+  const model = monthlyYearSeries(monthly);
+  expect(model.records[5].year_2024).toBeNull();
+  expect(model.records[2].year_2026).toBeNull();
+  render(<SeasonOverview data={data} />);
+  const title = "Xu hướng số lượt bệnh theo tháng";
+  const preview = screen.getByRole("table", { name: `${title} · Số liệu` });
+  expect(within(preview).getAllByRole("row")).toHaveLength(13);
+  expect(within(preview).getAllByRole("columnheader")).toHaveLength(6);
+  expect([...preview.querySelectorAll("tbody tr")].map(row => row.firstChild!.textContent)).toEqual(Array.from({ length: 12 }, (_, index) => String(index + 1)));
+  const lines = screen.getByRole("figure", { name: title }).querySelectorAll(".recharts-line-curve");
+  expect(lines).toHaveLength(5);
+  expect(lines[2].getAttribute("d")!.match(/M/g)).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: `Phóng to · ${title}` }));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).queryByLabelText("Số nhóm bệnh")).toBeNull();
+  expect(within(dialog).queryByLabelText("Sắp xếp")).toBeNull();
+  expect(within(dialog).queryByLabelText("Từ kỳ")).toBeNull();
+  expect(within(dialog).queryByRole("navigation", { name: "Phân trang biểu đồ" })).toBeNull();
+  expect(within(dialog).queryByRole("option", { name: "50" })).toBeNull();
+  const detailed = within(dialog).getByRole("table", { name: `${title} · Số liệu` });
+  expect(detailed.textContent).toBe(preview.textContent);
+  expect(dialog.querySelectorAll(".recharts-line-curve")).toHaveLength(5);
+});
+
+it.each([5, 8, 10])("Top %i limits actual disease categories without pagination or fake groups", limit => {
+  render(<Plot title="Disease ranking" categoryKind="disease" horizontal mode="bar" records={groups} dimensions={dimensions} />);
+  fireEvent.click(screen.getByRole("button", { name: "Phóng to · Disease ranking" }));
+  const dialog = screen.getByRole("dialog");
+  const selector = within(dialog).getByLabelText("Số nhóm bệnh");
+  expect([...selector.querySelectorAll("option")].map(option => option.value)).toEqual(["5", "8", "10"]);
+  fireEvent.change(selector, { target: { value: String(limit) } });
+  expect(within(dialog).getByRole("table", { name: "Disease ranking · Số liệu" }).querySelectorAll("tbody tr")).toHaveLength(limit);
+  expect(within(dialog).queryByRole("navigation", { name: "Phân trang biểu đồ" })).toBeNull();
+});
+
+it("four real groups remain four, while a locality control limits localities", () => {
+  const { unmount } = render(<Plot title="Four groups" categoryKind="disease" mode="grouped" records={groups.slice(0, 4)} dimensions={dimensions} />);
+  expect(document.querySelectorAll(".recharts-bar-rectangle")).toHaveLength(4);
+  unmount();
+  render(<Plot title="Localities" categoryKind="locality" horizontal mode="bar" records={groups} dimensions={dimensions} />);
+  fireEvent.click(screen.getByRole("button", { name: "Phóng to · Localities" }));
+  const dialog = screen.getByRole("dialog");
+  fireEvent.change(within(dialog).getByLabelText("Số địa phương"), { target: { value: "5" } });
+  expect(within(dialog).getByRole("table", { name: "Localities · Số liệu" }).querySelectorAll("tbody tr")).toHaveLength(5);
+});
+
+it("disease-series limits change lines, never the months on the X axis", () => {
+  const series = Array.from({ length: 14 }, (_, index) => ({ key: `group_${index}`, label: `Disease ${index}` }));
+  const records = [1, 2, 3].map(month => ({ label: `2025-0${month}`, ...Object.fromEntries(series.map((item, index) => [item.key, index + month])) }));
+  render(<Plot title="Disease trends" categoryKind="period" seriesKind="disease" records={records} dimensions={series} />);
+  fireEvent.click(screen.getByRole("button", { name: "Phóng to · Disease trends" }));
+  const dialog = screen.getByRole("dialog");
+  for (const count of [5, 8, 10]) {
+    fireEvent.change(within(dialog).getByLabelText("Số nhóm bệnh"), { target: { value: String(count) } });
+    const table = within(dialog).getByRole("table", { name: "Disease trends · Số liệu" });
+    expect(table.querySelectorAll("tbody tr")).toHaveLength(3);
+    expect(table.querySelectorAll("thead th")).toHaveLength(count + 1);
+    expect(dialog.querySelectorAll(".recharts-line-curve")).toHaveLength(count);
+  }
+});
+
+it("donut aggregation preserves the total and matches the expanded chart while its raw table stays complete", async () => {
+  const before = JSON.stringify(groups), total = groups.reduce((sum, row) => sum + row.cases, 0);
+  const composed = compositionRecords(groups, "cases", "Khác");
+  expect(composed).toHaveLength(8);
+  expect(composed.reduce((sum, row) => sum + Number(row.cases), 0)).toBe(total);
+  expect(Number(composed[7].percentage)).toBeCloseTo(Number(composed[7].cases) / total * 100);
+  render(<Plot title="Donut" categoryKind="disease" mode="donut" records={groups} dimensions={dimensions} />);
+  expect(screen.getByRole("figure", { name: "Donut" }).querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  fireEvent.click(screen.getByRole("button", { name: "Phóng to · Donut" }));
+  const dialog = screen.getByRole("dialog");
+  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  expect(within(dialog).queryByLabelText("Số nhóm bệnh")).toBeNull();
+  fireEvent.change(within(dialog).getByLabelText("Tìm trong bảng dữ liệu"), { target: { value: "Group 14" } });
+  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  await openChartData("Dữ liệu biểu đồ", dialog);
+  expect(within(dialog).getByRole("table", { name: "Dữ liệu biểu đồ" })).toHaveTextContent("Group 14");
+  expect(JSON.stringify(groups)).toBe(before);
+});
+
+it("combines an existing monthly remainder with the visual tail into one Other slice", () => {
+  const records = wholeMonthCounts(Array.from({ length: 8 }, (_, index) => ({ disease_group: `Disease ${index}`, case_count: 10, percentage: 10, total_cases_in_month: 100 })), "Unlisted groups")!;
+  const composed = compositionRecords(records, "case_count", "Other (combined)");
+  expect(composed).toHaveLength(8);
+  expect(composed.filter(row => row.other)).toHaveLength(1);
+  expect(composed[7]).toMatchObject({ case_count: 30, percentage: 30, other: true });
+  expect(composed.reduce((sum, row) => sum + Number(row.case_count), 0)).toBe(100);
+});
+
+it("ignores obsolete saved month limits, modes and value sorting, and recovers invalid ranking limits", async () => {
+  localStorage.setItem(screenStorageKey(7, "dashboard"), JSON.stringify({ version: 1, values: {
+    "focus:months:limit": 50, "focus:months:sort": "value", "focus:months:mode": "treemap",
+    "focus:rank:limit": 50,
+  } }));
+  render(<ScreenStateScope userId={7} screen="dashboard">
+    <Plot title="Months" stateKey="months" categoryKind="month" seriesKind="year" records={[{ label: 12, cases: 50 }, { label: 1, cases: 1 }]} dimensions={dimensions} />
+    <Plot title="Ranking" stateKey="rank" categoryKind="disease" records={groups} dimensions={dimensions} />
+  </ScreenStateScope>);
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Phóng to · Months" })); });
+  let dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByLabelText("Kiểu biểu đồ")).toHaveValue("line");
+  expect(within(dialog).getByRole("table", { name: "Months · Số liệu" }).querySelectorAll("tbody tr")).toHaveLength(12);
+  fireEvent.click(within(dialog).getByRole("button", { name: "Đóng biểu đồ" }));
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Phóng to · Ranking" })); });
+  dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByLabelText("Số nhóm bệnh")).toHaveValue("10");
+});
+
+it.each(["seasonal", "age-analysis", "monthly-disease-analysis", "gender-analysis"])("%s offers only 5/8/10 disease groups", async page => {
+  backend(); mount(page);
+  const selector = await screen.findByLabelText("Số nhóm bệnh", { selector: "select" });
+  expect([...selector.querySelectorAll("option")].map(option => option.value)).toEqual(["5", "8", "10"]);
+});
