@@ -1,4 +1,4 @@
-import { ApiFailure, gateway, type Row } from "../../network/client";
+import { ApiFailure, gateway, normalized, type Row } from "../../network/client";
 import { stateRules as rules } from "../../state/screenState";
 export type DiseaseView = "seasonal" | "age" | "monthly" | "gender" | "trend" | "areas";
 export interface Disease extends Row {
@@ -14,6 +14,7 @@ export interface DiseaseAnalysis {
   view: DiseaseView; total_encounters: number; observed_periods: string[];
   mode?: "overview" | "selected";
   scope_summary?: { total_encounters: number; disease_count: number; missing_icd_encounters: number } | null;
+  top_limit?: number | null;
   diseases: (Disease & { period_count: number; missing_month_age: number; missing_gender: number; missing_province: number; missing_period: number })[];
   rows: DiseaseRow[];
 }
@@ -46,11 +47,49 @@ export function isDiseaseSelection(value: unknown): value is DiseaseSelection {
 }
 export const diseaseRoot = "/api/analytics/diseases";
 export const diseaseOptions = (signal: AbortSignal) => gateway.send<DiseaseOptions>(diseaseRoot + "/options", { signal });
-export const diseaseCatalogue = (search: string, offset: number, signal: AbortSignal) =>
-  gateway.send<{ items: Disease[]; total: number }>(diseaseRoot, { query: { search, offset, limit: 25 }, signal });
-export function diseaseAnalysis(view: DiseaseView, selection: DiseaseSelection, signal: AbortSignal) {
+export const diseaseCatalogue = (search: string, offset: number, signal: AbortSignal, limit = 25) =>
+  gateway.send<{ items: Disease[]; total: number }>(diseaseRoot, { query: { search, offset, limit }, signal });
+
+export function isIcdNameSearch(search: string) {
+  const name = normalized(search.trim());
+  return name.length >= 2 && /[a-z]/.test(name) && !/^[a-z]\d[\w.*†+-]*$/u.test(name);
+}
+
+/** SQL Server's catalogue search distinguishes accents. Narrow the candidates by
+ * a consonant run that is unchanged by Vietnamese tone marks, then match locally. */
+export async function searchIcdNames(search: string, signal: AbortSignal) {
+  const raw = search.trim();
+  const terms = normalized(raw).split(/\s+/);
+  const anchor = terms.flatMap(term => term.match(/[bcfghjklmnpqrstvwxz]+/g) ?? [])
+    .reduce((best, run) => run.length > best.length ? run : best, "");
+  const pageSize = 100;
+  async function pages(query: string) {
+    const first = await diseaseCatalogue(query, 0, signal, pageSize);
+    const rows = [...first.items];
+    for (let offset = pageSize; offset < first.total; offset += pageSize) {
+      signal.throwIfAborted();
+      rows.push(...(await diseaseCatalogue(query, offset, signal, pageSize)).items);
+    }
+    return rows;
+  }
+  if (anchor === raw.toLowerCase()) {
+    const items = await pages(raw);
+    return { items, total: items.length };
+  }
+  // Keep direct server matches, including codes for which several recorded names exist.
+  const [direct, candidates] = await Promise.all([pages(raw), pages(anchor)]);
+  const byCode = new Map(direct.map(row => [row.icd_code, row]));
+  for (const row of candidates) {
+    const searchable = normalized(`${row.icd_code} ${row.disease_name ?? ""}`);
+    if (!byCode.has(row.icd_code) && terms.every(term => searchable.includes(term))) byCode.set(row.icd_code, row);
+  }
+  const items = [...byCode.values()].sort((a, b) => b.encounters - a.encounters || (a.icd_code < b.icd_code ? -1 : 1));
+  return { items, total: items.length };
+}
+export function diseaseAnalysis(view: DiseaseView, selection: DiseaseSelection, signal: AbortSignal, limit?: number) {
   const q = new URLSearchParams();
   selection.codes.forEach(code => q.append("codes", code));
+  if (!selection.codes.length && limit !== undefined) q.set("limit", String(limit));
   for (const [key, value] of Object.entries({ from_period: selection.from, to_period: selection.to,
     year: selection.year, season: selection.season, min_month_age: selection.min, max_month_age: selection.max,
     gender: selection.gender, province: selection.province === "__unknown" ? "" : selection.province })) if (value) q.set(key, value);

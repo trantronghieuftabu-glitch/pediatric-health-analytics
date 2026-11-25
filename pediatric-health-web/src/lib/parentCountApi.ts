@@ -4,7 +4,7 @@ import type { DiseaseKnowledgeRow, TrustedReferenceSelector } from './api';
 import { splitDiseaseLabel } from './disease';
 
 export interface ParentCountRequest {
-  age_group: string; gender: string; top_k: number;
+  age_group: string; gender: string;
   latitude: number; longitude: number; timezone?: 'Asia/Ho_Chi_Minh' | 'Asia/Bangkok';
 }
 export interface ParentCountIdentity { disease_group_id: string; disease_name: string }
@@ -64,7 +64,7 @@ export function parseParentCountResponse(value: unknown, expected?: ParentCountR
     || (row.status === 'NO_ELIGIBLE_DISEASES') !== (row.eligible_count === 0)
     || !Array.isArray(row.results) || row.results.length !== row.returned_count) fail();
   if (expected && (String(row.age_group).toLocaleLowerCase() !== expected.age_group.trim().toLocaleLowerCase()
-    || String(row.gender).toLocaleLowerCase() !== expected.gender.trim().toLocaleLowerCase() || row.top_k_requested !== expected.top_k)) fail();
+    || String(row.gender).toLocaleLowerCase() !== expected.gender.trim().toLocaleLowerCase())) fail();
   for (const key of ['model_manifest_sha256', 'feature_schema_sha256', 'ranking_rule_sha256', 'policy_snapshot_revision']) {
     if (!text(row[key]) || !/^[a-f0-9]{64}$/.test(row[key])) fail();
   }

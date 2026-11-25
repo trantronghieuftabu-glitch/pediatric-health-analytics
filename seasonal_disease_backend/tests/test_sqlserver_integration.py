@@ -200,11 +200,24 @@ def test_real_nullable_hide_reason_cas_history(sql_db):
 
 def test_real_bibliography_auto_manual_pause_and_dedupe(sql_db, monkeypatch):
     from test_reference_discovery import Provider, Registry, record
+    from app.medical_knowledge_models import MedicalEvidenceProviderSetting
+    for workflow in ("AUTO", "REVIEWED"):
+        setting = sql_db.scalar(select(MedicalEvidenceProviderSetting).where(
+            MedicalEvidenceProviderSetting.provider_id == "WHO",
+            MedicalEvidenceProviderSetting.workflow == workflow,
+        ))
+        if setting is None:
+            sql_db.add(MedicalEvidenceProviderSetting(provider_id="WHO", workflow=workflow, enabled=True))
+        else:
+            setting.enabled = True
+    sql_db.commit()
     catalog={'999991':'Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases'}
     monkeypatch.setattr('app.services.reference_topic_service.load_deployed_disease_options',lambda *_:tuple(catalog.items()))
     topics=ReferenceTopicService(sql_db,catalog=catalog)
     topic=topics.create(ReferenceTopicCreate(disease_group_id='999991',factor_type='WEATHER',factor_key='humidity'),1)
     service=ReferenceDiscoveryService(sql_db,catalog=catalog,registry_factory=lambda:Registry(WHO=Provider([record(identifier='77770001')])) )
+    claim = service.claim
+    monkeypatch.setattr(service, "claim", lambda: claim(only_topic=topic["id"]))
     assert service.enqueue(topic['id'],provider_ids=['WHO'])
     assert service.process_once()
     request=TrustedReferenceBatchRequest(items=[dict(disease_group_id='999991',factor_type='WEATHER',factor_key='humidity',factor_value=None)])
@@ -225,7 +238,7 @@ def test_real_bibliography_auto_manual_pause_and_dedupe(sql_db, monkeypatch):
     manual=ManualBibliographyLink(title='Nguồn đọc thêm có dấu tiếng Việt',url='https://hospital.example/sql-reference',organization='Bệnh viện kiểm thử',confirms_topic_relevance=True)
     first=documents.add_url(topic['id'],manual,1)
     second=documents.add_url(topic['id'],manual,1)
-    assert first['source_id']==second['source_id'] and len(read())==1
+    assert first['source_id']==second['source_id'] and read()==[]
     documents.change(topic['id'],first['source_id'],1,1,delete=True)
     assert read()==[]
     service.enqueue(topic['id'],provider_ids=['WHO'],manual=True);service.process_once()

@@ -253,6 +253,31 @@ def test_overview_ranks_with_all_filters_and_changes_after_new_data(harness):
     assert second["total_encounters"] == sum(row["encounters"] for row in second["rows"])
 
 
+@pytest.mark.parametrize("view", VIEWS)
+def test_overview_applies_requested_limit_after_combined_filters(harness, view):
+    client, db, headers = harness
+    for code in range(11):
+        db.add(P(data_type="predict_current", main_icd=f"X{code:02}", year=2031, period="2031-05",
+                 season="Mùa mưa", gender="Nam", month_age=0, province_code="79"))
+    db.add(P(data_type="predict_current", main_icd="A00", year=2031, period="2031-05",
+             season="Mùa mưa", gender="Nam", month_age=None, province_code="79"))
+    db.commit()
+    filters = dict(year=2031, season="Mùa mưa", gender="Nam", min_month_age=0, max_month_age=12,
+                   include_unknown_age=False, province="79", from_period="2031-05", to_period="2031-05")
+    for limit in (5, 8, 10):
+        response = client.get(f"{ROOT}/{view}", params={**filters, "limit": limit}, headers=headers())
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result["top_limit"] == limit
+        assert [d["icd_code"] for d in result["diseases"]] == [f"X{code:02}" for code in range(limit)]
+        assert result["scope_summary"]["total_encounters"] == 11
+        assert result["total_encounters"] == sum(row["encounters"] for row in result["rows"]) == limit
+    manual = client.get(f"{ROOT}/{view}", params={**filters, "limit": 10, "codes": ["X10", "X00"]}, headers=headers()).json()
+    assert [d["icd_code"] for d in manual["diseases"]] == ["X10", "X00"]
+    assert manual["top_limit"] is None
+    assert client.get(f"{ROOT}/{view}", params={"limit": 6}, headers=headers()).status_code == 422
+
+
 def test_overview_fewer_codes_missing_icd_empty_scope_and_selected_mode(harness):
     client, db, headers = harness
     db.add(P(data_type="predict_current", main_icd=None, year=2024, month=5, period="2024-05"))

@@ -4,7 +4,9 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
+from app.parent_display_schemas import DisplaySettings, DisplaySettingsUpdate
 from app.security import require_admin_permission, require_admin_read_only, user_has_permission
+from app.services.parent_display_settings import read_display_settings, save_display_settings
 from app.services.weather_ai_count_catalog import load_count_policy_catalog
 from app.services.weather_ai_count_runtime import CountRuntimeError
 from app.services.weather_ai_parent_policy_service import POLICY_PERMISSION, PolicyAuthorizationError, PolicyConflictError, PolicySchemaUpgradeRequired, PolicyStorageError, PolicyValidationError, WeatherAIParentPolicyService
@@ -49,6 +51,17 @@ def _call(method, *args, **kwargs):
 @router.get("", response_model=ParentPolicyList)
 def list_policies(model_family: CountFamily = "count_v2", admin: User = Depends(require_policy_read), service: WeatherAIParentPolicyService = Depends(get_policy_service)):
     return _call(service.list_policies, model_family)
+
+
+@router.get("/display-settings", response_model=DisplaySettings)
+def get_display_settings(admin: User = Depends(require_policy_read), db: Session = Depends(get_db)):
+    return _call(read_display_settings, db)
+
+
+@router.patch("/display-settings", response_model=DisplaySettings)
+def update_display_settings(payload: DisplaySettingsUpdate, admin: User = Depends(require_admin_permission(POLICY_PERMISSION)),
+                            db: Session = Depends(get_db)):
+    return _call(save_display_settings, db, payload, admin.id)
 
 
 @router.get("/{disease_id}", response_model=ParentPolicyState)

@@ -13,8 +13,10 @@ from sqlalchemy import select
 from app import config
 from app.database import get_db
 from app.models import User
+from app.parent_display_schemas import DisplaySettingsUpdate
 from app.routers import public, weather_ai_count_parent as routes
 from app.services.weather_ai_count_parent_service import WeatherAIParentCountService
+from app.services.parent_display_settings import save_display_settings
 from app.services.weather_ai_count_preview_service import CountPreviewError
 from app.services.weather_ai_count_runtime import CountRuntimeError
 from app.services.weather_ai_parent_policy_service import PolicyStorageError, WeatherAIParentPolicyService
@@ -67,17 +69,19 @@ def enable(service, *identifiers):
     for identifier in identifiers: service.policy.set_policy(identifier,payload(),actor_id=2)
 
 
-@pytest.mark.parametrize('top_k', [1, 5, 10, 20])
-def test_default_visible_all221_keep_native_ranking_topk_and_read_only(client, service, db, body, monkeypatch, top_k):
+@pytest.mark.parametrize('top_k', [3, 5, 8, 10])
+def test_configured_limit_caps_client_requests_without_changing_rank(client, service, db, body, monkeypatch, top_k):
     from app.services.weather_ai_count_preview_service import WeatherAICountPreviewService
     from app.weather_ai_count_preview_schemas import CountPreviewRequest
     expected = WeatherAICountPreviewService(service.count, service.policy, **service.weather_transport).preview(
         CountPreviewRequest(**{**body, 'top_k': top_k}, preview_mode='ALL_MODELS'))
+    if top_k != 5:
+        save_display_settings(db, DisplaySettingsUpdate(max_groups=top_k, expected_version=0), 2)
     with strict_read_only(db, monkeypatch):
-        response = client.post(PATH, json={**body, 'top_k': top_k})
+        response = client.post(PATH, json={**body, 'top_k': 20})
     assert response.status_code == 200
     actual = response.json()
-    assert actual['eligible_count'] == 221 and actual['returned_count'] == top_k
+    assert actual['eligible_count'] == 221 and actual['returned_count'] == actual['top_k_requested'] == top_k
     assert [r['disease_group_id'] for r in actual['results']] == [r.disease_group_id for r in expected.results]
     assert all(len(r.explanation.factors) == 45 and r.explanation.additivity_max_abs_error <= 1e-6 for r in expected.results)
 
@@ -143,7 +147,7 @@ def test_T5E_B03_to_B07_predict221_snapshot_filter_topk_rare_and_identity(client
         assert forbidden not in response.text
 
 
-def test_T5E_B08_zero_enabled_200_one_read_no_shap(client,service,db,body,monkeypatch):
+def test_T5E_B08_zero_enabled_200_no_shap(client,service,db,body,monkeypatch):
     hide_except(service)
     monkeypatch.setattr(service.count,'explain',lambda *_:pytest.fail('Empty must not compute SHAP'))
     db.add(User(username='pending-unrelated',password_hash='unused',role='parent'))
@@ -153,7 +157,7 @@ def test_T5E_B08_zero_enabled_200_one_read_no_shap(client,service,db,body,monkey
         value=response.json()
         assert value['status']=='NO_ELIGIBLE_DISEASES' and value['results']==[]
         assert value['eligible_count']==value['returned_count']==0 and value['policy_snapshot_revision']
-        assert len(sql)==1 and calls=={'flush':0,'commit':0}
+        assert len(sql)==2 and calls=={'flush':0,'commit':0}
     db.rollback()
 
 
@@ -214,7 +218,7 @@ def test_one_weather_fetch_no_enrichment_or_discovery(client,service,body,hourly
     assert response.json()['caveats']==['FORECAST_DAY_NOT_OBSERVED_COMPLETE','GEOGRAPHIC_CALIBRATION_NOT_ESTABLISHED','NOT_DIAGNOSIS_OR_PERSONAL_PROBABILITY']
 
 
-def test_enabled_read_only_one_query_and_current_reference_selector_contract(client,service,db,body,monkeypatch):
+def test_enabled_read_only_and_current_reference_selector_contract(client,service,db,body,monkeypatch):
     from app.trusted_reference_schemas import TrustedReferenceBatchRequest
     enable(service,'169');db.add(User(username='unflushed',password_hash='unused',role='parent'))
     with strict_read_only(db,monkeypatch) as (calls,sql):
@@ -225,7 +229,7 @@ def test_enabled_read_only_one_query_and_current_reference_selector_contract(cli
         if selectors:
             parsed=TrustedReferenceBatchRequest(items=selectors)
             assert all(s.disease_group_id=='169' for s in parsed.items)
-        assert len(sql)==1 and calls=={'flush':0,'commit':0}
+        assert len(sql)==2 and calls=={'flush':0,'commit':0}
     db.rollback()
 
 
@@ -246,7 +250,7 @@ def test_manifest_ties_are_stable_before_topk(client,service,body,monkeypatch,ca
     monkeypatch.setattr(service.count,'explain',lambda *a:replace(explain(*a),estimated_count_h14=1.,raw_log_count=0.))
     response=client.post(PATH,json={**body,'top_k':2})
     assert response.status_code==200,response.text
-    assert [r['disease_group_id'] for r in response.json()['results']]==ids[:2]
+    assert [r['disease_group_id'] for r in response.json()['results']]==ids
 
 
 def test_snapshot_is_held_during_shap(client,service,body,db,catalog,monkeypatch):

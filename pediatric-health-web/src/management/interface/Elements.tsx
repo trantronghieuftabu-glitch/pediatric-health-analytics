@@ -131,7 +131,7 @@ export function ConfirmAction({
   }, []);
   return (
     <dialog
-      className="mc-dialog"
+      className="mc-modal mc-dialog"
       ref={dialog}
       aria-labelledby={id}
       onCancel={(event) => {
@@ -168,7 +168,7 @@ export function ConfirmAction({
             <X size={19} />
           </button>
         </header>
-        <div className="mc-dialog-body">
+        <div className="mc-modal-body mc-dialog-body">
           {children}
           <Failure error={error} />
         </div>

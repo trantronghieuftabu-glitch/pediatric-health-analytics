@@ -18,6 +18,8 @@ export type PlotProps = {
   colorByCategory?: boolean;
   percentage?: boolean;
   previewLimit?: number;
+  scopeIsFinal?: boolean;
+  donutOtherLabel?: string;
   interactiveRange?: boolean;
   animate?: boolean;
   seriesInks?: Map<string, { color: string; dash?: string }>;

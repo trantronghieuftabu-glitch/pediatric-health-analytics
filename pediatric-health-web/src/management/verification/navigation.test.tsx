@@ -69,13 +69,14 @@ it.each(destinations.filter((page) => page[3] !== ""))(
       .toEqual(["/api/auth/me", "/api/notifications/unread-count"]);
   },
 );
-it("sidebar retains both Analytics groups, twenty destinations and header utilities", async () => {
+it("sidebar retains both Analytics groups, adds the disease library and keeps header utilities", async () => {
   backend();
   mount();
   const nav = await screen.findByRole("navigation", {
     name: "Chức năng quản trị",
   });
-  expect(within(nav).getAllByRole("link")).toHaveLength(20);
+  expect(within(nav).getAllByRole("link")).toHaveLength(21);
+  expect(within(nav).getByRole("link", { name: "Tài liệu tham khảo theo nhóm bệnh" })).toBeVisible();
   expect(within(nav).getByRole("heading", { name: "Phân tích nhóm bệnh" })).toBeVisible();
   expect(within(nav).getByRole("heading", { name: "Phân tích bệnh cụ thể" })).toBeVisible();
   expect(nav).not.toHaveTextContent("Tiện ích");

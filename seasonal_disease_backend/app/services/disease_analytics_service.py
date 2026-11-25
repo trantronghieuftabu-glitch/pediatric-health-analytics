@@ -50,8 +50,10 @@ class DiseaseAnalyticsService:
             result["items"] = [identity(row) for row in result["items"]]
             return result
 
-    def analyse(self, view, codes, filters):
+    def analyse(self, view, codes, filters, limit=5):
         overview = not codes
+        if overview and limit not in (5, 8, 10):
+            raise DiseaseAnalyticsError("INVALID_OVERVIEW_LIMIT", "Chọn Top 5, Top 8 hoặc Top 10.")
         if not overview and (not 1 <= len(codes) <= 5 or len(set(codes)) != len(codes)):
             raise DiseaseAnalyticsError("INVALID_DISEASE_SELECTION", "Chọn từ 1 đến 5 mã ICD khác nhau.")
         if filters.from_period and filters.to_period and filters.from_period > filters.to_period:
@@ -61,7 +63,7 @@ class DiseaseAnalyticsService:
         if filters.province and filters.unknown_province:
             raise DiseaseAnalyticsError("INVALID_AREA_SELECTION", "Không thể đồng thời chọn tỉnh và địa phương chưa xác định.")
         with self.db.no_autoflush:
-            scope, codes = self.repository.overview(filters) if overview else (None, codes)
+            scope, codes = self.repository.overview(filters, limit) if overview else (None, codes)
             identities = {row["icd_code"]: identity(row) for row in self.repository.identities(codes)} if codes else {}
             if any(code not in identities for code in codes):
                 raise DiseaseAnalyticsError("DISEASE_NOT_OBSERVED", "Mã bệnh chưa có trong dữ liệu bệnh viện.", 404)
@@ -80,6 +82,7 @@ class DiseaseAnalyticsService:
                 diseases.append({**identities[code], **item})
             return {"view": view, "source": "predict_current", "measure": "hospital_encounters",
                 "mode": "overview" if overview else "selected", "scope_summary": scope,
+                "top_limit": limit if overview else None,
                 "ranking": "encounters_desc_icd_binary_asc" if overview else None,
                 "filters": asdict(filters), "diseases": diseases, "rows": rows,
                 "total_encounters": sum(totals.values()), "observed_periods": self.repository.coverage(filters)}

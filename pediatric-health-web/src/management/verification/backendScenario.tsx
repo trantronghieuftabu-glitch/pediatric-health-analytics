@@ -164,6 +164,10 @@ export function routeScenario(path: string, query?: URLSearchParams): unknown {
     };
   if (path === "/api/admin/weather-ai/parent-eligibility")
     return { total: 221, items: policyRows() };
+  if (path === "/api/admin/weather-ai/parent-eligibility/display-settings")
+    return { max_groups: 5, version: 0 };
+  if (path === "/api/admin/parent-disease-references/groups")
+    return [{ disease_group_id: "169", disease_name: "Nhóm kiểm thử" }];
   if (path.endsWith("/history"))
     return {
       events: [
@@ -195,6 +199,13 @@ export function routeScenario(path: string, query?: URLSearchParams): unknown {
       { disease_group: "Nhóm kiểm thử A", total_cases: 12 },
       { disease_group: "Nhóm kiểm thử B", total_cases: 3 },
     ];
+  if (path === "/api/dashboard/disease-trend") {
+    const group = query?.get("disease_group");
+    return group ? [{ ...observation, disease_group: group }] : [
+      observation,
+      { ...observation, disease_group: "Nhóm kiểm thử B", case_count: 3 },
+    ];
+  }
   if (path === "/api/dashboard/cases-by-age-range")
     return { period: "all", total_cases: 12 };
   if (path === "/api/dashboard/disease-by-age-range")
@@ -383,9 +394,8 @@ export function mount(page = "dashboard", language = "vi") {
 /** Select through the UI; page URLs intentionally cannot seed temporary ICD choices. */
 export async function selectIcdCodes(codes: string[], waitForResults = true) {
   for (const code of codes) {
-    const summary = await screen.findByText(/Chọn mã bệnh|Choose ICD codes/, { selector: "summary span" }, { timeout: 5000 });
-    const details = summary.closest("details")!;
-    if (!details.open) fireEvent.click(summary.closest("summary")!);
+    const trigger = await screen.findByRole("button", { name: /Chọn mã bệnh|Choose ICD codes/ }, { timeout: 5000 });
+    if (trigger.getAttribute("aria-expanded") === "false") fireEvent.click(trigger);
     const escaped = code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const checkbox = await screen.findByRole("checkbox", { name: new RegExp("^" + escaped + " ") });
     if (!(checkbox as HTMLInputElement).checked) fireEvent.click(checkbox);

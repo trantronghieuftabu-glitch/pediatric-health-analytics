@@ -102,7 +102,7 @@ export default function AgeStudy() {
               title={say("Nhóm bệnh theo độ tuổi", "Disease groups by age")}
             >
               <Plot stateKey="AgeStudy-Plot-0"
-                categoryKind="disease" previewLimit={top}
+                categoryKind="disease" previewLimit={top} scopeIsFinal
                 title="Age groups"
                 mode="lollipop"
                 colorByCategory

@@ -18,7 +18,6 @@ export function useParentWeather() {
   const [locationMessage, setLocationMessage] = useState<string | null>(null);
   const [ageGroup, setAgeGroup] = useState('');
   const [gender, setGender] = useState('');
-  const [topK, setTopK] = useState(5);
   const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locating, setLocating] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -27,7 +26,7 @@ export function useParentWeather() {
   const [error, setError] = useState<string | null>(null);
   const locationRequestId = useRef(0);
   const locationModeRef = useRef(locationMode);
-  const prediction = useCountPrediction(JSON.stringify([ageGroup,gender,topK,locationMode,provinceCode,coords?.latitude,coords?.longitude]),setLoading);
+  const prediction = useCountPrediction(JSON.stringify([ageGroup,gender,locationMode,provinceCode,coords?.latitude,coords?.longitude]),setLoading);
   countController.current = prediction;
 
   useLayoutEffect(() => { locationModeRef.current = locationMode; }, [locationMode]);
@@ -183,10 +182,10 @@ export function useParentWeather() {
     }
 
     return countController.current?.predict({
-      age_group: ageGroup, gender, top_k: topK,
+      age_group: ageGroup, gender,
       latitude: weatherLatitude, longitude: weatherLongitude, timezone: 'Asia/Ho_Chi_Minh',
     });
-  }, [ageGroup, gender, topK, coords, locationMode, locating, provinceCode, selectedProvince, t]);
+  }, [ageGroup, gender, coords, locationMode, locating, provinceCode, selectedProvince, t]);
 
   const chooseManual = () => { locationRequestId.current++; locationModeRef.current='manual';setLocationMode('manual');setLocating(false);clearResults(); };
   const chooseProvince = (code:string) => { locationRequestId.current++;clearResults();setProvinceCode(code);setProvinceOpen(false);setProvinceSearch(''); };
@@ -196,7 +195,7 @@ export function useParentWeather() {
     return { ...result, knowledge: {symptoms:lines(item?.symptoms),prevention:lines(item?.prevention),warning:item?.warning_signs??'Chưa có dữ liệu dấu hiệu cần đi khám cho nhóm bệnh này.',source:item?.source??'Chưa có thông tin nguồn hướng dẫn.'} };
   });
   const locationReady = locationMode==='gps' ? !locating&&hasValidCoordinates(coords) : !!provinceCode&&hasValidCoordinates(selectedProvince);
-  return {t,provinces,options,ageGroup,setAgeGroup,gender,setGender,topK,setTopK,coords,locationMode,locating,locationMessage,
+  return {t,provinces,options,ageGroup,setAgeGroup,gender,setGender,coords,locationMode,locating,locationMessage,
     provinceCode,provinceSearch,setProvinceSearch,provinceOpen,setProvinceOpen,selectedProvince,filteredProvinces,requestLocation,chooseManual,chooseProvince,
     clearResults,run,retryBootstrap:()=>setBootstrapAttempt(v=>v+1),loading,initialLoading,error:error??prediction.error,locationReady,resultRows,resultRequestId:prediction.generation,
     response:prediction.response,weatherPlaceholder:'—',aiResult:prediction.response,

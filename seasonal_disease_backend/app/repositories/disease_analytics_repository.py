@@ -101,11 +101,11 @@ class DiseaseAnalyticsRepository:
             missing(P.period).label("missing_period"))
         return [dict(row) for row in self.db.execute(self.scoped(query, filters, codes).group_by(self.code)).mappings()]
 
-    def overview(self, filters):
-        """One grouped scan supplies both scope totals and the bounded Top 5.
+    def overview(self, filters, limit=5):
+        """One grouped scan supplies both scope totals and the bounded ranking.
 
         Windows run BEFORE limiting rows, so totals retain all ICDs and missing codes.
-        Valid codes sort first; invalid-code buckets never displace a valid Top-5 code.
+        Valid codes sort first; invalid-code buckets never displace a ranked code.
         """
         counts = self.scoped(self.source(self.code.label("icd_code"), func.count(P.id).label("encounters")), filters)\
             .group_by(self.code).subquery()
@@ -114,7 +114,7 @@ class DiseaseAnalyticsRepository:
             func.sum(counts.c.encounters).over().label("total_encounters"),
             func.sum(case((valid, 1), else_=0)).over().label("disease_count"),
             func.sum(case((valid, 0), else_=counts.c.encounters)).over().label("missing_icd_encounters")).subquery()
-        query = select(ranked).order_by(ranked.c.valid_code.desc(), ranked.c.encounters.desc(), ranked.c.icd_code).limit(5)
+        query = select(ranked).order_by(ranked.c.valid_code.desc(), ranked.c.encounters.desc(), ranked.c.icd_code).limit(limit)
         rows = list(self.db.execute(query).mappings())
         scope = {key: int(rows[0][key]) if rows else 0 for key in ("total_encounters", "disease_count", "missing_icd_encounters")}
         return scope, [row["icd_code"] for row in rows if row["valid_code"]]

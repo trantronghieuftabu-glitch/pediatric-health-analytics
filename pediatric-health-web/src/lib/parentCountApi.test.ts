@@ -110,13 +110,17 @@ describe('isolated public Parent Count adapter', () => {
   it.each(cases)('rejects malformed %s', (_name, mutate) => {
     const value = parentCountFixture(); mutate(value); expect(() => parseParentCountResponse(value)).toThrow();
   });
-  it.each(['age', 'gender', 'topk', 'timezone'])('checks response against request %s', kind => {
+  it.each(['age', 'gender', 'timezone'])('checks response against request %s', kind => {
     const value = parentCountFixture(); const input = { ...body, timezone: 'Asia/Ho_Chi_Minh' as const };
     if (kind === 'age') input.age_group = '1-5 tuổi';
     if (kind === 'gender') input.gender = 'Nữ';
-    if (kind === 'topk') input.top_k = 10;
     if (kind === 'timezone') Object.assign(input, { timezone: 'Asia/Bangkok' });
     expect(() => parseParentCountResponse(value, input)).toThrow();
+  });
+  it('accepts the server limit independently of the request', () => {
+    const value = parentCountFixture();
+    value.top_k_requested = 8;
+    expect(parseParentCountResponse(value, body).top_k_requested).toBe(8);
   });
   it('keeps guidance symptoms/prevention/warnings associated with the exact disease only', () => {
     const result = parentCountFixture().results[0];

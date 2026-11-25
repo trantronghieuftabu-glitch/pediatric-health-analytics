@@ -5,6 +5,7 @@ import { useWords } from "../../state/locale";
 import { useSavedState, stateRules as rules } from "../../state/screenState";
 import { useChartMotion } from "../../theme/AdminTheme";
 import { ChartDataDetails } from "../../interface/ChartDataDetails";
+import { ChartTooltip, viewportTooltip, type TooltipPoint } from "../../interface/ChartTooltip";
 import { RecordGrid } from "../../interface/RecordGrid";
 import type { Row } from "../../network/client";
 import type { DiseaseAnalysis, DiseaseView } from "./diseaseApi";
@@ -16,17 +17,18 @@ import { prepareDiseaseChart, yearCoverage, numberText, periodText, observedPeak
 import "../../interface/chart-focus.css";
 export { prepareDiseaseChart } from "./diseaseChartModel";
 
-export function DiseaseChartTooltip({ active, payload, label, series }: {
-  active?: boolean; payload?: { payload?: Row }[]; label?: string | number; series: DiseaseSeries[];
+export function DiseaseChartTooltip({ active, payload, label, series, coordinate }: {
+  active?: boolean; payload?: { payload?: Row }[]; label?: string | number; series: DiseaseSeries[]; coordinate?: TooltipPoint;
 }) {
   const { say, language } = useWords();
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload;
-  return <div className="mc-disease-tooltip"><strong>{periodText(String(label ?? row?.label ?? ""))}</strong>
-    <span className="mc-disease-tooltip-unit">{say("Số lượt bệnh viện", "Hospital encounters")}</span>
-    <ul>{series.map(s => <li key={s.key}><span className="mc-disease-tooltip-name"><i style={{ background: s.color }} aria-hidden="true" /><span><b>{s.code}</b><small title={s.label}>{s.label}</small></span></span>
-      <span className="mc-disease-tooltip-value">{row?.[s.key] == null ? say("Chưa có dữ liệu", "Not observed") : numberText(Number(row[s.key]), language)}</span></li>)}</ul>
-  </div>;
+  return <ChartTooltip coordinate={coordinate} title={periodText(String(label ?? row?.label ?? ""))} unit={say("Số lượt bệnh viện", "Hospital encounters")}
+    rows={series.map(s => ({
+      label: <><span className="mc-tooltip-code">{s.code}</span>{" · "}<small>{s.label}</small></>,
+      color: s.color,
+      value: row?.[s.key] == null ? say("Chưa có dữ liệu", "Not observed") : numberText(Number(row[s.key]), language),
+    }))} />;
 }
 function ColumnTick({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?: { value: string } }) {
   const label = String(payload?.value || ""), words = label.split(/\s+/), lines = [""];
@@ -74,7 +76,7 @@ function CartesianDiseaseChart({ data, title, records, series, primary, expanded
     <XAxis dataKey="label" axisLine={false} tickLine={false} minTickGap={26} interval={trend ? undefined : 0} height={trend ? 36 : 66}
       tick={trend ? { fontSize: 12, fill: "var(--mc-muted)", fontFamily: "inherit" } : <ColumnTick />} tickFormatter={periodText} />
     <YAxis width={65} axisLine={false} tickLine={false} allowDecimals={false} tick={{ fontSize: 12, fill: "var(--mc-muted)", fontFamily: "inherit" }} tickFormatter={v => numberText(Number(v), language)} />
-    <Tooltip filterNull={false} cursor={trend ? { stroke: "var(--mc-muted)", strokeDasharray: "3 4" } : { fill: "var(--mc-soft)" }} content={<DiseaseChartTooltip series={series} />} />
+    <Tooltip {...viewportTooltip} filterNull={false} cursor={trend ? { stroke: "var(--mc-muted)", strokeDasharray: "3 4" } : { fill: "var(--mc-soft)" }} content={<DiseaseChartTooltip series={series} />} />
   </>;
   return <div className="mc-disease-cartesian-scroll" tabIndex={minimum > 440 ? 0 : undefined} aria-label={say("Vùng biểu đồ; cuộn ngang nếu cần", "Chart area; scroll horizontally if needed")}>
     <figure className="mc-disease-canvas" aria-label={title} data-chart-kind={trend ? "gradient-area" : "columns"} style={{ minWidth: minimum, height: expanded ? 460 : 330 }}>
@@ -127,9 +129,9 @@ function ExpandedDiseaseChart({ data, title, primary, choose, close, areaView, s
     node.showModal(); node.querySelector<HTMLButtonElement>("button")?.focus();
     return () => { node.close(); previous?.focus(); };
   }, []);
-  return <dialog className="mc-chart-focus mc-disease-focus" ref={dialog} aria-labelledby={id} onCancel={e => { e.preventDefault(); close(); }}>
+  return <dialog className="mc-modal mc-chart-focus mc-disease-focus" ref={dialog} aria-labelledby={id} onCancel={e => { e.preventDefault(); close(); }}>
     <header><h2 id={id}>{title}</h2><button type="button" aria-label={say("Đóng biểu đồ", "Close chart")} onClick={close}><X size={20} /></button></header>
-    <div className="mc-focus-content">{data.view === "areas" && <div className="mc-disease-chart-tools"><AreaChartChoice value={areaView} change={setAreaView} /></div>}<ChartContent data={data} title={title} primary={primary} choose={choose} expanded areaView={areaView} />
+    <div className="mc-modal-body mc-focus-content">{data.view === "areas" && <div className="mc-disease-chart-tools"><AreaChartChoice value={areaView} change={setAreaView} /></div>}<ChartContent data={data} title={title} primary={primary} choose={choose} expanded areaView={areaView} />
       <ChartDataDetails title={say("Dữ liệu biểu đồ", "Chart data")} stateKey="icd-visual-v3:table">
         <RecordGrid<Row> title={say("Dữ liệu biểu đồ", "Chart data")} stateKey="icd-visual-v3:rows" records={data.rows.map(row => ({ ...row, category: row.category || say("Chưa xác định", "Unspecified") }))}
           columns={[{ key: "icd_code", label: "ICD" }, ...(data.view === "seasonal" ? [{ key: "year", label: say("Năm", "Year") }] : []),

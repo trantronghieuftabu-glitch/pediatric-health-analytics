@@ -1,13 +1,15 @@
 ﻿from collections import defaultdict
 
+from typing import Literal
+
 from sqlalchemy import BigInteger, cast, func
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import MonthlyStatistic, PatientRecord, User
+from app.models import ForecastResult, MonthlyStatistic, PatientRecord, User
 from app.periods import MONTH_PERIOD_PATTERN
-from app.security import require_any_permission, require_permission
+from app.security import require_any_permission, require_permission, user_has_permission
 from app.services.data_processing_service import month_to_season_vn
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
@@ -106,6 +108,8 @@ def overview(
         "total_cases_from_monthly_statistics": int(total_cases),
         "total_periods": len(periods),
         "total_disease_groups": len(groups),
+        "total_forecast_results": db.query(ForecastResult).count()
+        if user_has_permission(db, current_user, "feature.forecast") else None,
         "max_month": {
             "period": max_month_row.period,
             "case_count": int(max_month_row.case_count),
@@ -362,6 +366,7 @@ def monthly_comparison(
     limit: int = Query(50, ge=1, le=500),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_permission("feature.monthly_disease")),
+    rank_by: Literal["change", "current"] = "change",
 ):
     data_type = DASHBOARD_DATA_TYPE
     prev_period = previous_period(period)
@@ -396,7 +401,7 @@ def monthly_comparison(
         for r in previous_rows
     }
 
-    all_groups = set(current_map.keys()) | set(previous_map.keys())
+    all_groups = current_map.keys() if rank_by == "current" else current_map.keys() | previous_map.keys()
 
     output = []
 
@@ -404,6 +409,8 @@ def monthly_comparison(
         current_cases = current_map.get(group, 0)
         previous_cases = previous_map.get(group, 0)
         change_percent, trend = make_trend(current_cases, previous_cases)
+        if rank_by == "current" and not previous_rows:
+            previous_cases, trend = None, "Chưa có dữ liệu kỳ trước"
 
         output.append({
             "period": period,
@@ -417,7 +424,10 @@ def monthly_comparison(
 
     output = sorted(
         output,
-        key=lambda x: (-abs(x["current_cases"] - x["previous_cases"]), x["disease_group"])
+        key=lambda x: (
+            -x["current_cases"] if rank_by == "current" else -abs(x["current_cases"] - x["previous_cases"]),
+            x["disease_group"],
+        ),
     )
 
     return output[:limit]
@@ -587,24 +597,25 @@ def cases_by_gender(
 
 @router.get("/disease-trend")
 def disease_trend(
-    disease_group: str = Query(..., description="Nhóm bệnh cần xem xu hướng"),
+    disease_group: str | None = Query(None, description="Nhóm bệnh cần xem xu hướng"),
     start_period: str | None = Query(None, pattern=MONTH_PERIOD_PATTERN, description="Từ tháng nào, ví dụ: 2024-01"),
     end_period: str | None = Query(None, pattern=MONTH_PERIOD_PATTERN, description="Đến tháng nào, ví dụ: 2025-12"),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_permission("feature.disease_trend")),
+    limit: int = Query(5, ge=1, le=10),
 ):
     """
-    Số ca theo tháng của 1 nhóm bệnh cụ thể.
+    Số ca theo tháng của nhóm được chọn hoặc các nhóm đứng đầu trong khoảng kỳ.
     Dùng để vẽ biểu đồ đường xu hướng.
     """
     data_type = DASHBOARD_DATA_TYPE
 
     query = db.query(
         MonthlyStatistic.period,
-        func.sum(MonthlyStatistic.case_count).label("case_count")
+        MonthlyStatistic.disease_group,
+        func.sum(cast(MonthlyStatistic.case_count, BigInteger)).label("case_count"),
     ).filter(
-        MonthlyStatistic.data_type == data_type,
-        MonthlyStatistic.disease_group == disease_group
+        MonthlyStatistic.data_type == data_type
     )
 
     if start_period:
@@ -613,16 +624,24 @@ def disease_trend(
     if end_period:
         query = query.filter(MonthlyStatistic.period <= end_period)
 
-    rows = query.group_by(
-        MonthlyStatistic.period
-    ).order_by(
-        MonthlyStatistic.period
-    ).all()
+    if disease_group is not None:
+        rows = query.filter(MonthlyStatistic.disease_group == disease_group).group_by(
+            MonthlyStatistic.period, MonthlyStatistic.disease_group
+        ).order_by(MonthlyStatistic.period).all()
+    else:
+        counts = query.group_by(MonthlyStatistic.period, MonthlyStatistic.disease_group).cte()
+        total = func.sum(counts.c.case_count)
+        ranked = db.query(counts.c.disease_group, total.label("total")).group_by(
+            counts.c.disease_group
+        ).order_by(total.desc(), counts.c.disease_group).limit(limit).subquery()
+        rows = db.query(counts).join(ranked, counts.c.disease_group == ranked.c.disease_group).order_by(
+            ranked.c.total.desc(), ranked.c.disease_group, counts.c.period
+        ).all()
 
     return [
         {
             "period": r.period,
-            "disease_group": disease_group,
+            "disease_group": r.disease_group,
             "case_count": int(r.case_count),
         }
         for r in rows

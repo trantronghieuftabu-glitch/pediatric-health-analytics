@@ -50,6 +50,17 @@ it("Forecast tooltip shows the complete disease, forecast period and missing-ver
   expect(screen.getByText("0")).toBeVisible();
 });
 
+it.each([5, 8, 10])("shows every entry in a %i-series tooltip with a shared unit and stacked total", count => {
+  const source = Array.from({ length: count }, (_, i) => ({ name: `Nhóm ${i + 1}`, value: i, unit: "lượt", color: "green" }));
+  render(<ChartTooltip active label="2025-04" payload={source} stacked />);
+  const tooltip = screen.getByRole("tooltip");
+  expect(tooltip).toHaveAttribute("data-columns", count <= 5 ? "1" : "2");
+  expect(within(tooltip).getAllByRole("listitem")).toHaveLength(count);
+  expect(within(tooltip).getAllByText("lượt")).toHaveLength(1);
+  expect(Array.from(tooltip.querySelectorAll(".mc-tooltip-label"), row => row.textContent)).toEqual(source.map(row => row.name));
+  expect(within(tooltip).getByText("Tổng").nextElementSibling).toHaveTextContent(String(count * (count - 1) / 2));
+});
+
 const calendarRows = [
   { year: 2024, month: 5, case_count: 0 },
   { year: 2024, month: 7, case_count: 14 },
@@ -199,7 +210,7 @@ it("switching Trend views and focus controls keeps filters and causes no data re
   fireEvent.click(screen.getByRole("button", { name: "Phóng to · Disease trends" }));
   const dialog = screen.getByRole("dialog", { name: "Disease trends" });
   expect(within(dialog).getByLabelText("Kiểu biểu đồ")).toHaveValue("small-multiples");
-  fireEvent.change(within(dialog).getByLabelText("Từ kỳ"), { target: { value: "2025-03" } });
+  expect(within(dialog).queryByLabelText("Từ kỳ")).not.toBeInTheDocument();
   fireEvent.change(within(dialog).getByLabelText("Tìm nhóm bệnh"), { target: { value: "Nhóm kiểm thử B" } });
   expect(within(dialog).getByRole("figure", { name: "Nhóm kiểm thử B" })).toBeVisible();
   fireEvent.click(within(dialog).getByRole("button", { name: "Đóng biểu đồ" }));

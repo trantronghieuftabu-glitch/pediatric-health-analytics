@@ -10,9 +10,11 @@ import ParentExplanationPage from './ParentExplanationPage';
 import { useParentWeather } from './useParentWeather';
 import { I18nProvider } from '@/lib/i18n';
 import * as api from '@/lib/api';
+import { getParentDiseaseReferences } from '@/lib/parentDiseaseReferences';
 import { canAccessTab, getMainNavItems } from '../../navigation';
 import { resolveAdminSection } from '../../useAdminSectionNavigation';
 vi.mock('@/lib/parentCountApi', async original => ({...await original<typeof import('@/lib/parentCountApi')>(),predictPublicParentCountV2:vi.fn()}));
+vi.mock('@/lib/parentDiseaseReferences', () => ({ getParentDiseaseReferences: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/lib/api',async original=>({...await original<typeof import('@/lib/api')>(),getPublicTrustedReferences:vi.fn().mockResolvedValue({items:[]}),
  listAreaProvinces:vi.fn().mockResolvedValue([{code:'HCM',name:'Fixture',latitude:10.8,longitude:106.6}]),
  getPublicWeatherAIOptions:vi.fn().mockResolvedValue({age_groups:['Dưới 1 tuổi','1-5 tuổi'],genders:['Nam','Nữ']}),getPublicDiseaseKnowledge:vi.fn().mockResolvedValue([])}));
@@ -85,13 +87,13 @@ it('ignores GPS callbacks after switching back to manual location and keeps retr
  expect(result.current.locationMode).toBe('manual');expect(result.current.coords).toBeNull();expect(result.current.locating).toBe(false);
  expect(result.current.provinceCode).toBe('HCM');
 });
-it('sends the selected age, gender, TopK and manual coordinates through the unchanged Count request',async()=>{
+it('sends age, gender and coordinates without a client-controlled limit',async()=>{
  const response=parentCountFixture();response.age_group='1-5 tuổi';response.gender='Nữ';response.top_k_requested=10;
  response.results[0].reference_selectors=[];vi.mocked(predictPublicParentCountV2).mockResolvedValue(response);
  const {result}=renderHook(()=>useParentWeather(),{wrapper:I18nProvider});await waitFor(()=>expect(result.current.initialLoading).toBe(false));
- act(()=>{result.current.chooseProvince('HCM');result.current.setAgeGroup('1-5 tuổi');result.current.setGender('Nữ');result.current.setTopK(10);});
- await act(()=>result.current.run());expect(predictPublicParentCountV2).toHaveBeenCalledWith({age_group:'1-5 tuổi',gender:'Nữ',top_k:10,latitude:10.8,longitude:106.6,timezone:'Asia/Ho_Chi_Minh'},expect.any(AbortSignal));
- expect(result.current.ageGroup).toBe('1-5 tuổi');expect(result.current.gender).toBe('Nữ');expect(result.current.topK).toBe(10);
+ act(()=>{result.current.chooseProvince('HCM');result.current.setAgeGroup('1-5 tuổi');result.current.setGender('Nữ');});
+ await act(()=>result.current.run());expect(predictPublicParentCountV2).toHaveBeenCalledWith({age_group:'1-5 tuổi',gender:'Nữ',latitude:10.8,longitude:106.6,timezone:'Asia/Ho_Chi_Minh'},expect.any(AbortSignal));
+ expect(result.current.ageGroup).toBe('1-5 tuổi');expect(result.current.gender).toBe('Nữ');
 });
 it('can retry startup options after an unavailable backend without enabling a V3 fallback',async()=>{
  vi.mocked(api.getPublicWeatherAIOptions).mockRejectedValueOnce(new Error('unavailable'));
@@ -100,14 +102,24 @@ it('can retry startup options after an unavailable backend without enabling a V3
  act(()=>result.current.retryBootstrap());await waitFor(()=>expect(result.current.options?.age_groups.length).toBeGreaterThan(0));
  expect(result.current.error).toBeNull();expect(result.current.response).toBeNull();expect(predictPublicParentCountV2).not.toHaveBeenCalled();
 });
-it('opens the real explanation page from a Count snapshot without running prediction again',()=>{
+it('opens the Count explanation with separate, group-scoped general links without a new prediction', async ()=>{
  const response=parentCountFixture(),row={...response.results[0],knowledge},token=crypto.randomUUID();
  saveSnapshot(token,buildSnapshot(row,context,response));window.history.replaceState({},'',`/phu-huynh/giai-thich/169?snapshot=${token}`);
+ vi.mocked(getParentDiseaseReferences).mockResolvedValueOnce([
+   {id:1,disease_group_id:'169',title:'Nguồn chung',organization:'Đơn vị thử nghiệm',description:'Mô tả',url:'https://example.org/guide'},
+   {id:2,disease_group_id:'170',title:'Sai nhóm',organization:'Đơn vị thử nghiệm',description:null,url:'https://example.org/other'},
+   {id:3,disease_group_id:'169',title:'URL không an toàn',organization:'Đơn vị thử nghiệm',description:null,url:'javascript:alert(1)'},
+ ]);
  const view=render(<ParentExplanationPage groupId="169"/>);
  expect(screen.getByRole('heading',{name:'Các bệnh viêm phổi'})).toBeVisible();
  expect(screen.getByText('Cảnh báo từ fixture')).toBeVisible();
  fireEvent.click(screen.getByText('Chi tiết yếu tố ảnh hưởng đến dự đoán'));
  expect(screen.getByRole('tablist')).toBeVisible();expect(predictPublicParentCountV2).not.toHaveBeenCalled();
+ expect(await screen.findByRole('link',{name:'Nguồn chung'})).toHaveAttribute('href','https://example.org/guide');
+ expect(screen.getByRole('heading',{name:'Tài liệu liên quan đến yếu tố giải thích'})).toBeVisible();
+ expect(screen.getByRole('heading',{name:'Tài liệu tham khảo chung về nhóm bệnh'})).toBeVisible();
+ expect(screen.queryByText('Sai nhóm')).not.toBeInTheDocument();
+ expect(screen.queryByText('URL không an toàn')).not.toBeInTheDocument();
  expect(document.querySelector('.modern-explanation-details .modern-shap-disclosure')).not.toBeNull();
  view.unmount();window.history.replaceState({},'','/');
 });

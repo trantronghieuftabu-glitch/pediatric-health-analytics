@@ -29,7 +29,8 @@ NEW_TABLES = {Approval.__tablename__, ApprovalEvent.__tablename__}
 def legacy_schema(engine):
     # Reproduce the registered pre-v018 schema without copying any local DB.
     Base.metadata.create_all(engine, tables=[table for table in Base.metadata.tables.values()
-        if not table.info.get("requires_explicit_migration") and table.name not in NEW_TABLES | {"reference_topic_metadata", "reference_discovery_jobs", "reference_document_states", "reference_document_schema_versions", "weather_ai_parent_disease_policies", "weather_ai_parent_disease_policy_events"}])
+        if not table.info.get("requires_explicit_migration") and not table.info.get("sqlserver_extension")
+        and table.name not in NEW_TABLES | {"reference_topic_metadata", "reference_discovery_jobs", "reference_document_states", "reference_document_schema_versions", "weather_ai_parent_disease_policies", "weather_ai_parent_disease_policy_events"}])
     ensure_area_schema(engine)
     assert len(inspect(engine).get_table_names()) == 31
 

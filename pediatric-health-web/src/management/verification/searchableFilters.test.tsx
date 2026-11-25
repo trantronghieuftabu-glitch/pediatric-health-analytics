@@ -94,7 +94,7 @@ it("the menu fits a 390px viewport and opens upward near the bottom edge", () =>
     expect(menu.style.left).toBe("58px");
     expect(parseFloat(menu.style.left) + parseFloat(menu.style.width)).toBeLessThanOrEqual(378);
     expect(menu.style.bottom).toBe("78px");
-    expect(menu.style.maxHeight).toBe("400px");
+    expect(menu.style.maxHeight).toBe("320px");
   } finally {
     Object.defineProperty(window, "innerWidth", { configurable: true, value: width });
     Object.defineProperty(window, "innerHeight", { configurable: true, value: height });
@@ -103,7 +103,12 @@ it("the menu fits a 390px viewport and opens upward near the bottom edge", () =>
 
 it("Trend preserves default selection, searches the full catalogue and sends canonical names", async () => {
   const names = ["Nhóm một", "Nhóm hai", "Nhóm ba", "Nhóm bốn", "Nhóm năm", "Nhóm sáu - Sixth group"];
-  const requests = backend((url) => url.pathname === "/api/dashboard/disease-groups" ? response(names.map((disease_group) => ({ disease_group }))) : undefined);
+  const requests = backend((url) => {
+    if (url.pathname === "/api/dashboard/disease-groups") return response(names.map(disease_group => ({ disease_group })));
+    if (url.pathname === "/api/dashboard/disease-trend" && !url.searchParams.has("disease_group"))
+      return response(names.slice(0, Number(url.searchParams.get("limit"))).map(disease_group => ({ disease_group, period: "2025-04", case_count: 1 })));
+    return undefined;
+  });
   mount("disease-trend-analysis");
   const trigger = await screen.findByRole("button", { name: "Nhóm bệnh Đã chọn 5 mục" });
   expect(screen.queryByRole("checkbox")).toBeNull();
@@ -119,6 +124,30 @@ it("Trend preserves default selection, searches the full catalogue and sends can
   fireEvent.click(screen.getByRole("button", { name: "Bỏ chọn tất cả" }));
   expect(screen.getByText("Chọn ít nhất một nhóm bệnh để xem xu hướng.")).toBeVisible();
   expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
+});
+
+it("the gender filter finds bilingual names and applies or clears the canonical API value", async () => {
+  const disease = "Các bệnh viêm phổi - Pneumonia";
+  const requests = backend(url => url.pathname === "/api/dashboard/disease-groups"
+    ? response([{ disease_group: disease }]) : undefined);
+  mount("gender-analysis");
+  const trigger = await screen.findByRole("button", { name: "Nhóm bệnh Tất cả" });
+  fireEvent.click(trigger);
+  const search = screen.getByRole("textbox", { name: "Tìm nhóm bệnh" });
+  for (const value of ["VIÊM PHỔI", "viem phoi", "PNEUMONIA"]) {
+    fireEvent.change(search, { target: { value } });
+    expect(screen.getByRole("option", { name: disease })).toBeVisible();
+  }
+  fireEvent.keyDown(search, { key: "Enter" });
+  expect(trigger).toHaveTextContent(disease);
+  expect(trigger).toHaveFocus();
+  await waitFor(() => expect(requests.mock.calls.some(([resource]) => {
+    const url = new URL(String(resource), "http://localhost");
+    return url.pathname === "/api/dashboard/disease-by-gender" && url.searchParams.get("disease_group") === disease;
+  })).toBe(true));
+  fireEvent.click(trigger);
+  fireEvent.click(screen.getByRole("option", { name: "Tất cả" }));
+  expect(trigger).toHaveTextContent("Tất cả");
 });
 
 it("Area keeps national and province scopes exclusive, and resets district/ward on province changes", async () => {

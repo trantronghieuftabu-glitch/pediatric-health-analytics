@@ -1,5 +1,6 @@
 ﻿from pathlib import Path
 import json
+import logging
 import re
 import shutil
 import uuid
@@ -34,6 +35,8 @@ router = APIRouter(
 )
 
 # Thư mục upload riêng cho từng loại file
+logger = logging.getLogger(__name__)
+UNCHANGED_IMPORT = "Dữ liệu nhập trùng với dữ liệu hiện tại."
 UPLOAD_DIR = Path("uploads")
 PREDICT_CURRENT_DIR = UPLOAD_DIR / "predict_current"
 DISEASE_CODES_DIR = UPLOAD_DIR / "disease_codes"
@@ -192,7 +195,6 @@ def import_predict_current(
             imported_by=current_user.username,
             import_codes=False,
         )
-        record_predict_current_import(safe_name)
     except Exception:
         # Parser and database errors may contain raw workbook data.
         detail = "Không thể nhập dữ liệu bệnh viện. Kiểm tra sheet DS-BenhNhan, cột bắt buộc và dữ liệu ngày khám, mã bệnh."
@@ -201,10 +203,14 @@ def import_predict_current(
 
     finish_import_job(job["id"], success=True)
     if result.get("saved_patient_records", 0) > 0 or result.get("monthly_rows", 0) > 0:
+        try:
+            record_predict_current_import(safe_name)
+        except OSError:
+            logger.warning("Patient import committed; optional local metadata was not updated.")
         notify_import_completed(db.get_bind(), actor_id, "patient", "import:" + job["id"])
 
     return {
-        "message": "Import dữ liệu predict_current thành công.",
+        "message": UNCHANGED_IMPORT if result.get("changed") is False else "Import dữ liệu predict_current thành công.",
         "result": result,
     }
 
@@ -229,8 +235,9 @@ def import_disease_codes_endpoint(
     temp_path = None
     try:
         temp_path = save_file_temp(file)
-        disease_codes = import_disease_codes(db, str(temp_path))
-        replace_single_file_from_path(temp_path, DISEASE_CODES_DIR, safe_name)
+        result = import_disease_codes(db, str(temp_path))
+        if result["changed"]:
+            replace_single_file_from_path(temp_path, DISEASE_CODES_DIR, safe_name)
     except HTTPException as e:
         finish_import_job(job["id"], success=False, error=e.detail)
         raise
@@ -241,12 +248,12 @@ def import_disease_codes_endpoint(
         cleanup_temp_file(temp_path)
 
     finish_import_job(job["id"], success=True)
-    if len(disease_codes) > 0:
+    if result["changed"]:
         notify_import_completed(db.get_bind(), actor_id, "disease-codes", "import:" + job["id"])
 
     return {
-        "message": "Import bảng mã bệnh (DS-MaBenh) thành công.",
-        "total_codes": len(disease_codes),
+        "message": "Import bảng mã bệnh (DS-MaBenh) thành công." if result["changed"] else UNCHANGED_IMPORT,
+        **result,
         "file": safe_name,
     }
 
@@ -279,19 +286,32 @@ def import_parent_guide_endpoint(
     if not _is_excel_upload(file):
         raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
 
-    temp_path = save_file_temp(file)
+    safe_name = _safe_upload_name(file)
     try:
-        result = import_parent_guide_file(db, str(temp_path), _safe_upload_name(file), current_user.username)
-        replace_single_file_from_path(temp_path, PARENT_GUIDE_DIR, _safe_upload_name(file))
+        job = start_import_job("parent-guide", "Hướng dẫn phụ huynh", safe_name, current_user.username)
+    except RuntimeError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+
+    temp_path = None
+    try:
+        temp_path = save_file_temp(file)
+        result = import_parent_guide_file(db, str(temp_path), safe_name, current_user.username)
+        if result.get("saved_rows", 0) > 0:
+            replace_single_file_from_path(temp_path, PARENT_GUIDE_DIR, safe_name)
+    except HTTPException as e:
+        finish_import_job(job["id"], success=False, error=e.detail)
+        raise
     except Exception as e:
+        finish_import_job(job["id"], success=False, error=str(e))
         raise HTTPException(status_code=400, detail=str(e))
     finally:
         cleanup_temp_file(temp_path)
 
+    finish_import_job(job["id"], success=True)
     if result.get("saved_rows", 0) > 0:
-        notify_import_completed(db.get_bind(), actor_id, "parent-guide", "import:" + uuid.uuid4().hex)
+        notify_import_completed(db.get_bind(), actor_id, "parent-guide", "import:" + job["id"])
     return {
-        "message": "Import hướng dẫn phụ huynh thành công.",
+        "message": UNCHANGED_IMPORT if result.get("changed") is False else "Import hướng dẫn phụ huynh thành công.",
         "result": result,
     }
 
@@ -380,25 +400,38 @@ def import_province_regions_endpoint(
     if not _is_excel_upload(file):
         raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
 
-    temp_path = save_file_temp(file)
+    safe_name = _safe_upload_name(file)
     try:
+        job = start_import_job("province-regions", "Phân miền tỉnh/thành", safe_name, current_user.username)
+    except RuntimeError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+
+    temp_path = None
+    try:
+        temp_path = save_file_temp(file)
         result = import_province_regions_file(
             db=db,
             file_path=str(temp_path),
-            source_file=_safe_upload_name(file),
+            source_file=safe_name,
             output_json_path=str(PROVINCE_REGIONS_JSON),
             imported_by=current_user.username,
         )
-        replace_single_file_from_path(temp_path, PROVINCE_REGIONS_EXCEL_DIR, _safe_upload_name(file))
+        if result.get("saved_rows", 0) > 0:
+            replace_single_file_from_path(temp_path, PROVINCE_REGIONS_EXCEL_DIR, safe_name)
+    except HTTPException as e:
+        finish_import_job(job["id"], success=False, error=e.detail)
+        raise
     except Exception as e:
+        finish_import_job(job["id"], success=False, error=str(e))
         raise HTTPException(status_code=400, detail=str(e))
     finally:
         cleanup_temp_file(temp_path)
 
+    finish_import_job(job["id"], success=True)
     if result.get("saved_rows", 0) > 0:
-        notify_import_completed(db.get_bind(), actor_id, "province-regions", "import:" + uuid.uuid4().hex)
+        notify_import_completed(db.get_bind(), actor_id, "province-regions", "import:" + job["id"])
     return {
-        "message": "Import phân miền tỉnh/thành thành công.",
+        "message": UNCHANGED_IMPORT if result.get("changed") is False else "Import phân miền tỉnh/thành thành công.",
         "result": result,
     }
 
@@ -480,9 +513,9 @@ def get_patient_data_status(
         "patient_rows": patient_rows,
         "monthly_rows": monthly_rows,
         "periods": periods,
-        "uploaded_file": import_meta.get("uploaded_file") or (latest_log.file_name if latest_log else None),
-        "latest_import_file": import_meta.get("uploaded_file") or (latest_log.file_name if latest_log else None),
-        "latest_import_at": import_meta.get("imported_at") or (latest_log.created_at.isoformat() if latest_log else None),
+        "uploaded_file": latest_log.file_name if latest_log else import_meta.get("uploaded_file"),
+        "latest_import_file": latest_log.file_name if latest_log else import_meta.get("uploaded_file"),
+        "latest_import_at": latest_log.created_at.isoformat() if latest_log else import_meta.get("imported_at"),
     }
 
 

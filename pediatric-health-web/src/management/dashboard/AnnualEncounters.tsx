@@ -5,6 +5,7 @@ import type { Row } from "../network/client";
 import { useChartMotion } from "../theme/AdminTheme";
 import { useWords } from "../state/locale";
 import { Empty } from "../interface/Elements";
+import { ChartTooltip, viewportTooltip } from "../interface/ChartTooltip";
 
 export const completeYearColor = "var(--mc-success)";
 export const partialYearColor = "var(--mc-warning)";
@@ -33,16 +34,15 @@ export function annualCoverage<T extends Row>(years: T[], monthly: Row[]) {
   });
 }
 
-export function YearCoverageTooltip({ active, payload }: any) {
+export function YearCoverageTooltip({ active, payload, coordinate }: any) {
   const { say, language } = useWords();
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
-  return <div className="mc-chart-tooltip">
-    <strong>{say("Năm", "Year")} {String(row.year)}</strong>
-    <div><span>{say("Tổng lượt", "Total encounters")}</span><b>{row.case_count == null ? "—" : Number(row.case_count).toLocaleString(language === "vi" ? "vi-VN" : "en")}</b></div>
-    <div><span>{say("Trạng thái dữ liệu", "Data coverage")}</span><b>{row.observedMonths == null ? say("Chưa rõ độ đầy đủ", "Coverage unknown") : row.complete ? say("Đủ 12 tháng", "Complete: 12 months") : say("Chưa đủ 12 tháng", "Incomplete year")}</b></div>
-    <div><span>{say("Tháng quan sát", "Observed months")}</span><b>{row.observedMonths == null ? say("Chưa có thông tin", "Not available") : say(`${row.observedMonths}/12 tháng`, `${row.observedMonths}/12 months`)}</b></div>
-  </div>;
+  return <ChartTooltip coordinate={coordinate} title={`${say("Năm", "Year")} ${row.year}`} rows={[
+    { label: say("Tổng lượt", "Total encounters"), value: row.case_count == null ? "—" : Number(row.case_count).toLocaleString(language === "vi" ? "vi-VN" : "en") },
+    { label: say("Trạng thái dữ liệu", "Data coverage"), value: row.observedMonths == null ? say("Chưa rõ độ đầy đủ", "Coverage unknown") : row.complete ? say("Đủ 12 tháng", "Complete: 12 months") : say("Chưa đủ 12 tháng", "Incomplete year") },
+    { label: say("Tháng quan sát", "Observed months"), value: row.observedMonths == null ? say("Chưa có thông tin", "Not available") : say(`${row.observedMonths}/12 tháng`, `${row.observedMonths}/12 months`) },
+  ]} />;
 }
 
 export function AnnualEncounters({ years, monthly }: { years: Row[]; monthly: Row[] }) {
@@ -58,7 +58,7 @@ export function AnnualEncounters({ years, monthly }: { years: Row[]; monthly: Ro
     <XAxis dataKey="year" tickLine={false} axisLine={false} tick={{ fill: "var(--mc-muted)", fontSize: 13 }} dy={8} height={40} />
     <YAxis tickLine={false} axisLine={false} width={80} tickFormatter={(value) => Number(value).toLocaleString(language === "vi" ? "vi-VN" : "en")}
       tick={{ fill: "var(--mc-muted)", fontSize: 13 }} />
-    <Tooltip shared={view === "column" ? false : undefined} content={<YearCoverageTooltip />} cursor={view === "column" ? { fill: "var(--mc-soft)" } : { stroke: "var(--mc-line)" }} />
+    <Tooltip {...viewportTooltip} shared={view === "column" ? false : undefined} content={<YearCoverageTooltip />} cursor={view === "column" ? { fill: "var(--mc-soft)" } : { stroke: "var(--mc-line)" }} />
   </>;
   return <div className="mc-chart-display">
     <div className="mc-chart-viewbar"><label className="mc-chart-choice">

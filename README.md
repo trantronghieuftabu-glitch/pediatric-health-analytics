@@ -6,7 +6,14 @@ Hai hệ thống AI hiện hành:
 - Forecast mùa vụ: **Extra Trees**, 15 đặc trưng, scikit-learn **1.5.2**, dự báo đệ quy 1–3 tháng.
 - Weather AI: **Count V2**, 221 models Poisson, 45 đặc trưng, số lượt H14; SHAP giải thích trên log-count. Parent không fallback sang Binary V3; endpoint V3 cũ trả 410.
 
-## Phạm vi bản source-only
+## Phiên bản 25/11/2026
+
+- Cổng Phụ huynh gồm Home, Dự báo và Triệu chứng, với carousel tự động, footer dùng chung và tra cứu triệu chứng có dấu hoặc không dấu.
+- Quản trị viên đặt số nhóm bệnh hiển thị mặc định là 5. Thư viện tài liệu theo nhóm bệnh được quản lý riêng với Topic tự động theo yếu tố.
+- Dashboard và 12 màn Analytics dùng bộ lọc Top đồng bộ, tìm kiếm nhóm bệnh hoặc mã ICD, popup chi tiết và tooltip theo số nhóm hiển thị.
+- Đợt kiểm tra cuối sửa cách đếm Forecast, xử lý Import trùng, thông báo và phản hồi khi Forecast gặp lỗi. Xem [tóm tắt kiểm tra](GRADUATION_FINAL_SYSTEM_AUDIT.md).
+
+## Phạm vi source công khai
 
 Gói source sạch không kèm dữ liệu bệnh viện, workbook train/predict, Database/SQL backup, notebooks có output, logs, `.env`, model binaries hoặc Count V2 bundle. Việc có model trong project local **không chứng minh có quyền phân phối công khai**. Metadata Extra Trees chỉ mô tả contract, không thay thế trọng số model.
 
@@ -50,7 +57,7 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 Xem [hướng dẫn vận hành](docs/sqlserver_migration/OPERATIONS.md). SQL Server/ODBC phải được cài riêng. Ví dụ trong `.env.example` dùng instance local `.\SQLEXPRESS`, Windows Authentication và tên database `Graduation_PediatricHealth`; sửa theo máy triển khai của mình.
 
-Startup MSSQL chỉ đọc marker/checksum, bảng và constraint. Bản hiện hành dùng 45 bảng. Source có Notifications v024/v025 và v026 để đồng bộ nhóm tuổi từ tháng tuổi và bỏ cột ngày sinh bệnh nhi. Xem quy trình sao lưu, phục hồi thử và áp dụng v026 trong hướng dẫn vận hành. Source có schema/migration scripts nhưng **không có database hoặc snapshot dữ liệu đã được phép phân phối**. Provisioning một database mới cần quy trình riêng được người quản trị phê duyệt và dữ liệu an toàn. Không tự chèn marker xác minh, chạy baseline lên database đang dùng hoặc sao chép database bệnh viện để vượt readiness.
+Startup MSSQL chỉ đọc marker/checksum, bảng và constraint. Bản hiện hành dùng 47 bảng. Migration v024/v025 tạo Notifications và hỗ trợ thông báo đổi quyền. v026 loại bỏ cột ngày sinh và sử dụng tháng tuổi. v027 bổ sung cấu hình hiển thị và thư viện tài liệu theo nhóm bệnh cho phụ huynh. Source có schema/migration scripts nhưng **không có database hoặc snapshot dữ liệu đã được phép phân phối**. Provisioning một database mới cần quy trình riêng được người quản trị phê duyệt và dữ liệu an toàn. Không tự chèn marker xác minh, chạy baseline lên database đang dùng hoặc sao chép database bệnh viện để vượt readiness.
 
 ## Artifacts riêng
 
@@ -90,9 +97,9 @@ npm.cmd run build
 # Backend synthetic, trong seasonal_disease_backend, không cần database thật/model
 $env:DATABASE_URL = 'sqlite:///:memory:'
 $env:SECRET_KEY = 'synthetic-tests-only-not-for-deployment-0001'
-python -m pytest tests/test_notifications.py tests/test_admin_account_high_risk.py tests/test_disease_analytics.py tests/test_seasonal_profile.py
+python -m pytest tests/test_notifications.py tests/test_admin_account_high_risk.py tests/test_disease_analytics.py
 ```
 
-Tests dùng tài khoản/dữ liệu giả lập. Không để biến môi trường kiểm thử dùng cho triển khai. Không đặt `GRADUATION_SQLSERVER_TEST_DATABASE` thành database thật. Full Backend suite còn có kiểm tra model thật và parity lịch sử cần các tài nguyên private đã được cấp; gói source-only không giả vờ đã có các tài nguyên này.
+Tests dùng tài khoản/dữ liệu giả lập. Không để biến môi trường kiểm thử dùng cho triển khai. Không đặt `GRADUATION_SQLSERVER_TEST_DATABASE` thành database thật. Full Backend suite còn có kiểm tra model thật, parity lịch sử, tích hợp SQL Server và bản ghi phản hồi XML từ nhà cung cấp dùng cho test lịch sử. Các tài nguyên được cấp riêng khi phù hợp quyền phân phối. Vì vậy, gói source-only không giả vờ đã có các tài nguyên này.
 
-Bản source bao gồm mã chuẩn bị dữ liệu Count V2 lấy tuổi từ tháng tuổi tại ngày khám. Bộ dữ liệu, phân hoạch và artifacts riêng phải được cung cấp qua kênh được phép. Mã nguồn và tests không đủ để tái tạo kết quả nghiên cứu nếu thiếu các tài nguyên đó.
+Các tài liệu nghiên cứu, curation/benchmark hoặc mô hình cũ là bằng chứng lịch sử, không thay thế hướng dẫn cài đặt này.

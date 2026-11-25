@@ -211,6 +211,7 @@ def test_pending_state_is_not_flushed_by_reads(sandbox, monkeypatch):
 
 
 def test_optional_schema_readiness_preserves_baseline_without_migration():
+    from app.parent_display_models import V027_VERSION
     from app.schema_readiness import require_sqlserver_schema
     from app.sqlserver_contract import CHECKSUM, PATIENT_MONTH_AGE_VERSION, PATIENT_MONTH_AGE_CHECKSUM
     for installed, permissions_installed, patient_marker, dob_width, error in (
@@ -232,6 +233,8 @@ def test_optional_schema_readiness_preserves_baseline_without_migration():
                 return PERMISSIONS_SCHEMA_CHECKSUM if permissions_installed else None
             if params and params.get("version") == PATIENT_MONTH_AGE_VERSION:
                 return patient_marker
+            if params and params.get("version") == V027_VERSION:
+                return None
             if "COL_LENGTH" in sql: return dob_width
             if "graduation_sqlite_import_v1" in sql: return 1
             if "sys.tables" in sql: return 45 if installed else 44
@@ -288,7 +291,7 @@ def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_pa
         db.add(User(id=3, username="business-saved", role="staff", password_hash="unused"))
         db.commit()
         db.expunge_all()  # Notification delivery must not refresh the expired actor.
-        return ["TEST"] if path == "disease-codes" else {"saved_rows": 1, "monthly_rows": 1}
+        return {"total_codes": 1, "changed": True} if path == "disease-codes" else {"saved_rows": 1, "monthly_rows": 1}
     monkeypatch.setattr(import_data, function_name, business)
     app = FastAPI(); app.include_router(import_data.router)
     def db_override():
@@ -329,6 +332,22 @@ def test_forecast_emits_without_loading_or_changing_model(sandbox, monkeypatch, 
         notices = db.scalars(select(Notification)).all()
         assert len(notices) == (1 if succeeds else 0)
         if succeeds: assert notices[0].type == "forecast_completed"
+
+
+def test_unexpected_forecast_failure_does_not_expose_diagnostics_or_notify(sandbox, monkeypatch):
+    _, factory, client, tokens = sandbox
+    from app.routers import forecast
+
+    def fail(**_kwargs):
+        raise RuntimeError("private-path-marker")
+
+    monkeypatch.setattr(forecast, "run_forecast", fail)
+    client.app.include_router(forecast.router)
+    result = client.post("/api/forecast/run", headers=tokens[1])
+    assert "private-path-marker" not in result.text
+    assert result.status_code == 500
+    with factory() as db:
+        assert not db.scalars(select(Notification)).all()
 
 
 @pytest.fixture
@@ -413,7 +432,7 @@ def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, m
     monkeypatch.setattr(import_data, "replace_single_file_from_path", lambda *args: "synthetic.xlsx")
     monkeypatch.setattr(import_data, "record_predict_current_import", lambda *_: None)
     monkeypatch.setattr(import_data, function_name, lambda *args, **kwargs:
-                        [] if path == "disease-codes" else {"saved_rows": 0, "monthly_rows": 0})
+                        {"total_codes": 1, "changed": False} if path == "disease-codes" else {"saved_rows": 0, "monthly_rows": 0})
     app = FastAPI(); app.include_router(import_data.router)
     def db_override():
         with factory() as db: yield db
@@ -421,6 +440,32 @@ def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, m
     with TestClient(app) as client:
         assert client.post("/api/import/" + path, headers=tokens[2],
                            files={"file": ("synthetic.xlsx", b"fixture")}).status_code == 200
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(Notification)) == 0
+
+
+@pytest.mark.parametrize("path", ["parent-guide", "province-regions"])
+def test_auxiliary_import_refuses_second_request_while_busy(shared_accounts, monkeypatch, path):
+    _, factory, _, tokens = shared_accounts
+    from app.routers import import_data
+    monkeypatch.setattr(import_data, "save_file_temp", lambda _: pytest.fail("Busy imports must not stage files"))
+    app = FastAPI()
+    app.include_router(import_data.router)
+
+    def db_override():
+        with factory() as db:
+            yield db
+
+    app.dependency_overrides[database.get_db] = db_override
+    job = import_data.start_import_job(path, path, "already-running.xlsx", "synthetic actor")
+    try:
+        with TestClient(app) as client:
+            result = client.post("/api/import/" + path, headers=tokens[2],
+                                 files={"file": ("second.xlsx", b"fixture")})
+        assert result.status_code == 409
+        assert "already-running.xlsx" in result.json()["detail"]
+    finally:
+        import_data.finish_import_job(job["id"], success=True)
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(Notification)) == 0
 

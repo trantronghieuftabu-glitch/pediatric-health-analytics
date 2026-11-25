@@ -70,7 +70,7 @@ export default function SeasonStudy() {
             <div className="mc-analytics-chart-grid">
               <Card title={say("So sánh mùa", "Season comparison")} icon={<ChartColumn size={19} />} description={say("Top nhóm bệnh trong mùa đang lọc", "Top disease groups in the season filter")}>
                 <ChartDisplay stateKey="SeasonStudy-ChartDisplay-0"
-                  categoryKind="disease" previewLimit={top}
+                  categoryKind="disease" previewLimit={top} scopeIsFinal
                   title={say("So sánh mùa", "Season comparison")}
                   views={seasonalViews}
                   records={observationsQuery.value.contrast.map((row) => ({
@@ -117,7 +117,7 @@ export default function SeasonStudy() {
               )}
             >
               <ChartDisplay stateKey="SeasonStudy-ChartDisplay-1"
-                categoryKind="disease" previewLimit={top}
+                categoryKind="disease" previewLimit={top} scopeIsFinal
                 title={say("Nhóm bệnh trong mùa được chọn", "Disease groups in the selected season")}
                 views={distributionViews}
                 allowedModes={["packed-bubble", "treemap"]}

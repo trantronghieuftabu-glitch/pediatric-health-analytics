@@ -3,6 +3,8 @@ import { useSavedState, stateRules as rules } from "../state/screenState";
 import { useWords } from "../state/locale";
 import { useRead } from "../state/resources";
 import { Field, ReadStatus } from "../interface/Elements";
+import { SearchableCombobox } from "../interface/SearchableCombobox";
+import { useDiseaseGroupChoices } from "../interface/useDiseaseGroupChoices";
 import { Plot } from "../interface/Plot";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
@@ -46,22 +48,14 @@ type GenderModel = ReturnType<typeof useGenderStudy>;
 function GenderFilters({ model }: { model: GenderModel }) {
   const { say } = useWords();
   const { byDisease, range, setRange, year, setYear, period, setPeriod, disease, setDisease, top, setTop, catalogue } = model;
+  const groups = useDiseaseGroupChoices((catalogue.value?.groups ?? []).map(row => ({
+    value: String(row.disease_group), label: String(row.disease_group),
+  })));
   return <fieldset className="mc-analysis-filter-group"><legend>{say(byDisease ? "Giới tính theo nhóm bệnh" : "Phân bố giới tính", byDisease ? "Gender within disease groups" : "Gender distribution")}</legend>
     <div className={`mc-analysis-filter-group-grid${byDisease ? "" : " mc-analysis-filter-group-pair"}`}>
-{byDisease && <>            <Field label={say("Nhóm bệnh", "Disease group")}>
-              <select
-                value={disease}
-                onChange={(e) => setDisease(e.target.value)}
-              >
-                <option value="">{say("Tất cả", "All")}</option>
-                {catalogue.value?.groups.map((row) => (
-                  <option key={String(row.disease_group)}>
-                    {String(row.disease_group)}
-                  </option>
-                ))}
-              </select>
-            </Field>
-</>}
+        {byDisease && <SearchableCombobox label={say("Nhóm bệnh", "Disease group")}
+          searchLabel={say("Tìm nhóm bệnh", "Find disease group")} placeholder={say("Tất cả", "All")}
+          options={[{ value: "", label: say("Tất cả", "All") }, ...groups]} value={disease} onChange={setDisease} />}
         <Field label={say("Phạm vi", "Scope")}>
           <select value={range} onChange={(e) => setRange(e.target.value)}>
             <option value="period">{say("Theo kỳ", "By period")}</option>
@@ -115,7 +109,7 @@ function GenderChart({ model }: { model: GenderModel }) {
   return <AnalyticsChartPanel title={say(byDisease ? "Giới tính theo nhóm bệnh" : "Phân bố giới tính", byDisease ? "Gender within disease groups" : "Gender distribution")}>
     <ReadStatus data={model.catalogue}><ReadStatus data={study}>
           <Plot stateKey={`GenderStudy-Plot-0:${byDisease}`}
-            categoryKind={byDisease ? "disease" : "fixed"} previewLimit={model.top}
+            categoryKind={byDisease ? "disease" : "fixed"} previewLimit={model.top} scopeIsFinal
             title="Gender"
             mode={byDisease ? "grouped" : "donut"}
             records={(study.value || []).map((row) => ({

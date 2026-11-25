@@ -17,7 +17,6 @@ export function ParentInformationForm({ state: s }: { state: ParentWeatherContro
           {(s.options?.genders ?? []).map((value) => <option key={value} value={value}>{displayOption(value, s.t)}</option>)}
         </select></label>
       </div>
-      <label><span>Số nhóm muốn xem</span><select aria-label="Số nhóm muốn xem" value={s.topK} onChange={e=>{s.clearResults();s.setTopK(Number(e.target.value));}}>{[5,10,20].map(k=><option key={k} value={k}>{k} nhóm</option>)}</select></label>
       <div className="modern-location-heading"><MapPin size={18} aria-hidden /><h3>Vị trí lấy thời tiết</h3></div>
       <div className="modern-location-modes" role="group" aria-label={s.t('parent.location.chooseMode')}>
         <button type="button" aria-pressed={s.locationMode === 'gps'} onClick={() => { if (s.locationMode !== 'gps' || (!s.locating && !s.coords)) s.requestLocation(); }}><LocateFixed size={16} aria-hidden />{s.t('parent.location.useGps')}</button>

@@ -66,7 +66,7 @@ it("age summary retains the exact total and updates the range, period and actual
   fireEvent.change(screen.getByLabelText("Từ tháng tuổi"), { target: { value: "0" } });
   fireEvent.change(screen.getByLabelText("Đến tháng tuổi"), { target: { value: "12" } });
   fireEvent.change(screen.getByLabelText("Kỳ dữ liệu"), { target: { value: "2025-04" } });
-  fireEvent.change(screen.getByLabelText("Số nhóm bệnh", { selector: "select" }), { target: { value: "5" } });
+  fireEvent.change(screen.getByLabelText("Số nhóm hiển thị", { selector: "select" }), { target: { value: "5" } });
   summary = await screen.findByLabelText("Tóm tắt khoảng tuổi");
   expect(summary).toHaveTextContent("1.234");
   expect(summary).toHaveTextContent("0 – 12 tháng");
@@ -173,7 +173,7 @@ it("Dashboard opens with ranked bars and keeps the optional donut explicitly sco
   expect(screen.queryByText("Tỷ trọng trong các nhóm đang hiển thị.")).toBeNull();
   const requestCount = requests.mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Biểu đồ tròn" }));
-  expect(screen.getByText("Tỷ trọng trong các nhóm đang hiển thị.")).toBeVisible();
+  expect(screen.getByText("Tỷ trọng tính trên tổng lượt của Top 8.")).toBeVisible();
   expect(bars).toHaveAttribute("aria-pressed", "false");
   expect(requests.mock.calls.length).toBe(requestCount);
 });

@@ -1,11 +1,11 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Plot } from "../interface/Plot";
 import { calendarRecords, compositionRecords } from "../interface/chartPolicy";
 import { SeasonOverview, monthlyYearSeries, type SeasonProfile } from "../analytics/SeasonOverview";
 import { wholeMonthCounts } from "../analytics/WholeMonthComposition";
 import { ScreenStateScope, screenStorageKey } from "../state/screenState";
-import { prepareDom, backend, mount, response } from "./backendScenario";
+import { prepareDom, backend, mount, response, selectIcdCodes } from "./backendScenario";
 import { openChartData } from "./chartDetailsScenario";
 
 beforeEach(prepareDom);
@@ -140,8 +140,40 @@ it("ignores obsolete saved month limits, modes and value sorting, and recovers i
   expect(within(dialog).getByLabelText("Số nhóm bệnh")).toHaveValue("10");
 });
 
-it.each(["seasonal", "age-analysis", "monthly-disease-analysis", "gender-analysis"])("%s offers only 5/8/10 disease groups", async page => {
+it.each(["seasonal", "age-analysis", "monthly-disease-analysis", "gender-analysis", "disease-trend-analysis", "areas"])("%s offers only 5/8/10 disease groups", async page => {
   backend(); mount(page);
-  const selector = await screen.findByLabelText("Số nhóm bệnh", { selector: "select" });
+  const selector = await screen.findByLabelText("Số nhóm hiển thị", { selector: "select" });
   expect([...selector.querySelectorAll("option")].map(option => option.value)).toEqual(["5", "8", "10"]);
+});
+
+it.each(["seasonal", "age", "monthly", "gender", "trend", "areas"])("ICD %s sends the chosen Top and keeps it after manual selection", async view => {
+  const requests = backend();
+  mount(`icd-${view}`);
+  const selector = await screen.findByLabelText("Số bệnh hiển thị");
+  expect(selector).toHaveValue("5");
+  expect(Array.from((selector as HTMLSelectElement).options, option => option.value)).toEqual(["5", "8", "10"]);
+  const queried = (predicate: (params: URLSearchParams) => boolean) => requests.mock.calls.some(([resource]) => {
+    const url = new URL(String(resource), "http://localhost");
+    return url.pathname === `/api/analytics/diseases/${view}` && predicate(url.searchParams);
+  });
+  fireEvent.change(selector, { target: { value: "10" } });
+  await waitFor(() => expect(queried(params => params.get("limit") === "10" && !params.has("codes"))).toBe(true));
+  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 10");
+  await selectIcdCodes(["G01*"]);
+  await waitFor(() => expect(queried(params => params.get("codes") === "G01*" && !params.has("limit"))).toBe(true));
+  expect(selector).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Bỏ chọn G01*" }));
+  expect(selector).toBeEnabled();
+  expect(selector).toHaveValue("10");
+});
+
+it("keeps the screen's ranked data in the expanded chart despite a previously saved Top 5", async () => {
+  localStorage.setItem(screenStorageKey(7, "dashboard"), JSON.stringify({ version: 1, values: { "focus:rank:limit": 5 } }));
+  render(<ScreenStateScope userId={7} screen="dashboard">
+    <Plot title="Ranking" stateKey="rank" categoryKind="disease" scopeIsFinal mode="bar" horizontal records={groups.slice(0, 10)} dimensions={dimensions} />
+  </ScreenStateScope>);
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Phóng to · Ranking" })));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).queryByLabelText("Số nhóm bệnh")).not.toBeInTheDocument();
+  expect(within(dialog).getByRole("table", { name: "Ranking · Số liệu" }).querySelectorAll("tbody tr")).toHaveLength(10);
 });

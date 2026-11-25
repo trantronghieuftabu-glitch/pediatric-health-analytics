@@ -53,6 +53,7 @@ export const destinations = [
     3,
   ],
   ["medical-knowledge", "Tài liệu y khoa", "Medical documents", "feature.medical_references", 3],
+  ["parent-disease-references", "Tài liệu tham khảo theo nhóm bệnh", "Disease group references", "admin.weather_ai_parent_eligibility", 3],
   ["data-import", "Nhập dữ liệu", "Data import", "feature.data_import", 4],
   ["reports", "Báo cáo", "Reports", "feature.reports", 4],
   ["users", "Phân quyền", "Accounts and permissions", "ADMIN", 4],

@@ -14,14 +14,7 @@ function scenario(extra?: Parameters<typeof backend>[0]) {
   return backend((url, init) => extra?.(url, init) || (views.some(v => url.pathname === `/api/analytics/diseases/${v}`)
     ? response(url.searchParams.has("codes") ? icdResult(url.pathname.split("/").at(-1) as DiseaseView, url.searchParams.getAll("codes")) : icdOverview(url.pathname.split("/").at(-1) as DiseaseView)) : undefined));
 }
-async function choose(code: string) {
-  const trigger = await screen.findByText("Chọn mã bệnh", { exact: false, selector: "summary span" });
-  const details = trigger.closest("details")!;
-  if (!details.open) fireEvent.click(trigger.closest("summary")!);
-  fireEvent.click(await screen.findByRole("checkbox", { name: new RegExp(code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ") }));
-  fireEvent.click(screen.getByRole("button", { name: "Xong" }));
-  await screen.findByTestId("icd-total");
-}
+const choose = (code: string) => selectIcdCodes([code]);
 
 it.each(views)("%s has real read contracts, chart/table/KPI parity and no group API", async view => {
   const requests = scenario(); mount(`icd-${view}`);
@@ -53,7 +46,7 @@ it("series preserve full ICD identity, dotted codes and missing-versus-zero mont
 it("same-name ICDs stay separate, selection is capped at five, and special characters reach the API", async () => {
   const calls = scenario();mount("icd-trend");
   for (const d of icdDiseases.slice(0,5)) await choose(d.icd_code);
-  fireEvent.click(screen.getByText("Chọn mã bệnh", { exact: false, selector: "summary span" }).closest("summary")!);
+  fireEvent.click(screen.getByRole("button", { name: /Chọn mã bệnh/ }));
   expect(await screen.findByRole("checkbox", { name: /Q31.5/ })).toBeDisabled();
   expect(screen.getByRole("checkbox", { name: /^G01\* / })).not.toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Xong" }));
@@ -68,7 +61,7 @@ it("server-side search is debounced/paged and never clears selected codes", asyn
   const calls = scenario(url => url.pathname === "/api/analytics/diseases" && url.searchParams.get("search") === "A91"
     ? response({ items: [icdDiseases[3]], total: 30 }) : undefined);
   mount("icd-trend");await choose("G01*");
-  fireEvent.click(screen.getByText("Chọn mã bệnh", { exact: false, selector: "summary span" }).closest("summary")!);
+  fireEvent.click(screen.getByRole("button", { name: /Chọn mã bệnh/ }));
   fireEvent.change(screen.getByLabelText("Tìm theo mã ICD hoặc tên bệnh"), { target: { value: "A91" } });
   await waitFor(() => expect(calls.mock.calls.some(([url]) => String(url).includes("search=A91"))).toBe(true));
   fireEvent.click(await screen.findByRole("checkbox", { name: /^A91 / }));

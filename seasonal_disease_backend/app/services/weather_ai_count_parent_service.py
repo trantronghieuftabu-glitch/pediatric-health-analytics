@@ -6,6 +6,7 @@ their routers (the current references router can schedule discovery).
 import math
 import time
 
+from app.services.parent_display_settings import read_display_settings
 from app.services.weather_ai_count_preview_service import WeatherAICountPreviewService
 from app.services.weather_ai_count_runtime import CountRuntimeError
 from app.weather_ai_count_preview_schemas import CountPreviewRequest
@@ -115,7 +116,9 @@ class WeatherAIParentCountService:
         runtime = _IdentityCheckedRuntime(self.count, self.policy.catalog)
         pipeline = WeatherAICountPreviewService(runtime, self.policy, **self.weather_transport)
         # Public clients never supply a preview mode or local scientific context.
-        preview = pipeline.preview(CountPreviewRequest(**request.model_dump(), preview_mode="PARENT_ELIGIBLE"))
+        limit = read_display_settings(self.policy.db, allow_legacy=True).max_groups
+        preview = pipeline.preview(CountPreviewRequest(**request.model_dump(exclude={"top_k"}),
+                                                       top_k=limit, preview_mode="PARENT_ELIGIBLE"))
         started = time.perf_counter()
         results = []
         for item in preview.results:

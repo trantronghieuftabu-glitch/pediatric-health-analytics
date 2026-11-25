@@ -7,7 +7,7 @@ from app.models import User
 from app.security import require_admin, require_admin_read_only
 from app.services.bibliography_permissions import require_reference_manager, require_reference_reader
 from app.services.bibliography_controls import global_state, change_global, change_topic, BibliographySchemaRequired, BibliographyConflict
-from app.bibliography_schemas import BibliographyPauseUpdate, TopicVisibilityUpdate, ManualBibliographyLink
+from app.bibliography_schemas import BibliographyPauseUpdate, TopicVisibilityUpdate
 from app.bibliography_models import BibliographyEvent
 from sqlalchemy import select
 from app.reference_discovery_schemas import ReferenceTopicCreate, ReferenceTopicUpdate, ReferenceSearchNow, ReferenceDocumentAdd, ReferenceDocumentUpdate
@@ -90,9 +90,10 @@ def topic_visibility(topic_id: int, request: TopicVisibilityUpdate, actor: Actor
     return perform(db,update_visibility)
 
 
-@router.post('/{topic_id}/documents/manual',status_code=201)
-def manual_document(topic_id: int, request: ManualBibliographyLink, actor: Actor, db: DB):
-    return perform(db,lambda:ReferenceDocumentService(db,ReferenceTopicService(db)).add_url(topic_id,request,actor.id))
+@router.post('/{topic_id}/documents/manual')
+def manual_document(topic_id: int, _actor: Actor):
+    raise HTTPException(410, detail={"code": "TOPIC_MANUAL_LINK_RETIRED",
+        "message": "Hãy thêm liên kết thủ công trong thư viện tài liệu theo nhóm bệnh."})
 
 
 @router.delete('/{topic_id}')

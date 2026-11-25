@@ -1125,7 +1125,45 @@
   padding: 6px;
 }
 
-/* Dialogs and mobile navigation keep native focus and confirmation behavior. */
+/* Native content dialogs stay in the top layer and inherit the active theme. */
+.mc-app dialog.mc-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100vw - 32px);
+  max-height: min(90vh, calc(100vh - 24px));
+  max-height: min(90dvh, calc(100dvh - 24px));
+  overflow: hidden;
+}
+
+.mc-app dialog.mc-modal[open],
+.mc-app .mc-modal > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mc-app .mc-modal > form {
+  flex: 1 1 auto;
+}
+
+.mc-app .mc-modal > header,
+.mc-app .mc-modal > form > :is(header, footer) {
+  flex: 0 0 auto;
+}
+
+.mc-app .mc-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+}
+
+.mc-app dialog.mc-modal::backdrop {
+  background: var(--mc-backdrop, rgb(26 48 37 / 35%));
+}
+
 .mc-app .mc-dialog {
   padding: 0;
   border: 0;
@@ -1133,12 +1171,11 @@
   background: var(--mc-surface);
   color: var(--mc-ink);
   width: min(560px,calc(100vw - 32px));
-  max-height: calc(100svh - 48px);
   box-shadow: 0 20px 60px rgb(20 45 32 / 18%);
   font: inherit;
 }
 
-.mc-app .mc-dialog::backdrop, .mc-app .mc-mobile-drawer::backdrop {
+.mc-app .mc-mobile-drawer::backdrop {
   background: rgb(26 48 37 / 35%);
 }
 

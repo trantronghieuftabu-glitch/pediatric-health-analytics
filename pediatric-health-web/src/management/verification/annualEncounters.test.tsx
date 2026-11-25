@@ -47,7 +47,7 @@ it("renders two semantic colors and a clear coverage legend, including the real 
   expect(legend.getByText("Chưa đủ 12 tháng")).toBeVisible();
   fireEvent.mouseEnter(chart.querySelectorAll(".recharts-bar-rectangle")[2]);
   expect(await screen.findByText("8/12 tháng")).toBeVisible();
-  const tooltip = screen.getByText("Năm 2025").parentElement!;
+  const tooltip = screen.getByRole("tooltip");
   expect(tooltip).toHaveTextContent("Tổng lượt800");
   expect(tooltip).toHaveTextContent("Trạng thái dữ liệuChưa đủ 12 tháng");
 });

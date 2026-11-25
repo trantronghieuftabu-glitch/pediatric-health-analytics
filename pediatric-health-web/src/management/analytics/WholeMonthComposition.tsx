@@ -1,7 +1,7 @@
 import { useSavedState, stateRules as rules } from "../state/screenState";
 import type { Row } from "../network/client";
 import { CategoryLegend } from "../interface/CategoryLegend";
-import { Plot, categoryColor, chartLabel } from "../interface/Plot";
+import { Plot, chartLabel, donutColor } from "../interface/Plot";
 import { useWords } from "../state/locale";
 import { compositionRecords } from "../interface/chartPolicy";
 
@@ -42,11 +42,11 @@ export function WholeMonthComposition({ records }: { records: Row[] }) {
       </label>
     </div>
     {showDonut ? <>
-      <Plot stateKey="WholeMonthComposition-Plot-0" categoryKind="disease" title="Monthly composition" mode="donut" showLegend={false} colorByCategory records={complete}
+      <Plot stateKey="WholeMonthComposition-Plot-0" categoryKind="disease" title="Monthly composition" mode="donut" scopeIsFinal showLegend={false} records={complete}
         dimensions={[{ key: "case_count", label: say("Lượt bệnh viện", "Hospital encounters") }]} />
       <CategoryLegend records={slices!} valueKey="percentage" unit="%" label={say("Tỷ trọng các nhóm bệnh", "Disease group shares")}
-        formatLabel={(value) => chartLabel(value, language)} color={categoryColor} />
-    </> : <Plot stateKey="WholeMonthComposition-Plot-1" categoryKind="disease" title="Monthly composition" mode="bar" horizontal percentage
+        formatLabel={(value) => chartLabel(value, language)} color={(_, index) => donutColor(slices![index], index)} />
+    </> : <Plot stateKey="WholeMonthComposition-Plot-1" categoryKind="disease" title="Monthly composition" mode="bar" scopeIsFinal horizontal percentage
       records={records.map((row) => ({ ...row, label: row.disease_group }))}
       dimensions={[{ key: "percentage", label: say("Tỷ trọng", "Share"), unit: "%" }]} />}
     {!complete && records.length > 0 && <p className="mc-muted">{say("Biểu đồ tròn cần tổng lượt của tháng để bao gồm cả các nhóm còn lại.", "The donut requires the monthly total to include unlisted groups.")}</p>}

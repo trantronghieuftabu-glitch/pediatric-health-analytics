@@ -21,16 +21,17 @@ import { CategoryLegend } from "../interface/CategoryLegend";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { ChartDisplay, timelineViews } from "../interface/ChartDisplay";
-import { Plot, palette, categoryColor, chartLabel } from "../interface/Plot";
+import { Plot, palette, chartLabel, donutColor } from "../interface/Plot";
 import { observations, calendarSeries } from "../analytics/observations";
 import { forecastRecords, runForecast } from "../forecasting/forecastApi";
 import { refreshActivity } from "../personal/activity";
 import { AnnualEncounters } from "./AnnualEncounters";
-import { compositionRecords } from "../interface/chartPolicy";
+import { chartLimits, compositionRecords } from "../interface/chartPolicy";
+import { TopChoice } from "../analytics/Controls";
 export default function Dashboard() {
   const { say, language } = useWords(),
     { operator } = useOperator();
-  const [limit, setLimit] = useSavedState("top", 8, rules.oneOf([5,8,10])),
+  const [limit, setLimit] = useSavedState("top", 8, rules.oneOf(chartLimits)),
     [presentation, setPresentation] = useSavedState<"donut" | "bars">("top-view", "bars", rules.oneOf(["donut","bars"])),
     [confirm, setConfirm] = useState(false);
   const data = useRead(["dashboard", limit], async (signal) => {
@@ -49,6 +50,10 @@ export default function Dashboard() {
     return { overview, monthly, years, groups };
   });
   const permittedForecast = can(operator!, "feature.forecast");
+  const groups: Row[] = (data.value?.groups ?? []).map(row => ({ ...row, label: row.disease_group }));
+  const otherLabel = say(`Khác trong Top ${limit}`, `Other within Top ${limit}`);
+  const slices = compositionRecords(groups, "case_count", otherLabel);
+  const groupTotal = groups.reduce((sum, row) => sum + Number(row.case_count), 0);
   const saved = useRead(
     "dashboard-forecast",
     (signal) => forecastRecords("group-summary", "", signal),
@@ -72,7 +77,7 @@ export default function Dashboard() {
     },
     {
       title: say("Kết quả dự báo", "Saved forecasts"),
-      value: saved.value?.length,
+      value: permittedForecast ? data.value?.overview.total_forecast_results : null,
       Icon: Activity,
     },
   ];
@@ -90,19 +95,7 @@ export default function Dashboard() {
           </button>
         )}
         <div className="mc-toolbar-end">
-          <label>
-            {say("Top nhóm bệnh", "Top disease groups")}{" "}
-            <select
-              value={limit}
-              onChange={(e) => setLimit(Number(e.target.value))}
-            >
-              {[5, 8, 10].map((n) => (
-                <option key={n} value={n}>
-                  Top {n}
-                </option>
-              ))}
-            </select>
-          </label>
+          <TopChoice value={limit} change={setLimit} label={say("Top nhóm bệnh", "Top disease groups")} />
           <button
             onClick={() => {
               data.reload();
@@ -180,29 +173,31 @@ export default function Dashboard() {
                 </div>
               }
             >
+              <p className="mc-muted">{say(`${groups.length} nhóm hiển thị · ${groupTotal.toLocaleString("vi-VN")} lượt trong Top ${limit}`, `${groups.length} displayed groups · ${groupTotal.toLocaleString("en")} encounters in Top ${limit}`)}</p>
               {presentation === "donut" && <p className="mc-muted">
                 {say(
-                  "Tỷ trọng trong các nhóm đang hiển thị.",
-                  "Composition of displayed groups.",
+                  `Tỷ trọng tính trên tổng lượt của Top ${limit}.`,
+                  `Shares use the total encounters in Top ${limit}.`,
                 )}
               </p>}
               <Plot stateKey="Dashboard-Plot-0"
-                categoryKind="disease" previewLimit={limit}
+                categoryKind="disease" previewLimit={limit} scopeIsFinal donutOtherLabel={otherLabel}
                 title="Top groups"
                 mode={presentation === "donut" ? "donut" : "bar"}
                 colorByCategory
                 showLegend={false}
                 horizontal={presentation === "bars"}
-                records={data.value.groups.map((row) => ({
-                  ...row,
-                  label: row.disease_group,
-                }))}
+                records={groups}
                 dimensions={[
                   { key: "case_count", label: say("Lượt", "Encounters") },
                 ]}
               />
-              {presentation === "donut" && <CategoryLegend records={compositionRecords(data.value.groups.map(row => ({ ...row, label: row.disease_group })), "case_count", say("Khác (các nhóm còn lại)", "Other groups (combined)"))}
-                valueKey="case_count" label={say("Chú thích nhóm bệnh", "Disease group legend")} formatLabel={(value) => chartLabel(value, language)} color={categoryColor} />}
+              {presentation === "donut" && <CategoryLegend records={slices}
+                valueKey="case_count" label={say("Chú thích nhóm bệnh", "Disease group legend")} formatLabel={(value) => chartLabel(value, language)} color={(_, index) => donutColor(slices[index], index)} />}
+              <ChartDataDetails stateKey="Dashboard-top-detail" title={say("Lượt theo nhóm bệnh", "Encounters by disease group")}>
+                <RecordGrid stateKey="Dashboard-top-records" title={say("Lượt theo nhóm bệnh", "Encounters by disease group")} records={groups}
+                  columns={[{ key: "label", label: say("Nhóm bệnh", "Disease group") }, { key: "case_count", label: say("Lượt", "Encounters") }]} />
+              </ChartDataDetails>
             </Card>
               <Card
                 className="mc-dashboard-years"

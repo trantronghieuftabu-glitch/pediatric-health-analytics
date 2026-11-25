@@ -109,14 +109,25 @@
 .parent-modern .modern-error svg { flex-shrink: 0; margin-top: 2px; }
 .parent-modern .modern-form-note { font-size: 14px; line-height: 1.6; color: var(--parent-muted); }
 .parent-modern .modern-results-column { min-width: 0; display: grid; gap: 20px; }
-.parent-modern .modern-weather { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid #d8e7dd; border-radius: 16px; background: #edf6f0; padding: 18px 22px; box-shadow: 0 6px 20px rgb(32 88 67 / 5%); }
-.parent-modern .modern-weather-title { display: flex; gap: 12px; align-items: center; min-width: 0; }
-.parent-modern .modern-weather-title > svg { color: var(--parent-primary); flex-shrink: 0; }
-.parent-modern .modern-weather h2 { font-size: 18px; font-weight: 700; color: var(--parent-dark); }
-.parent-modern .modern-weather p { font-size: 14px; color: var(--parent-muted); }
-.parent-modern .modern-weather dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 0; }
-.parent-modern .modern-weather dt { display: flex; gap: 5px; align-items: center; font-size: 14px; color: var(--parent-muted); }
-.parent-modern .modern-weather dd { margin: 3px 0 0; color: var(--parent-dark); font-size: 20px; font-weight: 700; }
+.parent-modern .modern-weather {
+  min-width: 0;
+  padding: 12px 18px 14px;
+  border: 1px solid var(--parent-border);
+  border-radius: 14px;
+  background: var(--parent-mint);
+}
+.parent-modern .modern-weather h2 { color: var(--parent-dark); font-size: 16px; font-weight: 700; }
+.parent-modern .modern-weather dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 16px;
+  margin: 8px 0 0;
+}
+.parent-modern .modern-weather dt { display: flex; gap: 5px; align-items: center; color: var(--parent-muted); font-size: 14px; }
+.parent-modern .modern-weather dt svg { flex-shrink: 0; color: var(--parent-primary); }
+.parent-modern .modern-weather dd { margin: 3px 0 0; color: var(--parent-dark); font-size: 21px; font-weight: 750; line-height: 1.2; }
+.parent-modern .modern-weather-location dd { font-size: 17px; overflow-wrap: anywhere; }
 .parent-modern .modern-model-label { margin-left: auto; padding: 3px 8px; border: 1px solid var(--parent-border); border-radius: 6px; font-size: 12px; white-space: nowrap; color: var(--parent-muted); }
 .parent-modern .modern-empty { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; min-height: 260px; text-align: center; padding: 28px 18px; border: 1px dashed #d6e4da; border-radius: 12px; background: #fbfdfb; color: var(--parent-muted); }
 .parent-modern .modern-empty > svg { color: #749782; }
@@ -188,8 +199,6 @@
 @media (max-width: 1050px) {
   .parent-modern .modern-workspace { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; }
   .parent-modern .modern-input-panel, .parent-modern .modern-results { padding: 20px; }
-  .parent-modern .modern-weather { align-items: flex-start; flex-direction: column; gap: 13px; padding: 18px 20px; }
-  .parent-modern .modern-weather dl { width: 100%; }
 }
 @media (max-width: 800px) {
   .parent-modern .modern-container { width: calc(100% - 40px); }
@@ -202,8 +211,6 @@
   .parent-modern .modern-input-panel form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 18px; }
   .parent-modern .modern-field-pair, .parent-modern .modern-location-heading, .parent-modern .modern-province-field, .parent-modern .modern-gps-status, .parent-modern .modern-primary-button, .parent-modern .modern-error, .parent-modern .modern-form-note { grid-column: 1 / -1; }
   .parent-modern .modern-location-modes { grid-column: 1 / -1; }
-  .parent-modern .modern-weather { flex-direction: row; align-items: center; }
-  .parent-modern .modern-weather dl { width: auto; }
   .parent-modern .modern-parent-footer { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
   .parent-modern .modern-parent-footer > span { max-width: none; text-align: left; }
 }
@@ -226,9 +233,9 @@
   .parent-modern .modern-input-panel form { display: flex; align-items: stretch; }
   .parent-modern .modern-section-heading { gap: 9px; }
   .parent-modern .modern-section-heading h2 { font-size: 18px; }
-  .parent-modern .modern-weather { flex-direction: column; align-items: stretch; padding: 17px; }
-  .parent-modern .modern-weather dl { gap: 10px; }
-  .parent-modern .modern-weather dd { font-size: 19px; }
+  .parent-modern .modern-weather { padding-inline: 14px; }
+  .parent-modern .modern-weather dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parent-modern .modern-weather-location { grid-column: 1 / -1; }
   .parent-modern .modern-model-label { display: none; }
   .parent-modern .modern-result-detail h3 { font-size: 21px; }
 }

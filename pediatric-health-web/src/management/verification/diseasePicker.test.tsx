@@ -14,9 +14,9 @@ function picker() {
   return render(<AnalyticsReadScope user={operator} screen="icd-seasonal"><DiseasePicker codes={["G01*"]} change={vi.fn()} /></AnalyticsReadScope>);
 }
 function openPicker() {
-  const details = screen.getByText(/Chọn mã bệnh/, { selector: "summary span" }).closest("details")!;
-  details.open = true; fireEvent(details, new Event("toggle"));
-  return details;
+  const trigger = screen.getByRole("button", { name: /Chọn mã bệnh/ });
+  fireEvent.click(trigger);
+  return trigger;
 }
 
 it("closed picker does not reload catalogue; reload clears both ICD and other Analytics filters", async () => {
@@ -78,4 +78,21 @@ it("catalogue error has retry and an honest empty result after recovery", async 
   fail = false; fireEvent.click(screen.getByRole("button", { name: "Thử lại" }));
   expect(await screen.findByText("Không có mã phù hợp trong dữ liệu bệnh viện.")).toBeVisible(); expect(calls).toHaveBeenCalledTimes(2);
   expect(screen.getByRole("list", { name: "Mã bệnh đã chọn" })).toHaveTextContent("G01*");
+});
+
+it("locates an accented ICD name beyond the first candidate page with an unaccented query", async () => {
+  const pneumonia = { ...icdDiseases[0], icd_code: "J18.9", disease_name: "Viêm phổi - Pneumonia" };
+  const read = backend(url => {
+    if (!isCatalogue(url)) return;
+    if (url.searchParams.get("search") === "ph") return response({
+      items: url.searchParams.get("offset") === "100" ? [pneumonia] : [],
+      total: 101,
+    });
+    return response({ items: [], total: 0 });
+  });
+  picker();
+  openPicker();
+  fireEvent.change(screen.getByLabelText("Tìm theo mã ICD hoặc tên bệnh"), { target: { value: "VIEM PHOI" } });
+  expect(await screen.findByRole("checkbox", { name: /^J18\.9 Viêm phổi/ })).toBeVisible();
+  expect(read.mock.calls.some(([url]) => String(url).includes("search=ph&offset=100"))).toBe(true);
 });

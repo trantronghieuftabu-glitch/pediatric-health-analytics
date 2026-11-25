@@ -5,17 +5,7 @@
 .mc-workspace .mc-icd-summary dd small { font-size: 14px; color: var(--mc-muted); font-weight: 400; }
 .mc-workspace .mc-icd-controls-card .mc-filters { gap: 12px; }
 .mc-workspace .mc-icd-picker { min-width: 0; position: relative; }
-.mc-workspace .mc-icd-picker summary { display: flex; gap: 10px; align-items: center; min-height: 42px; padding: 10px 12px; background: var(--mc-input); border: 1px solid var(--mc-line); border-radius: 8px; cursor: pointer; list-style: none; }
-.mc-workspace .mc-icd-picker summary::-webkit-details-marker { display: none; }
-.mc-workspace .mc-icd-picker summary > span { flex: 1; }
-.mc-workspace .mc-icd-picker small { color: var(--mc-muted); font-weight: 400; }
-.mc-workspace .mc-icd-menu { position: absolute; z-index: 25; width: min(520px,calc(100vw - 48px)); max-width: calc(100vw - 48px); padding: 16px; margin-top: 8px; background: var(--mc-elevated); border: 1px solid var(--mc-line); border-radius: 12px; box-shadow: var(--mc-shadow-menu); }
-.mc-workspace .mc-icd-options { max-height: 280px; overflow: auto; margin: 12px 0; }
-.mc-workspace .mc-icd-options > label { display: flex; gap: 10px; align-items: start; padding: 10px 4px; border-bottom: 1px solid var(--mc-line); overflow-wrap: anywhere; }
-.mc-workspace .mc-icd-options > label:hover { background: var(--mc-soft); }
-.mc-workspace .mc-icd-options input, .mc-workspace .mc-icd-check input { width: 16px; height: 16px; min-height: 0; flex-shrink: 0; margin-top: 3px; }
-.mc-workspace .mc-icd-options strong { font-weight: 500; }
-.mc-workspace .mc-icd-options small { display: block; }
+.mc-workspace .mc-icd-check input { width: 16px; height: 16px; min-height: 0; flex-shrink: 0; margin-top: 3px; }
 .mc-workspace .mc-icd-picker ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 10px 0 0; gap: 8px; }
 .mc-workspace .mc-icd-picker li { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 8px; background: var(--mc-mint); border-radius: 6px; overflow-wrap: anywhere; }
 .mc-workspace .mc-icd-picker li button { border: 0; background: transparent; min-height: 28px; padding: 3px; }
@@ -52,14 +42,6 @@
 .mc-workspace .mc-disease-tooltip { width: max-content; max-width: min(380px, 80vw); padding: 12px 14px; border-radius: 9px; background: var(--mc-chart-tooltip, var(--mc-surface)); border: 1px solid var(--mc-line); box-shadow: 0 8px 24px rgb(25 48 65 / 12%); font-family: inherit; color: var(--mc-ink); font-variant-numeric: tabular-nums; }
 .mc-workspace .mc-disease-tooltip > strong { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .mc-workspace .mc-disease-tooltip-unit { display: block; font-size: 12px; color: var(--mc-muted); margin-top: 3px; }
-.mc-workspace .mc-disease-tooltip ul { list-style: none; padding: 9px 0 0; margin: 9px 0 0; border-top: 1px solid var(--mc-line); display: grid; gap: 8px; }
-.mc-workspace .mc-disease-tooltip li { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
-.mc-workspace .mc-disease-tooltip-name { display: flex; gap: 8px; min-width: 0; }
-.mc-workspace .mc-disease-tooltip-name i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 2px; margin-top: 5px; }
-.mc-workspace .mc-disease-tooltip-name b { font-weight: 500; font-size: 13px; }
-.mc-workspace .mc-disease-tooltip-name small { display: block; max-width: 210px; font-size: 12px; line-height: 1.5; color: var(--mc-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mc-workspace .mc-disease-tooltip-value { text-align: right; flex-shrink: 0; font-weight: 500; font-size: 13px; }
-.mc-workspace .mc-disease-tooltip-value small { display: block; font-weight: 400; font-size: 12px; color: var(--mc-muted); margin-top: 3px; }
 .mc-workspace .mc-disease-visual-system { min-width: 0; --icd-teal: var(--mc-chart-series-1); --icd-cyan: var(--mc-chart-series-4); --icd-indigo: var(--mc-chart-series-2); }
 .mc-workspace .mc-disease-coverage { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0 0 12px; margin: 0; }
 .mc-workspace .mc-disease-coverage li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; font-size: 12px; color: var(--mc-muted); }
@@ -150,7 +132,6 @@
 @media (prefers-reduced-motion: reduce) { .mc-workspace .mc-heat-table button, .mc-workspace .mc-waffle-cell rect { transition: none; } }
 @media (max-width: 600px) {
   .mc-workspace .mc-disease-tooltip { padding: 10px 12px; }
-  .mc-workspace .mc-disease-tooltip li { gap: 10px; }
 }
 .mc-workspace .mc-icd-summary { margin: 0; }
 .mc-workspace .mc-icd-summary dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 0; }

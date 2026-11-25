@@ -39,6 +39,7 @@ const Weather = lazy(() => import("../weather/WeatherStudio"));
 const Visibility = lazy(() => import("../governance/DiseaseVisibility"));
 const Directory = lazy(() => import("../governance/AccountDirectory"));
 const Documents = lazy(() => import("../knowledge/ReferenceDesk"));
+const DiseaseReferences = lazy(() => import("../knowledge/DiseaseReferenceLibrary"));
 const Data = lazy(() => import("../importing/DataWorkbench"));
 const Reports = lazy(() => import("../reporting/ReportBuilder"));
 const Personal = lazy(() => import("../personal/PersonalWorkspace"));
@@ -99,6 +100,8 @@ function Screen({ id }: { id: DestinationId }) {
       return <Directory />;
     case "medical-knowledge":
       return <Documents />;
+    case "parent-disease-references":
+      return <DiseaseReferences />;
     case "data-import":
       return <Data />;
     case "reports":

@@ -38,16 +38,13 @@ def seasonal_profile(db, season=None, limit=10):
     ranked = sorted(totals, key=lambda group: (-totals[group], group))[:limit]
     total = sum(seasons.values())
     peaks = []
-    for group in totals:
-        if not observed_years:
-            continue
+    for group in ranked:
         # Missing groups in an observed source month are sparse zero counts.
         # A month with no observations never enters the denominator.
         month = max(sorted(observed_years), key=lambda m: by_month[(group, m)] / len(observed_years[m]))
         peaks.append(dict(disease_group=group, peak_month=month,
             avg_cases=by_month[(group, month)] / len(observed_years[month]),
             season=month_to_season_vn(month)))
-    peaks.sort(key=lambda row: (-row["avg_cases"], row["disease_group"]))
     return dict(
         total_cases=total, observed_periods=len(monthly),
         monthly=[dict(year=y, month=m, case_count=n) for (y, m), n in sorted(monthly.items())],
@@ -58,5 +55,5 @@ def seasonal_profile(db, season=None, limit=10):
         contrast=[dict(disease_group=g,
             dry_season_cases=by_season[(g, "Mùa khô")] if "Mùa khô" in seasons else None,
             rainy_season_cases=by_season[(g, "Mùa mưa")] if "Mùa mưa" in seasons else None) for g in ranked],
-        peaks=[{**row, "avg_cases": round(row["avg_cases"], 1)} for row in peaks[:limit]],
+        peaks=[{**row, "avg_cases": round(row["avg_cases"], 1)} for row in peaks],
     )

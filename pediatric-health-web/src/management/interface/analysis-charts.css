@@ -21,6 +21,9 @@
 .mc-workspace .mc-heatmap-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .mc-workspace .mc-heatmap-legend i { display: inline-block; width: 16px; height: 12px; border-radius: 2px; }
 .mc-workspace .mc-heatmap-description { min-height: 52px; margin-top: 12px; }
+.mc-workspace .mc-heatmap-description .mc-chart-tooltip { padding: 6px 10px; line-height: 1.35; }
+.mc-workspace .mc-heatmap-description .mc-chart-tooltip > strong { margin-bottom: 2px; line-height: inherit; }
+.mc-workspace .mc-heatmap-description .mc-chart-tooltip > div { padding-block: 0; gap: 8px; }
 @media (max-width: 800px) {
   .mc-workspace .mc-small-grid { grid-template-columns: minmax(0,1fr); }
   .mc-workspace .mc-analysis-view-tools { width: 100%; }

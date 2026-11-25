@@ -471,10 +471,12 @@ export interface DiseaseKnowledgeRow {
   warning_signs?: string | null;
   prevention?: string | null;
   source?: string | null;
+  report_group_code?: string | null;
 }
 
-export function getPublicDiseaseKnowledge(): Promise<DiseaseKnowledgeRow[]> {
-  return request<DiseaseKnowledgeRow[]>('/api/public/disease-knowledge', { skipAuth: true });
+export function getPublicDiseaseKnowledge(symptomScope = false): Promise<DiseaseKnowledgeRow[]> {
+  const path = '/api/public/disease-knowledge';
+  return request<DiseaseKnowledgeRow[]>(symptomScope ? `${path}?symptom_scope=true` : path, { skipAuth: true });
 }
 
 // ===== Admin =====

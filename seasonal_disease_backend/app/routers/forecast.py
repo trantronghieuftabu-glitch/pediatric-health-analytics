@@ -1,5 +1,7 @@
 ﻿from fastapi import APIRouter, Depends, Query, HTTPException
+import logging
 from sqlalchemy import func
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 from uuid import uuid4
 
@@ -11,6 +13,7 @@ from app.services.forecast_service import run_forecast
 from app.services.notification_service import notify_completed
 
 router = APIRouter(prefix="/api/forecast", tags=["Forecast"])
+logger = logging.getLogger(__name__)
 
 
 def _next_period_after_latest_predict_current(db: Session) -> str | None:
@@ -54,8 +57,14 @@ def run_ai_forecast(
             last_completed_period=last_completed_period,
             forecast_horizon=forecast_horizon,
         )
-    except Exception as e:
+    except OperationalError:
+        raise  # The application returns the shared sanitized 503.
+    except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    except Exception:
+        db.rollback()
+        logger.error("Unexpected error during Forecast execution.")
+        raise HTTPException(status_code=500, detail="Không thể hoàn tất dự báo. Vui lòng thử lại.") from None
 
     notify_completed(db.get_bind(), actor_id, "forecast", "forecast:" + uuid4().hex)
     return {

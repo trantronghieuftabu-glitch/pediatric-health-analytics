@@ -9,7 +9,7 @@ class ParentCountRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     age_group: str = Field(min_length=1, max_length=40)
     gender: str = Field(min_length=1, max_length=20)
-    top_k: Annotated[StrictInt, Field(ge=1, le=20)] = 5
+    top_k: Annotated[StrictInt, Field(ge=1, le=20, deprecated=True)] = 5  # Legacy input; the server selects the limit.
     latitude: Annotated[FiniteFloat, Field(ge=-90, le=90)]
     longitude: Annotated[FiniteFloat, Field(ge=-180, le=180)]
     timezone: Literal["Asia/Ho_Chi_Minh", "Asia/Bangkok"] = "Asia/Ho_Chi_Minh"

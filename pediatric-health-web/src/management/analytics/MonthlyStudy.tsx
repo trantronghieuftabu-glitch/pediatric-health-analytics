@@ -41,9 +41,9 @@ export default function MonthlyStudy() {
           { period, limit: top },
           signal,
         ),
-        observations("monthly-comparison", { period, limit: top }, signal),
+        observations("monthly-comparison", { period, limit: top, rank_by: "current" }, signal),
       ]);
-      return { summary, groups, shares, changes };
+      return { summary, groups, shares, changes, previousObserved: changes.some(row => row.previous_cases != null) };
     },
     Boolean(period) && !!periods.value && validPeriod,
     ["/api/dashboard/summary-card", "/api/dashboard/top-disease-groups-by-month", "/api/dashboard/disease-percentage-by-month", "/api/dashboard/monthly-comparison"],
@@ -66,14 +66,14 @@ export default function MonthlyStudy() {
           <>
             <AnalysisSummary items={["total_cases", "previous_month_cases", "change_percent"].map((key, i) => ({
               label: [say("Lượt tháng này", "Current encounters"), say("Lượt tháng trước", "Previous encounters"), say("Thay đổi (%)", "Change (%)")][i],
-              value: study.value!.summary[key] == null ? "—" : i === 2 ? String(study.value!.summary[key]) : Number(study.value!.summary[key]).toLocaleString("vi-VN"),
+              value: study.value!.summary[key] == null || i > 0 && !study.value!.previousObserved ? "—" : i === 2 ? String(study.value!.summary[key]) : Number(study.value!.summary[key]).toLocaleString("vi-VN"),
             }))} />
             <div className="mc-analytics-chart-grid">
               <Card
                 title={say("Nhóm bệnh theo tháng", "Monthly disease groups")}
               >
                 <ChartDisplay stateKey="MonthlyStudy-ChartDisplay-0"
-                  categoryKind="disease" previewLimit={top}
+                  categoryKind="disease" previewLimit={top} scopeIsFinal
                   title={say("Nhóm bệnh theo tháng", "Monthly disease groups")}
                   views={monthlyViews}
                   colorByCategory
@@ -105,7 +105,7 @@ export default function MonthlyStudy() {
               )}
             >
               <Plot stateKey="MonthlyStudy-Plot-0"
-                categoryKind="disease" previewLimit={top}
+                categoryKind="disease" previewLimit={top} scopeIsFinal
                 title={say("So sánh lượt bệnh viện giữa hai tháng", "Hospital encounters across two months")}
                 mode="combo"
                 records={study.value.changes.map((row) => ({ ...row, label: row.disease_group }))}

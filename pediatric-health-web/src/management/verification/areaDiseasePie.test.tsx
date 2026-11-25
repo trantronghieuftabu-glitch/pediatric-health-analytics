@@ -99,9 +99,11 @@ it("draws a donut with separated, proportional slices and keeps real values in t
     expect((next.start - geometry[index].end + 360) % 360).toBeCloseTo(3);
   }
   fireEvent.mouseEnter(paths[0].closest(".recharts-pie-sector")!);
-  await waitFor(() => expect(within(figure).getByText("50%")).toBeVisible());
-  expect(within(figure).getByText("Group A")).toBeVisible();
-  expect(within(figure).getByText("9")).toBeVisible();
+  const tooltip = await screen.findByRole("tooltip");
+  expect(within(tooltip).getByText("50%")).toBeVisible();
+  expect(within(tooltip).getByText("Group A")).toBeVisible();
+  expect(within(tooltip).getByText("9")).toBeVisible();
+  expect(figure).not.toContainElement(tooltip);
   fireEvent.mouseLeave(paths[0].closest(".recharts-pie-sector")!);
   await waitFor(() => expect(figure.querySelector(".recharts-tooltip-wrapper")).not.toBeVisible());
 });
@@ -131,7 +133,7 @@ it.each([240, 640])("fits the donut inside a %ipx chart container, including a s
   expect(cy - radius).toBeGreaterThanOrEqual(0);
   expect(cy + radius).toBeLessThanOrEqual(300);
   fireEvent.mouseEnter(path.closest(".recharts-pie-sector")!);
-  await waitFor(() => expect(within(figure).getByText("100%")).toBeVisible());
+  expect(within(await screen.findByRole("tooltip")).getByText("100%")).toBeVisible();
 });
 
 it("keeps a dominant Other group on the same ring and identifies its aggregated encounters", async () => {
@@ -146,12 +148,13 @@ it("keeps a dominant Other group on the same ring and identifies its aggregated 
   expect(within(legend).getByText(label)).toBeVisible();
   expect(within(legend).getByText("140 lượt")).toBeVisible();
   fireEvent.mouseEnter(paths[6].closest(".recharts-pie-sector")!);
-  await waitFor(() => expect(within(figure).getByText("70%")).toBeVisible());
-  expect(within(figure).getByText(label)).toBeVisible();
-  expect(within(figure).getByText("140")).toBeVisible();
+  const tooltip = await screen.findByRole("tooltip");
+  expect(within(tooltip).getByText("70%")).toBeVisible();
+  expect(within(tooltip).getByText(label)).toBeVisible();
+  expect(within(tooltip).getByText("140")).toBeVisible();
 });
 
-it("province filters still update both charts through the existing scope requests and limits", async () => {
+it("province filters update both charts while Top applies only to groups", async () => {
   const requests = backend(url => {
     if (url.pathname === "/api/areas/disease-summary") return response([{ disease_group: url.searchParams.get("province_code") === "79" ? "Only selected province" : "National group", case_count: 12 }]);
     if (url.pathname === "/api/areas/case-summary") return response([{ area_name: url.searchParams.get("province_code") === "79" ? "Selected locality" : "All localities", case_count: 12 }]);
@@ -164,10 +167,11 @@ it("province filters still update both charts through the existing scope request
   await waitFor(() => expect(screen.getAllByText("Only selected province").length).toBeGreaterThan(0));
   expect(screen.queryByText("National group")).toBeNull();
   expect(screen.getAllByText("Selected locality").length).toBeGreaterThan(0);
-  for (const path of ["case-summary", "disease-summary"]) {
-    expect(requests.mock.calls.some(([value]) => {
+  fireEvent.change(screen.getByLabelText("Số nhóm hiển thị"), { target: { value: "5" } });
+  for (const [path, limit] of [["case-summary", "200"], ["disease-summary", "5"], ["local-risks", "5"]]) {
+    await waitFor(() => expect(requests.mock.calls.some(([value]) => {
       const url = new URL(String(value), "http://localhost");
-      return url.pathname === "/api/areas/" + path && url.searchParams.get("province_code") === "79" && url.searchParams.get("limit") === "200";
-    })).toBe(true);
+      return url.pathname === "/api/areas/" + path && url.searchParams.get("province_code") === "79" && url.searchParams.get("limit") === limit;
+    })).toBe(true));
   }
 });

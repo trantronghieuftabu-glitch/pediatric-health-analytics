@@ -73,3 +73,37 @@ def test_group_rank_ties_keep_counts_and_use_group_name(harness, path, params):
 def test_empty_monthly_comparison_keeps_empty_response(harness):
     response = harness[0].get("/api/dashboard/monthly-comparison",params={"period":"2099-12"},headers=headers())
     assert response.status_code == 200 and response.json() == []
+
+
+def test_monthly_comparison_can_use_current_ranking_and_report_a_missing_previous_period(harness):
+    client, db, _ = harness
+    for month, group, count in [(2, "Large change", 100), (3, "Large change", 1), (3, "Current leader", 30),
+                                (5, "Current leader", 15)]:
+        db.add(MonthlyStatistic(data_type="predict_current", period=f"2027-{month:02}", year=2027, month=month,
+                                season="Mùa khô", disease_group=group, age_group="Fixture", case_count=count))
+    db.commit()
+    path = "/api/dashboard/monthly-comparison"
+    params = {"period": "2027-03", "limit": 1}
+    assert client.get(path, params=params, headers=headers()).json()[0]["disease_group"] == "Large change"
+    current = client.get(path, params={**params, "rank_by": "current"}, headers=headers()).json()[0]
+    assert (current["disease_group"], current["current_cases"], current["previous_cases"]) == ("Current leader", 30, 0)
+    missing = client.get(path, params={**params, "rank_by": "current", "period": "2027-05"}, headers=headers()).json()[0]
+    assert missing["previous_cases"] is None and missing["change_percent"] is None
+
+
+def test_disease_trend_ranks_inside_the_selected_period_and_preserves_all_matching_months(harness):
+    client, db, _ = harness
+    for month, group, count in [(1, "Outside leader", 90), (3, "Outside leader", 3),
+                                (3, "Scoped leader", 8), (5, "Scoped leader", 2)]:
+        db.add(MonthlyStatistic(data_type="predict_current", period=f"2027-{month:02}", year=2027, month=month,
+                                season="Mùa khô", disease_group=group, age_group="Fixture", case_count=count))
+    db.commit()
+    path = "/api/dashboard/disease-trend"
+    params = {"start_period": "2027-03", "end_period": "2027-05", "limit": 1}
+    ranked = client.get(path, params=params, headers=headers()).json()
+    assert ranked == [
+        {"period": "2027-03", "disease_group": "Scoped leader", "case_count": 8},
+        {"period": "2027-05", "disease_group": "Scoped leader", "case_count": 2},
+    ]
+    manual = client.get(path, params={**params, "disease_group": "Outside leader"}, headers=headers()).json()
+    assert manual == [{"period": "2027-03", "disease_group": "Outside leader", "case_count": 3}]

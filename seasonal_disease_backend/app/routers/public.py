@@ -1,6 +1,7 @@
 ﻿from typing import Any
 
 import logging
+import re
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
@@ -11,7 +12,7 @@ from app.config import (
     AUTO_MEDICAL_KNOWLEDGE_INSUFFICIENT_STALE_DAYS,
     AUTO_MEDICAL_KNOWLEDGE_MAX_RETRIES,
 )
-from app.models import DiseaseKnowledge
+from app.models import DiseaseCode, DiseaseKnowledge
 from app.published_medical_knowledge_schemas import (
     PublishedMedicalKnowledgeBatchRequest,
     PublishedMedicalKnowledgeBatchResponse,
@@ -56,9 +57,37 @@ def get_published_medical_knowledge_read_service(
         auto_queue=queue,
     )
 
+_ICD_CATEGORY = r"[A-Z][0-9]{2}(?:\.[A-Z0-9]+)?"
+_ICD_RANGE = rf"{_ICD_CATEGORY}(?:-{_ICD_CATEGORY})?"
+_REPORT_GROUP = re.compile(rf"{_ICD_RANGE}(?:,{_ICD_RANGE})*")
+
+
+def _report_group_code(value: str | None) -> str | None:
+    code = re.sub(r"\s+", "", value or "").upper()
+    return code if _REPORT_GROUP.fullmatch(code) else None
+
+
+def _symptom_report_codes(db: Session, rows: list[DiseaseKnowledge]) -> dict[int, str | None]:
+    # Import stores the reporting code as the final field in the source metadata.
+    codes = {row.id: _report_group_code((row.source or "").rpartition("; MANHOMBAOCAO=")[2]) for row in rows}
+    missing = [row for row in rows if codes[row.id] is None]
+    if missing:
+        catalog: dict[str, set[str]] = {}
+        for name, raw_code in db.query(DiseaseCode.group_name, DiseaseCode.report_group_code).distinct():
+            code = _report_group_code(raw_code)
+            if name and code:
+                catalog.setdefault(name.strip().casefold(), set()).add(code)
+        for row in missing:
+            candidates = catalog.get(row.disease_group.strip().casefold(), set())
+            if len(candidates) == 1:
+                codes[row.id] = next(iter(candidates))
+    return codes
+
+
 @router.get("/disease-knowledge")
-def disease_knowledge(db: Session = Depends(get_db)):
+def disease_knowledge(db: Session = Depends(get_db), symptom_scope: bool = False):
     rows = db.query(DiseaseKnowledge).order_by(DiseaseKnowledge.id.desc()).all()
+    codes = _symptom_report_codes(db, rows) if symptom_scope else None
     return [
         {
             "id": r.id,
@@ -68,6 +97,7 @@ def disease_knowledge(db: Session = Depends(get_db)):
             "symptoms": r.symptoms,
             "warning_signs": r.warning_signs,
             "prevention": r.prevention,
+            **({"report_group_code": codes[r.id]} if codes is not None else {}),
         }
         for r in rows
     ]

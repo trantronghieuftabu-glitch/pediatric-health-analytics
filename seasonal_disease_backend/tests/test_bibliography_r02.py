@@ -13,10 +13,10 @@ from app.bibliography_models import TABLES, BibliographySettings, BibliographyTo
 from app.bibliography_schemas import ManualBibliographyLink
 from app.models import UserPermission
 from app.services.bibliography_policy import evaluate_record, BibliographyDecision
-from app.services.bibliography_controls import change_global, change_topic, global_state
+from app.services.bibliography_controls import BibliographyConflict, change_global, change_topic, global_state
 from app.bibliography_schemas import BibliographyPauseUpdate, TopicVisibilityUpdate
 from app.reference_discovery_schemas import ReferenceTopicCreate
-from app.services.reference_topic_service import ReferenceTopicService
+from app.services.reference_topic_service import ReferenceTopicConflict, ReferenceTopicService
 from app.services.reference_document_service import ReferenceDocumentService
 from app.services.trusted_reference_read_service import TrustedReferenceReadService
 from app.trusted_reference_schemas import TrustedReferenceBatchRequest
@@ -70,25 +70,24 @@ def test_topic_pause_is_independent_and_worker_cannot_reenable_it(db,monkeypatch
         assert detail['enabled'] and detail['documents_on']==1 and detail['documents_off']==0
 
 
-def test_manual_links_attest_per_topic_dedupe_and_never_fetch_url(db,monkeypatch):
+def test_legacy_manual_links_stay_stored_but_are_excluded_from_parent_topics(db,monkeypatch):
     client,headers,service,topic_id,_=harness(db,monkeypatch)
     second=ReferenceTopicService(db,catalog=CATALOG).create(ReferenceTopicCreate(disease_group_id='5',factor_type='WEATHER',factor_key='wind'),9990)['id']
     with client:
-        first=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request())
-        assert first.status_code==201,first.text
-        sid=first.json()['source_id'];assert read(client)[0]['source_type']=='Bệnh viện thử nghiệm'
-        again=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request())
-        assert again.status_code==201 and again.json()['source_id']==sid
-        assert client.post(f'{BASE}/{second}/documents/manual',headers=headers,json=manual_request()).status_code==201
+        old_writer = ReferenceDocumentService(db, service.topics)
+        sid = old_writer.add_url(topic_id, ManualBibliographyLink(**manual_request()), 9990)['source_id']
+        old_writer.add_url(second, ManualBibliographyLink(**manual_request()), 9990)
+        assert client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request()).status_code==410
+        assert read(client)==[]
         assert db.scalar(select(func.count()).select_from(Source))==1
         assert db.scalar(select(func.count()).select_from(BibliographyManualLink))==2
         assert client.patch(f'{BASE}/{topic_id}/documents/{sid}',headers=headers,json={'visible':False,'expected_version':1}).status_code==200
         assert read(client)==[]
         other=client.post('/api/public/trusted-references',json={'items':[{**SELECTOR,'factor_key':'wind'}]}).json()['items'][0]['references']
-        assert len(other)==1
+        assert other==[]
         assert db.get(State,(second,sid)).visible
         assert client.delete(f'{BASE}/{second}/documents/{sid}?expected_version=1',headers=headers).status_code==200
-        assert client.post(f'{BASE}/{second}/documents/manual',headers=headers,json=manual_request()).status_code==409
+        assert client.post(f'{BASE}/{second}/documents/manual',headers=headers,json=manual_request()).status_code==410
         change_global(db,BibliographyPauseUpdate(paused=True,expected_version=0),9990)
         change_global(db,BibliographyPauseUpdate(paused=False,expected_version=1),9990)
         assert read(client)==[] and not db.get(State,(topic_id,sid)).visible and db.get(State,(second,sid)).deleted
@@ -105,13 +104,12 @@ def test_manual_input_is_strict_plain_text(overrides):
     with pytest.raises(ValueError):ManualBibliographyLink(**data)
 
 
-def test_manual_confirmation_and_fingerprint_cannot_be_forged(db,monkeypatch):
+def test_retired_manual_endpoint_does_not_create_sources(db,monkeypatch):
     client,headers,service,topic_id,_=harness(db,monkeypatch)
     with client:
-        data=manual_request();data['confirms_topic_relevance']=False
-        assert client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=data).status_code==422
-        response=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request());assert response.status_code==201
-        source=db.get(Source,response.json()['source_id']);source.title='Changed stored identity';db.commit()
+        response=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request())
+        assert response.status_code==410 and response.json()['detail']['code']=='TOPIC_MANUAL_LINK_RETIRED'
+        assert db.scalar(select(func.count()).select_from(Source))==0
         assert read(client)==[]
 
 
@@ -125,7 +123,7 @@ def test_manager_permission_is_required_and_pause_is_admin_only(db,monkeypatch,r
         assert client.get(BASE,headers=headers).status_code==expected
         assert client.patch(BASE+'/settings',headers=headers,json={'paused':True,'expected_version':0}).status_code==403
         response=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request())
-        assert response.status_code==(201 if expected==200 else 403)
+        assert response.status_code==(410 if expected==200 else 403)
 
 
 def test_retraction_and_population_cannot_be_overridden_by_provider_label(db,monkeypatch):
@@ -191,7 +189,6 @@ def test_concurrent_manual_memberships_dedupe_the_same_url(tmp_path):
 
 def test_two_sessions_cannot_overwrite_a_stale_global_version(tmp_path):
     from app.database import Base
-    from app.services.bibliography_controls import BibliographyConflict
     engine=create_engine(f"sqlite:///{tmp_path/'versions.db'}")
     Base.metadata.create_all(engine);upgrade(engine)
     with Session(engine) as first,Session(engine) as second:
@@ -205,12 +202,13 @@ def test_two_sessions_cannot_overwrite_a_stale_global_version(tmp_path):
 
 @pytest.mark.parametrize('identity',[{'pmid':'123'},{'doi':'10.1234/example'}])
 def test_manual_identifier_duplicates_do_not_create_another_source(db,monkeypatch,identity):
-    client,headers,_,topic_id,_=harness(db,monkeypatch)
-    with client:
-        assert client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request(**identity)).status_code==201
-        response=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request(url='https://different.example/article',**identity))
-        assert response.status_code==409
-        assert db.scalar(select(func.count()).select_from(Source))==1
+    _,_,service,topic_id,_=harness(db,monkeypatch)
+    old_writer = ReferenceDocumentService(db, service.topics)
+    old_writer.add_url(topic_id, ManualBibliographyLink(**manual_request(**identity)), 9990)
+    with pytest.raises(ReferenceTopicConflict):
+        old_writer.add_url(topic_id, ManualBibliographyLink(**manual_request(url='https://different.example/article',**identity)), 9990)
+    db.rollback()
+    assert db.scalar(select(func.count()).select_from(Source))==1
 
 
 def test_control_updates_do_not_call_ai_and_only_update_control_tables(db,monkeypatch):
@@ -252,6 +250,6 @@ def test_manual_known_retraction_is_not_published(db,monkeypatch):
     client,headers,_,topic_id,_=harness(db,monkeypatch)
     with client:
         response=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request(title='Retraction: an article'))
-        assert response.status_code==422
+        assert response.status_code==410
         assert db.scalar(select(func.count()).select_from(Source))==0
         assert read(client)==[]

@@ -21,7 +21,6 @@
 .mc-workspace .mc-analysis-field-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; min-height:20px; }
 .mc-workspace .mc-analysis-field-heading .mc-icd-mode { padding:1px 6px; font-size:11px; }
 .mc-workspace .mc-analysis-filter-grid .mc-icd-picker { padding:0; position:relative; }
-.mc-workspace .mc-analysis-filter-grid .mc-icd-picker > details > summary { min-height:44px; padding:10px 12px; border-radius:9px; box-sizing:border-box; background:var(--mc-input); }
 .mc-workspace .mc-analysis-filter-grid .mc-icd-check { align-self:end; min-height:44px; margin:0; }
 .mc-workspace .mc-analysis-filter-grid .mc-icd-menu { z-index:35; width:min(540px,100%); max-width:100%; }
 .mc-workspace .mc-analysis-filter-panel { --mc-filter-columns:4; overflow:visible; }

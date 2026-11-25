@@ -3,6 +3,7 @@ import { ResponsiveContainer, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, 
 import type { DiseaseAnalysis } from "./diseaseApi";
 import { useWords } from "../../state/locale";
 import { useChartMotion } from "../../theme/AdminTheme";
+import { ChartTooltip, viewportTooltip } from "../../interface/ChartTooltip";
 import { numberText, type DiseaseSeries } from "./diseaseChartModel";
 import type { Row } from "../../network/client";
 
@@ -31,11 +32,11 @@ export function DiseaseSeasonColumns({ data, series }: { data: DiseaseAnalysis; 
           return <text x={x} y={y} textAnchor="middle" fill="var(--mc-muted)" fontSize={11}><tspan x={x} dy={15}>{String(row?.season)}</tspan><tspan x={x} dy={16} fontWeight={500}>{String(row?.year)}</tspan></text>;
         }} />
         <YAxis width={60} allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "var(--mc-muted)" }} tickFormatter={v => numberText(Number(v), language)} />
-        <Tooltip filterNull={false} cursor={{ fill: "var(--mc-soft)" }} content={({ active, payload, label }) => {
+        <Tooltip {...viewportTooltip} filterNull={false} cursor={{ fill: "var(--mc-soft)" }} content={({ active, payload, label, coordinate }) => {
           if (!active || !payload?.length) return null;
           const row = payload[0].payload;
-          return <div className="mc-disease-tooltip"><strong>{label}</strong><ul>{series.map(s => <li key={s.key}><span className="mc-disease-tooltip-name"><i style={{ background: s.color }} />{s.code}</span>
-            <b>{row[s.key] == null ? say("Chưa ghi nhận", "Not recorded") : numberText(row[s.key], language)}</b></li>)}</ul><small>{say("lượt", "encounters")}</small></div>;
+          return <ChartTooltip coordinate={coordinate} title={label} unit={say("lượt", "encounters")} total={numberText(row.total, language)}
+            rows={series.map(s => ({ label: s.code, color: s.color, value: row[s.key] == null ? say("Chưa ghi nhận", "Not recorded") : numberText(row[s.key], language) }))} />;
         }} />
         {series.map((s, i) => <Bar key={s.key} dataKey={s.key} name={s.code} stackId="ICD" fill={s.color} maxBarSize={52} {...motion}>
           {rows.map(row => <Cell key={String(row.label)} fill={String(row.season).toLowerCase() === "mùa mưa" ? `url(#${uid}-${s.key})` : s.color} />)}

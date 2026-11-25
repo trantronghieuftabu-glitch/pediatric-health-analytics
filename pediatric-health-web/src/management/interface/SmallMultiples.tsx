@@ -8,6 +8,7 @@ import { useSavedState, stateRules as rules } from "../state/screenState";
 import { useChartMotion } from "../theme/AdminTheme";
 import { Pager } from "./RecordGrid";
 import { Empty, Field } from "./Elements";
+import { ChartTooltip, viewportTooltip } from "./ChartTooltip";
 import "./analysis-charts.css";
 
 /** A common calendar and a common zero-based scale; absent observations stay null. */
@@ -25,13 +26,12 @@ export function smallMultipleData(records: Row[], dimensions: PlotProps["dimensi
   return { rows, domain: [0, Math.max(1, ...values)] as [number, number] };
 }
 
-export function SeriesTooltip({ active, payload, label }: any) {
+export function SeriesTooltip({ active, payload, label, coordinate }: any) {
   const { say, language } = useWords();
   if (!active || !payload?.length) return null;
-  const value = payload[0].value;
-  return <div className="mc-chart-tooltip"><strong>{String(label)}</strong><div>
-    <span>{payload[0].name}</span><b>{value == null ? say("Thiếu dữ liệu", "Not observed") : Number(value).toLocaleString(language === "vi" ? "vi-VN" : "en")}</b>
-  </div></div>;
+  const { value, name, color } = payload[0];
+  return <ChartTooltip coordinate={coordinate} localOnly title={String(label)} unit={say("lượt", "encounters")}
+    rows={[{ label: name, color, value: value == null ? say("Thiếu dữ liệu", "Not observed") : Number(value).toLocaleString(language === "vi" ? "vi-VN" : "en") }]} />;
 }
 
 export function SmallMultiples({ records, dimensions, title, stateKey, inks, animate = true, interactiveRange = false }: {
@@ -65,7 +65,7 @@ export function SmallMultiples({ records, dimensions, title, stateKey, inks, ani
               <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={36} tick={{ fill: "var(--mc-muted)", fontSize: 12 }} />
               <YAxis domain={domain} allowDataOverflow tickCount={4} width={60} tickLine={false} axisLine={false} tickFormatter={(value) => Number(value).toLocaleString(language === "vi" ? "vi-VN" : "en")}
                 tick={{ fill: "var(--mc-muted)", fontSize: 12 }} />
-              <Tooltip filterNull={false} content={<SeriesTooltip />} />
+              <Tooltip {...viewportTooltip} filterNull={false} content={<SeriesTooltip />} />
               <Line dataKey={dimension.key} name={dimension.label} type="linear" connectNulls={false} stroke={dimension.color || inks?.get(dimension.label)?.color || "var(--mc-chart-series-1)"}
                 strokeDasharray={inks?.get(dimension.label)?.dash} strokeWidth={2} dot={visible.length < 24 ? { r: 2.5 } : false} activeDot={{ r: 4 }} {...motion} />
             </LineChart>

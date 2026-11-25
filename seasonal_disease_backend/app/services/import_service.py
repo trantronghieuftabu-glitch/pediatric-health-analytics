@@ -1,4 +1,5 @@
 # app/services/import_service.py
+from collections import Counter
 import json
 from pathlib import Path
 from typing import BinaryIO
@@ -57,6 +58,30 @@ def clear_data_type(db: Session, data_type: str, commit: bool = True):
     db.query(MonthlyStatistic).filter(MonthlyStatistic.data_type == data_type).delete(synchronize_session=False)
     if commit:
         db.commit()
+
+
+def _same_rows(db, model, rows, *, scope=(), ignore=(), ordered_source=None):
+    """Compare business values while preserving the multiplicity of identical encounters."""
+    fields = [key for key in rows[0] if key not in ignore]
+    query = db.query(*(getattr(model, key) for key in fields)).filter(*scope)
+    if query.count() != len(rows):
+        return False
+    incoming = (tuple(row[key] for key in fields) for row in rows)
+    if ordered_source is not None:
+        source_index = fields.index("source")
+
+        def normalize(values):
+            values = tuple(values)
+            return (*values[:source_index], ordered_source(values[source_index]), *values[source_index + 1:])
+
+        return [normalize(stored) for stored in query.order_by(model.id)] == [normalize(row) for row in incoming]
+    remaining = Counter(incoming)
+    for stored in query.yield_per(1000):
+        key = tuple(stored)
+        if not remaining[key]:
+            return False
+        remaining[key] -= 1
+    return not any(remaining.values())
 
 
 def _row_to_code_dict(row) -> dict:
@@ -134,6 +159,8 @@ def import_disease_codes(db: Session, file_path: str):
     if not rows:
         raise ValueError("File DS-MaBenh không có mã bệnh hợp lệ.")
 
+    if _same_rows(db, DiseaseCode, rows):
+        return {"total_codes": len(rows), "changed": False}
     try:
         db.query(DiseaseCode).delete(synchronize_session=False)
         db.bulk_insert_mappings(DiseaseCode, rows)
@@ -142,7 +169,7 @@ def import_disease_codes(db: Session, file_path: str):
         db.rollback()
         raise
 
-    return disease_codes
+    return {"total_codes": len(rows), "changed": True}
 
 
 PARENT_GUIDE_SHEET_CANDIDATES = ["HuongDan-PhuHuynh", "HuongDan_PhuHuynh", "DiseaseKnowledge", "Sheet1"]
@@ -160,14 +187,14 @@ PROVINCE_REGION_CODES = {"north", "central", "south"}
 
 
 def _load_parent_guide_dataframe(file_path: str) -> tuple[pd.DataFrame, str, list[str]]:
-    xls = pd.ExcelFile(file_path)
-    sheet_name = next((name for name in PARENT_GUIDE_SHEET_CANDIDATES if name in xls.sheet_names), None)
-    if sheet_name is None:
-        sheet_name = xls.sheet_names[0] if xls.sheet_names else None
-    if not sheet_name:
-        raise ValueError("File Excel không có sheet dữ liệu.")
+    with pd.ExcelFile(file_path) as xls:
+        sheet_name = next((name for name in PARENT_GUIDE_SHEET_CANDIDATES if name in xls.sheet_names), None)
+        if sheet_name is None:
+            sheet_name = xls.sheet_names[0] if xls.sheet_names else None
+        if not sheet_name:
+            raise ValueError("File Excel không có sheet dữ liệu.")
 
-    df = pd.read_excel(xls, sheet_name=sheet_name)
+        df = pd.read_excel(xls, sheet_name=sheet_name)
     df.columns = [str(c).strip() for c in df.columns]
     missing = [c for c in PARENT_GUIDE_REQUIRED_COLUMNS if c not in df.columns]
     return df, sheet_name, missing
@@ -243,6 +270,14 @@ def preview_parent_guide_file(file_path: str) -> dict:
     }
 
 
+def _parent_guide_source_values(source: str | None):
+    if source and source.startswith("Excel: "):
+        prefix, report_separator, report_code = source.rpartition("; MANHOMBAOCAO=")
+        _, group_separator, group_id = (prefix or source).rpartition("; IDNHOMICD=")
+        return group_id if group_separator else "", report_code if report_separator else ""
+    return source
+
+
 def import_parent_guide_file(db: Session, file_path: str, source_file: str, imported_by: str | None = None) -> dict:
     df, sheet_name, missing = _load_parent_guide_dataframe(file_path)
     if missing:
@@ -252,6 +287,15 @@ def import_parent_guide_file(db: Session, file_path: str, source_file: str, impo
     if not rows:
         raise ValueError("File không có dòng hướng dẫn phụ huynh hợp lệ.")
 
+    result = {
+        "sheet": sheet_name,
+        "source_file": source_file,
+        "total_rows": len(df),
+        "saved_rows": len(rows),
+        "invalid_rows": max(0, len(df) - len(rows)),
+    }
+    if _same_rows(db, DiseaseKnowledge, rows, ordered_source=_parent_guide_source_values):
+        return {**result, "saved_rows": 0, "changed": False}
     try:
         db.query(DiseaseKnowledge).delete(synchronize_session=False)
         db.bulk_insert_mappings(DiseaseKnowledge, rows)
@@ -269,24 +313,18 @@ def import_parent_guide_file(db: Session, file_path: str, source_file: str, impo
         db.rollback()
         raise
 
-    return {
-        "sheet": sheet_name,
-        "source_file": source_file,
-        "total_rows": len(df),
-        "saved_rows": len(rows),
-        "invalid_rows": max(0, len(df) - len(rows)),
-    }
+    return {**result, "changed": True}
 
 
 def _load_province_region_dataframe(file_path: str) -> tuple[pd.DataFrame, str, list[str]]:
-    xls = pd.ExcelFile(file_path)
-    sheet_name = next((name for name in PROVINCE_REGION_SHEET_CANDIDATES if name in xls.sheet_names), None)
-    if sheet_name is None:
-        sheet_name = xls.sheet_names[0] if xls.sheet_names else None
-    if not sheet_name:
-        raise ValueError("File Excel không có sheet dữ liệu.")
+    with pd.ExcelFile(file_path) as xls:
+        sheet_name = next((name for name in PROVINCE_REGION_SHEET_CANDIDATES if name in xls.sheet_names), None)
+        if sheet_name is None:
+            sheet_name = xls.sheet_names[0] if xls.sheet_names else None
+        if not sheet_name:
+            raise ValueError("File Excel không có sheet dữ liệu.")
 
-    df = pd.read_excel(xls, sheet_name=sheet_name, dtype=str)
+        df = pd.read_excel(xls, sheet_name=sheet_name, dtype=str)
     df.columns = [str(c).strip() for c in df.columns]
     missing = [c for c in PROVINCE_REGION_REQUIRED_COLUMNS if c not in df.columns]
     return df, sheet_name, missing
@@ -365,6 +403,20 @@ def import_province_regions_file(
         raise ValueError("File không có dòng phân miền tỉnh/thành hợp lệ.")
 
     output_path = Path(output_json_path)
+    result = {
+        "sheet": sheet_name,
+        "source_file": source_file,
+        "total_rows": len(df),
+        "saved_rows": len(rows),
+        "invalid_rows": invalid_rows,
+        "json_file": str(output_path),
+    }
+    try:
+        previous_rows = json.loads(output_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, UnicodeError, json.JSONDecodeError):
+        previous_rows = None
+    if previous_rows == rows:
+        return {**result, "saved_rows": 0, "changed": False}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temp_output_path = output_path.with_name(f".{output_path.name}.tmp")
     temp_output_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -391,14 +443,7 @@ def import_province_regions_file(
     temp_output_path.replace(output_path)
     clear_area_lookup_caches()
 
-    return {
-        "sheet": sheet_name,
-        "source_file": source_file,
-        "total_rows": len(df),
-        "saved_rows": len(rows),
-        "invalid_rows": invalid_rows,
-        "json_file": str(output_path),
-    }
+    return {**result, "changed": True}
 
 
 def get_predict_disease_codes(db: Session) -> tuple[pd.DataFrame, str]:
@@ -505,6 +550,22 @@ def import_patient_file(
     patient_rows = _build_patient_rows(df, data_type, source_file) if save_patient_records else []
     stat_rows = _build_monthly_stat_rows(monthly_stats, data_type)
 
+    result = {
+        "data_type": data_type,
+        "source_file": source_file,
+        "disease_codes_source": disease_codes_source,
+        "processed_patient_rows": len(df),
+        "saved_patient_records": len(patient_rows),
+        "monthly_rows": len(monthly_stats),
+        "from_period": df["period"].min(),
+        "to_period": df["period"].max(),
+    }
+    patient_scope = (PatientRecord.data_type == data_type,)
+    patients_match = _same_rows(db, PatientRecord, patient_rows, scope=patient_scope, ignore=("source_file",)) if patient_rows else (
+        db.query(PatientRecord.id).filter(*patient_scope).first() is None
+    )
+    if patients_match and _same_rows(db, MonthlyStatistic, stat_rows, scope=(MonthlyStatistic.data_type == data_type,)):
+        return {**result, "saved_patient_records": 0, "monthly_rows": 0, "changed": False}
     try:
         clear_data_type(db, data_type, commit=False)
 
@@ -528,13 +589,4 @@ def import_patient_file(
         db.rollback()
         raise
 
-    return {
-        "data_type": data_type,
-        "source_file": source_file,
-        "disease_codes_source": disease_codes_source,
-        "processed_patient_rows": len(df),
-        "saved_patient_records": len(patient_rows),
-        "monthly_rows": len(monthly_stats),
-        "from_period": df["period"].min() if len(df) > 0 else None,
-        "to_period": df["period"].max() if len(df) > 0 else None,
-    }
+    return {**result, "changed": True}

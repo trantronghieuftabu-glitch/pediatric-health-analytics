@@ -16,6 +16,9 @@ import { refreshActivity } from "../personal/activity";
 import { useOperator } from "../security/Identity";
 import { importStatus, importLabel, importValue, importTable, importError } from "./importPresentation";
 import "./import-reports.css";
+
+type ImportOutcome = { changed?: boolean; result?: { changed?: boolean } };
+
 const kinds = [
   {
     id: "predict-current",
@@ -65,7 +68,7 @@ export default function DataWorkbench() {
     [missingOnly, setMissingOnly] = useSavedState('missing-only', false, rules.boolean),
     [confirm, setConfirm] = useState(false),
     [importing, setImporting] = useState(false),
-    [outcome, setOutcome] = useState<Row>();
+    [outcome, setOutcome] = useState<ImportOutcome>();
   useUnsavedChanges(Boolean(file && !outcome));
   const fileRevision = useRef(0),
     command = useTask([kindId, fileRevision.current]);
@@ -236,7 +239,9 @@ export default function DataWorkbench() {
         )}
         {outcome && (
           <p role="status" className="mc-import-success">
-            {say("Đã nhập dữ liệu thành công.", "Import completed successfully.")}
+            {outcome.changed === false || outcome.result?.changed === false
+              ? say("Dữ liệu nhập trùng với dữ liệu hiện tại.", "The workbook matches the current data.")
+              : say("Đã nhập dữ liệu thành công.", "Import completed successfully.")}
           </p>
         )}
       </Card>
@@ -307,7 +312,7 @@ export default function DataWorkbench() {
             form.append("file", file);
             setImporting(true);
             try {
-            const response = await gateway.send<Row>(`/api/import/${kindId}`, {
+            const response = await gateway.send<ImportOutcome>(`/api/import/${kindId}`, {
               method: "POST",
               body: form,
             });

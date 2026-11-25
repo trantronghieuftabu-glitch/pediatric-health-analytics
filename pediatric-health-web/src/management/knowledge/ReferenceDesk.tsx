@@ -12,7 +12,9 @@ import {
   Failure,
 } from "../interface/Elements";
 import { RecordGrid, Pager } from "../interface/RecordGrid";
-import { GlobalBibliographyControl, TopicPublicationControl, ManualLinkDialog } from "./BibliographyControls";
+import { SearchableCombobox } from "../interface/SearchableCombobox";
+import { useDiseaseGroupChoices } from "../interface/useDiseaseGroupChoices";
+import { GlobalBibliographyControl, TopicPublicationControl } from "./BibliographyControls";
 import { bibliographyReason } from "./bibliographyPresentation";
 import {
   topicRoot,
@@ -39,7 +41,6 @@ export default function ReferenceDesk() {
     [keyword, setKeyword] = useState(""),
     [providerSelection, setProviderSelection] = useState<string[]>(),
     [candidates, setCandidates] = useState<Document[]>([]),
-    [manualTopic,setManualTopic] = useState<ReferenceTopic>(),
     [notice,setNotice] = useState(""),
     [diagnostics, setDiagnostics] = useState<Row[]>([]),
     [confirmation, setConfirmation] = useState<{
@@ -49,8 +50,10 @@ export default function ReferenceDesk() {
   const currentTopic = useRef(0);
   currentTopic.current = selected;
   const command = useTask(selected);
-  useUnsavedChanges(Boolean(edit || manualTopic));
+  useUnsavedChanges(Boolean(edit));
   const options = useRead("reference-selector-options", referenceOptions);
+  const diseaseChoices = useDiseaseGroupChoices(edit && !edit.topic
+    ? (options.value?.disease_groups ?? []).map(row => ({ value: row.id, label: row.name })) : [], "count");
   const topics = useRead(
     ["reference-topics", search, includeArchived, offset],
     (signal) =>
@@ -81,7 +84,6 @@ export default function ReferenceDesk() {
     setEdit({ topic });
   }
   function chooseTopic(topicId: number) {
-    setManualTopic(undefined);
     setConfirmation(undefined);
     currentTopic.current = topicId;
     setSelected(topicId);
@@ -226,7 +228,6 @@ export default function ReferenceDesk() {
             >
               <p className="mc-muted">{detail.value.note}</p>
               <TopicPublicationControl key={detail.value.id} topic={detail.value} changed={()=>{detail.reload();topics.reload();}}/>
-              <div className="mc-bibliography-actions"><button type="button" disabled={detail.value.archived || !detail.value.bibliography_ready} onClick={()=>setManualTopic(detail.value)}>{say("Thêm nguồn bằng URL","Add reference URL")}</button></div>
               <div className="mc-provider-status">
                 {detail.value.providers?.map((provider) => (
                   <span key={provider.provider_id}>
@@ -348,7 +349,9 @@ export default function ReferenceDesk() {
                     key: "source_id",
                     label: "Parent",
                     render: (document) =>
-                      detail.value!.parent_references?.some(
+                      document.provider_id === "MANUAL"
+                        ? say("Liên kết thủ công cũ · chờ rà soát", "Legacy manual link · needs review")
+                        : detail.value!.parent_references?.some(
                         (ref) => ref.source_id === document.source_id,
                       )
                         ? say("Được hiển thị", "Visible")
@@ -382,7 +385,6 @@ export default function ReferenceDesk() {
           )}
         </ReadStatus>
       )}
-      {manualTopic && <ManualLinkDialog key={manualTopic.id} topic={manualTopic} close={()=>setManualTopic(undefined)} added={()=>{if(currentTopic.current!==manualTopic.id)return;setManualTopic(undefined);detail.reload();topics.reload();setNotice(say("Đã thêm nguồn tham khảo.","Reference added."));}}/>}
       {edit && (
         <ConfirmAction
           title={
@@ -428,20 +430,11 @@ export default function ReferenceDesk() {
           <div className="mc-form">
             {!edit.topic && (
               <>
-                <Field label={say("Nhóm bệnh", "Disease group")}>
-                  <select
-                    value={
-                      disease || options.value?.disease_groups[0]?.id || ""
-                    }
-                    onChange={(e) => setDisease(e.target.value)}
-                  >
-                    {options.value?.disease_groups.map((row) => (
-                      <option key={row.id} value={row.id}>
-                        {row.name}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
+                <SearchableCombobox label={say("Nhóm bệnh", "Disease group")}
+                  searchLabel={say("Tìm nhóm bệnh", "Find disease group")}
+                  placeholder={say("Chọn nhóm bệnh", "Select a disease group")}
+                  options={diseaseChoices} disabled={!diseaseChoices.length}
+                  value={disease || options.value?.disease_groups[0]?.id || ""} onChange={setDisease} />
                 <Field label={say("Yếu tố", "Factor")}>
                   <select
                     value={factorIndex}

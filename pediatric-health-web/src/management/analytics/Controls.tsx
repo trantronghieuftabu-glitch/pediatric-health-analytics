@@ -30,15 +30,20 @@ export function PeriodChoice({
 export function TopChoice({
   value,
   change,
+  label,
+  disabled,
 }: {
   value: number;
   change: (value: number) => void;
+  label?: string;
+  disabled?: boolean;
 }) {
   const { say } = useWords();
   return (
-    <Field label={say("Số nhóm bệnh", "Disease group limit")}>
+    <Field label={label ?? say("Số nhóm hiển thị", "Displayed disease groups")}>
       <select
         value={value}
+        disabled={disabled}
         onChange={(event) => change(Number(event.target.value))}
       >
         {chartLimits.map((value) => (

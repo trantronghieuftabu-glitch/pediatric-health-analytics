@@ -5,11 +5,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.medical_knowledge_models import MedicalKnowledgeTopic as Topic, MedicalKnowledgeTopicSource as Membership, MedicalEvidenceSource as Source
 from app.reference_discovery_models import ReferenceTopicMetadata as Metadata
 from app.reference_document_models import ReferenceDocumentState as State
-from app.bibliography_models import BibliographyTopicVisibility as Visibility, BibliographyManualLink
+from app.bibliography_models import BibliographyTopicVisibility as Visibility
 from app.services.bibliography_controls import global_state, BibliographySchemaRequired
 from app.services.bibliography_policy import evaluate_stored
 from app.services.reference_document_search_service import ReferenceDocumentSearchService
-from app.services.reference_document_identity import document_url, manual_url
+from app.services.reference_document_identity import document_url
 from app.trusted_reference_schemas import TrustedReference, TrustedReferenceBatchResponse, TrustedReferenceItem
 
 
@@ -30,7 +30,7 @@ class TrustedReferenceReadService:
                     .join(Source,Source.id==Membership.source_id)
                     .join(State,(State.topic_id==Topic.id)&(State.source_id==Source.id))
                     .outerjoin(Metadata,Metadata.topic_id==Topic.id).outerjoin(Visibility,Visibility.topic_id==Topic.id)
-                    .where(or_(*filters),State.visible.is_(True),State.deleted.is_(False),
+                    .where(or_(*filters),Source.provider_id != "MANUAL",State.visible.is_(True),State.deleted.is_(False),
                         or_(Metadata.topic_id.is_(None),Metadata.archived.is_(False)),
                         or_(Visibility.topic_id.is_(None),Visibility.enabled.is_(True)))
                     .order_by(Membership.added_at,Source.id).execution_options(populate_existing=True)).all()
@@ -42,12 +42,7 @@ class TrustedReferenceReadService:
                     if topic.id not in aliases:aliases[topic.id]=search.aliases(topic)
                     if not evaluate_stored(self.db,topic,source,aliases[topic.id]).allowed:continue
                     metadata={name:getattr(source,name) for name in ('provider_id','external_id','source_type','source_kind','title','journal','publication_year')}
-                    if source.provider_id == "MANUAL":
-                        manual=self.db.get(BibliographyManualLink,(topic.id,source.id))
-                        metadata.update(provider_id=None,source_type=manual.organization,journal=None)
-                        url=manual_url(source.url)
-                    else:
-                        url=document_url(source.provider_id,source.external_id,source.source_type,source.source_kind,source.url)
+                    url=document_url(source.provider_id,source.external_id,source.source_type,source.source_kind,source.url)
                     metadata['title']=metadata['title'].strip()
                     try:reference=TrustedReference(source_id=source.id,original_url=url,**metadata)
                     except (ValidationError,ValueError,TypeError):continue

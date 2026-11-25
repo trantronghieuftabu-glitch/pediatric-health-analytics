@@ -81,7 +81,7 @@ from migrations.v018_parent_trusted_reference_curation import (
 from migrations.v019_reference_discovery import upgrade as upgrade_reference_discovery
 from migrations.v020_reference_document_visibility import upgrade as upgrade_reference_documents
 from migrations.v021_weather_ai_parent_policy import upgrade as upgrade_weather_ai_parent_policy
-from app.routers import weather_ai_parent_policies
+from app.routers import parent_disease_references, weather_ai_parent_policies
 from app.routers import weather_ai_count_preview
 from app.routers import weather_ai_count_parent
 from app.routers import disease_analytics
@@ -207,6 +207,7 @@ app.include_router(medical_evidence_reviewed.router)
 
 app.include_router(reference_discovery.router)
 app.include_router(weather_ai_parent_policies.router)
+app.include_router(parent_disease_references.router)
 app.include_router(weather_ai_count_preview.router)
 app.include_router(weather_ai_count_parent.router)
 app.include_router(disease_analytics.router)

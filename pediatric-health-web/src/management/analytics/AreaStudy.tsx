@@ -19,6 +19,8 @@ import { RecordGrid } from "../interface/RecordGrid";
 import { SearchableMultiSelect } from "../interface/SearchableMultiSelect";
 import { AnalysisSummary, countTotal } from "./AnalysisSummary";
 import { AreaDiseasePie } from "./AreaDiseasePie";
+import { chartLimits } from "../interface/chartPolicy";
+import { TopChoice } from "./Controls";
 export function provincesForRegion(
   provinces: Row[],
   mappings: Row[],
@@ -48,6 +50,7 @@ export async function readAreaScopes(
   level: string,
   district: string,
   ward: string,
+  top = 10,
 ) {
   const values: {
     code: string;
@@ -69,8 +72,8 @@ export async function readAreaScopes(
           };
           const [cases, diseases, risks, advice] = await Promise.all([
             readRows("/api/areas/case-summary", { ...scope, level }, signal),
-            readRows("/api/areas/disease-summary", scope, signal),
-            readRows("/api/areas/local-risks", scope, signal),
+            readRows("/api/areas/disease-summary", { ...scope, limit: top }, signal),
+            readRows("/api/areas/local-risks", { ...scope, limit: top }, signal),
             gateway.send<Row>("/api/areas/recommendations", {
               query: {
                 province_code: code,
@@ -94,6 +97,7 @@ export default function AreaStudy() {
     [level, setLevel] = useSavedState("level", "province", rules.oneOf(["province","district","ward"])),
     [district, setDistrict] = useSavedState("district", "", rules.text(20)),
     [ward, setWard] = useSavedState("ward", "", rules.text(20)),
+    [top, setTop] = useSavedState("top", 10, rules.oneOf(chartLimits)),
     [confirm, setConfirm] = useState(false);
   const locations = useRead("area-catalogue", async (signal) => {
     const provinces = await readRows("/api/areas/provinces", {}, signal);
@@ -119,8 +123,8 @@ export default function AreaStudy() {
       ).map((row) => String(row.code))
     : selected;
   const data = useRead(
-    ["area-scopes", codes, level, district, ward],
-    (signal) => readAreaScopes(codes, signal, level, district, ward),
+    ["area-scopes", codes, level, district, ward, top],
+    (signal) => readAreaScopes(codes, signal, level, district, ward, top),
     codes.length > 0 && !!locations.value && validSelection,
     ["/api/areas/case-summary", "/api/areas/disease-summary", "/api/areas/local-risks", "/api/areas/recommendations"],
   );
@@ -205,6 +209,7 @@ export default function AreaStudy() {
               </Field>
             )}
 
+          <TopChoice value={top} change={setTop} />
         </ReadStatus>
       </AnalyticsFilterPanel>
       {!codes.length && (
@@ -236,7 +241,7 @@ export default function AreaStudy() {
               </div>
               <div>
                 <h3>{say("Nhóm bệnh nổi bật", "Leading disease groups")}</h3>
-                <AreaDiseasePie records={scope.diseases} />
+                <AreaDiseasePie records={scope.diseases} top={top} />
               </div>
             </div>
         </AnalyticsChartPanel>)}

@@ -131,6 +131,23 @@ it("failed import retains confirmation and shows no false success or raw patient
   expect(screen.queryByText(/Private patient/)).toBeNull(); expect(screen.queryByText("Đã nhập dữ liệu thành công.")).toBeNull();
 });
 
+it.each([
+  ["Dữ liệu bệnh viện", "predict-current", { result: { changed: false } }],
+  ["Danh mục mã bệnh", "disease-codes", { changed: false }],
+])("shows no change after submitting an existing %s workbook", async (label, path, result) => {
+  backend((url, request) => url.pathname === `/api/import/${path}` && request.method === "POST" ? response(result) : undefined);
+  mount("data-import");
+  fireEvent.click(await screen.findByRole("button", { name: label }));
+  const file = await screen.findByLabelText("Workbook Excel (.xlsx)");
+  fireEvent.change(file, { target: { files: [new File(["xlsx"], "duplicate.xlsx")] } });
+  const submit = screen.getByRole("button", { name: "Nhập dữ liệu" });
+  await waitFor(() => expect(submit).toBeEnabled());
+  fireEvent.click(submit);
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Xác nhận" }));
+  expect(await screen.findByText("Dữ liệu nhập trùng với dữ liệu hiện tại.")).toBeVisible();
+  expect(screen.queryByText("Đã nhập dữ liệu thành công.")).toBeNull();
+});
+
 const matrix = { rows: [{ year: 2025, months: Array.from({ length: 12 }, (_, index) => ({ month: index + 1, case_count: index === 0 ? 12 : 0 })) }] };
 function calendarBackend() {
   return backend((url) => url.pathname === "/api/reports/by-month-year" ? response(matrix) : url.pathname === "/api/dashboard/monthly-statistics" ? response([{ period: "2025-01", disease_group: "A", case_count: 7 }, { period: "2025-01", disease_group: "B", case_count: 5 }, { period: "2025-02", disease_group: "A", case_count: 0 }]) : undefined);

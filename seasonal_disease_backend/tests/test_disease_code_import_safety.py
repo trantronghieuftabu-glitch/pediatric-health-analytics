@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.database import Base
-from app.models import DiseaseCode, ImportLog, MonthlyStatistic, PatientRecord
+from app.models import DiseaseCode, DiseaseKnowledge, ImportLog, MonthlyStatistic, PatientRecord
 from app.services import import_service
 from app.services.data_processing_service import load_disease_codes
 
@@ -64,6 +64,28 @@ def test_optional_catalog_metadata_is_preserved(db, tmp_path):
     path = workbook(tmp_path, [valid_row(IDNHOMICD="17", MANHOMBAOCAO="A09", TENTIENGANH="Intestinal group")])
     import_service.import_disease_codes(db, path)
     assert codes(db)[0][3:] == ("17", "A09", "Intestinal group")
+
+
+def test_parent_guide_rename_preserves_rows_but_report_code_change_is_imported(db, tmp_path):
+    row = {
+        "TENNHOMICD": "Synthetic group",
+        "TRIEUCHUNGTHUONGGAP": "Synthetic test field",
+        "DAUHIEUCANDIKHAM": None,
+        "CACHPHONGBENH": None,
+        "MANHOMBAOCAO": "A09",
+    }
+    path = workbook(tmp_path, [row], "HuongDan-PhuHuynh")
+    assert import_service.import_parent_guide_file(db, path, "original.xlsx")["changed"]
+
+    repeated = import_service.import_parent_guide_file(db, path, "renamed.xlsx")
+    assert not repeated["changed"] and repeated["saved_rows"] == 0
+    assert db.scalar(select(DiseaseKnowledge.source)) == "Excel: original.xlsx; MANHOMBAOCAO=A09"
+    assert db.query(ImportLog).count() == 1
+
+    path = workbook(tmp_path, [{**row, "MANHOMBAOCAO": "A10"}], "HuongDan-PhuHuynh")
+    assert import_service.import_parent_guide_file(db, path, "renamed.xlsx")["changed"]
+    assert db.scalar(select(DiseaseKnowledge.source)) == "Excel: renamed.xlsx; MANHOMBAOCAO=A10"
+    Path(path).unlink()
 
 
 @pytest.mark.parametrize("missing", ["TENICD", "TENNHOMICD", "MAICD", "both_names"])
@@ -187,14 +209,22 @@ def test_patient_import_keeps_unknown_icd_fallback_and_reimport_contract(db, tmp
         for code in ["A09", "X99"]
     ], sheet="DS-BenhNhan")
     before = codes(db)
-    for _ in range(2):
+    first_ids = None
+    for changed in (True, False):
         result = import_service.import_patient_file(db, path, "predict_current", "patients.xlsx")
-        assert result["processed_patient_rows"] == result["saved_patient_records"] == 2
+        assert result["processed_patient_rows"] == 2
+        assert result["changed"] is changed
+        assert result["saved_patient_records"] == (2 if changed else 0)
+        ids = list(db.scalars(select(PatientRecord.id).order_by(PatientRecord.id)))
+        if changed:
+            first_ids = ids
+        else:
+            assert ids == first_ids
         patients = list(db.execute(select(PatientRecord.main_icd, PatientRecord.disease_group).order_by(PatientRecord.main_icd)))
         assert patients == [("A09", "Old intestinal group"), ("X99", "Không rõ nhóm bệnh")]
         assert sorted(db.scalars(select(MonthlyStatistic.disease_group))) == ["Không rõ nhóm bệnh", "Old intestinal group"]
         assert codes(db) == before
-    assert db.query(ImportLog).count() == 2
+    assert db.query(ImportLog).count() == 1
 
 
 def test_original_workbook_schema_still_loads():

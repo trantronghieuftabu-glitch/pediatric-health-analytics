@@ -9,13 +9,18 @@ import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { Plot } from "../interface/Plot";
 import { SearchableMultiSelect } from "../interface/SearchableMultiSelect";
+import { SearchableCombobox } from "../interface/SearchableCombobox";
+import { useDiseaseGroupChoices } from "../interface/useDiseaseGroupChoices";
 import { observations, joinDiseaseSeries } from "./observations";
 import { AnalysisSummary, countTotal } from "./AnalysisSummary";
+import { chartLimits } from "../interface/chartPolicy";
+import { TopChoice } from "./Controls";
 export default function TrendStudy() {
   const { say } = useWords();
   const [selection, setSelection] = useSavedState<string[] | undefined>("groups", undefined, (v): v is string[] | undefined => v === undefined || rules.strings()(v)),
     [from, setFrom] = useSavedState("from", "", rules.period),
     [to, setTo] = useSavedState("to", "", rules.period),
+    [top, setTop] = useSavedState("top", 5, rules.oneOf(chartLimits)),
     [month, setMonth] = useSavedState("month", 1, rules.integer(1,12)),
     [focus, setFocus] = useSavedState("focus", "", rules.text(512)),
     [view, setView] = useSavedState<"line" | "small-multiples">("view", "line", rules.oneOf(["line","small-multiples"]));
@@ -24,23 +29,34 @@ export default function TrendStudy() {
     true, "/api/dashboard/disease-groups",
   );
   const periods = useRead("trend-periods", signal => observations("periods", {}, signal), true, "/api/dashboard/periods");
-  const groups =
-    selection ??
-    (catalogue.value || []).slice(0, 5).map((row) => String(row.disease_group));
+  const groupChoices = useDiseaseGroupChoices((catalogue.value ?? []).map(row => ({
+    value: String(row.disease_group), label: String(row.disease_group),
+  })));
+  const auto = selection === undefined;
   const known = new Set(catalogue.value?.map(row => String(row.disease_group)));
-  const validSelection = groups.every(group => known.has(group));
-  useSavedChoiceCheck("groups", !!catalogue.value, validSelection, () => setSelection(groups.filter(group => known.has(group))));
+  const validSelection = (selection ?? []).every(group => known.has(group));
+  useSavedChoiceCheck("groups", !!catalogue.value, validSelection, () => setSelection(selection?.filter(group => known.has(group))));
   const valid =
     (!from || periodIsValid(from)) &&
     (!to || periodIsValid(to)) &&
     (!from || !to || from <= to);
   const trends = useRead(
-    ["trends", groups, from, to],
+    ["trends", selection ?? top, from, to],
     async (signal) => {
+      if (selection === undefined) {
+        const rows = await observations("disease-trend", { start_period: from, end_period: to, limit: top }, signal);
+        const grouped = new Map<string, Row[]>();
+        for (const row of rows) {
+          const name = String(row.disease_group);
+          if (!grouped.has(name)) grouped.set(name, []);
+          grouped.get(name)!.push(row);
+        }
+        return Array.from(grouped, ([name, records]) => ({ name, records }));
+      }
       const result: { name: string; records: Row[] }[] = [];
-      for (let start = 0; start < groups.length; start += 4) {
+      for (let start = 0; start < selection.length; start += 4) {
         const batch = await Promise.all(
-          groups.slice(start, start + 4).map(async (name) => {
+          selection.slice(start, start + 4).map(async (name) => {
             const records = await observations(
                 "disease-trend",
                 { disease_group: name, start_period: from, end_period: to },
@@ -53,26 +69,31 @@ export default function TrendStudy() {
       }
       return result;
     },
-    valid && !!catalogue.value && validSelection && groups.length > 0,
+    valid && (auto || !!catalogue.value && validSelection && selection.length > 0),
     "/api/dashboard/disease-trend",
   );
-  const annual = useRead(["trend-annual", focus, month], (signal) =>
-    observations("year-over-year", { month, disease_group: focus }, signal),
+  const groups = selection ?? trends.value?.map(group => group.name) ?? [];
+  const activeFocus = groups.includes(focus) ? focus : "";
+  const annual = useRead(["trend-annual", activeFocus, month], (signal) =>
+    observations("year-over-year", { month, disease_group: activeFocus }, signal),
     true, "/api/dashboard/year-over-year",
   );
   const displayed = (trends.value || []).filter(
-    (group) => !focus || group.name === focus,
+    (group) => !activeFocus || group.name === activeFocus,
   );
   return (
     <div className="mc-stack mc-trend-study mc-analytics-page">
-      <AnalyticsFilterPanel refresh={() => { trends.reload(); annual.reload(); periods.reload(); }} status={periods.error ? <Failure error={periods.error} retry={periods.reload} /> : undefined} trailing={<button type="button" onClick={() => setSelection([])}>{say("Bỏ chọn tất cả", "Clear selection")}</button>}>
+      <AnalyticsFilterPanel refresh={() => { trends.reload(); annual.reload(); periods.reload(); }} status={periods.error ? <Failure error={periods.error} retry={periods.reload} /> : undefined} trailing={<>
+        {!auto && <button type="button" onClick={() => { setSelection(undefined); setFocus(""); }}>{say("Dùng Top tự động", "Use automatic ranking")}</button>}
+        <button type="button" onClick={() => setSelection([])}>{say("Bỏ chọn tất cả", "Clear selection")}</button>
+      </>}>
         <ReadStatus data={catalogue}>
 
             <SearchableMultiSelect
               label={say("Nhóm bệnh", "Disease groups")}
               searchLabel={say("Tìm nhóm bệnh", "Find disease group")}
               placeholder={say("Chọn nhóm bệnh", "Choose disease groups")}
-              options={(catalogue.value || []).map((row) => ({ value: String(row.disease_group), label: String(row.disease_group) }))}
+              options={groupChoices}
               value={groups}
               onToggle={(name, checked) => {
                 setSelection(checked ? [...groups, name] : groups.filter((group) => group !== name));
@@ -83,22 +104,17 @@ export default function TrendStudy() {
               periods={(periods.value || []).map(row => String(row.period))} loading={periods.loading} ready={!!periods.value} />
             <PeriodPicker label={say("Đến kỳ", "Through period")} value={to} change={setTo}
               periods={(periods.value || []).map(row => String(row.period))} loading={periods.loading} ready={!!periods.value} />
+            <TopChoice value={top} change={setTop} disabled={!auto} />
 <Field label={say("Kiểu hiển thị xu hướng", "Trend view")}><select value={view} onChange={(event) => setView(event.target.value as "line" | "small-multiples")}>
                 <option value="line">{say("Biểu đồ đường tổng hợp", "Combined line chart")}</option>
                 <option value="small-multiples">{say("Biểu đồ riêng từng nhóm", "Small multiples")}</option>
               </select></Field>
-              <Field label={say("Tập trung nhóm bệnh", "Focus disease group")}><select
-                aria-label={say("Tập trung nhóm bệnh", "Focus disease group")}
-                value={focus}
-                onChange={(e) => setFocus(e.target.value)}
-              >
-                <option value="">
-                  {say("Không tập trung nhóm", "No group focus")}
-                </option>
-                {groups.map((name) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select></Field>
+              <SearchableCombobox label={say("Tập trung nhóm bệnh", "Focus disease group")}
+                searchLabel={say("Tìm nhóm đã chọn", "Find selected group")}
+                placeholder={say("Không tập trung nhóm", "No group focus")}
+                options={[{ value: "", label: say("Không tập trung nhóm", "No group focus") },
+                  ...groups.map(name => groupChoices.find(choice => choice.value === name) ?? { value: name, label: name })]}
+                value={activeFocus} onChange={setFocus} />
               <Field label={say("Tháng so sánh", "Comparison month")}> <select
             aria-label={say("Tháng so sánh", "Comparison month")}
             value={month}
@@ -117,7 +133,7 @@ export default function TrendStudy() {
           {say("Khoảng kỳ không hợp lệ.", "Invalid period interval.")}
         </p>
       )}
-      {!groups.length && (
+      {!auto && !groups.length && (
         <Empty>
           {say(
             "Chọn ít nhất một nhóm bệnh để xem xu hướng.",
@@ -126,17 +142,17 @@ export default function TrendStudy() {
         </Empty>
       )}
       <ReadStatus data={trends}>
-        {trends.value && (trends.value.some(group => group.records.length > 0) ? (
+        {trends.value && (displayed.some(group => group.records.length > 0) ? (
           <><AnalysisSummary items={[
-            { label: say("Lượt trong nhóm đã chọn", "Encounters in selected groups"), value: countTotal(trends.value.flatMap(group => group.records.map(row => row.case_count))) },
-            { label: say("Nhóm đã chọn", "Selected groups"), value: trends.value.length },
-            { label: say("Kỳ quan sát", "Observed periods"), value: new Set(trends.value.flatMap(group => group.records.map(row => String(row.period)))).size },
+            { label: auto && !activeFocus ? say(`Lượt trong Top ${top}`, `Top ${top} encounters`) : say("Lượt trong nhóm đã chọn", "Encounters in selected groups"), value: countTotal(displayed.flatMap(group => group.records.map(row => row.case_count))) },
+            { label: say("Nhóm hiển thị", "Displayed groups"), value: displayed.length },
+            { label: say("Kỳ quan sát", "Observed periods"), value: new Set(displayed.flatMap(group => group.records.map(row => String(row.period)))).size },
           ]} /><Card
             title={say("Xu hướng theo kỳ", "Trends over time")}
 
           >
             <Plot stateKey="TrendStudy-Plot-0"
-              categoryKind="period" seriesKind="disease"
+              categoryKind="period" seriesKind="disease" scopeIsFinal
               title="Disease trends"
               mode={view}
               records={joinDiseaseSeries(displayed)}
@@ -150,7 +166,7 @@ export default function TrendStudy() {
         ) : <Empty>{say("Không có dữ liệu ghi nhận trong khoảng kỳ đã chọn.", "No observations in the selected period range.")}</Empty>)}
       </ReadStatus>
       <Card
-        description={say(`Tháng ${month} · ${focus || "Toàn bộ nhóm bệnh"} · Không giới hạn từ/đến kỳ`, `Month ${month} · ${focus || "All disease groups"} · No from/through-period limit`)}
+        description={say(`Tháng ${month} · ${activeFocus || "Toàn bộ nhóm bệnh"} · Không giới hạn từ/đến kỳ`, `Month ${month} · ${activeFocus || "All disease groups"} · No from/through-period limit`)}
         title={say(
           "So sánh cùng tháng qua các năm",
           "Same-month comparison across years",
@@ -176,7 +192,7 @@ export default function TrendStudy() {
             <ChartDataDetails stateKey="TrendStudy-ChartDataDetails-0" title={say("Xu hướng theo kỳ", "Trends over time")}>
               <RecordGrid<Row> stateKey="TrendStudy-RecordGrid-0"
                 title="Trend observations"
-                records={trends.value.flatMap((group) =>
+                records={displayed.flatMap((group) =>
                   group.records.map((row) => ({
                     ...row,
                     disease_group: group.name,

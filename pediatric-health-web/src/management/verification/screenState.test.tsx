@@ -5,7 +5,7 @@ import ManagementApplication from "../application/ManagementApplication";
 import { AnalyticsFilterScope, ScreenStateScope, screenStorageKey, useSavedState, stateRules as rules } from "../state/screenState";
 import { RecordGrid } from "../interface/RecordGrid";
 import { ChartDisplay, timelineViews } from "../interface/ChartDisplay";
-import { backend, mount, operator, prepareDom, response } from "./backendScenario";
+import { backend, mount, operator, prepareDom, response, selectIcdCodes } from "./backendScenario";
 import { icdDiseases, icdResult, icdOverview } from "./diseaseScenario";
 import type { DiseaseView } from "../analytics/diseases/diseaseApi";
 import { gateway } from "../network/client";
@@ -19,12 +19,7 @@ function setup(extra?:Parameters<typeof backend>[0]) {
     : /^\/api\/analytics\/diseases\/(seasonal|age|monthly|gender|trend|areas)$/.test(url.pathname)
       ? response(url.searchParams.has("codes") ? icdResult(url.pathname.split("/").at(-1) as DiseaseView,url.searchParams.getAll("codes")) : icdOverview(url.pathname.split("/").at(-1) as DiseaseView)) : undefined));
 }
-async function choose(code:string) {
-  const summary=await screen.findByText("Chọn mã bệnh",{exact:false,selector:"summary span"},{timeout:5000});
-  if(!summary.closest("details")!.open)fireEvent.click(summary.closest("summary")!);
-  const check=await screen.findByRole("checkbox",{name:new RegExp("^"+code.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" ")});
-  fireEvent.click(check);fireEvent.click(screen.getByRole("button",{name:"Xong"}));await screen.findByTestId("icd-total");
-}
+const choose = (code: string) => selectIcdCodes([code]);
 async function go(label:string) { fireEvent.click(screen.getByRole("link",{name:label}));await waitFor(()=>expect(screen.queryByText("Đang mở trang…")).toBeNull()); }
 
 it("J18.9 and time filters survive navigation but a fresh app requests unfiltered overview",async()=>{

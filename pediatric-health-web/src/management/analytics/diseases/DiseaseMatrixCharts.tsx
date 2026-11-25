@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { ResponsiveContainer, Tooltip, Treemap, PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
 import { useWords } from "../../state/locale";
 import { useChartMotion } from "../../theme/AdminTheme";
+import { ChartTooltip, viewportTooltip, type TooltipPoint } from "../../interface/ChartTooltip";
 import type { DiseaseAnalysis } from "./diseaseApi";
 import type { Row } from "../../network/client";
 import { diseasePartitions, heatmapYears, numberText, periodText, type DiseaseSeries, type Partition } from "./diseaseChartModel";
@@ -51,9 +52,19 @@ export function PartitionTooltip({ item, total, code }: { item: Partition; total
     {item.names.length > 1 && <small>{say("Tên đã lưu", "Recorded names")}: {item.names.join("; ")}</small>}
   </div>;
 }
-function PartitionHover({ active, payload, total, code }: { active?: boolean; payload?: { payload?: Partition }[]; total: number; code: string }) {
+function PartitionHover({ active, payload, total, code, coordinate }: {
+  active?: boolean; payload?: { payload?: Partition }[]; total: number; code: string; coordinate?: TooltipPoint;
+}) {
+  const { say, language } = useWords();
   const item = payload?.[0]?.payload;
-  return active && item?.label ? <PartitionTooltip item={item} total={total} code={code} /> : null;
+  if (!active || !item?.label) return null;
+  return <ChartTooltip coordinate={coordinate} title={item.label} unit={code}
+    rows={[
+      { label: say("Số lượt", "Encounters"), value: numberText(item.value, language), color: item.color },
+      { label: say("Tỷ trọng", "Share"), value: total ? numberText(item.value / total * 100, language) + "%" : "—" },
+    ]}
+    total={numberText(total, language)}
+    metadata={item.names?.length > 1 ? [{ label: say("Tên đã lưu", "Recorded names"), value: item.names.join("; ") }] : undefined} />;
 }
 
 type TileProps = { x?: number; y?: number; width?: number; height?: number; depth?: number; id?: string; label?: string; value?: number; color?: string; select: (id: string) => void };
@@ -89,9 +100,9 @@ function PartitionChart({ data, series, unknown }: { data: DiseaseAnalysis; seri
       <div className={gender ? "mc-donut-canvas" : "mc-treemap-canvas"}>
         {gender ? <><ResponsiveContainer width="100%" height="100%" minWidth={0}><PieChart><Pie data={items} nameKey="label" dataKey="value" innerRadius="63%" outerRadius="86%" stroke="var(--mc-surface)" strokeWidth={2}
           onMouseEnter={item => select(item.id)} onClick={item => select(item.id)} {...motion}>{items.map(item => <Cell key={item.id} fill={item.color} />)}</Pie>
-          <Tooltip content={<PartitionHover code={series.code} total={sum} />} /></PieChart></ResponsiveContainer><span className="mc-donut-center"><b>{numberText(sum, language)}</b><small>{say("lượt", "encounters")}</small></span></> : <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+          <Tooltip {...viewportTooltip} content={<PartitionHover code={series.code} total={sum} />} /></PieChart></ResponsiveContainer><span className="mc-donut-center"><b>{numberText(sum, language)}</b><small>{say("lượt", "encounters")}</small></span></> : <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <Treemap data={items} dataKey="value" nameKey="label" content={<ProvinceTile select={select} />} {...motion} isUpdateAnimationActive={false}>
-              <Tooltip content={<PartitionHover code={series.code} total={sum} />} />
+              <Tooltip {...viewportTooltip} content={<PartitionHover code={series.code} total={sum} />} />
             </Treemap>
         </ResponsiveContainer>}
       </div>
@@ -137,9 +148,17 @@ function GenderComparison({ data, series }: { data: DiseaseAnalysis; series: Dis
       <CartesianGrid vertical={false} stroke="var(--mc-chart-grid)" strokeDasharray="3 5" />
       <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--mc-ink)" }} />
       <YAxis domain={[0,100]} tickFormatter={v => v+"%"} axisLine={false} tickLine={false} width={55} tick={{ fontSize: 12, fill: "var(--mc-muted)" }} />
-      <Tooltip content={({ active, payload, label }) => !active || !payload?.length ? null : <div className="mc-disease-tooltip"><strong>{label}</strong>
-        <ul>{categories.map((category, i) => <li key={category}><span>{category}</span><b>{numberText(Number(payload[0].payload[`raw${i}`]),language)} · {numberText(Number(payload[0].payload[`p${i}`]),language)}%</b></li>)}</ul>
-        <small>{say("Tổng", "Total")} {numberText(payload[0].payload.total,language)} {say("lượt", "encounters")}</small></div>} />
+      <Tooltip {...viewportTooltip} content={({ active, payload, label, coordinate }) => {
+        if (!active || !payload?.length) return null;
+        const row = payload[0].payload;
+        const ink = series.find(item => item.code === row.label)?.color ?? "var(--mc-accent)";
+        return <ChartTooltip coordinate={coordinate} title={label} unit={say("lượt", "encounters")} total={numberText(row.total, language)}
+          rows={categories.map((category, i) => ({
+            label: category,
+            color: i === 0 ? ink : `repeating-linear-gradient(${i * 45}deg, ${ink} 0 2px, var(--mc-surface) 2px 5px)`,
+            value: `${numberText(Number(row[`raw${i}`]), language)} · ${numberText(Number(row[`p${i}`]), language)}%`,
+          }))} />;
+      }} />
       {categories.map((category, i) => <Bar key={category} dataKey={`p${i}`} stackId="gender" name={category} maxBarSize={80} {...motion}>
         {series.map(s => <Cell key={s.code} fill={`url(#${uid}-${s.key}-${i})`} />)}
       </Bar>)}

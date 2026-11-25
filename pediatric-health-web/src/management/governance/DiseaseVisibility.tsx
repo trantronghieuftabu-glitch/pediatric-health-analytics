@@ -7,6 +7,7 @@ import { useOperator } from "../security/Identity";
 import { can } from "../security/authority";
 import { Card, ReadStatus, Field, ConfirmAction } from "../interface/Elements";
 import { RecordGrid } from "../interface/RecordGrid";
+import { ParentDisplayLimit } from "./ParentDisplayLimit";
 export interface DiseasePolicy extends Row {
   disease_group_id: string;
   disease_name: string;
@@ -71,6 +72,7 @@ export default function DiseaseVisibility() {
   );
   return (
     <div className="mc-stack mc-disease-visibility">
+      <ParentDisplayLimit />
       <Card
         title={say("Danh mục nhóm bệnh", "Disease group directory")}
       >

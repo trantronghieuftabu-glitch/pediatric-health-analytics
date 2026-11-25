@@ -1,6 +1,8 @@
 import { AnalyticsFilterPanel, AnalyticsChartPanel as Card, AnalyticsDataPanel } from "../AnalyticsLayout";
 import { AnalysisSummary } from "../AnalysisSummary";
-import { useSavedState, useScreenMemory } from "../../state/screenState";
+import { useSavedState, useScreenMemory, stateRules as rules } from "../../state/screenState";
+import { chartLimits } from "../../interface/chartPolicy";
+import { TopChoice } from "../Controls";
 import { useTemporaryIcdSelection } from "../../state/temporaryIcdSelection";
 import { ChartColumn } from "lucide-react";
 import { useRead } from "../../state/resources";
@@ -24,6 +26,7 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
   const { say, language } = useWords();
   const memory = useScreenMemory();
   const [filters, save] = useSavedState<DiseaseFilters>("selection", emptyFilters, validFilters);
+  const [top, setTop] = useSavedState("top", 5, rules.oneOf(chartLimits));
   const [codes, chooseCodes] = useTemporaryIcdSelection(view);
   const selection: DiseaseSelection = { ...filters, codes };
   function update(next: Partial<DiseaseSelection>) {
@@ -42,8 +45,9 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
   const valid = selection.codes.length <= 5 && (!selection.from || !selection.to || selection.from <= selection.to)
     && [selection.min, selection.max].every(v => v === "" || /^\d+$/.test(v) && Number(v) <= 2400)
     && (!selection.min || !selection.max || Number(selection.min) <= Number(selection.max));
-  const results = useRead(["icd-study", view, selection], signal => diseaseAnalysis(view, selection, signal), valid, `/api/analytics/diseases/${view}`);
   const overview = selection.codes.length === 0;
+  const limit = overview ? top : undefined;
+  const results = useRead(["icd-study", view, selection, limit], signal => diseaseAnalysis(view, selection, signal, limit), valid, `/api/analytics/diseases/${view}`);
   const temporal = view === "trend" || view === "monthly";
   const unknown = say("Chưa xác định", "Unspecified");
   const chartRows = results.value ? diseaseChart(results.value, unknown) : [];
@@ -56,7 +60,7 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
   return <div className="mc-stack mc-icd-study mc-analytics-page">
     <AnalyticsFilterPanel
       refresh={() => { results.reload(); options.reload(); periods.reload(); }} disabled={!valid || results.loading}
-      reset={() => { chooseCodes([]); if (memory) memory.reset(); else update(emptySelection); }}
+      reset={() => { chooseCodes([]); if (memory) memory.reset(); else { update(emptySelection); setTop(5); } }}
       status={options.loading || options.error || periods.error || outsideSource || !valid ? <>
         <ReadStatus data={{ ...options, error: diseaseReadError(options.error) }}>{null}</ReadStatus>
         {periods.error && <ReadStatus data={{ ...periods, error: diseaseReadError(periods.error) }}>{null}</ReadStatus>}
@@ -68,9 +72,10 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
       </> : undefined}
     >
       <div className="mc-analysis-field-wide"><div className="mc-analysis-field-heading"><span className="mc-analysis-field-label">{say("Mã bệnh (ICD)", "Disease codes (ICD)")}</span>
-        <span className="mc-icd-mode" data-testid="icd-mode">{say(overview ? "Tổng quan · Top 5" : "Phân tích ICD đã chọn", overview ? "Overview · Top 5" : "Selected ICD analysis")}</span></div>
+        <span className="mc-icd-mode" data-testid="icd-mode">{say(overview ? `Tổng quan · Top ${top}` : "Phân tích ICD đã chọn", overview ? `Overview · Top ${top}` : "Selected ICD analysis")}</span></div>
         <DiseasePicker codes={selection.codes} change={codes => update({ codes })} />
       </div>
+          <TopChoice value={top} change={setTop} disabled={!overview} label={say("Số bệnh hiển thị", "Displayed diseases")} />
           <PeriodPicker label={say("Từ kỳ", "From period")} value={selection.from} change={from => update({ from })}
             periods={periods.value || []} loading={periods.loading} ready={!!periods.value} />
           <PeriodPicker label={say("Đến kỳ", "Through period")} value={selection.to} change={to => update({ to })}
@@ -78,8 +83,8 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
           {(view === "seasonal" || view === "monthly") && <Field label={say("Năm dữ liệu", "Observation year")}><select value={selection.year} onChange={e => update({ year: e.target.value })}><option value="">{say("Tất cả năm", "All years")}</option>{options.value?.years.map(year => <option key={year} value={year}>{year}</option>)}</select></Field>}
           {view === "seasonal" && <Field label={say("Mùa đã ghi nhận", "Recorded season")}><select value={selection.season} onChange={e => update({ season: e.target.value })}><option value="">{say("Tất cả mùa", "All seasons")}</option>{options.value?.seasons.map(season => <option key={season}>{season}</option>)}</select></Field>}
           {view === "age" && <>
-            <Field label={say("Từ tháng tuổi", "From age in months")}><input type="number" min="0" max="2400" placeholder="0" value={selection.min} onChange={e => update({ min: e.target.value })} /></Field>
-            <Field label={say("Đến tháng tuổi", "Through age in months")}><input type="number" min="0" max="2400" placeholder="12" value={selection.max} onChange={e => update({ max: e.target.value })} /></Field>
+            <Field label={say("Từ tháng tuổi", "From age in months")}><input type="number" min="0" max="2400" placeholder={say("VD: 0", "E.g. 0")} value={selection.min} onChange={e => update({ min: e.target.value })} /></Field>
+            <Field label={say("Đến tháng tuổi", "Through age in months")}><input type="number" min="0" max="2400" placeholder={say("VD: 12", "E.g. 12")} value={selection.max} onChange={e => update({ max: e.target.value })} /></Field>
             <label className="mc-icd-check"><input type="checkbox" checked={selection.includeUnknown} onChange={e => update({ includeUnknown: e.target.checked })} />{say("Tính cả lượt chưa có tháng tuổi", "Include encounters missing age in months")}</label>
           </>}
           {view === "gender" && <Field label={say("Giới tính", "Gender")}><select value={selection.gender} onChange={e => update({ gender: e.target.value })}><option value="">{say("Tất cả (gồm chưa xác định)", "All, including unspecified")}</option>{options.value?.genders.map(gender => <option key={gender}>{gender}</option>)}</select></Field>}
@@ -88,11 +93,11 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
     <ReadStatus data={{ ...results, error: diseaseReadError(results.error) }}>
       {results.value && <>
           <AnalysisSummary label={say("Tóm tắt thống kê bệnh", "Disease statistics summary")} items={[
-            { label: say(overview ? "Lượt trong Top 5" : "Lượt ICD đã chọn", overview ? "Top 5 encounters" : "Selected ICD encounters"), value: format(results.value.total_encounters), testId: "icd-total" },
+            { label: say(overview ? `Lượt trong Top ${top}` : "Lượt ICD đã chọn", overview ? `Top ${top} encounters` : "Selected ICD encounters"), value: format(results.value.total_encounters), testId: "icd-total" },
             { label: say("Mã ICD hiển thị", "Displayed ICD codes"), valueKind: "number", value: <>{results.value.diseases.length}{overview && results.value.scope_summary && <small> / {format(results.value.scope_summary.disease_count)}</small>}</> },
             { label: say(overview ? "Tổng lượt trong phạm vi" : "Kỳ nguồn", overview ? "All encounters in scope" : "Source periods"), value: overview ? results.value.scope_summary ? format(results.value.scope_summary.total_encounters) : "—" : results.value.observed_periods.length, testId: "icd-scope-total" },
           ]} />
-        {overview && <p className="mc-icd-overview-note">{say("Top 5 theo số lượt trong bộ lọc; cùng số lượt xếp theo mã ICD.", "Top 5 by encounters in the current filters; ties are ordered by ICD code.")}
+        {overview && <p className="mc-icd-overview-note">{say(`Top ${top} theo số lượt trong bộ lọc; cùng số lượt xếp theo mã ICD.`, `Top ${top} by encounters in the current filters; ties are ordered by ICD code.`)}
           {!!results.value.scope_summary?.missing_icd_encounters && <span>{say(` ${format(results.value.scope_summary.missing_icd_encounters)} lượt thiếu mã ICD.`, ` ${format(results.value.scope_summary.missing_icd_encounters)} encounters lack an ICD code.`)}</span>}</p>}
         <Card title={title} className="mc-icd-chart-card" icon={<ChartColumn size={19} />}>
           {results.value.total_encounters && chartRows.length ? <DiseaseChart data={results.value} title={title} /> : <Empty>{overview && results.value.scope_summary?.missing_icd_encounters

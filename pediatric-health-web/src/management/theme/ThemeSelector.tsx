@@ -35,13 +35,13 @@ export function ThemeSelector() {
     <button type="button" className="mc-theme-trigger" ref={trigger} aria-label={say("Giao diện / Chủ đề", "Appearance / Theme")} aria-haspopup="dialog" aria-expanded={opened} onClick={() => open(true)}>
       <Palette size={19} /><span>{say("Giao diện", "Appearance")}</span>
     </button>
-    {opened && <dialog className="mc-theme-drawer" ref={dialog} aria-labelledby={titleId}
+    {opened && <dialog className="mc-modal mc-theme-drawer" ref={dialog} aria-labelledby={titleId}
       onCancel={event => { event.preventDefault(); open(false); }}
       onClick={event => { if (event.target === event.currentTarget) { const r = event.currentTarget.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) open(false); } }}>
       <header><Palette size={21} /><h2 id={titleId}>{say("Chọn chủ đề giao diện", "Choose appearance")}</h2>
         <button type="button" aria-label={say("Đóng giao diện", "Close appearance")} onClick={() => open(false)}><X size={20} /></button>
       </header>
-      <div className="mc-theme-options" role="group" aria-label={say("Chọn chủ đề Admin", "Choose Admin theme")}>
+      <div className="mc-modal-body mc-theme-options" role="group" aria-label={say("Chọn chủ đề Admin", "Choose Admin theme")}>
         {(Object.keys(themes) as AdminThemeId[]).map(key => <button key={key} type="button" aria-pressed={id === key} onClick={() => choose(key)}>
           <ThemePreview theme={themes[key]} />
           <span className="mc-theme-option-copy"><b>{say(themes[key].vi, themes[key].en)}</b><small>{key === "light" ? say("Sáng, dễ đọc · mặc định", "Light and readable · default") : key === "ocean" ? say("Sidebar navy–teal", "Navy–teal sidebar") : key === "minimal" ? say("Sáng, tối giản, dễ đọc", "Light, minimal, readable") : key === "aurora" ? say("Indigo, violet và cyan", "Indigo, violet and cyan") : say("Nền tối, tương phản rõ", "Dark with clear contrast")}</small></span>

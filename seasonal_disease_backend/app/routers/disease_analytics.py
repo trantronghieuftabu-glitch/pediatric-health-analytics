@@ -43,10 +43,11 @@ def catalogue(search: str = Query("", max_length=200), offset: int = Query(0, ge
 
 @router.get("/{view}")
 def analyse(view: View, codes: Annotated[list[str] | None, Query(min_length=1, max_length=5)] = None,
-            filters: DiseaseFilters = Depends(read_filters), service=Depends(read_service)):
+            filters: DiseaseFilters = Depends(read_filters), service=Depends(read_service),
+            limit: int = Query(5, ge=5, le=10)):
     if any(not code or len(code) > 50 or code != code.strip() or any(ord(c) < 32 for c in code) for code in codes or []):
         raise HTTPException(422, "Mã ICD không hợp lệ.")
     try:
-        return service.analyse(view, codes, filters)
+        return service.analyse(view, codes, filters, limit)
     except DiseaseAnalyticsError as error:
         raise HTTPException(error.status, {"code": error.code, "message": error.message}) from error
