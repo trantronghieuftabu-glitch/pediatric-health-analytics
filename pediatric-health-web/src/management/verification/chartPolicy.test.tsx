@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Plot } from "../interface/Plot";
-import { calendarRecords, compositionRecords } from "../interface/chartPolicy";
-import { SeasonOverview, monthlyYearSeries, type SeasonProfile } from "../analytics/SeasonOverview";
+import { calendarRecords, donutSeries } from "../interface/chartPolicy";
+import { monthlyYearSeries, type SeasonProfile } from "../analytics/SeasonOverview";
+import { SeasonTimeline } from "../analytics/SeasonTimeline";
 import { wholeMonthCounts } from "../analytics/WholeMonthComposition";
 import { ScreenStateScope, screenStorageKey } from "../state/screenState";
 import { prepareDom, backend, mount, response, selectIcdCodes } from "./backendScenario";
@@ -35,7 +36,7 @@ it("shows months 1–12 and all five years in both seasonal previews and details
   const model = monthlyYearSeries(monthly);
   expect(model.records[5].year_2024).toBeNull();
   expect(model.records[2].year_2026).toBeNull();
-  render(<SeasonOverview data={data} />);
+  render(<SeasonTimeline data={data} season="" month={1} changeMonth={() => {}} />);
   const title = "Xu hướng số lượt bệnh theo tháng";
   const preview = screen.getByRole("table", { name: `${title} · Số liệu` });
   expect(within(preview).getAllByRole("row")).toHaveLength(13);
@@ -93,32 +94,46 @@ it("disease-series limits change lines, never the months on the X axis", () => {
   }
 });
 
-it("donut aggregation preserves the total and matches the expanded chart while its raw table stays complete", async () => {
-  const before = JSON.stringify(groups), total = groups.reduce((sum, row) => sum + row.cases, 0);
-  const composed = compositionRecords(groups, "cases", "Khác");
-  expect(composed).toHaveLength(8);
-  expect(composed.reduce((sum, row) => sum + Number(row.cases), 0)).toBe(total);
-  expect(Number(composed[7].percentage)).toBeCloseTo(Number(composed[7].cases) / total * 100);
+it.each([3, 5, 8, 10])("shows every one of %i supplied groups, with distinct colors and the original total", count => {
+  const records = groups.slice(0, count);
+  const total = records.reduce((sum, row) => sum + row.cases, 0);
+  for (const dark of [false, true]) {
+    const slices = donutSeries(records, "cases", dark);
+    expect(slices.map(row => [row.label, row.cases])).toEqual(records.map(row => [row.label, row.cases]));
+    expect(slices.reduce((sum, row) => sum + (row.share ?? 0), 0)).toBeCloseTo(100);
+    expect(slices[count - 1].share).toBeCloseTo(records[count - 1].cases / total * 100);
+    expect(new Set(slices.map(row => row.fill)).size).toBe(count);
+  }
+  render(<Plot title="Donut" mode="donut" records={records} dimensions={dimensions} />);
+  expect(screen.getByRole("figure", { name: "Donut" }).querySelectorAll(".recharts-pie-sector")).toHaveLength(count);
+  expect(within(screen.getByRole("list", { name: "Donut" })).getAllByRole("listitem")).toHaveLength(count);
+});
+
+it("shows all supplied donut groups in the expanded chart independently of table search", async () => {
+  const before = JSON.stringify(groups);
   render(<Plot title="Donut" categoryKind="disease" mode="donut" records={groups} dimensions={dimensions} />);
-  expect(screen.getByRole("figure", { name: "Donut" }).querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  expect(screen.getByRole("figure", { name: "Donut" }).querySelectorAll(".recharts-pie-sector")).toHaveLength(14);
   fireEvent.click(screen.getByRole("button", { name: "Phóng to · Donut" }));
   const dialog = screen.getByRole("dialog");
-  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(14);
   expect(within(dialog).queryByLabelText("Số nhóm bệnh")).toBeNull();
   fireEvent.change(within(dialog).getByLabelText("Tìm trong bảng dữ liệu"), { target: { value: "Group 14" } });
-  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(14);
   await openChartData("Dữ liệu biểu đồ", dialog);
   expect(within(dialog).getByRole("table", { name: "Dữ liệu biểu đồ" })).toHaveTextContent("Group 14");
   expect(JSON.stringify(groups)).toBe(before);
 });
 
-it("combines an existing monthly remainder with the visual tail into one Other slice", () => {
-  const records = wholeMonthCounts(Array.from({ length: 8 }, (_, index) => ({ disease_group: `Disease ${index}`, case_count: 10, percentage: 10, total_cases_in_month: 100 })), "Unlisted groups")!;
-  const composed = compositionRecords(records, "case_count", "Other (combined)");
-  expect(composed).toHaveLength(8);
-  expect(composed.filter(row => row.other)).toHaveLength(1);
-  expect(composed[7]).toMatchObject({ case_count: 30, percentage: 30, other: true });
-  expect(composed.reduce((sum, row) => sum + Number(row.case_count), 0)).toBe(100);
+it("keeps all ten groups and the genuine outside-Top remainder of the whole month", () => {
+  const records = wholeMonthCounts(Array.from({ length: 10 }, (_, index) => ({ disease_group: `Disease ${index}`, case_count: 8, percentage: 8, total_cases_in_month: 100 })), "Unlisted groups")!;
+  const slices = donutSeries(records, "case_count");
+  expect(slices).toHaveLength(11);
+  expect(slices.filter(row => row.other)).toHaveLength(1);
+  expect(slices[10]).toMatchObject({ case_count: 20, percentage: 20, share: 20, other: true });
+  expect(slices.reduce((sum, row) => sum + Number(row.case_count), 0)).toBe(100);
+  render(<Plot title="Month" mode="donut" records={records} dimensions={[{ key: "case_count", label: "Encounters" }]} />);
+  expect(screen.getByRole("figure", { name: "Month" }).querySelectorAll(".recharts-pie-sector")).toHaveLength(11);
+  expect(within(screen.getByRole("list", { name: "Month" })).getAllByRole("listitem")).toHaveLength(11);
 });
 
 it("ignores obsolete saved month limits, modes and value sorting, and recovers invalid ranking limits", async () => {
@@ -142,6 +157,8 @@ it("ignores obsolete saved month limits, modes and value sorting, and recovers i
 
 it.each(["seasonal", "age-analysis", "monthly-disease-analysis", "gender-analysis", "disease-trend-analysis", "areas"])("%s offers only 5/8/10 disease groups", async page => {
   backend(); mount(page);
+  if (page === "seasonal") fireEvent.click(await screen.findByRole("tab", { name: "Nhóm bệnh" }));
+  if (page === "gender-analysis") fireEvent.click(await screen.findByRole("tab", { name: "Giới tính theo nhóm bệnh" }));
   const selector = await screen.findByLabelText("Số nhóm hiển thị", { selector: "select" });
   expect([...selector.querySelectorAll("option")].map(option => option.value)).toEqual(["5", "8", "10"]);
 });

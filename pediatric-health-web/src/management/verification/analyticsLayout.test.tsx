@@ -34,41 +34,33 @@ it("KPI presentation distinguishes numbers, text and composite values without ch
   for (const icon of document.querySelectorAll(".mc-summary-icon svg")) expect(icon).toHaveAttribute("width", "20");
 });
 
-it("season establishes one filter card with paired header actions, then KPI/chart/table", async () => {
-  const calls=backend();mount("seasonal");
-  const panel=await screen.findByRole("region",{name:"Bộ lọc phân tích"});
-  await waitFor(() => expect(document.querySelector(".mc-analysis-summary")).not.toBeNull());
-  const seasonalIcon = screen.getByRole("region", { name: "So sánh mùa" }).querySelector("header .mc-section-symbol")!;
-  const annualIcon = screen.getByRole("region", { name: "Cùng tháng qua các năm" }).querySelector("header .mc-section-symbol")!;
-  expect(seasonalIcon.querySelectorAll("svg")).toHaveLength(1);
-  expect(annualIcon.querySelectorAll("svg")).toHaveLength(1);
-  expect(seasonalIcon.querySelector(".lucide-chart-column")).toHaveAttribute("width", "19");
-  expect(annualIcon.querySelector(".lucide-chart-line")).toHaveAttribute("width", "19");
-  expect(screen.getAllByRole("region",{name:"Bộ lọc phân tích"})).toHaveLength(1);
-  expect(within(panel.querySelector("header")!).getByRole("button",{name:"Đặt lại mặc định"})).toBeVisible();
-  expect(within(panel.querySelector("header")!).getByRole("button",{name:"Làm mới số liệu"})).toBeVisible();
-  expect(panel.querySelector("footer")).toBeNull();
-  expect(panel.querySelector(".mc-analysis-filter-grid")!.querySelector(".mc-primary")).toBeNull();
-  expect(screen.getAllByRole("button",{name:"Đặt lại mặc định"})).toHaveLength(1);
-  const page=document.querySelector(".mc-analytics-page")!;
-  const kpi=page.querySelector(".mc-analysis-summary")!;
-  const chart=page.querySelector(".mc-analytics-chart-panel")!;
-  const table=page.querySelector(".mc-analytics-data-panel")!;
-  expect(kpi.compareDocumentPosition(chart)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(chart.compareDocumentPosition(table)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  fireEvent.change(screen.getByLabelText("Mùa"),{target:{value:"Mùa khô"}});
-  await waitFor(() => expect(calls.mock.calls.some(([url])=>String(url).includes("season=M%C3%B9a+kh%C3%B4"))).toBe(true));
-  fireEvent.click(screen.getByRole("button",{name:"Đặt lại mặc định"}));
+it("season keeps its only shared filter with reset and refresh before the active tab", async () => {
+  const calls = backend(); mount("seasonal");
+  const filter = await screen.findByRole("region", { name: "Bộ lọc phân tích" });
+  expect(within(filter).getAllByRole("combobox")).toEqual([screen.getByLabelText("Mùa")]);
+  expect(within(filter).getByRole("button", { name: "Đặt lại mặc định" })).toBeVisible();
+  expect(within(filter).getByRole("button", { name: "Làm mới số liệu" })).toBeVisible();
+  const card = await screen.findByRole("region", { name: "Tổng lượt và tỷ trọng theo mùa" });
+  expect(filter.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const toolbar = card.querySelector(".mc-chart-toolbar")!;
+  expect(within(toolbar as HTMLElement).getByRole("combobox")).toBeVisible();
+  expect(within(toolbar as HTMLElement).getByRole("button", { name: /Phóng to/ })).toBeVisible();
+  const before = calls.mock.calls.filter(([url]) => String(url).includes("seasonal-profile")).length;
+  fireEvent.click(within(filter).getByRole("button", { name: "Làm mới số liệu" }));
+  await waitFor(() => expect(calls.mock.calls.filter(([url]) => String(url).includes("seasonal-profile"))).toHaveLength(before + 1));
+  fireEvent.change(screen.getByLabelText("Mùa"), { target: { value: "Mùa khô" } });
+  await waitFor(() => expect(calls.mock.calls.some(([url]) => String(url).includes("season=M%C3%B9a+kh%C3%B4"))).toBe(true));
+  fireEvent.click(within(filter).getByRole("button", { name: "Đặt lại mặc định" }));
   expect(screen.getByLabelText("Mùa")).toHaveValue("");
 });
 
 const pages = ["seasonal", "age-analysis", "monthly-disease-analysis", "gender-analysis", "disease-trend-analysis", "areas",
   "icd-seasonal", "icd-age", "icd-monthly", "icd-gender", "icd-trend", "icd-areas"];
 
-it.each(pages)("%s uses the approved filter/KPI/chart/table order and refresh still reads the API", async page => {
+it.each(pages.filter(page => page !== "seasonal"))("%s uses the approved filter/KPI/chart/table order and refresh still reads the API", async page => {
   const calls = backend(); mount(page);
   const filter = await screen.findByRole("region", { name: "Bộ lọc phân tích" });
-  await waitFor(() => expect(document.querySelector(".mc-analytics-data-panel")).not.toBeNull());
+  await waitFor(() => expect(document.querySelector(".mc-chart-data")).not.toBeNull());
   expect(screen.getAllByRole("region", { name: "Bộ lọc phân tích" })).toHaveLength(1);
   expect(screen.getAllByRole("button", { name: "Đặt lại mặc định" })).toHaveLength(1);
   expect(within(filter.querySelector("header")!).getByRole("button", { name: "Đặt lại mặc định" })).toBeVisible();
@@ -80,10 +72,10 @@ it.each(pages)("%s uses the approved filter/KPI/chart/table order and refresh st
   const pageRoot = document.querySelector(".mc-analytics-page")!;
   const summaries = [...pageRoot.querySelectorAll(".mc-analysis-summary")];
   const charts = [...pageRoot.querySelectorAll(".mc-analytics-chart-panel")];
-  const tables = [...pageRoot.querySelectorAll(".mc-analytics-data-panel")];
+  const table = pageRoot.querySelector(".mc-chart-data")!;
   expect(summaries.length).toBeGreaterThan(0); expect(charts.length).toBeGreaterThan(0);
   for (const kpi of summaries) expect(kpi.compareDocumentPosition(charts[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  for (const chart of charts) expect(chart.compareDocumentPosition(tables[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(charts[0].compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   if (page.startsWith("icd-")) {
     expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
     expect(screen.getByLabelText("Từ kỳ")).toHaveTextContent("Tất cả kỳ");
@@ -104,6 +96,16 @@ it.each(pages)("%s resets its real input to the original default from the shared
     expect(await screen.findByLabelText("Từ kỳ")).toHaveTextContent("Tất cả kỳ");
     return;
   }
+  if (page === "monthly-disease-analysis") {
+    const top = screen.getByLabelText("Số nhóm hiển thị", { selector: "select" });
+    fireEvent.change(top, { target: { value: "8" } });
+    expect(top).toHaveValue("8");
+    fireEvent.click(screen.getByRole("tab", { name: "So sánh với tháng trước" }));
+    fireEvent.click(within(filter).getByRole("button", { name: "Đặt lại mặc định" }));
+    expect(await screen.findByLabelText("Số nhóm hiển thị", { selector: "select" })).toHaveValue("10");
+    expect(screen.getByRole("tab", { name: "Phân bố nhóm bệnh" })).toHaveAttribute("aria-selected", "true");
+    return;
+  }
   const controls = [...filter.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[type="month"],input[type="number"],select')];
   const control = controls.find(element => element.tagName === "INPUT" || (element as HTMLSelectElement).options.length > 1)!;
   const position = controls.indexOf(control), initial = control.value;
@@ -112,31 +114,34 @@ it.each(pages)("%s resets its real input to the original default from the shared
     : control.type === "month" ? "2025-01" : "5";
   fireEvent.change(control, { target: { value: changed } });
   expect(control.value).toBe(changed);
-  fireEvent.click(within(filter.querySelector("header")!).getByRole("button", { name: "Đặt lại mặc định" }));
+  fireEvent.click(within(filter).getByRole("button", { name: "Đặt lại mặc định" }));
   await waitFor(() => {
     const restored = screen.getByRole("region", { name: "Bộ lọc phân tích" }).querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[type="month"],input[type="number"],select')[position];
     expect(restored.value).toBe(initial);
   });
 });
 
-it("gender keeps a two-field group and a four-field group with independent scopes and one refresh", async () => {
+it("gender loads only the active scope and restores independent year and period choices", async () => {
   const calls = backend(); mount("gender-analysis");
-  const filter = await screen.findByRole("region", { name: "Bộ lọc phân tích" });
-  await waitFor(() => expect(document.querySelectorAll(".mc-analysis-summary")).toHaveLength(2));
-  const overall = within(filter).getByRole("group", { name: "Phân bố giới tính" });
-  const groups = within(filter).getByRole("group", { name: "Giới tính theo nhóm bệnh" });
-  expect(overall.querySelector(".mc-analysis-filter-group-pair")).not.toBeNull();
-  expect(overall.querySelectorAll(".mc-analysis-filter-group-grid > .mc-field")).toHaveLength(2);
-  expect(groups.querySelectorAll(".mc-analysis-filter-group-grid > .mc-field")).toHaveLength(4);
-  expect(within(filter).queryByText("Hai phạm vi lọc độc lập: toàn bộ và theo nhóm bệnh")).toBeNull();
-  fireEvent.change(within(overall).getByLabelText("Phạm vi"), { target: { value: "year" } });
-  fireEvent.change(within(overall).getByLabelText("Năm"), { target: { value: "2025" } });
-  expect(within(groups).getByLabelText("Phạm vi")).toHaveValue("period");
-  fireEvent.change(within(groups).getByLabelText("Kỳ dữ liệu"), { target: { value: "2025-04" } });
+  const panel = await screen.findByRole("tabpanel", { name: "Phân bố giới tính" });
+  await waitFor(() => expect(within(panel).getByLabelText("Kỳ dữ liệu")).toHaveTextContent("2025-04"));
+  expect(screen.queryByLabelText("Số nhóm hiển thị")).toBeNull();
+  expect(calls.mock.calls.some(([url]) => String(url).includes("disease-by-gender?"))).toBe(false);
+  fireEvent.change(within(panel).getByLabelText("Phạm vi"), { target: { value: "year" } });
+  fireEvent.change(within(panel).getByLabelText("Năm"), { target: { value: "2025" } });
+  await waitFor(() => expect(calls.mock.calls.some(([url]) => String(url).includes("cases-by-gender?") && String(url).includes("year=2025"))).toBe(true));
+  const groupTab = screen.getByRole("tab", { name: "Giới tính theo nhóm bệnh" });
+  fireEvent.keyDown(screen.getByRole("tab", { name: "Phân bố giới tính" }), { key: "ArrowRight" });
+  expect(groupTab).toHaveFocus();
+  expect(screen.getByLabelText("Phạm vi")).toHaveValue("period");
+  await waitFor(() => expect(screen.getByLabelText("Kỳ dữ liệu")).toHaveTextContent("2025-04"));
+  fireEvent.change(screen.getByLabelText("Kỳ dữ liệu"), { target: { value: "2025-04" } });
   await waitFor(() => {
     expect(calls.mock.calls.some(([url]) => String(url).includes("cases-by-gender?") && String(url).includes("year=2025"))).toBe(true);
     expect(calls.mock.calls.some(([url]) => String(url).includes("disease-by-gender?") && String(url).includes("period=2025-04"))).toBe(true);
   });
+  fireEvent.click(screen.getByRole("tab", { name: "Phân bố giới tính" }));
+  await waitFor(() => expect(screen.getByLabelText("Năm")).toHaveValue("2025"));
 });
 
 it.each(["light", "ocean"])("the shared layout inherits %s tokens and English controls", async theme => {
@@ -150,20 +155,25 @@ it.each(["light", "ocean"])("the shared layout inherits %s tokens and English co
 
 it("season uses one consistent profile while top and comparison-month scopes stay explicit", async () => {
   const calls = backend(); mount("seasonal");
+  fireEvent.click(await screen.findByRole("tab", { name: "Nhóm bệnh" }));
   const comparison = await screen.findByRole("region", { name: "So sánh mùa" });
   expect(within(comparison).getByText("Top nhóm bệnh trong mùa đang lọc")).toBeVisible();
-  expect(screen.getByText("Tháng 1 · Mùa đang lọc")).toBeVisible();
-  expect(screen.getByText("Trung bình theo tháng có dữ liệu qua các năm · Mùa đang lọc")).toBeVisible();
+  expect(screen.getByText("Trung bình theo tháng có dữ liệu qua các năm.")).toBeVisible();
+  fireEvent.click(screen.getByRole("tab", { name: "Theo thời gian" }));
+  expect(screen.getByLabelText("Tháng so sánh")).toHaveValue("1");
   expect(calls.mock.calls.filter(([url]) => String(url).includes("/api/dashboard/seasonal-profile"))).toHaveLength(1);
   expect(calls.mock.calls.filter(([url]) => /disease-season-comparison|seasonal-peak|year-over-year/.test(String(url)))).toHaveLength(0);
 });
 
 it("annual trend comparison names its actual all-group all-year scope", async () => {
   const calls = backend(); mount("disease-trend-analysis");
-  await screen.findByRole("region", { name: "So sánh cùng tháng qua các năm" });
-  expect(screen.getByText("Tháng 1 · Toàn bộ nhóm bệnh · Không giới hạn từ/đến kỳ")).toBeVisible();
+  await screen.findByRole("button", { name: "Từ kỳ" });
   await pickManualPeriod("Từ kỳ", "2025-01");
   await waitFor(() => expect(calls.mock.calls.some(([url]) => String(url).includes("start_period=2025-01"))).toBe(true));
+  fireEvent.click(screen.getByRole("tab", { name: "Cùng tháng qua các năm" }));
+  expect(await screen.findByText("Dùng mọi năm có số liệu cho tháng đã chọn.")).toBeVisible();
+  expect(screen.queryByLabelText("Từ kỳ")).toBeNull();
+  await waitFor(() => expect(calls.mock.calls.some(([url]) => String(url).includes("year-over-year"))).toBe(true));
   const annual = calls.mock.calls.filter(([url]) => String(url).includes("year-over-year"));
   expect(annual.length).toBeGreaterThan(0);
   expect(annual.every(([url]) => !new URL(String(url), "http://localhost").searchParams.has("start_period"))).toBe(true);

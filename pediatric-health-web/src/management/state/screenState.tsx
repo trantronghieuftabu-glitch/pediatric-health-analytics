@@ -114,7 +114,9 @@ export function ScreenStateScope({ userId, screen, children }: { userId: number;
     // Patient-import/account/profile search text may contain identifying information.
     tableSearch: !["data-import", "users", "account", "settings", "notifications", "weather-risk"].includes(screen),
   };
-  const resettable = !analyticsScreens.has(screen) && !["account", "settings", "notifications", "weather-risk"].includes(screen) && !screen.startsWith("icd-");
+  const resettable = !analyticsScreens.has(screen) &&
+    !["account", "settings", "notifications", "weather-risk", "dashboard", "forecast", "data-import", "medical-knowledge"].includes(screen) &&
+    !screen.startsWith("icd-");
   return <Memory.Provider value={memory}>
     {notice && <p role="status">{say("Một số lựa chọn đã lưu không còn hợp lệ hoặc trình duyệt không cho phép lưu. Hãy kiểm tra bộ lọc; bạn có thể đặt lại mặc định.", "Some saved choices are invalid or browser storage is unavailable. Review the filters or reset defaults.")}</p>}
     {resettable && <div className="mc-toolbar"><button type="button" onClick={reset}>{say("Đặt lại mặc định", "Reset defaults")}</button></div>}

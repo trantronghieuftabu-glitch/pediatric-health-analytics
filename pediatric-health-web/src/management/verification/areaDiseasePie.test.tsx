@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
-import { AreaDiseasePie, AreaDiseaseTooltip, areaDiseaseComposition } from "../analytics/AreaDiseasePie";
+import { AreaDiseasePie, areaDiseaseComposition } from "../analytics/AreaDiseasePie";
+import { DonutTooltip } from "../interface/Donut";
 import { backend, mount, prepareDom, response } from "./backendScenario";
 import { openChartData } from "./chartDetailsScenario";
 
@@ -12,26 +13,23 @@ it("retains exact counts, computes shares within the returned groups and never m
   const source = [{ disease_group: "B", case_count: 3 }, { disease_group: "A", case_count: 9 }];
   const snapshot = JSON.stringify(source), model = areaDiseaseComposition(source)!;
   expect(model.total).toBe(12);
-  expect(model.slices.map(row => [row.label, row.case_count, row.percentage])).toEqual([["A", 9, 75], ["B", 3, 25]]);
+  expect(model.details.map(row => [row.label, row.case_count, row.percentage])).toEqual([["A", 9, 75], ["B", 3, 25]]);
   expect(JSON.stringify(source)).toBe(snapshot);
 });
 
-it("uses at most seven slices and preserves every tail encounter as Other", () => {
+it("preserves every supplied group and its contribution to the total", () => {
   const source = Array.from({ length: 20 }, (_, index) => ({ disease_group: `Group ${index}`, case_count: index + 1 }));
   const model = areaDiseaseComposition(source)!;
   expect(model.details).toHaveLength(20);
-  expect(model.slices).toHaveLength(7);
-  expect(model.slices[6].other).toBe(true);
-  expect(model.slices.reduce((sum, row) => sum + row.case_count, 0)).toBe(210);
-  expect(model.slices.reduce((sum, row) => sum + (row.percentage || 0), 0)).toBeCloseTo(100);
-  expect(areaDiseaseComposition(source.slice(0, 7))!.slices.every(row => !row.other)).toBe(true);
+  expect(model.details.reduce((sum, row) => sum + row.case_count, 0)).toBe(210);
+  expect(model.details.reduce((sum, row) => sum + row.percentage, 0)).toBeCloseTo(100);
 });
 
 it("rejects invalid counts and does not fabricate a donut for empty or zero counts", () => {
   expect(areaDiseaseComposition([{ case_count: -1 }])).toBeNull();
   expect(areaDiseaseComposition([{ case_count: NaN }])).toBeNull();
   expect(areaDiseaseComposition([{ case_count: "12" }])).toBeNull();
-  expect(areaDiseaseComposition([])!.slices).toEqual([]);
+  expect(areaDiseaseComposition([])!.details).toEqual([]);
   render(<AreaDiseasePie records={[{ disease_group: "Zero", case_count: 0 }]} />);
   expect(screen.getByText("Chưa có lượt bệnh để tính tỷ trọng.")).toBeVisible();
   expect(screen.queryByRole("figure")).toBeNull();
@@ -39,33 +37,34 @@ it("rejects invalid counts and does not fabricate a donut for empty or zero coun
 
 it("tooltip shows the complete disease name, count and percentage", () => {
   const label = "Tên nhóm bệnh rất dài vẫn phải hiển thị đầy đủ trong tooltip";
-  render(<AreaDiseaseTooltip active payload={[{ payload: { label, case_count: 9, percentage: 75 } }]} />);
+  render(<DonutTooltip slice={{ label, case_count: 9, share: 75, fill: "#087f5b" }} field="case_count" formatLabel={String} />);
   expect(screen.getByText(label)).toBeVisible();
   expect(screen.getByText("Số lượt")).toBeVisible();
   expect(screen.getByText("9")).toBeVisible();
   expect(screen.getByText("75%")).toBeVisible();
 });
 
-it("renders a donut, keeps the locality chart first and removes the disease chart mode selector", async () => {
+it("opens with a donut, keeps the locality chart first and offers regional composition views", async () => {
   const requests = backend(url => url.pathname === "/api/areas/disease-summary" ? response([
     { disease_group: "Group A", case_count: 9 }, { disease_group: "Group B", case_count: 3 },
   ]) : undefined);
   mount("areas");
   const pie = await screen.findByRole("figure", { name: "Nhóm bệnh nổi bật theo địa phương" });
   expect(pie).toHaveAttribute("aria-roledescription", "Biểu đồ donut");
-  expect(pie.querySelector(".recharts-pie")).not.toBeNull();
+  await waitFor(() => expect(pie.querySelectorAll(".recharts-pie-sector")).toHaveLength(2));
   expect(pie.querySelector(".recharts-bar")).toBeNull();
   const grid = pie.closest(".mc-area-scope-content")!;
   expect(grid.children[0]).toHaveTextContent("Lượt bệnh viện theo địa phương");
   expect(grid.children[1]).toHaveTextContent("Nhóm bệnh nổi bật");
   expect(screen.getByLabelText("Kiểu biểu đồ · Xếp hạng địa phương")).toBeVisible();
-  expect(screen.queryByLabelText("Kiểu biểu đồ · Nhóm bệnh nổi bật theo địa phương")).toBeNull();
+  expect(screen.getByLabelText("Kiểu biểu đồ · Nhóm bệnh nổi bật theo địa phương")).toHaveValue("donut");
   const legend = screen.getByRole("list", { name: "Nhóm bệnh nổi bật theo địa phương" });
   expect(within(legend).getByText("Group A")).toBeVisible();
   expect(within(legend).getByText("9 lượt")).toBeVisible();
   await openChartData("Nhóm bệnh nổi bật theo địa phương");
   const table = screen.getByRole("table", { name: "Nhóm bệnh nổi bật theo địa phương" });
-  expect(within(table).getByText("75")).toBeVisible();
+  const groupRow = within(table).getByRole("row", { name: /Group A/ });
+  expect(within(groupRow).getByRole("cell", { name: "75%" })).toBeVisible();
   expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
 });
 
@@ -136,22 +135,26 @@ it.each([240, 640])("fits the donut inside a %ipx chart container, including a s
   expect(within(await screen.findByRole("tooltip")).getByText("100%")).toBeVisible();
 });
 
-it("keeps a dominant Other group on the same ring and identifies its aggregated encounters", async () => {
-  render(<AreaDiseasePie records={Array.from({ length: 20 }, (_, index) => ({ disease_group: `Group ${index}`, case_count: 10 }))} />);
+it.each([5, 8, 10])("renders every Top %i group and matches the slice, legend and tooltip colors", async count => {
+  render(<AreaDiseasePie records={Array.from({ length: count }, (_, index) => ({ disease_group: `Group ${index}`, case_count: 10 }))} />);
   const figure = screen.getByRole("figure");
   const paths = [...figure.querySelectorAll("path.recharts-sector")];
-  expect(paths).toHaveLength(7);
-  const radii = paths.map(path => Number(path.getAttribute("d")!.match(/A\s+([\d.]+)/)![1]));
-  expect(radii.every(radius => radius === radii[0])).toBe(true);
-  const label = "Khác (các nhóm còn lại)";
+  expect(paths).toHaveLength(count);
+  const colors = paths.map(path => path.getAttribute("fill"));
+  expect(new Set(colors).size).toBe(count);
   const legend = screen.getByRole("list", { name: "Nhóm bệnh nổi bật theo địa phương" });
+  expect(within(legend).getAllByRole("listitem")).toHaveLength(count);
+  const label = `Group ${count - 1}`;
   expect(within(legend).getByText(label)).toBeVisible();
-  expect(within(legend).getByText("140 lượt")).toBeVisible();
-  fireEvent.mouseEnter(paths[6].closest(".recharts-pie-sector")!);
+  expect(legend).not.toHaveTextContent("Khác");
+  const swatch = document.createElement("i");
+  swatch.style.background = colors[count - 1]!;
+  expect(within(legend).getByText(label).parentElement!.querySelector("i")?.style.background).toBe(swatch.style.background);
+  fireEvent.mouseEnter(paths[count - 1].closest(".recharts-pie-sector")!);
   const tooltip = await screen.findByRole("tooltip");
-  expect(within(tooltip).getByText("70%")).toBeVisible();
   expect(within(tooltip).getByText(label)).toBeVisible();
-  expect(within(tooltip).getByText("140")).toBeVisible();
+  expect(within(tooltip).getByText("10")).toBeVisible();
+  expect(tooltip.querySelector("i")?.style.background).toBe(swatch.style.background);
 });
 
 it("province filters update both charts while Top applies only to groups", async () => {

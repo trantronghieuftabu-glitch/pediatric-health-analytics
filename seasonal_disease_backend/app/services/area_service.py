@@ -14,6 +14,9 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from app.models import AreaDistrict, AreaProvince, AreaWard, PatientRecord
+from app.data_lifecycle_models import ProvinceRegion
+from app.services.dataset_lifecycle import lifecycle_enabled
+from app.services.province_catalog import province_regions_from_sql
 
 
 PATIENT_AREA_COLUMNS = {
@@ -156,7 +159,6 @@ KNOWN_PROVINCES = {
 }
 
 
-@lru_cache(maxsize=1)
 def _load_province_region_rows() -> list[dict[str, Any]]:
     if not PROVINCE_REGIONS_JSON.exists():
         return []
@@ -176,10 +178,10 @@ def _load_province_coord_rows() -> list[dict[str, Any]]:
         return []
 
 
-@lru_cache(maxsize=1)
-def _province_region_lookup() -> dict[str, dict[str, Any]]:
+def _province_region_lookup(rows=None) -> dict[str, dict[str, Any]]:
+    legacy = rows is None
     lookup: dict[str, dict[str, Any]] = {}
-    for row in _load_province_region_rows():
+    for row in _load_province_region_rows() if legacy else rows:
         name = str(row.get("province_name") or "").strip()
         if not name:
             continue
@@ -191,15 +193,17 @@ def _province_region_lookup() -> dict[str, dict[str, Any]]:
         lookup[_key(name)] = record
         for alias in record["aliases"]:
             lookup[_key(alias)] = record
+        if not legacy:
+            for label in (name, *record["aliases"]):
+                lookup[province_match_key(label)] = record
 
-    for key, (code, name, _lat, _lon) in KNOWN_PROVINCES.items():
-        lookup.setdefault(key, {"code": code, "name": name, "aliases": []})
+    if legacy:
+        for key, (code, name, _lat, _lon) in KNOWN_PROVINCES.items():
+            lookup.setdefault(key, {"code": code, "name": name, "aliases": []})
     return lookup
 
 
 def clear_area_lookup_caches() -> None:
-    _load_province_region_rows.cache_clear()
-    _province_region_lookup.cache_clear()
     _load_province_coord_rows.cache_clear()
     _province_coord_lookup.cache_clear()
 
@@ -220,24 +224,25 @@ def _province_coord_lookup() -> dict[str, tuple[float, float]]:
     return lookup
 
 
-def _resolve_catalog_province(value: Any) -> dict[str, Any] | None:
+def _resolve_catalog_province(value: Any, lookup=None, *, strict=False) -> dict[str, Any] | None:
     if value is None:
         return None
     key = _key(str(value))
     if not key:
         return None
 
-    region = _province_region_lookup().get(key)
+    lookup = _province_region_lookup() if lookup is None else lookup
+    region = lookup.get(key) or (lookup.get(province_match_key(value)) if strict else None)
     if region:
         lat_lon = _province_coord_lookup().get(_key(region["name"]))
         return {
-            "code": region.get("code") or _province_code_from_name(region["name"]),
+            "code": region.get("code") or _province_code_from_name(region["name"], lookup),
             "name": region["name"],
             "latitude": lat_lon[0] if lat_lon else None,
             "longitude": lat_lon[1] if lat_lon else None,
         }
 
-    known = KNOWN_PROVINCES.get(key)
+    known = None if strict else KNOWN_PROVINCES.get(key)
     if known:
         return {
             "code": known[0],
@@ -275,6 +280,13 @@ def fill_known_province_coordinates(db: Session) -> int:
 
 
 def get_province_options(db: Session) -> list[dict[str, Any]]:
+    if lifecycle_enabled(db):
+        options = (db.query(AreaProvince, ProvinceRegion.display_name)
+                   .join(ProvinceRegion, ProvinceRegion.province_code == AreaProvince.code)
+                   .filter(AreaProvince.is_active.is_(True)).order_by(ProvinceRegion.display_name))
+        return [{"code": province.code, "name": name, "latitude": province.latitude,
+                 "longitude": province.longitude, "is_active": province.is_active}
+                for province, name in options]
     fill_known_province_coordinates(db)
     merged: dict[str, dict[str, Any]] = {}
 
@@ -282,7 +294,7 @@ def get_province_options(db: Session) -> list[dict[str, Any]]:
         catalog = _resolve_catalog_province(row.name)
         if not catalog:
             continue
-        key = _province_match_key(catalog["name"])
+        key = province_match_key(catalog["name"])
         merged[key] = {
             "code": catalog.get("code") or row.code,
             "name": catalog["name"],
@@ -298,7 +310,7 @@ def get_province_options(db: Session) -> list[dict[str, Any]]:
         catalog = _resolve_catalog_province(name)
         if not catalog:
             continue
-        key = _province_match_key(catalog["name"])
+        key = province_match_key(catalog["name"])
         existing = merged.get(key)
         if existing:
             if existing.get("latitude") is None and catalog.get("latitude") is not None:
@@ -323,7 +335,7 @@ def get_province_options(db: Session) -> list[dict[str, Any]]:
         longitude = coord.get("longitude")
         if not name or not isinstance(latitude, (int, float)) or not isinstance(longitude, (int, float)):
             continue
-        key = _province_match_key(name)
+        key = province_match_key(name)
         existing = merged.get(key)
         if existing:
             if existing.get("latitude") is None:
@@ -398,10 +410,11 @@ def _key(value: str) -> str:
     return value
 
 
-def _province_code_from_name(name: str) -> str:
+def _province_code_from_name(name: str, lookup=None) -> str:
     name_key = _key(name)
     stripped_key = re.sub(r"^(t|tp|tinh|thanh pho)\s+", "", name_key).strip()
-    catalog = _province_region_lookup().get(name_key) or _province_region_lookup().get(stripped_key)
+    lookup = _province_region_lookup() if lookup is None else lookup
+    catalog = lookup.get(name_key) or lookup.get(stripped_key)
     if catalog and catalog.get("code"):
         return str(catalog["code"])
     known = KNOWN_PROVINCES.get(name_key) or KNOWN_PROVINCES.get(stripped_key)
@@ -411,7 +424,7 @@ def _province_code_from_name(name: str) -> str:
     return code[:20] if code else "UNKNOWN"
 
 
-def normalize_province_name(value: Any) -> str | None:
+def normalize_province_name(value: Any, lookup=None, *, strict=False) -> str | None:
     if pd.isna(value):
         return None
     raw = str(value).strip()
@@ -422,11 +435,12 @@ def normalize_province_name(value: Any) -> str | None:
     compact_key = compact_key.replace("tp hcm", "ho chi minh").replace("tphcm", "ho chi minh")
     stripped_key = re.sub(r"^(t|tp|tinh|thanh pho)\s+", "", compact_key).strip()
 
-    catalog = _province_region_lookup().get(compact_key) or _province_region_lookup().get(stripped_key)
+    lookup = _province_region_lookup() if lookup is None else lookup
+    catalog = lookup.get(compact_key) or lookup.get(stripped_key)
     if catalog:
         return catalog["name"]
 
-    known = KNOWN_PROVINCES.get(stripped_key) or KNOWN_PROVINCES.get(compact_key)
+    known = None if strict else KNOWN_PROVINCES.get(stripped_key) or KNOWN_PROVINCES.get(compact_key)
     if known:
         return known[1]
 
@@ -438,12 +452,12 @@ def normalize_province_name(value: Any) -> str | None:
     return cleaned or raw
 
 
-def _province_match_key(value: Any) -> str:
-    normalized = normalize_province_name(value)
-    return _key(normalized or str(value or ""))
+def province_match_key(value: Any) -> str:
+    key = _key(str(value or "")).replace("tp hcm", "ho chi minh").replace("tphcm", "ho chi minh")
+    return re.sub(r"^(t|tp|tinh|thanh pho)\s+", "", key).strip()
 
 
-def extract_province_from_full_address(value: Any) -> str | None:
+def extract_province_from_full_address(value: Any, lookup=None, *, strict=False) -> str | None:
     if pd.isna(value):
         return None
     text_value = str(value).strip()
@@ -452,7 +466,7 @@ def extract_province_from_full_address(value: Any) -> str | None:
     parts = [p.strip() for p in text_value.split(",") if p.strip()]
     if not parts:
         return None
-    return normalize_province_name(parts[-1])
+    return normalize_province_name(parts[-1], lookup, strict=strict)
 
 
 def _find_province_name(row: pd.Series) -> str | None:
@@ -573,15 +587,16 @@ def resolve_area(
     }
 
 
-def attach_patient_areas(db: Session, df: pd.DataFrame) -> pd.DataFrame:
+def attach_patient_areas(db: Session, df: pd.DataFrame, *, persist: bool = True) -> pd.DataFrame:
     """
     Extract province/city from patient data.
     Current requirement only needs province-level statistics, so full_address is parsed by
     taking the segment after the last comma: "... , T. Dong Nai" -> "Dong Nai".
     """
-    fill_known_province_coordinates(db)
+    sql_catalog = lifecycle_enabled(db)
+    lookup = _province_region_lookup(province_regions_from_sql(db) if sql_catalog else None)
     provinces, _, _ = get_area_maps(db)
-    province_by_name = {_province_match_key(p.name): p for p in provinces.values()}
+    province_by_name = {province_match_key(p.name): p for p in provinces.values()}
     assigned: list[dict[str, str | None]] = []
     work = df.reset_index(drop=True)
     province_code_col = _find_column(work.columns, PROVINCE_CODE_COLUMNS)
@@ -595,28 +610,30 @@ def attach_patient_areas(db: Session, df: pd.DataFrame) -> pd.DataFrame:
         if not name:
             return None
         if name not in catalog_cache:
-            catalog_cache[name] = _resolve_catalog_province(name)
+            catalog_cache[name] = _resolve_catalog_province(name, lookup, strict=sql_catalog)
         return catalog_cache[name]
 
     def cached_match_key(name: str) -> str:
         if name not in match_key_cache:
-            match_key_cache[name] = _province_match_key(name)
+            match_key_cache[name] = province_match_key(name)
         return match_key_cache[name]
 
     def cached_code_from_name(name: str) -> str:
         if name not in code_from_name_cache:
-            code_from_name_cache[name] = _province_code_from_name(name)
+            code_from_name_cache[name] = _province_code_from_name(name, lookup)
         return code_from_name_cache[name]
 
     for row in work.itertuples(index=False):
         province_code = _normalize_code(getattr(row, province_code_col)) if province_code_col else None
         province_name = None
         if province_name_col:
-            province_name = normalize_province_name(getattr(row, province_name_col))
+            province_name = normalize_province_name(getattr(row, province_name_col), lookup, strict=sql_catalog)
         if not province_name and full_address_col:
-            province_name = extract_province_from_full_address(getattr(row, full_address_col))
+            province_name = extract_province_from_full_address(getattr(row, full_address_col), lookup, strict=sql_catalog)
         province = provinces.get(province_code or "") if province_code else None
         catalog = cached_catalog(province_name)
+        if (province or sql_catalog) and province_code and catalog and catalog.get("code") and str(catalog["code"]) != province_code:
+            raise ValueError("Mã và tên tỉnh trong workbook không cùng định danh.")
 
         if not province and province_name:
             province = province_by_name.get(cached_match_key(province_name))
@@ -624,23 +641,19 @@ def attach_patient_areas(db: Session, df: pd.DataFrame) -> pd.DataFrame:
         if not province and catalog:
             province = provinces.get(str(catalog.get("code") or ""))
 
-        if not province and province_name:
+        if not province and province_name and not sql_catalog:
             code = province_code or (str(catalog.get("code")) if catalog and catalog.get("code") else cached_code_from_name(province_name))
             province = provinces.get(code)
 
-        if province and province_name:
-            canonical_name = str(catalog.get("name")) if catalog and catalog.get("name") else province_name
-            if province.name != canonical_name:
-                province.name = canonical_name
-                province.updated_at = datetime.utcnow()
-        if province and catalog:
+        if province and catalog and persist and not sql_catalog:
             if province.latitude is None and catalog.get("latitude") is not None:
                 province.latitude = catalog["latitude"]
+                province.updated_at = datetime.utcnow()
             if province.longitude is None and catalog.get("longitude") is not None:
                 province.longitude = catalog["longitude"]
-            province.updated_at = datetime.utcnow()
+                province.updated_at = datetime.utcnow()
 
-        if not province and province_name and catalog:
+        if not province and province_name and catalog and not sql_catalog:
             code = province_code or str(catalog.get("code") or cached_code_from_name(province_name))
             latitude = catalog.get("latitude")
             longitude = catalog.get("longitude")
@@ -652,7 +665,8 @@ def attach_patient_areas(db: Session, df: pd.DataFrame) -> pd.DataFrame:
                 is_active=True,
                 updated_at=datetime.utcnow(),
             )
-            db.add(province)
+            if persist:
+                db.add(province)
             provinces[code] = province
             province_by_name[cached_match_key(province_name)] = province
 
@@ -665,7 +679,8 @@ def attach_patient_areas(db: Session, df: pd.DataFrame) -> pd.DataFrame:
             "ward_name": None,
         })
 
-    db.flush()
+    if persist:
+        db.flush()
 
     output = df.copy()
     for key in PATIENT_AREA_COLUMNS.keys():

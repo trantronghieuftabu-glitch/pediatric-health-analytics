@@ -199,3 +199,27 @@
 @media (prefers-reduced-motion: reduce) {
   .parent-modern .parent-forecast-hero-frame img[aria-hidden='false'] { animation: none; }
 }
+
+.parent-modern .parent-forecast-hero--result .parent-forecast-hero-inner {
+  grid-template-areas: 'copy photo';
+  grid-template-rows: auto;
+}
+
+.parent-modern .parent-forecast-hero--result .parent-forecast-hero-copy {
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+.parent-modern .parent-forecast-hero-rank {
+  margin-top: 13px;
+  color: var(--parent-site-dark);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .parent-modern .parent-forecast-hero--result .parent-forecast-hero-inner {
+    grid-template-areas: 'copy' 'photo';
+    gap: 16px;
+  }
+}

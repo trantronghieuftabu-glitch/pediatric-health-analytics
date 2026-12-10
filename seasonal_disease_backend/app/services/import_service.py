@@ -3,18 +3,47 @@ from collections import Counter
 import json
 from pathlib import Path
 from typing import BinaryIO
+from uuid import uuid4
 
+from sqlalchemy import select, union
 from sqlalchemy.orm import Session
 import pandas as pd
 
-from app.models import DiseaseCode, DiseaseKnowledge, ImportLog, MonthlyStatistic, PatientRecord
+from app.models import AreaProvince, DiseaseCode, DiseaseKnowledge, ForecastResult, ImportLog, MonthlyStatistic, PatientRecord
 from app.services.data_processing_service import (
     DISEASE_CODE_REQUIRED_COLUMNS,
     load_disease_codes,
     process_patients,
     create_monthly_stats,
 )
-from app.services.area_service import attach_patient_areas, clear_area_lookup_caches
+from app.services.area_service import attach_patient_areas, clear_area_lookup_caches, province_match_key
+from app.services.dataset_lifecycle import database_utcnow, lifecycle_enabled
+from app.services.dataset_versions import record_dataset_version
+from app.services.province_catalog import province_regions_from_sql, replace_province_catalog, validate_province_catalog
+
+
+class ImportConflict(ValueError):
+    """The file would break relationships with data already in use."""
+
+def _commit_import(db, before_commit):
+    if before_commit is not None:
+        db.flush()
+        before_commit(db)
+    db.commit()
+
+
+
+def _keyed_impact(previous, incoming):
+    added = incoming.keys() - previous.keys()
+    removed = previous.keys() - incoming.keys()
+    updated = {key for key in incoming.keys() & previous.keys() if incoming[key] != previous[key]}
+    return {
+        "current_rows": len(previous),
+        "added_rows": len(added),
+        "removed_rows": len(removed),
+        "updated_rows": len(updated),
+        "changed": bool(added or removed or updated),
+    }
 
 
 def is_missing(value):
@@ -60,21 +89,13 @@ def clear_data_type(db: Session, data_type: str, commit: bool = True):
         db.commit()
 
 
-def _same_rows(db, model, rows, *, scope=(), ignore=(), ordered_source=None):
-    """Compare business values while preserving the multiplicity of identical encounters."""
-    fields = [key for key in rows[0] if key not in ignore]
+def _same_rows(db, model, rows, *, scope=()):
+    """Compare business values while preserving the multiplicity of identical rows."""
+    fields = list(rows[0])
     query = db.query(*(getattr(model, key) for key in fields)).filter(*scope)
     if query.count() != len(rows):
         return False
     incoming = (tuple(row[key] for key in fields) for row in rows)
-    if ordered_source is not None:
-        source_index = fields.index("source")
-
-        def normalize(values):
-            values = tuple(values)
-            return (*values[:source_index], ordered_source(values[source_index]), *values[source_index + 1:])
-
-        return [normalize(stored) for stored in query.order_by(model.id)] == [normalize(row) for row in incoming]
     remaining = Counter(incoming)
     for stored in query.yield_per(1000):
         key = tuple(stored)
@@ -104,9 +125,8 @@ def _row_to_code_dict(row) -> dict:
 
 def _code_dicts_from_dataframe(disease_codes: pd.DataFrame) -> list[dict]:
     """Chuyển DS-MaBenh thành list dict để bulk insert nhanh hơn."""
-    rows: list[dict] = []
     if disease_codes is None or disease_codes.empty:
-        return rows
+        return []
 
     # Validate every nonblank row before deduplication or destructive replacement.
     # Optional catalog metadata remains optional; an incomplete ICD/name/group is not.
@@ -124,14 +144,21 @@ def _code_dicts_from_dataframe(disease_codes: pd.DataFrame) -> list[dict]:
     codes["MAICD"] = codes["MAICD"].astype("string").str.strip().str.upper()
     codes = codes.dropna(subset=["MAICD"])
     codes = codes[codes["MAICD"] != ""]
-    codes = codes.drop_duplicates(subset=["MAICD"], keep="last")
-
-    for _, row in codes.iterrows():
+    by_code = {}
+    name_by_group = {}
+    group_by_name = {}
+    for index, row in codes.iterrows():
         item = _row_to_code_dict(row)
-        if item["icd_code"]:
-            rows.append(item)
+        code, group_id, group_name = item["icd_code"], item["group_id"], item["group_name"]
+        if code in by_code and by_code[code] != item:
+            raise ImportConflict(f"Dòng {index + 2}: một mã ICD có nhiều ánh xạ khác nhau.")
+        by_code[code] = item
+        if group_id:
+            name = group_name.casefold()
+            if name_by_group.setdefault(group_id.casefold(), name) != name or group_by_name.setdefault(name, group_id.casefold()) != group_id.casefold():
+                raise ImportConflict(f"Dòng {index + 2}: tên và ID nhóm bệnh không ánh xạ duy nhất.")
 
-    return rows
+    return list(by_code.values())
 
 
 def _codes_to_dataframe(codes) -> pd.DataFrame:
@@ -148,7 +175,7 @@ def _codes_to_dataframe(codes) -> pd.DataFrame:
     ])
 
 
-def import_disease_codes(db: Session, file_path: str):
+def import_disease_codes(db: Session, file_path: str, *, source_file=None, imported_by=None, inspect_only=False, before_commit=None):
     """
     Import DS-MaBenh do nhân viên y tế/admin cung cấp.
     Bảng này dùng để map ICD khi import DS-BenhNhan người dùng.
@@ -159,17 +186,69 @@ def import_disease_codes(db: Session, file_path: str):
     if not rows:
         raise ValueError("File DS-MaBenh không có mã bệnh hợp lệ.")
 
-    if _same_rows(db, DiseaseCode, rows):
-        return {"total_codes": len(rows), "changed": False}
+    stored = {item.icd_code: item for item in db.query(DiseaseCode)}
+    fields = list(rows[0])
+    previous = {key: {field: getattr(item, field) for field in fields} for key, item in stored.items()}
+    incoming = {row["icd_code"]: row for row in rows}
+    impact = _keyed_impact(previous, incoming)
+    total = len(disease_codes.dropna(how="all"))
+    result = {
+        "total_codes": len(rows), "total_rows": total, "valid_rows": total,
+        "invalid_rows": 0, "duplicate_rows": total - len(rows), **impact,
+    }
+    if not impact["changed"]:
+        return result
+    changed_ids = {
+        key for key, row in previous.items()
+        if key not in incoming or any(row[field] != incoming[key][field] for field in ("group_name", "group_id", "report_group_code"))
+    }
+    added_ids = incoming.keys() - previous.keys()
+    used = set(db.scalars(union(*(select(column) for column in (
+        PatientRecord.main_icd, PatientRecord.icd_admission, PatientRecord.icd_discharge
+    )))))
+    if (changed_ids | added_ids) & used:
+        raise ImportConflict("Danh mục thay đổi định danh hoặc xóa mã ICD đang có lượt khám. Cần chuyển đổi có kiểm soát.")
+    current_groups = {row["group_name"] for row in previous.values()}
+    new_groups = {row["group_name"] for row in rows}
+    result["new_group_count"] = len(new_groups - current_groups)
+    retired_groups = current_groups - new_groups
+    related = set(db.scalars(union(
+        select(DiseaseKnowledge.disease_group), select(ForecastResult.disease_group),
+        select(PatientRecord.disease_group)
+    )))
+    related_keys = {name.casefold() for name in related if name}
+    if any(name and name.casefold() in related_keys for name in retired_groups):
+        raise ImportConflict("Danh mục làm mất liên kết của nhóm bệnh đang có lượt khám, hướng dẫn hoặc dự báo.")
+    renamed = {
+        key for key in incoming.keys() & previous.keys()
+        if incoming[key]["disease_name"] != previous[key]["disease_name"]
+    }
+    result["dependent_rows"] = sum(
+        db.query(PatientRecord).filter(PatientRecord.main_icd == key, PatientRecord.data_type == "predict_current").count()
+        for key in renamed
+    )
+    if inspect_only:
+        return result
     try:
-        db.query(DiseaseCode).delete(synchronize_session=False)
-        db.bulk_insert_mappings(DiseaseCode, rows)
-        db.commit()
+        for key in stored.keys() - incoming.keys():
+            db.delete(stored[key])
+        for key in incoming.keys() & stored.keys():
+            for field in fields:
+                if incoming[key][field] != previous[key][field]:
+                    setattr(stored[key], field, incoming[key][field])
+        db.bulk_insert_mappings(DiseaseCode, [incoming[key] for key in sorted(added_ids)])
+        for key in renamed:
+            db.query(PatientRecord).filter(PatientRecord.main_icd == key, PatientRecord.data_type == "predict_current").update(
+                {PatientRecord.disease_name: incoming[key]["disease_name"]}, synchronize_session=False
+            )
+        db.add(ImportLog(file_name=source_file or Path(file_path).name, data_type="disease_codes",
+                         total_rows=total, valid_rows=total, invalid_rows=0, imported_by=imported_by))
+        _commit_import(db, before_commit)
     except Exception:
         db.rollback()
         raise
 
-    return {"total_codes": len(rows), "changed": True}
+    return result
 
 
 PARENT_GUIDE_SHEET_CANDIDATES = ["HuongDan-PhuHuynh", "HuongDan_PhuHuynh", "DiseaseKnowledge", "Sheet1"]
@@ -237,8 +316,18 @@ def _parent_guide_rows_from_dataframe(df: pd.DataFrame, source_file: str) -> lis
         })
 
     deduped: dict[str, dict] = {}
+    groups_by_id = {}
+    groups_by_report = {}
     for row in rows:
-        deduped[row["disease_group"].strip().lower()] = row
+        key = row["disease_group"].casefold()
+        if key in deduped and deduped[key] != row:
+            raise ImportConflict("Một nhóm có nhiều nội dung hướng dẫn hoặc định danh khác nhau.")
+        group_id, report_code = _parent_guide_source_values(row["source"])
+        if group_id and groups_by_id.setdefault(group_id.casefold(), key) != key:
+            raise ImportConflict("ID nhóm trong hướng dẫn không ánh xạ duy nhất.")
+        if report_code and groups_by_report.setdefault(report_code.casefold(), key) != key:
+            raise ImportConflict("Mã nhóm báo cáo trong hướng dẫn không ánh xạ duy nhất.")
+        deduped[key] = row
     return list(deduped.values())
 
 
@@ -278,7 +367,7 @@ def _parent_guide_source_values(source: str | None):
     return source
 
 
-def import_parent_guide_file(db: Session, file_path: str, source_file: str, imported_by: str | None = None) -> dict:
+def import_parent_guide_file(db: Session, file_path: str, source_file: str, imported_by: str | None = None, *, inspect_only=False, before_commit=None) -> dict:
     df, sheet_name, missing = _load_parent_guide_dataframe(file_path)
     if missing:
         raise ValueError(f"File thiếu các cột bắt buộc: {missing}. Cột trong file: {list(df.columns)}")
@@ -287,15 +376,46 @@ def import_parent_guide_file(db: Session, file_path: str, source_file: str, impo
     if not rows:
         raise ValueError("File không có dòng hướng dẫn phụ huynh hợp lệ.")
 
+    def guide_value(s):
+        return (s.title, s.description, s.symptoms, s.warning_signs, s.prevention, _parent_guide_source_values(s.source))
+
+    stored = {s.disease_group.casefold(): s for s in db.query(DiseaseKnowledge).order_by(DiseaseKnowledge.id)}
+    old_values = {key: guide_value(s) for key, s in stored.items()}
+    new_values = {r["disease_group"].casefold(): (
+        r["title"], r["description"], r["symptoms"], r["warning_signs"], r["prevention"], _parent_guide_source_values(r["source"])
+    ) for r in rows}
+    impact = _keyed_impact(old_values, new_values)
+    lost = old_values.keys() - new_values.keys()
+    catalog = db.query(DiseaseCode.group_name, DiseaseCode.group_id, DiseaseCode.report_group_code).distinct().all()
+    identity_map = {}
+    for name, group_id, report_code in catalog:
+        if name:
+            for prefix, value in (("id", group_id), ("report", report_code)):
+                if value:
+                    identity_map.setdefault((prefix, value.casefold()), set()).add(name.casefold())
+    used_names = {name.casefold() for (name,) in db.query(PatientRecord.disease_group).distinct() if name}
+    used_names.update(name.casefold() for name, _, _ in catalog if name)
+    if lost & used_names:
+        raise ImportConflict("Workbook thiếu nội dung hướng dẫn của nhóm đang sử dụng. Hãy giữ các nhóm cần tiếp tục hiển thị.")
+    for key, value in new_values.items():
+        group_id, report_code = value[-1]
+        for prefix, code in (("id", group_id), ("report", report_code)):
+            expected = identity_map.get((prefix, code.casefold())) if code else None
+            if expected and key not in expected:
+                raise ImportConflict("Tên nhóm hướng dẫn không khớp với ID hoặc mã báo cáo trong danh mục.")
+    changed = impact["changed"] or list(old_values) != list(new_values)
     result = {
         "sheet": sheet_name,
         "source_file": source_file,
         "total_rows": len(df),
         "saved_rows": len(rows),
         "invalid_rows": max(0, len(df) - len(rows)),
+        "valid_rows": len(rows),
+        **impact,
+        "changed": changed,
     }
-    if _same_rows(db, DiseaseKnowledge, rows, ordered_source=_parent_guide_source_values):
-        return {**result, "saved_rows": 0, "changed": False}
+    if inspect_only or not changed:
+        return {**result, "saved_rows": 0}
     try:
         db.query(DiseaseKnowledge).delete(synchronize_session=False)
         db.bulk_insert_mappings(DiseaseKnowledge, rows)
@@ -308,12 +428,12 @@ def import_parent_guide_file(db: Session, file_path: str, source_file: str, impo
             imported_by=imported_by,
         )
         db.add(log)
-        db.commit()
+        _commit_import(db, before_commit)
     except Exception:
         db.rollback()
         raise
 
-    return {**result, "changed": True}
+    return result
 
 
 def _load_province_region_dataframe(file_path: str) -> tuple[pd.DataFrame, str, list[str]]:
@@ -337,31 +457,38 @@ def _province_region_rows_from_dataframe(df: pd.DataFrame) -> tuple[list[dict], 
         return rows, invalid_rows
 
     work = df.copy().replace(r"^\s*$", pd.NA, regex=True)
-    seen_names: set[str] = set()
+    used_codes = {}
+    used_names = {}
 
     for _, row in work.iterrows():
         province_name = safe_text(row.get("province_name"))
         region_code = safe_text(row.get("mien_code"))
         region_name = safe_text(row.get("mien"))
-        if not province_name or not region_code or not region_name or region_code not in PROVINCE_REGION_CODES:
+        province_code = safe_text(row.get("province_code"))
+        if not province_code or not province_name or not region_code or not region_name or region_code not in PROVINCE_REGION_CODES:
             invalid_rows += 1
             continue
-
-        key = province_name.strip().lower()
-        if key in seen_names:
-            invalid_rows += 1
-            continue
-        seen_names.add(key)
 
         aliases_raw = safe_text(row.get("aliases")) or ""
         aliases = [item.strip() for item in aliases_raw.split("|") if item.strip()]
-        rows.append({
-            "province_code": safe_text(row.get("province_code")) or "",
+        item = {
+            "province_code": province_code,
             "province_name": province_name,
             "mien_code": region_code,
             "mien": region_name,
             "aliases": aliases,
-        })
+        }
+        if province_code in used_codes:
+            if used_codes[province_code] != item:
+                raise ImportConflict("Một mã tỉnh có nhiều tên, miền hoặc alias khác nhau.")
+            invalid_rows += 1
+            continue
+        used_codes[province_code] = item
+        for name in (province_name, *aliases):
+            key = province_match_key(name)
+            if not key or used_names.setdefault(key, province_code) != province_code:
+                raise ImportConflict("Tên tỉnh hoặc alias chỉ được dùng cho một mã tỉnh.")
+        rows.append(item)
 
     return rows, invalid_rows
 
@@ -393,6 +520,9 @@ def import_province_regions_file(
     source_file: str,
     output_json_path: str,
     imported_by: str | None = None,
+    *,
+    inspect_only: bool = False,
+    before_commit=None,
 ) -> dict:
     df, sheet_name, missing = _load_province_region_dataframe(file_path)
     if missing:
@@ -409,19 +539,62 @@ def import_province_regions_file(
         "total_rows": len(df),
         "saved_rows": len(rows),
         "invalid_rows": invalid_rows,
-        "json_file": str(output_path),
+        "valid_rows": len(rows),
     }
-    try:
-        previous_rows = json.loads(output_path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, UnicodeError, json.JSONDecodeError):
-        previous_rows = None
-    if previous_rows == rows:
-        return {**result, "saved_rows": 0, "changed": False}
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    temp_output_path = output_path.with_name(f".{output_path.name}.tmp")
-    temp_output_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if lifecycle_enabled(db):
+        validate_province_catalog(db, rows)
+        previous = {row["province_code"]: row for row in province_regions_from_sql(db)}
+        incoming = {row["province_code"]: row for row in rows}
+        result.update(_keyed_impact(previous, incoming))
+        affected = [code for code in incoming if incoming[code] != previous.get(code)]
+        result["dependent_rows"] = db.query(PatientRecord).filter(PatientRecord.province_code.in_(affected)).count()
+        if inspect_only or not result["changed"]:
+            return {**result, "saved_rows": 0}
+        try:
+            replace_province_catalog(db, rows)
+            db.add(ImportLog(file_name=source_file, data_type="province_regions", total_rows=len(df),
+                             valid_rows=len(rows), invalid_rows=invalid_rows, imported_by=imported_by,
+                             created_at=database_utcnow(db)))
+            _commit_import(db, before_commit)
+        except Exception:
+            db.rollback()
+            raise
+        return result
 
     try:
+        previous_bytes = output_path.read_bytes()
+        previous_rows = json.loads(previous_bytes)
+    except FileNotFoundError:
+        previous_bytes = None
+        previous_rows = []
+    old = {row["province_code"]: row for row in previous_rows}
+    incoming = {row["province_code"]: row for row in rows}
+    result.update(_keyed_impact(old, incoming))
+    if not result["changed"]:
+        return {**result, "saved_rows": 0}
+    used = {code for (code,) in db.query(PatientRecord.province_code).distinct() if code}
+    sql_provinces = {row.code: province_match_key(row.name) for row in db.query(AreaProvince)}
+    for code in used:
+        if code in old and code not in incoming:
+            raise ImportConflict("Workbook bỏ mã tỉnh đang có lượt khám.")
+        if code in old and province_match_key(old[code]["province_name"]) != province_match_key(incoming[code]["province_name"]):
+            raise ImportConflict("Workbook đổi tên của mã tỉnh đang có lượt khám.")
+        if any(key != code and province_match_key(item["province_name"]) == sql_provinces.get(code)
+               for key, item in incoming.items()):
+            raise ImportConflict("Workbook đổi mã của tỉnh đang có lượt khám.")
+    affected = [code for code in old.keys() | incoming.keys() if old.get(code) != incoming.get(code)]
+    result["dependent_rows"] = db.query(PatientRecord).filter(PatientRecord.province_code.in_(affected)).count()
+    if inspect_only:
+        return {**result, "saved_rows": 0}
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    temp_output_path = output_path.with_name(f".{output_path.name}.{uuid4().hex}.tmp")
+    recovery_path = temp_output_path.with_suffix(".previous")
+    published = False
+
+    try:
+        temp_output_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if previous_bytes is not None:
+            recovery_path.write_bytes(previous_bytes)
         log = ImportLog(
             file_name=source_file,
             data_type="province_regions",
@@ -431,19 +604,33 @@ def import_province_regions_file(
             imported_by=imported_by,
         )
         db.add(log)
+        db.flush()
+        temp_output_path.replace(output_path)
+        published = True
         db.commit()
     except Exception:
         db.rollback()
-        try:
-            temp_output_path.unlink(missing_ok=True)
-        except Exception:
-            pass
+        if published:
+            try:
+                if previous_bytes is None:
+                    output_path.unlink()
+                else:
+                    recovery_path.replace(output_path)
+            except OSError:
+                clear_area_lookup_caches()
+                result.update(incomplete=True, warning="JSON đã được cập nhật nhưng không thể xác nhận nhật ký SQL hoặc phục hồi. Cần đối chiếu trạng thái trước khi nhập lại.")
+                return result
         raise
-
-    temp_output_path.replace(output_path)
+    finally:
+        for path in (temp_output_path, recovery_path):
+            if not (path == recovery_path and published and result.get("incomplete")):
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError:
+                    pass
     clear_area_lookup_caches()
 
-    return {**result, "changed": True}
+    return result
 
 
 def get_predict_disease_codes(db: Session) -> tuple[pd.DataFrame, str]:
@@ -511,6 +698,27 @@ def _build_monthly_stat_rows(monthly_stats: pd.DataFrame, data_type: str) -> lis
     return stat_rows
 
 
+def _patient_impact(db, rows, data_type):
+    query = db.query(PatientRecord).filter(PatientRecord.data_type == data_type)
+    if not rows:
+        current = query.count()
+        return {"current_rows": current, "added_rows": 0, "removed_rows": current, "updated_rows": None}
+    fields = [key for key in rows[0] if key != "source_file"]
+    incoming = Counter(tuple(row[field] for field in fields) for row in rows)
+    current = retained = 0
+    for row in query.with_entities(*(getattr(PatientRecord, field) for field in fields)).yield_per(1000):
+        current += 1
+        key = tuple(row)
+        if incoming[key]:
+            retained += 1
+            incoming[key] -= 1
+    # Encounters have no stable external ID. Report unmatched rows without guessing which were edited.
+    return {
+        "current_rows": current, "added_rows": len(rows) - retained,
+        "removed_rows": current - retained, "updated_rows": None,
+    }
+
+
 def import_patient_file(
     db: Session,
     file_path: str | BinaryIO,
@@ -519,6 +727,9 @@ def import_patient_file(
     imported_by: str | None = None,
     import_codes: bool = False,
     save_patient_records: bool = True,
+    *,
+    inspect_only: bool = False,
+    before_commit=None,
 ):
     """
     Import DS-BenhNhan người dùng để phân tích/dashboard/forecast.
@@ -535,13 +746,15 @@ def import_patient_file(
     disease_codes, disease_codes_source = get_predict_disease_codes(db)
 
     # Parse/validate trước để file lỗi thì dữ liệu cũ không bị xoá.
-    df = process_patients(file_path, disease_codes)
-    df = attach_patient_areas(db, df)
+    import_counts = {}
+    df = process_patients(file_path, disease_codes, import_counts=import_counts)
     if df.empty:
         raise ValueError(
             "File không chứa dòng dữ liệu hợp lệ sau khi xử lý "
             "(thiếu ngày khám hoặc mã bệnh chính). Dữ liệu cũ được giữ nguyên."
         )
+    source_df = df
+    df = attach_patient_areas(db, source_df, persist=False)
 
     monthly_stats = create_monthly_stats(df)
     if monthly_stats.empty:
@@ -549,6 +762,9 @@ def import_patient_file(
 
     patient_rows = _build_patient_rows(df, data_type, source_file) if save_patient_records else []
     stat_rows = _build_monthly_stat_rows(monthly_stats, data_type)
+    observed = set(df["period"])
+    latest = pd.Period(max(observed), freq="M")
+    forecast_window = {str(latest - offset) for offset in range(5)}
 
     result = {
         "data_type": data_type,
@@ -559,14 +775,22 @@ def import_patient_file(
         "monthly_rows": len(monthly_stats),
         "from_period": df["period"].min(),
         "to_period": df["period"].max(),
+        "unknown_province_rows": int(df["province_code"].isna().sum()),
+        "unknown_gender_rows": int((~df["gender"].str.casefold().isin({"nam", "nữ", "male", "female"})).sum()),
+        "unmapped_icd_percent": round(100 * import_counts["unmapped_icd_rows"] / len(df), 2),
+        "missing_forecast_periods": sorted(forecast_window - observed),
+        **import_counts,
     }
-    patient_scope = (PatientRecord.data_type == data_type,)
-    patients_match = _same_rows(db, PatientRecord, patient_rows, scope=patient_scope, ignore=("source_file",)) if patient_rows else (
-        db.query(PatientRecord.id).filter(*patient_scope).first() is None
-    )
-    if patients_match and _same_rows(db, MonthlyStatistic, stat_rows, scope=(MonthlyStatistic.data_type == data_type,)):
-        return {**result, "saved_patient_records": 0, "monthly_rows": 0, "changed": False}
+    impact = _patient_impact(db, patient_rows, data_type)
+    patients_match = not (impact["added_rows"] or impact["removed_rows"])
+    changed = not (patients_match and _same_rows(db, MonthlyStatistic, stat_rows, scope=(MonthlyStatistic.data_type == data_type,)))
+    result.update(impact, changed=changed, dependent_rows=db.query(ForecastResult).count() if changed else 0)
+    if inspect_only or not changed:
+        return {**result, "saved_patient_records": 0}
     try:
+        if patient_rows:
+            # Geography and encounter replacement commit together. The same input was resolved for preview without writes.
+            attach_patient_areas(db, source_df)
         clear_data_type(db, data_type, commit=False)
 
         if patient_rows:
@@ -578,15 +802,19 @@ def import_patient_file(
         log = ImportLog(
             file_name=source_file,
             data_type=data_type,
-            total_rows=len(df),
-            valid_rows=len(df),
-            invalid_rows=0,
+            total_rows=import_counts["total_rows"],
+            valid_rows=import_counts["valid_rows"],
+            invalid_rows=import_counts["invalid_rows"],
             imported_by=imported_by,
+            created_at=database_utcnow(db),
         )
         db.add(log)
-        db.commit()
+        if lifecycle_enabled(db):
+            db.flush()
+            record_dataset_version(db)
+        _commit_import(db, before_commit)
     except Exception:
         db.rollback()
         raise
 
-    return {**result, "changed": True}
+    return result

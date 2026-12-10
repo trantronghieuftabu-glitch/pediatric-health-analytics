@@ -276,9 +276,8 @@
 .parent-modern .modern-explanation-link:focus-visible { outline: 2px solid var(--parent-primary); outline-offset: 4px; border-radius: 4px; }
 .parent-modern .modern-explanation-container { max-width: 1100px; }
 .parent-modern .modern-explanation-article { background: white; border-radius: 16px; padding: 32px; min-width: 0; overflow-wrap: anywhere; }
-.parent-modern .modern-explanation-article > header h2 { color: var(--parent-dark); font-size: 30px; line-height: 1.3; text-wrap: balance; }
-.parent-modern .modern-explanation-meta { margin-top: 8px; color: var(--parent-muted); font-size: 14px; }
 .parent-modern .modern-explanation-article > :is(section, .modern-explanation-details) { margin-top: 28px; }
+.parent-modern .modern-explanation-article > .modern-explanation-context:first-child { margin-top: 0; }
 .parent-modern .modern-explanation-article h3 { color: var(--parent-dark); font-size: 19px; line-height: 1.4; margin-bottom: 12px; }
 .parent-modern .modern-explanation-article p { max-width: 72ch; line-height: 1.65; }
 .parent-modern .modern-explanation-summary > p + p { margin-top: 12px; font-size: 14px; }
@@ -336,7 +335,6 @@
 }
 @media (max-width: 540px) {
   .parent-modern .modern-explanation-article { padding: 20px 16px; }
-  .parent-modern .modern-explanation-article > header h2 { font-size: 24px; }
   .parent-modern .modern-explanation-context dl { gap: 14px; padding: 14px; }
   .parent-modern .modern-explanation-details .modern-shap-disclosure > summary, .parent-modern .modern-research-toggle { padding: 14px; font-size: 17px; }
   .parent-modern .modern-explanation-article .modern-shap-content > div > section, .parent-modern .modern-research-body { padding: 14px; }

@@ -110,6 +110,19 @@ describe('isolated public Parent Count adapter', () => {
   it.each(cases)('rejects malformed %s', (_name, mutate) => {
     const value = parentCountFixture(); mutate(value); expect(() => parseParentCountResponse(value)).toThrow();
   });
+  it('accepts log-scale contributions only when they match the declared direction', () => {
+    const value = parentCountFixture();
+    const factor = value.results[0].explanation.factors[0];
+    for (const [direction, contribution] of [['UP', 0.125], ['DOWN', -0.3], ['NEUTRAL', 0], ['MIXED', null]] as const) {
+      Object.assign(factor, { direction, contribution_log_expected_count: contribution });
+      value.results[0].explanation.primary_factor_ids = [];
+      expect(parseParentCountResponse(value)).toBe(value);
+    }
+    Object.assign(factor, { direction: 'MIXED', contribution_log_expected_count: 0.2 });
+    expect(() => parseParentCountResponse(value)).toThrow();
+    Object.assign(factor, { direction: 'UP', contribution_log_expected_count: -0.2 });
+    expect(() => parseParentCountResponse(value)).toThrow();
+  });
   it.each(['age', 'gender', 'timezone'])('checks response against request %s', kind => {
     const value = parentCountFixture(); const input = { ...body, timezone: 'Asia/Ho_Chi_Minh' as const };
     if (kind === 'age') input.age_group = '1-5 tuổi';

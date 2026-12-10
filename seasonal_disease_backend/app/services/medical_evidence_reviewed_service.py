@@ -5,7 +5,8 @@ from urllib.parse import urlsplit, urlunsplit
 from uuid import UUID, uuid4
 
 from sqlalchemy.orm import Session
-from app.services.notification_service import notify_import_completed
+from app.services.dataset_lifecycle import lifecycle_enabled
+from app.services.notification_service import notify_import_completed, write_import_notifications
 
 from app.medical_evidence_reviewed_schemas import (
     ReviewedProviderExactLookupRequest,
@@ -804,12 +805,16 @@ class MedicalEvidenceReviewedService:
                     imported_at=now,
                     message=None,
                 ))
+            atomic = lifecycle_enabled(self.db) if data_changed else False
+            event_key = "import:" + uuid4().hex
+            if atomic:
+                write_import_notifications(self.db, added_by, "providers", event_key)
             self.db.commit()
         except Exception:
             self.db.rollback()
             raise
-        if data_changed:
-            notify_import_completed(self.db.get_bind(), added_by, "providers", "import:" + uuid4().hex)
+        if data_changed and not atomic:
+            notify_import_completed(self.db.get_bind(), added_by, "providers", event_key)
         added_count = sum(item.topic_link_created for item in imported)
         already_exists_count = sum(item.outcome == "ALREADY_EXISTS" for item in imported)
         failed_count = sum(

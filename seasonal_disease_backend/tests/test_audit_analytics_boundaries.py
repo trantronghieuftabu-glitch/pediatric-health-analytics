@@ -1,5 +1,7 @@
 """F01-F03 regressions; all accounts and data live in an isolated SQLite DB."""
+from datetime import datetime
 from unittest.mock import Mock
+from threading import Event
 
 import pytest
 from fastapi import FastAPI
@@ -10,7 +12,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.models import (
-    AreaDistrict, AreaProvince, AreaWard, DiseaseKnowledge, ForecastResult,
+    AreaDistrict, AreaProvince, AreaWard, DiseaseKnowledge, ForecastResult, ImportLog,
     LoginSession, MonthlyStatistic, PatientRecord, User, UserPermission,
 )
 from app.routers import areas, dashboard, disease_analytics, forecast, reports
@@ -22,7 +24,7 @@ def harness(monkeypatch):
     engine = create_engine("sqlite://", poolclass=StaticPool,
                            connect_args={"check_same_thread": False})
     models = (User, UserPermission, LoginSession, PatientRecord, MonthlyStatistic,
-              ForecastResult, DiseaseKnowledge, AreaProvince, AreaDistrict, AreaWard)
+              ForecastResult, ImportLog, DiseaseKnowledge, AreaProvince, AreaDistrict, AreaWard)
     Base.metadata.create_all(engine, tables=[m.__table__ for m in models])
     with Session(engine) as db:
         db.add_all([
@@ -70,6 +72,17 @@ def test_area_access_boundary_and_payload(harness, endpoint, account, status):
         if endpoint == "recommendations":
             assert payload["area"]["province"]["code"] == "01"
             assert payload["recommendations"] == ["Fixture disease: Fixture guidance"]
+
+
+def test_area_recommendation_does_not_match_only_part_of_another_group(harness):
+    client, db, _ = harness
+    db.query(DiseaseKnowledge).delete()
+    db.add(DiseaseKnowledge(disease_group="Fixture disease variant",
+                            title="Fixture disease variant", prevention="Must be omitted"))
+    db.commit()
+    response = client.get("/api/areas/recommendations", params={"province_code": "01"}, headers=headers())
+    assert response.status_code == 200
+    assert response.json()["recommendations"] == []
 
 
 def add_month(db, group, year, month, *age_counts, data_type="predict_current"):
@@ -159,10 +172,12 @@ def test_invalid_month_query_is_422(harness, path, parameter, extra, bad):
     assert any(error["loc"][-1] == parameter for error in response.json()["detail"])
 
 
-@pytest.mark.parametrize("bad", ["not-a-period", "2025-00", "2025-13", ""])
-def test_invalid_forecast_run_period_never_invokes_model(harness, bad):
+@pytest.mark.parametrize("params", [
+    {"last_completed_period": period} for period in ("not-a-period", "2025-00", "2025-13", "", "2025-04")
+] + [{"forecast_horizon": horizon} for horizon in (0, 2, 3)])
+def test_forecast_run_rejects_custom_period_or_horizon(harness, params):
     client, _, run = harness
-    response = client.post("/api/forecast/run", params={"last_completed_period": bad}, headers=headers())
+    response = client.post("/api/forecast/run", params=params, headers=headers())
     assert response.status_code == 422, response.text
     run.assert_not_called()
 
@@ -182,9 +197,35 @@ def test_valid_periods_and_optional_defaults_preserve_responses(harness):
     assert client.get("/api/areas/provinces").status_code == 200
 
 
-@pytest.mark.parametrize("value", [None, "auto", "2025-04"])
-def test_forecast_auto_and_valid_period_contract_unchanged(harness, value):
+@pytest.mark.parametrize("params", [{}, {"last_completed_period": "auto", "forecast_horizon": 1}])
+def test_forecast_run_only_submits_one_automatic_month(harness, params):
     client, _, run = harness
-    response = client.post("/api/forecast/run", params={} if value is None else {"last_completed_period": value}, headers=headers())
-    assert response.status_code == 200, response.text
-    assert run.call_args.kwargs["last_completed_period"] == (value or "auto")
+    invoked = Event()
+    run.side_effect = lambda **kwargs: invoked.set()
+    response = client.post("/api/forecast/run", params=params, headers=headers())
+    assert response.status_code == 202, response.text
+    assert invoked.wait(5)
+    assert run.call_args.kwargs["last_completed_period"] == "auto"
+    assert run.call_args.kwargs["forecast_horizon"] == 1
+
+
+@pytest.mark.parametrize("month, expected", [(4, "2025-05"), (5, "2025-06"), (12, "2026-01")])
+def test_forecast_default_reads_follow_latest_encounter_month(harness, month, expected):
+    client, db, _ = harness
+    add_month(db, "Fixture disease", 2025, 3, 100)
+    db.add_all([
+        PatientRecord(data_type="predict_current", check_in_date=datetime(2025, month, 20)),
+        PatientRecord(data_type="train_history", check_in_date=datetime(2027, 1, 1)),
+        *[ForecastResult(forecast_period=period, disease_group="Fixture disease", age_group="1-5 tuổi",
+                         previous_cases=10, predicted_cases=12, trend="Tăng", risk_level="Thấp")
+          for period in ("2025-03", expected)],
+    ])
+    db.commit()
+
+    status = client.get("/api/forecast/data-status", headers=headers()).json()
+    assert status["latest_source_period"] == f"2025-{month:02d}"
+    assert status["next_forecast_period"] == expected
+    for endpoint in ("results", "group-summary"):
+        result = client.get(f"/api/forecast/{endpoint}", headers=headers())
+        assert result.status_code == 200, result.text
+        assert [row["forecast_period"] for row in result.json()] == [expected]

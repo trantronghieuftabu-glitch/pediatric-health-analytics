@@ -18,10 +18,10 @@ export function seasonColumns(data: DiseaseAnalysis, unknown: string) {
   }
   return [...rows.values()].sort((a, b) => String(a.year).localeCompare(String(b.year), undefined, { numeric: true }) || String(a.season).localeCompare(String(b.season)));
 }
-export function DiseaseSeasonColumns({ data, series }: { data: DiseaseAnalysis; series: DiseaseSeries[] }) {
+export function DiseaseSeasonColumns({ data, series, grouped = false }: { data: DiseaseAnalysis; series: DiseaseSeries[]; grouped?: boolean }) {
   const { say, language } = useWords(), uid = useId().replace(/:/g, "");
   const rows = seasonColumns(data, say("Chưa xác định", "Unspecified")), motion = useChartMotion(rows.length * series.length);
-  return <figure className="mc-disease-canvas mc-season-columns" aria-label={say("Số lượt theo mùa và năm", "Encounters by season and year")} data-chart-kind="season-stacked">
+  return <figure className="mc-disease-canvas mc-season-columns" aria-label={say("Số lượt theo mùa và năm", "Encounters by season and year")} data-chart-kind={grouped ? "season-grouped" : "season-stacked"}>
     <div className="mc-disease-cartesian-scroll"><div style={{ minWidth: Math.max(450, rows.length * 80), height: 330 }}><ResponsiveContainer width="100%" height="100%" minWidth={0}>
       <BarChart data={rows} margin={{ top: 28, right: 16, bottom: 14, left: 2 }} barCategoryGap="24%" accessibilityLayer>
         <defs>{series.map((s, i) => <pattern key={s.key} id={`${uid}-${s.key}`} width={6 + i} height={6 + i} patternUnits="userSpaceOnUse">
@@ -38,9 +38,9 @@ export function DiseaseSeasonColumns({ data, series }: { data: DiseaseAnalysis; 
           return <ChartTooltip coordinate={coordinate} title={label} unit={say("lượt", "encounters")} total={numberText(row.total, language)}
             rows={series.map(s => ({ label: s.code, color: s.color, value: row[s.key] == null ? say("Chưa ghi nhận", "Not recorded") : numberText(row[s.key], language) }))} />;
         }} />
-        {series.map((s, i) => <Bar key={s.key} dataKey={s.key} name={s.code} stackId="ICD" fill={s.color} maxBarSize={52} {...motion}>
+        {series.map((s, i) => <Bar key={s.key} dataKey={s.key} name={s.code} stackId={grouped ? undefined : "ICD"} fill={s.color} maxBarSize={52} {...motion}>
           {rows.map(row => <Cell key={String(row.label)} fill={String(row.season).toLowerCase() === "mùa mưa" ? `url(#${uid}-${s.key})` : s.color} />)}
-          {i === series.length - 1 && <LabelList position="top" valueAccessor={(row: Row) => row.total} formatter={v => numberText(Number(v), language)} fill="var(--mc-ink)" fontSize={11} />}
+          {!grouped && i === series.length - 1 && <LabelList position="top" valueAccessor={(row: Row) => row.total} formatter={v => numberText(Number(v), language)} fill="var(--mc-ink)" fontSize={11} />}
         </Bar>)}
       </BarChart>
     </ResponsiveContainer></div></div>

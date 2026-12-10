@@ -1,7 +1,7 @@
 import { gateway, type Row } from "../network/client";
-import { Plot } from "../interface/Plot";
+import { SeasonChart, columnView, donutView, groupedColumnView, horizontalView } from "./SeasonChart";
 import { useWords } from "../state/locale";
-import { AnalyticsChartPanel as Card } from "./AnalyticsLayout";
+
 
 export interface SeasonProfile {
   total_cases: number;
@@ -45,42 +45,36 @@ export function monthlyYearSeries(rows: Row[]): { years: number[]; records: Row[
 }
 
 export function SeasonOverview({ data }: { data: SeasonProfile }) {
-  const { say } = useWords();
-  const monthly = monthlyYearSeries(data.monthly);
+  const { say, language } = useWords();
   const order = ["Dưới 1 tuổi", "1-5 tuổi", "6-10 tuổi", "11-15 tuổi", "Trên 15 tuổi", "Không rõ"];
+  const english = ["Under 1", "1–5 years", "6–10 years", "11–15 years", "Over 15", "Unspecified"];
   const recordedAges = [...new Set(data.ages.map(row => String(row.age_group)))];
   const ageLabels = [...order.filter(age => recordedAges.includes(age)),
     ...recordedAges.filter(age => !order.includes(age)).sort()];
-  const seasonName = (season: unknown) => season === "Mùa khô" ? say("Mùa khô", "Dry season") : say("Mùa mưa", "Rainy season");
+  const seasonName = (season: unknown) => season === "Mùa khô"
+    ? say("Mùa khô", "Dry season") : say("Mùa mưa", "Rainy season");
   const ages = data.seasons.map(row => ({
     label: seasonName(row.season),
     ...Object.fromEntries(ageLabels.map((age, i) => ["age_" + i,
       data.ages.find(value => value.season === row.season && value.age_group === age)?.case_count ?? 0])),
   }));
+  const percentage = new Intl.NumberFormat(language === "vi" ? "vi-VN" : "en", {
+    style: "percent", maximumFractionDigits: 1,
+  });
+  const seasons = data.seasons.map(row => ({
+    ...row, label: seasonName(row.season),
+    share: row.share == null ? "—" : percentage.format(Number(row.share) / 100),
+  }));
   const unit = say(" lượt", " encounters");
-  return <>
-    <Card title={say("Xu hướng số lượt bệnh theo tháng", "Monthly encounter trends")}
-      description={say("Tháng 1–12 · Mỗi đường là một năm · Khoảng trống là tháng chưa có dữ liệu hoặc ngoài mùa đang chọn.",
-        "Months 1–12 · One line per year · Gaps are unobserved months or outside the selected season.")}>
-      <Plot stateKey="season-monthly-trend" title={say("Xu hướng số lượt bệnh theo tháng", "Monthly encounter trends")}
-        mode="line" categoryKind="month" seriesKind="year" records={monthly.records}
-        dimensions={monthly.years.map(year => ({ key: "year_" + year, label: String(year), unit }))} />
-    </Card>
-    <div className="mc-analytics-chart-grid">
-      <Card title={say("Tổng lượt và tỷ trọng theo mùa", "Seasonal totals and shares")}
-        description={say("Tất cả nhóm bệnh trong mùa đang lọc · Không giới hạn theo Top nhóm.", "All disease groups in the season filter · Not limited to Top groups.")}>
-        <Plot stateKey="season-totals" title={say("Tổng lượt theo mùa", "Seasonal totals")} mode="bar" categoryKind="fixed"
-          records={data.seasons.map(row => ({ ...row, label: seasonName(row.season) }))}
-          dimensions={[{ key: "case_count", label: say("Lượt bệnh viện", "Hospital encounters"), unit }]}
-          tooltipFields={[{ key: "case_count", label: say("Số lượt", "Encounters") }, { key: "share", label: say("Tỷ trọng (%)", "Share (%)") }]} />
-        <p className="mc-muted">{data.seasons.map(row => `${seasonName(row.season)}: ${row.share == null ? "—" : Number(row.share).toFixed(1) + "%"}`).join(" · ")}</p>
-      </Card>
-      <Card title={say("Phân bố nhóm tuổi theo mùa", "Age distribution by season")}
-        description={say("Nhóm tuổi đã ghi nhận · Giữ cả nhóm không rõ và trên 15 tuổi · Không giới hạn theo Top nhóm bệnh.",
-          "Recorded age groups · Includes unspecified and over 15 · Not limited to Top disease groups.")}>
-        <Plot stateKey="season-age-distribution" title={say("Phân bố nhóm tuổi theo mùa", "Age distribution by season")}
-          mode="stacked" categoryKind="fixed" records={ages} dimensions={ageLabels.map((age, index) => ({ key: "age_" + index, label: age, unit }))} />
-      </Card>
-    </div>
-  </>;
+  return <div className="mc-season-overview-grid">
+    <SeasonChart stateKey="season-totals" title={say("Tổng lượt và tỷ trọng theo mùa", "Seasonal totals and shares")}
+      description={seasons.map(row => row.label + " " + row.share).join(" · ")}
+      categoryKind="fixed" records={seasons} views={[columnView, horizontalView, donutView]}
+      dimensions={[{ key: "case_count", label: say("Lượt bệnh viện", "Hospital encounters"), unit }]}
+      tooltipFields={[{ key: "share", label: say("Tỷ trọng", "Share") }]} />
+    <SeasonChart stateKey="season-age-distribution" title={say("Phân bố nhóm tuổi theo mùa", "Age distribution by season")}
+      categoryKind="fixed" records={ages} verticalStack
+      views={[{ id: "stacked", mode: "stacked", vi: "Cột chồng", en: "Stacked columns" }, groupedColumnView]}
+      dimensions={ageLabels.map((age, index) => ({ key: "age_" + index, label: say(age, english[order.indexOf(age)] ?? age), unit }))} />
+  </div>;
 }

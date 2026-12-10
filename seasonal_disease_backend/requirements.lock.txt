@@ -38,8 +38,8 @@ pyodbc==5.3.0
 pytest==8.4.2
 python-dateutil==4.0.0
 python-dotenv==1.2.2
-python-jose==3.3.0
-python-multipart==0.0.19
+python-jose==3.5.0
+python-multipart==0.0.34
 pytz==2026.6
 PyYAML==6.0.4
 rsa==4.9.1

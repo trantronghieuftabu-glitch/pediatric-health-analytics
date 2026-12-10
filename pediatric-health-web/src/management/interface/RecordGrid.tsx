@@ -10,14 +10,34 @@ export interface Column<T> {
   label: string;
   render?: (row: T) => ReactNode;
 }
+export type GridSort = { key: string; ascending: boolean };
+export type ServerGrid = {
+  search: string; setSearch: (value: string) => void;
+  sort: GridSort | undefined; setSort: (value: GridSort) => void;
+  size: number; setSize: (value: number) => void;
+  offset: number; setOffset: (value: number) => void;
+  total: number; scopeCount?: number; status?: ReactNode; waiting: boolean;
+  exportRows: () => Promise<Row[] | undefined>; exporting: boolean;
+};
 export function displayCell(value: unknown, key: string, language: "vi" | "en") {
   const identifier = /(^|_)(id|code|version|rank|year|month)$/.test(key) || key.endsWith("month_age");
-  return typeof value === "number" && !identifier ? value.toLocaleString(language === "vi" ? "vi-VN" : "en", { maximumFractionDigits: 12 }) : display(value);
+  if (typeof value !== "number" || identifier || !Number.isFinite(value)) return display(value);
+  const locale = language === "vi" ? "vi-VN" : "en";
+  if (/(?:percent|percentage|share)$/.test(key)) {
+    if (value > 0 && value < 0.01) return language === "vi" ? "<0,01%" : "<0.01%";
+    return `${value.toLocaleString(locale, { maximumFractionDigits: 2 })}%`;
+  }
+  const isCount = /(?:^|_)(count|cases|encounters|total)$/.test(key) || key === "case_count" || key === "total_cases";
+  return value.toLocaleString(locale, { maximumFractionDigits: isCount ? 0 : 2 });
 }
+const formulaLike = (value: string) => {
+  const mojibakePrefix = value.charCodeAt(0) === 0xef && value.charCodeAt(1) === 0xbc && [0x009d, 0x2039, 0x00a0, 0x008d].includes(value.charCodeAt(2));
+  return /^(?:[\t\r\n]|[\s\uFEFF]*[=+@\-]|[\uFF1D\uFF0B\uFF20\uFF0D])/.test(value) || mojibakePrefix;
+};
 export function csvContent(rows: Row[], keys: string[], labels?: string[]) {
   const cell = (v: unknown) => {
     let value = v == null ? "" : display(v);
-    if (/^[\s]*[=+@-]/.test(value)) value = "'" + value;
+    if (typeof v === "string" && (formulaLike(String(value)))) value = "'" + value;
     return '"' + value.replace(/"/g, '""') + '"';
   };
   return (
@@ -81,32 +101,48 @@ export function RecordGrid<T extends Row>({
   columns,
   title,
   actions,
+  toolbarStart,
+  toolbarEnd,
   exportable = true,
   exportLabels = false,
   exportFilename = "graduation-records.csv",
   onRowsChange,
   stateKey,
+  server,
+  fixedPage = false,
 }: {
   records: T[];
   columns: Column<T>[];
   title: string;
   actions?: (row: T) => ReactNode;
+  /** Optional controls that share the table toolbar with search and export. */
+  toolbarStart?: ReactNode;
+  toolbarEnd?: ReactNode;
   exportable?: boolean;
   exportLabels?: boolean;
   exportFilename?: string;
   onRowsChange?: (rows: T[]) => void;
   stateKey?: string;
+  server?: ServerGrid;
+  /** The caller owns search and pagination. Sort and export apply to the loaded page. */
+  fixedPage?: boolean;
 }) {
   const { say, language } = useWords();
   const memory = useScreenMemory();
   const key = `grid:${stateKey || title}`;
-  const [size, setSize] = useSavedState(key + ":size", 20, rules.oneOf([10,20,50]));
-  const [filter, setFilter] = useSavedState(key + ":search", "", rules.text(200), memory?.tableSearch !== false),
-    [sort, setSort] = useSavedState<{ key: string; ascending: boolean } | undefined>(key + ":sort", undefined,
-      (v): v is { key: string; ascending: boolean } | undefined => v === undefined || !!v && typeof v === "object" && columns.some(c => c.key === (v as {key: unknown}).key) && typeof (v as {ascending: unknown}).ascending === "boolean"),
-    [offset, setOffset] = useSavedState(key + ":offset", 0, rules.integer(0,1000000)),
+  const [localSize, setLocalSize] = useSavedState(key + ":size", 20, rules.oneOf([10,20,50]), !server);
+  const [localFilter, setLocalFilter] = useSavedState(key + ":search", "", rules.text(200), !server && memory?.tableSearch !== false),
+    [localSort, setLocalSort] = useSavedState<GridSort | undefined>(key + ":sort", undefined,
+      (v): v is GridSort | undefined => v === undefined || !!v && typeof v === "object" && columns.some(c => c.key === (v as {key: unknown}).key) && typeof (v as {ascending: unknown}).ascending === "boolean", !server),
+    [localOffset, setLocalOffset] = useSavedState(key + ":offset", 0, rules.integer(0,1000000), !server),
     [error, setError] = useState<unknown>();
+  const filter = fixedPage ? "" : server?.search ?? localFilter, sort = server ? server.sort : localSort;
+  const size = server?.size ?? localSize, offset = server?.offset ?? localOffset;
+  const setFilter = server?.setSearch ?? setLocalFilter, setSort = server?.setSort ?? setLocalSort;
+  const setOffset = server?.setOffset ?? setLocalOffset, setSize = server?.setSize ?? setLocalSize;
+  const remote = !!server;
   const filtered = useMemo(() => {
+    if (remote) return records;
     const rows = records.filter((record) =>
       normalized(
         columns.map((column) => display(record[column.key])).join(" "),
@@ -124,37 +160,41 @@ export function RecordGrid<T extends Row>({
         );
       });
     return rows;
-  }, [records, columns, filter, sort]);
+  }, [records, columns, filter, sort, remote]);
   useEffect(() => { onRowsChange?.(filtered); }, [filtered, onRowsChange]);
-  const pageStart = Math.min(
+  const pageStart = server ? offset : Math.min(
     offset,
     Math.max(0, Math.floor((filtered.length - 1) / size) * size),
   );
-  const page = filtered.slice(pageStart, pageStart + size);
+  const page = server ? records : fixedPage ? filtered : filtered.slice(pageStart, pageStart + size);
   const numericColumns = new Set(columns.filter(column => records.some(row => typeof row[column.key] === "number")).map(column => column.key));
   return (
     <div className="mc-records">
       <div className="mc-record-tools">
-        <label>
+        {!fixedPage && <label>
           <Search size={16} />
           <input
             aria-label={`${say("Tìm trong", "Search")} ${title}`}
             value={filter}
+            maxLength={200}
             onChange={(e) => {
               setFilter(e.target.value);
-              setOffset(0);
+              if (!server) setOffset(0);
             }}
             placeholder={say("Tìm kiếm…", "Search…")}
           />
-        </label>
+        </label>}
+        {toolbarStart}
         {exportable && (
           <button
-            disabled={!filtered.length}
-            onClick={() => {
+            disabled={server ? !server.total || server.waiting || server.exporting : !filtered.length}
+            onClick={async () => {
               try {
+                const rows = server ? await server.exportRows() : filtered;
+                if (!rows?.length) return;
                 saveDownload(
                   csvContent(
-                    filtered,
+                    rows,
                     columns.map((c) => c.key),
                     exportLabels ? columns.map((c) => c.label) : undefined,
                   ),
@@ -168,12 +208,15 @@ export function RecordGrid<T extends Row>({
             }}
           >
             <Download size={16} />
-            CSV
+            {server?.exporting ? say("Đang xuất…", "Exporting…") : "CSV"}
           </button>
         )}
+        {toolbarEnd}
       </div>
       <Failure error={error} />
-      {!page.length ? (
+      {server?.scopeCount !== undefined && <p className="mc-record-result-count" role="status">
+        {say(`${server.total} kết quả · ${server.scopeCount} trong phạm vi`, `${server.total} ${server.total === 1 ? "match" : "matches"} · ${server.scopeCount} in scope`)}</p>}
+      {server?.status ?? (!page.length ? (
         <Empty />
       ) : (
         <div className="mc-table-scroll">
@@ -233,11 +276,11 @@ export function RecordGrid<T extends Row>({
             </tbody>
           </table>
         </div>
-      )}
-      <div className="mc-pagination">
+      ))}
+      {!fixedPage && <div className="mc-pagination">
       <label className="mc-page-size"><span>{say("Số dòng", "Rows per page")}</span>
-        <select aria-label={`${title} · ${say("Số dòng mỗi trang", "Rows per page")}`} value={size} onChange={(event) => { setSize(Number(event.target.value)); setOffset(0); }}>
-          {[10, 20, 50].map((count) => <option key={count} value={count}>{count}</option>)}
+        <select aria-label={`${title} · ${say("Số dòng mỗi trang", "Rows per page")}`} value={size} onChange={(event) => { setSize(Number(event.target.value)); if (!server) setOffset(0); }}>
+          {(server ? [20, 50, 100] : [10, 20, 50]).map((count) => <option key={count} value={count}>{count}</option>)}
         </select>
       </label>
       <Pager
@@ -245,10 +288,10 @@ export function RecordGrid<T extends Row>({
         size={size}
         start={pageStart}
         count={page.length}
-        total={filtered.length}
+        total={server?.total ?? filtered.length}
         change={setOffset}
       />
-      </div>
+      </div>}
     </div>
   );
 }

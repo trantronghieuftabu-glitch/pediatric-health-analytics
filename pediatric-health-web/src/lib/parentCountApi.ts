@@ -12,6 +12,7 @@ export interface ParentCountFactor {
   factor_id: 'age' | 'gender' | 'calendar' | 'temperature' | 'humidity' | 'wind' | 'precipitation' | 'weather';
   display_name: string; display_value: string;
   direction: 'UP' | 'DOWN' | 'MIXED' | 'NEUTRAL'; group: 'DEMOGRAPHIC' | 'CALENDAR' | 'WEATHER';
+  contribution_log_expected_count?: number | null;
 }
 export interface ParentCountResult extends ParentCountIdentity {
   rank: number; limited_training_data: boolean; reliability_status: 'NOT_ESTABLISHED';
@@ -87,10 +88,21 @@ export function parseParentCountResponse(value: unknown, expected?: ParentCountR
     if (explanation.semantics !== 'MODEL_CONTRIBUTION_NOT_CAUSAL' || !Array.isArray(explanation.factors) || explanation.factors.length !== 8) fail();
     const factors = new Set<string>();
     for (const value of explanation.factors as unknown[]) {
-      const factor = object(value, 'factor_id display_name display_value direction group');
+      // Earlier saved snapshots contain only qualitative directions.
+      const quantified = Object.prototype.hasOwnProperty.call(value ?? {}, 'contribution_log_expected_count');
+      const factor = object(value, 'factor_id display_name display_value direction group'
+        + (quantified ? ' contribution_log_expected_count' : ''));
       if (!text(factor.factor_id) || !Object.hasOwn(factorGroups, factor.factor_id) || factors.has(factor.factor_id)
         || !text(factor.display_name) || !text(factor.display_value) || !['UP', 'DOWN', 'MIXED', 'NEUTRAL'].includes(String(factor.direction))
         || factor.group !== factorGroups[factor.factor_id as ParentCountFactor['factor_id']]) fail();
+      if (quantified) {
+        const contribution = factor.contribution_log_expected_count;
+        if (factor.direction === 'MIXED' ? contribution !== null
+          : typeof contribution !== 'number' || !Number.isFinite(contribution)
+            || (factor.direction === 'UP' && contribution <= 0)
+            || (factor.direction === 'DOWN' && contribution >= 0)
+            || (factor.direction === 'NEUTRAL' && contribution !== 0)) fail();
+      }
       factors.add(factor.factor_id as string);
     }
     if (hasPrimary) {

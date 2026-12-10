@@ -8,9 +8,11 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import ForecastResult, MonthlyStatistic, PatientRecord, User
-from app.periods import MONTH_PERIOD_PATTERN
+from app.periods import MONTH_PERIOD_PATTERN, previous_period
 from app.security import require_any_permission, require_permission, user_has_permission
 from app.services.data_processing_service import month_to_season_vn
+from app.services.analytics_group_queries import age_scope, gender_scope, gender_bucket
+from app.services.dataset_lifecycle import current_forecast_rows, forecast_data_status, lifecycle_enabled
 
 router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
 
@@ -45,17 +47,6 @@ def make_trend(current_cases: int, previous_cases: int):
         trend = "Ổn định"
 
     return round(change_percent, 2) if change_percent is not None else None, trend
-
-
-def previous_period(period: str) -> str:
-    year, month = period.split("-")
-    year = int(year)
-    month = int(month)
-
-    if month == 1:
-        return f"{year - 1}-12"
-
-    return f"{year}-{month - 1:02d}"
 
 
 @router.get("/overview")
@@ -102,14 +93,24 @@ def overview(
         func.sum(MonthlyStatistic.case_count).desc()
     ).first()
 
+    can_forecast = user_has_permission(db, current_user, "feature.forecast")
+    forecast_count = None
+    forecast_versioned = False
+    if can_forecast:
+        results = db.query(ForecastResult)
+        forecast_versioned = lifecycle_enabled(db)
+        if forecast_versioned:
+            results = results.filter(current_forecast_rows(db))
+        forecast_count = results.count()
     return {
         "data_type": data_type,
         "total_records": total_records,
         "total_cases_from_monthly_statistics": int(total_cases),
         "total_periods": len(periods),
         "total_disease_groups": len(groups),
-        "total_forecast_results": db.query(ForecastResult).count()
-        if user_has_permission(db, current_user, "feature.forecast") else None,
+        "total_forecast_results": forecast_count,
+        "forecast_versioned": forecast_versioned,
+        "forecast_data_status": forecast_data_status(db) if can_forecast else None,
         "max_month": {
             "period": max_month_row.period,
             "case_count": int(max_month_row.case_count),
@@ -489,26 +490,11 @@ def disease_by_age_range(
     """
     Đếm số ca theo nhóm bệnh, lọc theo khoảng tháng tuổi do người dùng tự chọn.
     """
-    data_type = DASHBOARD_DATA_TYPE
-
-    query = db.query(
+    query = age_scope(db.query(
         PatientRecord.disease_group,
         PatientRecord.period,
-        func.count(PatientRecord.id).label("case_count")
-    ).filter(
-        PatientRecord.data_type == data_type,
-        PatientRecord.month_age.isnot(None),
-        PatientRecord.period.isnot(None),
-    )
-
-    if period:
-        query = query.filter(PatientRecord.period == period)
-
-    if min_month_age is not None:
-        query = query.filter(PatientRecord.month_age >= min_month_age)
-
-    if max_month_age is not None:
-        query = query.filter(PatientRecord.month_age <= max_month_age)
+        func.count(PatientRecord.id).label("case_count"),
+    ), period, min_month_age, max_month_age)
 
     rows = query.group_by(
         PatientRecord.disease_group,
@@ -762,23 +748,11 @@ def disease_by_gender(
     Phân bố nhóm bệnh theo giới tính.
     Trả về số ca nam/nữ và tỷ lệ % cho mỗi nhóm bệnh.
     """
-    data_type = DASHBOARD_DATA_TYPE
-
-    query = db.query(
+    query = gender_scope(db.query(
         PatientRecord.disease_group,
         PatientRecord.gender,
-        func.count(PatientRecord.id).label("case_count")
-    ).filter(
-        PatientRecord.data_type == data_type
-    )
-
-    if period:
-        query = query.filter(PatientRecord.period == period)
-    elif year:
-        query = query.filter(PatientRecord.year == year)
-
-    if disease_group:
-        query = query.filter(PatientRecord.disease_group == disease_group)
+        func.count(PatientRecord.id).label("case_count"),
+    ), period, year, disease_group)
 
     rows = query.group_by(
         PatientRecord.disease_group,
@@ -792,13 +766,7 @@ def disease_by_gender(
         if dg not in grouped:
             grouped[dg] = {"male": 0, "female": 0, "other": 0}
 
-        gender = (r.gender or "").strip().lower()
-        if gender in ("nam", "male", "m"):
-            grouped[dg]["male"] += int(r.case_count)
-        elif gender in ("nữ", "nu", "female", "f"):
-            grouped[dg]["female"] += int(r.case_count)
-        else:
-            grouped[dg]["other"] += int(r.case_count)
+        grouped[dg][gender_bucket(r.gender)] += int(r.case_count)
 
     output = []
     for dg, counts in grouped.items():

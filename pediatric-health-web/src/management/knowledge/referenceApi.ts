@@ -17,12 +17,15 @@ export interface ReferenceTopic extends Row, Selector {
   bibliography_ready?: boolean;
   documents_on?: number;
   documents_off?: number;
+  documents_total?: number;
+  documents_visible_to_parent?: number | null;
+  bibliography_paused?: boolean | null;
   documents?: Document[];
   providers?: {
     provider_id: string;
     enabled: boolean;
     configured: boolean;
-    reason_code?: string;
+    reason_code?: string | null;
   }[];
   parent_references?: { source_id: number }[];
   discovery?: Row;
@@ -36,6 +39,9 @@ export interface Document extends Row {
   title: string;
   provider_id: string;
   journal: string | null;
+  external_id?: string;
+  pmid?: string | null;
+  doi?: string | null;
   publication_year: number | null;
   original_url: string | null;
   version: number | null;
@@ -52,11 +58,16 @@ export interface ReferenceOptions {
     values: string[];
   }[];
 }
+export interface ReferenceTopicSummary {
+  total: number;
+  with_documents: number;
+  without_documents: number;
+}
 export const topicRoot = "/api/medical-knowledge/reference-topics";
 export const referenceOptions = (signal: AbortSignal) =>
   gateway.send<ReferenceOptions>("/api/medical-knowledge/options", { signal });
 export const topicList = (query: Query, signal: AbortSignal) =>
-  gateway.send<{ items: ReferenceTopic[]; total: number }>(topicRoot, {
+  gateway.send<{ items: ReferenceTopic[]; total: number; summary?: ReferenceTopicSummary }>(topicRoot, {
     query,
     signal,
   });

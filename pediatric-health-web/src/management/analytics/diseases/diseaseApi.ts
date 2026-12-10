@@ -1,4 +1,4 @@
-import { ApiFailure, gateway, normalized, type Row } from "../../network/client";
+import { ApiFailure, gateway, normalized, type Query, type Row } from "../../network/client";
 import { stateRules as rules } from "../../state/screenState";
 export type DiseaseView = "seasonal" | "age" | "monthly" | "gender" | "trend" | "areas";
 export interface Disease extends Row {
@@ -90,12 +90,15 @@ export function diseaseAnalysis(view: DiseaseView, selection: DiseaseSelection, 
   const q = new URLSearchParams();
   selection.codes.forEach(code => q.append("codes", code));
   if (!selection.codes.length && limit !== undefined) q.set("limit", String(limit));
-  for (const [key, value] of Object.entries({ from_period: selection.from, to_period: selection.to,
-    year: selection.year, season: selection.season, min_month_age: selection.min, max_month_age: selection.max,
-    gender: selection.gender, province: selection.province === "__unknown" ? "" : selection.province })) if (value) q.set(key, value);
-  if (selection.province === "__unknown") q.set("unknown_province", "true");
-  q.set("include_unknown_age", String(selection.includeUnknown));
+  for (const [key, value] of Object.entries(diseaseScope(selection))) if (value != null && value !== "") q.set(key, String(value));
   return gateway.send<DiseaseAnalysis>(`${diseaseRoot}/${view}?${q}`, { signal });
+}
+
+export function diseaseScope(selection: DiseaseSelection): Query {
+  return { from_period: selection.from, to_period: selection.to,
+    year: selection.year, season: selection.season, min_month_age: selection.min, max_month_age: selection.max,
+    gender: selection.gender, province: selection.province === "__unknown" ? "" : selection.province,
+    unknown_province: selection.province === "__unknown" ? true : undefined, include_unknown_age: selection.includeUnknown };
 }
 
 /** Existing unfiltered ICD API returns coverage of all source records, not just its Top 5. */

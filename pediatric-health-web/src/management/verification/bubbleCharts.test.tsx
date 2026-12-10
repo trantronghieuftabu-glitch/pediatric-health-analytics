@@ -137,6 +137,10 @@ it("area Bubble Matrix and optional Treemap switch without refetching; reset res
   expect(document.querySelector('[data-chart-kind="bubble-matrix"]')).not.toBeNull();
   fireEvent.change(choose, { target: { value: "treemap" } });
   await waitFor(() => expect(document.querySelector(".mc-province-tile")).not.toBeNull());
+  fireEvent.change(choose, { target: { value: "horizontal" } });
+  const bars = document.querySelectorAll('[data-chart-kind="province-bars"]');
+  expect(bars).not.toHaveLength(0);
+  expect(bars[0].querySelectorAll(".mc-province-bar-track").length).toBeGreaterThan(0);
   expect(calls.mock.calls.length).toBe(count);
   fireEvent.click(screen.getByRole("button", { name: "Đặt lại mặc định" }));
   await waitFor(() => expect(screen.getByRole("combobox", { name: "Kiểu biểu đồ khu vực" })).toHaveValue("bubble-matrix"));

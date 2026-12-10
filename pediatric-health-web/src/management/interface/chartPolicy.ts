@@ -33,13 +33,21 @@ export function calendarRecords(plot: Pick<PlotProps, "categoryKind" | "records"
   });
 }
 
-/** At most eight slices. Aggregation changes presentation only, retaining the denominator. */
-export function compositionRecords(records: Row[], field: string, otherLabel: string): Row[] {
-  if (records.length <= 8 || records.some(row => typeof row[field] !== "number" || !Number.isFinite(row[field]) || Number(row[field]) < 0)) return records;
-  const ordered = records.filter(row => !row.other).sort((a, b) => Number(b[field]) - Number(a[field]));
-  const total = records.reduce((sum, row) => sum + Number(row[field]), 0);
-  // A monthly composition may already contain unlisted encounters. Merge that
-  // remainder into the same Other slice rather than showing two grouped slices.
-  const tail = [...ordered.slice(7), ...records.filter(row => row.other)].reduce((sum, row) => sum + Number(row[field]), 0);
-  return [...ordered.slice(0, 7), { label: otherLabel, [field]: tail, percentage: total ? tail / total * 100 : null, other: true }];
+const donutPalettes = {
+  light: ["#007f78", "#7359d7", "#bb770b", "#247bb5", "#bf4c81", "#408143", "#ba4c2e", "#218b9c", "#4f54a5", "#806537"],
+  dark: ["#62d1bf", "#b39bff", "#fadb76", "#64b9ff", "#f28ec4", "#9bd47a", "#f4946f", "#6ed9ea", "#8b9bf5", "#d6ae81"],
+};
+
+export type DonutSlice = Row & { share: number | null; fill: string };
+
+/** Preserve the caller's scope and order, including any explicit outside-Top remainder. */
+export function donutSeries(records: Row[], field: string, dark = false): DonutSlice[] {
+  const total = records.reduce((sum, row) => sum + Number(row[field] ?? 0), 0);
+  const palette = dark ? donutPalettes.dark : donutPalettes.light;
+  let index = 0;
+  return records.map(row => ({
+    ...row,
+    share: total > 0 && row[field] != null ? Number(row[field]) / total * 100 : null,
+    fill: row.other === true ? "var(--mc-muted)" : palette[index++ % palette.length],
+  }));
 }

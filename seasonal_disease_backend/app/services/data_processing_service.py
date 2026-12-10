@@ -208,12 +208,15 @@ def load_disease_codes(file_path: str) -> pd.DataFrame:
 # =========================================================
 def process_patients(
     file_path: str | BinaryIO, disease_codes: pd.DataFrame, *, normalize_month_age: bool = True,
+    import_counts: dict | None = None,
 ) -> pd.DataFrame:
     patients = _read_sheet_flexible(
         file_path,
         PATIENT_SHEET_CANDIDATES,
         usecols=lambda c: str(c).strip() in PATIENT_IMPORT_COLUMNS,
     )
+    if import_counts is not None:
+        import_counts["total_rows"] = len(patients)
 
     # Chỉ ngày khám được dùng để xác định kỳ thống kê.
     patients[CHECK_IN_DATE_COL] = parse_mixed_excel_date(patients[CHECK_IN_DATE_COL])
@@ -261,6 +264,13 @@ def process_patients(
     # Loại các dòng thiếu ngày khám hoặc mã bệnh chính.
     # Cột month_age được phép null (không bắt buộc), không đưa vào subset.
     df = df.dropna(subset=[CHECK_IN_DATE_COL, "main_icd"])
+    if import_counts is not None:
+        import_counts.update(
+            valid_rows=len(df),
+            invalid_rows=import_counts["total_rows"] - len(df),
+            unmapped_icd_rows=int(df[ICD_CODE_COL].isna().sum()),
+            unknown_age_rows=int(df[MONTH_AGE_COL].isna().sum()),
+        )
 
     return df
 

@@ -24,6 +24,15 @@ class DiseaseAnalyticsError(ValueError):
         super().__init__(message)
 
 
+def validate_filters(filters):
+    if filters.from_period and filters.to_period and filters.from_period > filters.to_period:
+        raise DiseaseAnalyticsError("INVALID_PERIOD_RANGE", "Kỳ bắt đầu phải trước hoặc bằng kỳ kết thúc.")
+    if filters.min_month_age is not None and filters.max_month_age is not None and filters.min_month_age > filters.max_month_age:
+        raise DiseaseAnalyticsError("INVALID_AGE_RANGE", "Tháng tuổi bắt đầu phải nhỏ hơn hoặc bằng tháng tuổi kết thúc.")
+    if filters.province and filters.unknown_province:
+        raise DiseaseAnalyticsError("INVALID_AREA_SELECTION", "Không thể đồng thời chọn tỉnh và địa phương chưa xác định.")
+
+
 def identity(row):
     result = dict(row)
     name = result.pop("recorded_name", None)
@@ -56,12 +65,7 @@ class DiseaseAnalyticsService:
             raise DiseaseAnalyticsError("INVALID_OVERVIEW_LIMIT", "Chọn Top 5, Top 8 hoặc Top 10.")
         if not overview and (not 1 <= len(codes) <= 5 or len(set(codes)) != len(codes)):
             raise DiseaseAnalyticsError("INVALID_DISEASE_SELECTION", "Chọn từ 1 đến 5 mã ICD khác nhau.")
-        if filters.from_period and filters.to_period and filters.from_period > filters.to_period:
-            raise DiseaseAnalyticsError("INVALID_PERIOD_RANGE", "Kỳ bắt đầu phải trước hoặc bằng kỳ kết thúc.")
-        if filters.min_month_age is not None and filters.max_month_age is not None and filters.min_month_age > filters.max_month_age:
-            raise DiseaseAnalyticsError("INVALID_AGE_RANGE", "Tháng tuổi bắt đầu phải nhỏ hơn hoặc bằng tháng tuổi kết thúc.")
-        if filters.province and filters.unknown_province:
-            raise DiseaseAnalyticsError("INVALID_AREA_SELECTION", "Không thể đồng thời chọn tỉnh và địa phương chưa xác định.")
+        validate_filters(filters)
         with self.db.no_autoflush:
             scope, codes = self.repository.overview(filters, limit) if overview else (None, codes)
             identities = {row["icd_code"]: identity(row) for row in self.repository.identities(codes)} if codes else {}

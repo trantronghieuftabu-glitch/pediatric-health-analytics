@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -65,9 +65,12 @@ def settings_history(_actor: Annotated[User,Depends(require_admin_read_only)], d
 @router.get("")
 def list_topics(_actor: ReadActor, db: DB, search: str = Query("", max_length=200), disease_group_id: str | None = None,
                 factor_type: str | None = Query(None, pattern="^(WEATHER|AGE|SEX|SEASONALITY)$"),
+                factor_key: str | None = Query(None, max_length=32),
+                documents: Literal["with", "without"] | None = None,
                 include_archived: bool = False, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
     return perform(db, lambda: ReferenceTopicService(db).list(search=search, disease_group_id=disease_group_id,
-        factor_type=factor_type, include_archived=include_archived, offset=offset, limit=limit))
+        factor_type=factor_type, factor_key=factor_key, documents=documents,
+        include_archived=include_archived, offset=offset, limit=limit))
 
 @router.post("", status_code=201)
 def create_topic(request: ReferenceTopicCreate, actor: Actor, db: DB):

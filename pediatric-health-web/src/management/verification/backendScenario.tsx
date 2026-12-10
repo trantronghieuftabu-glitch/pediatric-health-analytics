@@ -243,6 +243,9 @@ export function routeScenario(path: string, query?: URLSearchParams): unknown {
     ];
   if (path === "/api/forecast/accuracy")
     return { message: "No actuals available" };
+  if (path === "/api/forecast/job-status") return { status: "idle" };
+  if (path === "/api/forecast/data-status")
+    return { status: "current", latest_source_period: "2025-04", next_forecast_period: "2025-05" };
   if (path.startsWith("/api/forecast/")) return [forecast];
   if (path === "/api/weather-ai/count/options")
     return {

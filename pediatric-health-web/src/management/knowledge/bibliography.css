@@ -1,8 +1,51 @@
-.mc-workspace .mc-bibliography-controls, .mc-workspace .mc-bibliography-topic-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.mc-workspace .mc-bibliography-controls > p { flex: 1 1 320px; max-width: 72ch; margin: 0; color: var(--mc-muted); }
+.mc-workspace .mc-reference-desk { gap: 12px; }
+.mc-workspace .mc-bibliography-overview { padding-block-end: 12px; border-block-end: 1px solid var(--mc-line); }
+.mc-workspace .mc-bibliography-overview .mc-loading { min-height: 0; padding: 0; }
+.mc-workspace .mc-bibliography-controls, .mc-workspace .mc-bibliography-topic-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.mc-workspace .mc-bibliography-controls > p { flex: 1 1 260px; margin: 0; color: var(--mc-muted); }
 .mc-workspace .mc-bibliography-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.mc-workspace .mc-bibliography-topic-controls { padding-block: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--mc-line); }
+.mc-workspace .mc-bibliography-topic-controls { padding-block-end: 12px; border-block-end: 1px solid var(--mc-line); }
 .mc-workspace .mc-bibliography-topic-controls strong { font-weight: 500; }
-.mc-workspace .mc-bibliography-topic-controls p { font-size: 13px; margin: 4px 0 0; color: var(--mc-muted); }
+.mc-workspace .mc-reference-manager { padding: 16px; }
+.mc-workspace .mc-reference-filters { margin-block-end: 8px; }
+.mc-workspace .mc-reference-document-filters { width: fit-content; max-width: 100%; flex-wrap: wrap; }
+.mc-workspace .mc-reference-document-filters button { font-variant-numeric: tabular-nums; }
+.mc-workspace .mc-reference-stats { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; font-size: var(--mc-type-caption); }
+.mc-workspace .mc-reference-stats > div { display: flex; align-items: baseline; gap: 6px; }
+.mc-workspace .mc-reference-stats dt { color: var(--mc-muted); }
+.mc-workspace .mc-reference-stats dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+.mc-workspace .mc-reference-identity { display: grid; gap: 3px; }
+.mc-workspace .mc-reference-identity :is(small,p) { margin: 0; color: var(--mc-muted); }
+.mc-workspace .mc-reference-manager .mc-records { margin-block-start: 0; }
+.mc-workspace .mc-reference-manager .mc-record-tools { justify-content: flex-end; border: 0; padding: 0; margin: 8px 0; }
+.mc-workspace dialog.mc-reference-documents {
+  width: min(calc(100% - 24px), 1100px);
+  padding: 0;
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-radius);
+  background: var(--mc-surface);
+  color: var(--mc-ink);
+  box-shadow: var(--mc-shadow-menu);
+}
+.mc-workspace .mc-reference-documents > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-block-end: 1px solid var(--mc-line);
+}
+.mc-workspace .mc-reference-documents > .mc-modal-body { padding: 16px; }
+.mc-workspace .mc-reference-documents h3 { margin: 0; font-size: var(--mc-type-section); }
+.mc-workspace .mc-reference-detail { display: grid; gap: 12px; }
+.mc-workspace .mc-reference-detail .mc-provider-status { padding: 0; background: transparent; }
+.mc-workspace .mc-reference-detail .mc-filters { margin: 0; }
+.mc-workspace .mc-reference-detail .mc-records { margin: 0; }
+.mc-workspace .mc-reference-detail .mc-record-tools { padding-block-start: 8px; margin: 0 0 8px; }
 .mc-workspace .mc-bibliography-history { padding-inline-start: 20px; font-size: 13px; color: var(--mc-muted); line-height: 1.8; overflow-wrap: anywhere; }
-@media (max-width: 640px) { .mc-workspace .mc-bibliography-actions { width: 100%; } .mc-workspace .mc-bibliography-actions button { flex: 1 1 160px; justify-content: center; } }
+@media (max-width: 640px) {
+  .mc-workspace .mc-reference-manager { padding: 12px; }
+  .mc-workspace .mc-reference-documents > :is(header,.mc-modal-body) { padding: 12px; }
+  .mc-workspace .mc-reference-filters { align-items: stretch; }
+  .mc-workspace .mc-reference-filters > .mc-field { max-width: none; }
+}

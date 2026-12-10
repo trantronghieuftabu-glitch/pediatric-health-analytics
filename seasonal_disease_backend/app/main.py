@@ -85,6 +85,7 @@ from app.routers import parent_disease_references, weather_ai_parent_policies
 from app.routers import weather_ai_count_preview
 from app.routers import weather_ai_count_parent
 from app.routers import disease_analytics
+from app.routers import analytics_exploration
 from app.routers import notifications
 from app.services.reference_discovery_worker import run_reference_discovery_worker
 
@@ -211,4 +212,5 @@ app.include_router(parent_disease_references.router)
 app.include_router(weather_ai_count_preview.router)
 app.include_router(weather_ai_count_parent.router)
 app.include_router(disease_analytics.router)
+app.include_router(analytics_exploration.router)
 app.include_router(notifications.router)

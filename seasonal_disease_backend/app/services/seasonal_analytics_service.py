@@ -1,22 +1,25 @@
 """Season-screen aggregates only. Stored Analytics age groups remain authoritative."""
 from collections import defaultdict
 
-from sqlalchemy import BigInteger, cast, func
-
 from app.models import MonthlyStatistic
+from app.services.analytics_group_queries import monthly_scope, monthly_count
 from app.services.data_processing_service import month_to_season_vn
 
 
-def seasonal_profile(db, season=None, limit=10):
-    scope = [MonthlyStatistic.data_type == "predict_current"]
+def seasonal_scope(query, season):
+    query = monthly_scope(query)
     if season:
-        scope.append(MonthlyStatistic.season == season)
-    count = func.sum(cast(MonthlyStatistic.case_count, BigInteger)).label("case_count")
+        query = query.filter(MonthlyStatistic.season == season)
+    return query
+
+
+def seasonal_profile(db, season=None, limit=10):
+    count = monthly_count().label("case_count")
     # All charts derive from one grouped read. An Import between separate reads
     # must not leave calendar/age totals from one snapshot and groups from another.
     with db.no_autoflush:
-        rows = db.query(MonthlyStatistic.year, MonthlyStatistic.month, MonthlyStatistic.season,
-            MonthlyStatistic.age_group, MonthlyStatistic.disease_group, count).filter(*scope).group_by(
+        rows = seasonal_scope(db.query(MonthlyStatistic.year, MonthlyStatistic.month, MonthlyStatistic.season,
+            MonthlyStatistic.age_group, MonthlyStatistic.disease_group, count), season).group_by(
             MonthlyStatistic.year, MonthlyStatistic.month, MonthlyStatistic.season,
             MonthlyStatistic.age_group, MonthlyStatistic.disease_group).all()
 

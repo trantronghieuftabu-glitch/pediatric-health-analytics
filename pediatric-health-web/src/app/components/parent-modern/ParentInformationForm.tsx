@@ -6,6 +6,11 @@ import type { ParentWeatherController } from './useParentWeather';
 
 export function ParentInformationForm({ state: s }: { state: ParentWeatherController }) {
   const trigger = useRef<HTMLButtonElement>(null);
+  const gpsStatus = s.locating ? 'parent.location.loading'
+    : s.resolvingProvince ? 'parent.location.findingProvince'
+    : s.gpsProvince ? 'parent.location.resolved'
+    : s.coords ? 'parent.location.unknownProvince'
+    : s.locationFailure ?? 'parent.location.prompt';
   return <section id="thong-tin" className="modern-input-panel" aria-label="Thông tin dự đoán">
     <div className="modern-section-heading"><div><h2>Thông tin của trẻ</h2><p>Chọn thông tin phù hợp để xem kết quả.</p></div></div>
     <form onSubmit={(e) => { e.preventDefault(); void s.run(); }}>
@@ -33,10 +38,15 @@ export function ParentInformationForm({ state: s }: { state: ParentWeatherContro
             {s.filteredProvinces.length === 0 ? <p>{s.t('parent.location.noProvinceMatch')}</p> : s.filteredProvinces.map((province) => <button type="button" key={province.code} aria-pressed={province.code === s.provinceCode} onClick={() => { s.chooseProvince(province.code); trigger.current?.focus(); }}><span>{province.name}</span>{province.code === s.provinceCode && <Check size={15} aria-hidden />}</button>)}
           </div>
         </div>}
+        {s.provinceListUnavailable && <button type="button" className="modern-text-button" onClick={s.retryBootstrap} disabled={s.initialLoading}>{s.t('parent.location.reloadProvinces')}</button>}
       </div> : <div className="modern-gps-status">
-        <p role="status" aria-live="polite">{s.locating ? s.t('parent.location.loading') : s.locationMessage ?? s.t('parent.location.prompt')}</p>
-        {s.coords && <p className="modern-muted">{s.t('parent.location.coords', { latitude: s.coords.latitude.toFixed(4), longitude: s.coords.longitude.toFixed(4) })}</p>}
-        <button type="button" className="modern-text-button" onClick={s.requestLocation} disabled={s.locating}>{s.locating && <Loader2 size={15} aria-hidden />}{s.coords ? s.t('parent.location.retryGps') : s.t('parent.location.getGps')}</button>
+        <div role="status">
+          {s.gpsProvince && <strong>{s.gpsProvince.name}</strong>}
+          <p>{s.t(gpsStatus)}</p>
+        </div>
+        <button type="button" className="modern-text-button" onClick={s.requestLocation} disabled={s.locating || s.resolvingProvince}>
+          {s.coords || s.locationFailure ? s.t('parent.location.retryGps') : s.t('parent.location.getGps')}
+        </button>
       </div>}
       <button type="submit" data-testid="parent-predict-submit" className="modern-primary-button" disabled={s.loading || s.initialLoading || !s.ageGroup || !s.gender || !s.locationReady}>
         {s.loading || s.initialLoading ? <Loader2 size={18} className="modern-spinner" aria-hidden /> : <ArrowRight size={18} aria-hidden />}{s.t('parent.actions.viewResults')}

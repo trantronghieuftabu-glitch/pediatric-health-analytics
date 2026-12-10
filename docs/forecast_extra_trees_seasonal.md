@@ -1,5 +1,7 @@
 # Forecast Extra Trees và Phân tích bệnh theo mùa
 
+> Tài liệu lưu kết quả triển khai Extra Trees ban đầu. Bản 10/12/2026 dùng v028 và Forecast Worker dự đoán tự động đúng một tháng. Xem [quy trình hiện hành](sqlserver_migration/V028_DATA_LIFECYCLE.md).
+
 Ngày hoàn thành source và kiểm thử: **21/11/2026**.
 
 ## Forecast AI

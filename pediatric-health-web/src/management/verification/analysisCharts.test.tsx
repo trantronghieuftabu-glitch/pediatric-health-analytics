@@ -19,7 +19,7 @@ it("Forecast uses two grouped bars, explicit chart ordering, full source names a
   const original = JSON.stringify(rows);
   const requests = backend((url) => url.pathname === "/api/forecast/group-summary" ? response(rows) : undefined);
   mount("forecast");
-  const chart = await screen.findByRole("figure", { name: "Forecast comparison" });
+  const chart = await screen.findByRole("figure", { name: "So sánh dự đoán" });
   expect(chart.querySelector(".recharts-line")).toBeNull();
   expect(chart.querySelectorAll(".recharts-bar")).toHaveLength(2);
   const names = () => [...chart.querySelectorAll(".recharts-yAxis .recharts-cartesian-axis-tick")].map((tick) => tick.textContent);
@@ -29,13 +29,14 @@ it("Forecast uses two grouped bars, explicit chart ordering, full source names a
   fireEvent.change(screen.getByLabelText("Thứ tự biểu đồ"), { target: { value: "source" } });
   expect(names()).toEqual(["Disease A", "Disease B"]);
   await openChartData("Lượt bệnh viện trước và sau dự báo");
-  const table = screen.getByRole("table", { name: "Forecast groups" });
+  const table = screen.getByRole("table", { name: "Nhóm dự đoán" });
   const cells = within(within(table).getAllByRole("row")[2]).getAllByRole("cell");
   expect(cells[2]).toHaveTextContent("—");
-  fireEvent.click(screen.getByRole("button", { name: "Phóng to · Forecast comparison" }));
-  const dialog = screen.getByRole("dialog", { name: "Forecast comparison" });
-  expect(within(dialog).getByLabelText("Kiểu biểu đồ")).toHaveValue("grouped");
-  expect(within(within(dialog).getByLabelText("Kiểu biểu đồ")).getAllByRole("option")).toHaveLength(1);
+  fireEvent.change(screen.getByLabelText("Kiểu biểu đồ · So sánh dự đoán"), { target: { value: "column" } });
+  fireEvent.click(screen.getByRole("button", { name: "Phóng to · So sánh dự đoán" }));
+  const dialog = screen.getByRole("dialog", { name: "So sánh dự đoán" });
+  expect(within(dialog).queryByLabelText("Kiểu biểu đồ")).toBeNull();
+  expect(within(dialog).getByRole("figure").querySelectorAll(".recharts-xAxis .recharts-cartesian-axis-tick")).toHaveLength(2);
   fireEvent.click(within(dialog).getByRole("button", { name: "Đóng biểu đồ" }));
   expect(requests.mock.calls.length).toBe(count);
   expect(JSON.stringify(rows)).toBe(original);
@@ -129,13 +130,14 @@ it("Staff with seasonal permission can load, switch and reuse the calendar witho
     }
   });
   mount("seasonal");
-  const view = await screen.findByLabelText("Hiển thị theo thời gian");
+  fireEvent.click(await screen.findByRole("tab", { name: "Theo thời gian" }));
+  const view = await screen.findByLabelText("Kiểu biểu đồ · Xu hướng số lượt bệnh theo tháng");
   await loaded(); const initial = requests.mock.calls.length;
   fireEvent.change(view, { target: { value: "heatmap" } });
   expect(await screen.findByRole("button", { name: "5/2024 · Có dữ liệu · 0 lượt" })).toBeVisible();
   expect(requests.mock.calls.length - initial).toBe(0);
   const count = requests.mock.calls.length;
-  fireEvent.change(view, { target: { value: "comparison" } });
+  fireEvent.change(view, { target: { value: "line" } });
   fireEvent.change(view, { target: { value: "heatmap" } });
   expect(requests.mock.calls.length).toBe(count);
   fireEvent.change(screen.getByLabelText("Mùa"), { target: { value: "Mùa khô" } });
@@ -149,12 +151,12 @@ it("a failed seasonal profile is recoverable and never shows stale charts", asyn
   let failed = true;
   backend((url) => url.pathname === "/api/dashboard/seasonal-profile" && failed ? response({ detail: "Calendar unavailable" }, 503) : undefined);
   mount("seasonal");
-  const view = await screen.findByLabelText("Hiển thị theo thời gian");
-  fireEvent.change(view, { target: { value: "heatmap" } });
+  fireEvent.click(await screen.findByRole("tab", { name: "Theo thời gian" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Calendar unavailable");
   expect(screen.queryByRole("figure", { name: "So sánh mùa" })).toBeNull();
   failed = false;
   fireEvent.click(screen.getByRole("button", { name: "Thử lại" }));
+  fireEvent.change(await screen.findByLabelText("Kiểu biểu đồ · Xu hướng số lượt bệnh theo tháng"), { target: { value: "heatmap" } });
   expect(await screen.findByRole("table", { name: "Heatmap lượt bệnh viện theo tháng và năm" })).toBeVisible();
 });
 
@@ -201,15 +203,16 @@ it("a missing calendar month breaks the rendered line instead of connecting its 
 
 it("switching Trend views and focus controls keeps filters and causes no data reload", async () => {
   const requests = backend(); mount("disease-trend-analysis");
-  await screen.findByLabelText("Kiểu hiển thị xu hướng");
+  await screen.findByLabelText("Kiểu biểu đồ · Disease trends");
   await pickManualPeriod("Từ kỳ", "2025-01");
   await loaded(); const count = requests.mock.calls.length;
-  const view = screen.getByLabelText("Kiểu hiển thị xu hướng");
+  const view = screen.getByLabelText("Kiểu biểu đồ · Disease trends");
   fireEvent.change(view, { target: { value: "small-multiples" } });
   expect(screen.getAllByRole("figure").some((node) => node.getAttribute("aria-label") === "Nhóm kiểm thử A")).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Phóng to · Disease trends" }));
   const dialog = screen.getByRole("dialog", { name: "Disease trends" });
-  expect(within(dialog).getByLabelText("Kiểu biểu đồ")).toHaveValue("small-multiples");
+  expect(within(dialog).queryByLabelText("Kiểu biểu đồ")).toBeNull();
+  expect(within(dialog).getByRole("figure", { name: "Nhóm kiểm thử A" })).toBeVisible();
   expect(within(dialog).queryByLabelText("Từ kỳ")).not.toBeInTheDocument();
   fireEvent.change(within(dialog).getByLabelText("Tìm nhóm bệnh"), { target: { value: "Nhóm kiểm thử B" } });
   expect(within(dialog).getByRole("figure", { name: "Nhóm kiểm thử B" })).toBeVisible();

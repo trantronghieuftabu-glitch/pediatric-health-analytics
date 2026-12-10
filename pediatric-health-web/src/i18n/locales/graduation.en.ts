@@ -410,6 +410,13 @@ const en: LocaleMessages = {
   'parent.location.coords': 'Coordinates: {{latitude}}, {{longitude}}',
   'parent.location.getGps': 'Get location',
   'parent.location.retryGps': 'Refresh location',
+  'parent.location.findingProvince': 'Looking up your province or city…',
+  'parent.location.resolved': 'Location found',
+  'parent.location.gpsName': 'Current location',
+  'parent.location.unknownProvince': 'Province or city unavailable. View results for your current location or choose an area manually.',
+  'parent.location.permissionDenied': 'Location access is blocked. Allow access or choose an area manually.',
+  'parent.location.unavailable': 'Unable to get your location. Try again or choose an area manually.',
+  'parent.location.reloadProvinces': 'Reload province and city list',
   'parent.location.coordsOnly':
     'Weather location received: {{latitude}}, {{longitude}}.',
   'parent.location.deniedMessage':

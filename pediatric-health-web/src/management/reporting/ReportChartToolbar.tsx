@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from "react";
-import { Maximize2, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import type { ChartActions } from "../interface/chartTypes";
+import { ChartToolbar } from "../interface/ChartToolbar";
 import { Field } from "../interface/Elements";
 import { useWords } from "../state/locale";
 
@@ -10,6 +11,7 @@ export function ReportChartToolbar({ choice, actions, temporal, top, changeTop, 
   const { say } = useWords();
   const settings = useRef<HTMLDetailsElement>(null);
   return <div className="mc-report-plot-toolbar" role="group" aria-label={say("Công cụ biểu đồ báo cáo", "Report chart controls")}>
+    <ChartToolbar title={say("Biểu đồ báo cáo", "Report chart")} actions={actions}>
     {choice}
     {!temporal && <details ref={settings} className="mc-report-chart-options" onKeyDown={(event) => {
       if (event.key === "Escape") { settings.current!.open = false; settings.current?.querySelector("summary")?.focus(); }
@@ -19,6 +21,6 @@ export function ReportChartToolbar({ choice, actions, temporal, top, changeTop, 
         <Field label={say("Thứ tự biểu đồ", "Chart ordering")}><select value={order} onChange={(event) => changeOrder(event.target.value)}><option value="value">{say("Số lượt giảm dần", "Encounters descending")}</option><option value="source">{say("Thứ tự dữ liệu", "Source order")}</option></select></Field>
       </div>
     </details>}
-    {actions.canExpand && <button type="button" className="mc-report-expand" aria-label={say("Phóng to · Biểu đồ báo cáo", "Expand chart · Report chart")} onClick={actions.expand}><Maximize2 size={16} />{say("Phóng to", "Expand")}</button>}
+    </ChartToolbar>
   </div>;
 }

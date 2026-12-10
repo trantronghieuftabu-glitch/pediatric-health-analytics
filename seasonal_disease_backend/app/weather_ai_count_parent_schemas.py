@@ -1,4 +1,4 @@
-"""Ranking-only Parent contract. No V3 scores, counts or raw SHAP fields."""
+"""Parent ranking with grouped SHAP contributions on the model's log scale."""
 from datetime import date
 from typing import Annotated, Literal
 
@@ -26,12 +26,12 @@ class ParentCountFactor(BaseModel):
     display_value: str
     direction: Literal["UP", "DOWN", "MIXED", "NEUTRAL"]
     group: Literal["DEMOGRAPHIC", "CALENDAR", "WEATHER"]
+    contribution_log_expected_count: FiniteFloat | None
 
 
 class ParentCountExplanation(ParentCountIdentity):
     semantics: Literal["MODEL_CONTRIBUTION_NOT_CAUSAL"] = "MODEL_CONTRIBUTION_NOT_CAUSAL"
     factors: list[ParentCountFactor]
-    # Qualitative selection only: native raw log-count values stay server-side.
     primary_factor_ids: list[str] = Field(default_factory=list, max_length=3)
 
 

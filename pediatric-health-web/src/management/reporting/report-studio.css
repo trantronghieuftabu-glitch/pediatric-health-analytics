@@ -31,7 +31,6 @@
 .mc-workspace .mc-report-plot-toolbar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 .mc-workspace .mc-report-plot-toolbar .mc-chart-choice { max-width: 220px; min-width: 0; }
 .mc-workspace .mc-report-plot-toolbar select { min-width: 0; max-width: 100%; }
-.mc-workspace .mc-report-expand { margin-inline-start: auto; }
 .mc-workspace details.mc-report-chart-options { position: static; margin: 0; }
 .mc-workspace details.mc-report-chart-options > summary { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px; border-radius: 8px; list-style: none; cursor: pointer; }
 .mc-workspace details.mc-report-chart-options > summary:focus-visible { outline: 2px solid var(--mc-focus); outline-offset: 2px; }

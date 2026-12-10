@@ -5,14 +5,21 @@ import { useRead } from "../state/resources";
 import { Field, ReadStatus } from "../interface/Elements";
 import { SearchableCombobox } from "../interface/SearchableCombobox";
 import { useDiseaseGroupChoices } from "../interface/useDiseaseGroupChoices";
-import { Plot } from "../interface/Plot";
+import { ChartDisplay, annualViews, donutView, monthlyViews, type ChartView } from "../interface/ChartDisplay";
+import { AnalysisTabs, useAnalysisTab } from "./AnalysisTabs";
+import { ExploreData } from "./ExploreData";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { observations } from "./observations";
 import { PeriodChoice, TopChoice } from "./Controls";
 import { AnalysisSummary, countTotal } from "./AnalysisSummary";
-function useGenderStudy(byDisease: boolean) {
-  const { say } = useWords();
+const tabs = ["overall", "groups"] as const;
+const groupViews: ChartView[] = [
+  { ...annualViews[0], vi: "Cột nhóm", en: "Grouped columns" },
+  { id: "stacked", mode: "stacked", verticalStack: true, vi: "Cột chồng · lượt", en: "Stacked columns · encounters" },
+  { id: "share", mode: "stacked", verticalStack: true, percentage: true, vi: "Cột chồng 100% · tỷ trọng", en: "100% stacked · share" },
+];
+function useGenderStudy(byDisease: boolean, enabled: boolean) {
   const [period, setPeriod] = useSavedState(`gender-${byDisease}-period`, "", rules.period),
     [year, setYear] = useSavedState(`gender-${byDisease}-year`, "", rules.year),
     [range, setRange] = useSavedState(`gender-${byDisease}-range`, "period", rules.oneOf(["period","year"])),
@@ -24,7 +31,7 @@ function useGenderStudy(byDisease: boolean) {
       periods: await observations("periods", {}, signal),
       groups: byDisease ? await observations("disease-groups", {}, signal) : [],
     }),
-    true, ["/api/dashboard/periods", "/api/dashboard/disease-groups"],
+    enabled, ["/api/dashboard/periods", "/api/dashboard/disease-groups"],
   );
   const study = useRead(
     ["gender", byDisease, period, year, range, disease, top],
@@ -39,7 +46,7 @@ function useGenderStudy(byDisease: boolean) {
         },
         signal,
       ),
-    true, byDisease ? "/api/dashboard/disease-by-gender" : "/api/dashboard/cases-by-gender",
+    enabled, byDisease ? "/api/dashboard/disease-by-gender" : "/api/dashboard/cases-by-gender",
   );
   return { byDisease, period, setPeriod, year, setYear, range, setRange, disease, setDisease, top, setTop, catalogue, study };
 }
@@ -96,22 +103,21 @@ function GenderFilters({ model }: { model: GenderModel }) {
 }
 function GenderMetrics({ model }: { model: GenderModel }) {
   const { say } = useWords(); const { byDisease, study, range, year, period } = model;
-  return <ReadStatus data={model.catalogue}><ReadStatus data={study}>{study.value && <section className="mc-analytics-kpi-group">
-    <h2>{say(byDisease ? "Giới tính theo nhóm bệnh" : "Phân bố giới tính", byDisease ? "Gender within disease groups" : "Gender distribution")}</h2>
-<AnalysisSummary items={[
+  return <ReadStatus data={model.catalogue}><ReadStatus data={study}>{study.value && <AnalysisSummary items={[
   { label: byDisease ? say("Lượt trong nhóm hiển thị", "Encounters in displayed groups") : say("Tổng lượt", "Total encounters"), value: countTotal(study.value!.flatMap(row => byDisease ? [row.male_cases, row.female_cases, row.other_cases] : [row.case_count])) },
   { label: byDisease ? say("Nhóm hiển thị", "Displayed groups") : say("Phân loại giới tính", "Gender categories"), value: study.value!.length },
   { label: say("Phạm vi", "Scope"), valueKind: "text", value: (range === "year" ? year : period) || say("Tất cả kỳ", "All periods") },
-]} />  </section>}</ReadStatus></ReadStatus>;
+]} />}</ReadStatus></ReadStatus>;
 }
 function GenderChart({ model }: { model: GenderModel }) {
   const { say } = useWords(); const { byDisease, study } = model;
-  return <AnalyticsChartPanel title={say(byDisease ? "Giới tính theo nhóm bệnh" : "Phân bố giới tính", byDisease ? "Gender within disease groups" : "Gender distribution")}>
+  return <AnalyticsChartPanel title={say(byDisease ? "Giới tính theo nhóm bệnh" : "Phân bố giới tính", byDisease ? "Gender within disease groups" : "Gender distribution")}
+    description={byDisease ? say("Ở dạng 100%, tỷ trọng tính trên tổng lượt của từng nhóm bệnh.", "In the 100% view, shares use the total for each disease group.") : undefined}>
     <ReadStatus data={model.catalogue}><ReadStatus data={study}>
-          <Plot stateKey={`GenderStudy-Plot-0:${byDisease}`}
+          <ChartDisplay stateKey={`GenderStudy-Plot-0:${byDisease}`}
             categoryKind={byDisease ? "disease" : "fixed"} previewLimit={model.top} scopeIsFinal
             title="Gender"
-            mode={byDisease ? "grouped" : "donut"}
+            views={byDisease ? groupViews : [donutView, ...monthlyViews]}
             records={(study.value || []).map((row) => ({
               ...row,
               label: byDisease ? row.disease_group : row.gender,
@@ -164,13 +170,20 @@ function GenderTable({ model }: { model: GenderModel }) {
 }
 export default function GenderStudy() {
   const { say } = useWords();
-  const overall = useGenderStudy(false), groups = useGenderStudy(true);
+  const [active, setActive] = useAnalysisTab(tabs);
+  const overall = useGenderStudy(false, active === "overall"), groups = useGenderStudy(true, active === "groups");
+  const model = active === "overall" ? overall : groups;
   return <div className="mc-stack mc-gender-study mc-analytics-page">
-    <AnalyticsFilterPanel refresh={() => { overall.study.reload(); groups.study.reload(); }}>
-      <GenderFilters model={overall} /><GenderFilters model={groups} />
-    </AnalyticsFilterPanel>
-    <GenderMetrics model={overall} /><GenderMetrics model={groups} />
-    <div className="mc-analytics-chart-grid"><GenderChart model={overall} /><GenderChart model={groups} /></div>
-    <GenderTable model={overall} /><GenderTable model={groups} />
+    <AnalysisTabs tabs={tabs} value={active} change={setActive} label={say("Các góc phân tích giới tính", "Gender analysis views")}
+      titles={{ overall: say("Phân bố giới tính", "Gender distribution"), groups: say("Giới tính theo nhóm bệnh", "Gender within disease groups") }}>
+      <AnalyticsFilterPanel refresh={() => { model.study.reload(); model.catalogue.reload(); }}>
+        <GenderFilters model={model} />
+      </AnalyticsFilterPanel>
+      <GenderMetrics model={model} />
+      <GenderChart model={model} />
+      <GenderTable model={model} />
+      <ExploreData view="gender" stateKey={active} filters={model.range === "year" ? { year: model.year } : { period: model.period }}
+        fixedGroups={model.byDisease && model.disease ? [model.disease] : undefined} />
+    </AnalysisTabs>
   </div>;
 }

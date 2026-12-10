@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { IdentityScope, useOperator } from "../security/Identity";
+import { can } from "../security/authority";
 import { LanguageScope, readAppearance, useWords } from "../state/locale";
 import SignInScreen from "../security/SignInScreen";
 import WorkspaceFrame from "./WorkspaceFrame";
@@ -15,6 +16,7 @@ import { AdminThemeProvider } from "../theme/AdminTheme";
 import { AnalyticsFilterScope, ScreenStateScope, mayLeaveScreen } from "../state/screenState";
 import { AnalyticsReadScope } from "../state/AnalyticsReadScope";
 import { TemporaryIcdSelectionScope } from "../state/temporaryIcdSelection";
+import { ForecastJobScope } from "../forecasting/ForecastJob";
 import {
   destinations,
   fromLocation,
@@ -155,6 +157,10 @@ function Workspace() {
         <SignInScreen />
       ) : (
         <AdminThemeProvider key={operator.id} userId={operator.id} reducedMotion={appearance.reducedMotion === true}>
+        <ForecastJobScope key={operator.id} userId={operator.id} watch={
+          (target === "dashboard" || target === "forecast") ? can(operator, "feature.forecast") :
+          target === "data-import" && can(operator, "feature.data_import")
+        }>
         <TemporaryIcdSelectionScope key={operator.id} userId={operator.id}>
         <AnalyticsFilterScope userId={operator.id}>
         <WorkspaceFrame active={page || destinations[0]} navigate={navigate}>
@@ -191,6 +197,7 @@ function Workspace() {
         </WorkspaceFrame>
         </AnalyticsFilterScope>
         </TemporaryIcdSelectionScope>
+        </ForecastJobScope>
         </AdminThemeProvider>
       )}
     </div>

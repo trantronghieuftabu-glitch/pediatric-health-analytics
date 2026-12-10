@@ -213,31 +213,68 @@ it("password reset failure keeps secret input without a false success", async ()
   expect(screen.getByLabelText("Mật khẩu mới")).toHaveValue("test-only-secret");
   expect(screen.queryByRole("status")).toBeNull();
 });
-it("Forecast only writes after confirmation and sends the supported horizon", async () => {
-  const requests = backend((url) =>
-    url.pathname === "/api/forecast/run"
-      ? response({ message: "Completed" })
-      : undefined,
-  );
-  mount("forecast");
-  fireEvent.click(await screen.findByRole("button", { name: "Chạy Forecast" }));
+it.each(["dashboard", "forecast"])("%s confirms and submits the next month automatically", async (page) => {
+  if (page === "dashboard") await import("../dashboard/Dashboard");
+  const task = { id: "test-forecast", status: "idle", owned: true };
+  const requests = backend((url) => {
+    if (url.pathname === "/api/dashboard/overview") return response({
+      ...(routeScenario(url.pathname, url.searchParams) as Record<string, unknown>),
+      max_month: { period: "2025-02", case_count: 26 },
+    });
+    if (url.pathname === "/api/forecast/job-status") return response({ ...task });
+    if (url.pathname === "/api/forecast/data-status") return response({
+      latest_source_period: "2025-04",
+      next_forecast_period: "2025-05",
+      status: task.status === "completed" ? "current" : "empty",
+    });
+    if (url.pathname === "/api/forecast/run") {
+      task.status = "running";
+      return response({ ...task }, 202);
+    }
+  });
+  mount(page);
+  const toolbar = within(await screen.findByRole("region", { name: "Thanh công cụ" }));
+  expect(await toolbar.findByText("Chưa có kết quả dự đoán")).toBeVisible();
+  expect(toolbar.getByRole("status")).toHaveTextContent(/Dữ liệu đến:\s*04\/2025.*Kỳ dự đoán:\s*05\/2025/);
+  expect(toolbar.getAllByRole("button").map(button => button.textContent)).toEqual([
+    "Chạy dự đoán", "Đặt lại mặc định", "Làm mới",
+  ]);
+  expect(screen.getAllByRole("button", { name: "Đặt lại mặc định" })).toHaveLength(1);
+  await waitFor(() => expect(requests.mock.calls.some(([url]) =>
+    String(url) === "/api/forecast/group-summary?forecast_period=2025-05")).toBe(true));
+  expect(screen.queryByLabelText("Kỳ kết quả")).not.toBeInTheDocument();
+  if (page === "forecast") {
+    change("Kỳ đánh giá", "2025-04");
+    fireEvent.click(screen.getByRole("button", { name: "Xem đánh giá" }));
+    await screen.findByRole("table", { name: "Độ chính xác dự đoán" });
+    expect(requests.mock.calls.some(([url]) => String(url) === "/api/forecast/accuracy?forecast_period=2025-04")).toBe(true);
+  }
+  fireEvent.click(await screen.findByRole("button", { name: "Chạy dự đoán" }));
   expect(requests.mock.calls.some(([, req]) => req.method === "POST")).toBe(
     false,
   );
-  change("Kỳ lịch sử cuối cùng (trống = tự xác định)", "2025-04");
-  change("Số tháng dự báo", "3");
-  confirm(screen.getByRole("dialog"));
+  const dialog = screen.getByRole("dialog");
+  expect(dialog).toHaveTextContent("Dữ liệu thực tế đến tháng 04/2025. Hệ thống sẽ dự đoán tháng 05/2025.");
+  expect(dialog.querySelector("input, select")).toBeNull();
+  confirm(dialog);
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(screen.getByRole("button", { name: "Đang dự đoán…" })).toBeDisabled();
+  expect(screen.getByText(/Bạn có thể tiếp tục sử dụng hệ thống/)).toBeVisible();
   const url = new URL(
     String(requests.mock.calls.find(([, req]) => req.method === "POST")![0]),
     "http://localhost",
   );
   expect(url.pathname).toBe("/api/forecast/run");
-  expect(url.searchParams.get("forecast_horizon")).toBe("3");
-  expect(url.searchParams.get("last_completed_period")).toBe("2025-04");
+  expect(url.searchParams.get("forecast_horizon")).toBe("1");
+  expect(url.searchParams.get("last_completed_period")).toBe("auto");
   expect(localStorage.getItem(`graduation-notifications:${operator.id}`)).toBeNull();
-  // A completed server operation invalidates the unread read; it never posts a client-made notice.
-  expect(requests.mock.calls.some(([input]) => String(input).includes("/api/notifications/unread-count"))).toBe(true);
+  const unreadReads = () => requests.mock.calls.filter(([input]) => String(input).includes("/api/notifications/unread-count")).length;
+  const initialReads = unreadReads();
+  expect(toolbar.queryByText("Dự đoán đã hoàn thành")).not.toBeInTheDocument();
+  task.status = "completed";
+  fireEvent.focus(window);
+  expect(await toolbar.findByText("Dự đoán đã hoàn thành")).toBeVisible();
+  await waitFor(() => expect(unreadReads()).toBeGreaterThan(initialReads));
 });
 async function countForm() {
   mount("weather-risk");
@@ -448,8 +485,8 @@ it("manual document search reads documents projection and attaches only after co
   expect(
     requests.mock.calls.filter(([, req]) => req.method === "POST"),
   ).toHaveLength(1);
-  confirm(screen.getByRole("dialog"));
-  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  confirm(screen.getByRole("dialog", { name: "Cập nhật tài liệu?" }));
+  await waitFor(() => expect(screen.queryByRole("dialog", { name: "Cập nhật tài liệu?" })).toBeNull());
   const sent = requests.mock.calls.find(
     ([url]) =>
       String(url) === "/api/medical-knowledge/reference-topics/9/documents",
@@ -464,10 +501,10 @@ it("topic creation uses all four canonical selector fields, including null", asy
       : undefined,
   );
   mount("medical-knowledge");
-  const create = await screen.findByRole("button", { name: "Thêm topic" });
+  const create = await screen.findByRole("button", { name: "Thêm chủ đề" });
   await waitFor(() => expect(create).toBeEnabled());
   fireEvent.click(create);
-  change("Tiêu đề topic", "Topic new");
+  change("Tiêu đề chủ đề (không bắt buộc)", "Topic new");
   confirm(screen.getByRole("dialog"));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   expect(
@@ -503,8 +540,8 @@ it("document visibility preserves CAS and Parent gate status comes from Backend"
   fireEvent.click(await screen.findByRole("button", { name: "Tài liệu" }));
   await screen.findByText("Chưa đủ điều kiện");
   fireEvent.click(screen.getByRole("button", { name: "Ẩn" }));
-  confirm(screen.getByRole("dialog"));
-  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  confirm(screen.getByRole("dialog", { name: "Cập nhật tài liệu?" }));
+  await waitFor(() => expect(screen.queryByRole("dialog", { name: "Cập nhật tài liệu?" })).toBeNull());
   expect(
     JSON.parse(
       String(
@@ -522,6 +559,7 @@ it("import preview belongs to the selected workbook and import remains confirmed
           valid_rows: 1,
           invalid_rows: 0,
           missing_columns: [],
+          preview_token: "qa-preview-token",
           sample_rows: [{ TENNHOMICD: "QA group" }],
         })
       : url.pathname === "/api/import/parent-guide" && request.method === "POST"
@@ -532,11 +570,13 @@ it("import preview belongs to the selected workbook and import remains confirmed
   fireEvent.click(
     await screen.findByRole("button", { name: "Hướng dẫn phụ huynh" }),
   );
-  const input = screen.getByLabelText("Workbook Excel (.xlsx)");
+  const input = screen.getByLabelText("Chọn tệp Excel (.xlsx)");
   fireEvent.change(input, {
     target: { files: [new File(["qa"], "first.xlsx")] },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Xem trước" }));
+  const preview = screen.getByRole("button", { name: "Xem trước" });
+  await waitFor(() => expect(preview).toBeEnabled());
+  fireEvent.click(preview);
   await screen.findByText("QA group");
   expect(screen.getByRole("button", { name: "Nhập dữ liệu" })).toBeEnabled();
   fireEvent.change(input, {

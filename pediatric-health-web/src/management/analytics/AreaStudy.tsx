@@ -13,7 +13,7 @@ import {
   Empty,
   Failure,
 } from "../interface/Elements";
-import { ChartDisplay, rankedViews } from "../interface/ChartDisplay";
+import { ChartDisplay, annualViews, rankedViews } from "../interface/ChartDisplay";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { SearchableMultiSelect } from "../interface/SearchableMultiSelect";
@@ -21,6 +21,7 @@ import { AnalysisSummary, countTotal } from "./AnalysisSummary";
 import { AreaDiseasePie } from "./AreaDiseasePie";
 import { chartLimits } from "../interface/chartPolicy";
 import { TopChoice } from "./Controls";
+import { ExploreData } from "./ExploreData";
 export function provincesForRegion(
   provinces: Row[],
   mappings: Row[],
@@ -44,51 +45,39 @@ export function provincesForRegion(
     ),
   );
 }
-export async function readAreaScopes(
-  codes: string[],
-  signal: AbortSignal,
-  level: string,
-  district: string,
-  ward: string,
-  top = 10,
-) {
-  const values: {
-    code: string;
-    cases: Row[];
-    diseases: Row[];
-    risks: Row[];
-    advice: Row;
-  }[] = [];
-  for (let start = 0; start < codes.length; start += 4)
-    values.push(
-      ...(await Promise.all(
-        codes.slice(start, start + 4).map(async (code) => {
-          const scope = {
-            province_code: code,
-            district_code: level === "province" ? undefined : district,
-            ward_code: level === "ward" ? ward : undefined,
-            data_type: "predict_current",
-            limit: 200,
-          };
-          const [cases, diseases, risks, advice] = await Promise.all([
-            readRows("/api/areas/case-summary", { ...scope, level }, signal),
-            readRows("/api/areas/disease-summary", { ...scope, limit: top }, signal),
-            readRows("/api/areas/local-risks", { ...scope, limit: top }, signal),
-            gateway.send<Row>("/api/areas/recommendations", {
-              query: {
-                province_code: code,
-                district_code: level === "province" ? undefined : district,
-                ward_code: level === "ward" ? ward : undefined,
-              },
-              signal,
-            }),
-          ]);
-          return { code, cases, diseases, risks, advice };
-        }),
-      )),
-    );
+
+async function readEachArea<T>(codes: string[], load: (code: string) => Promise<T>) {
+  const values: T[] = [];
+  for (let start = 0; start < codes.length; start += 4) {
+    values.push(...await Promise.all(codes.slice(start, start + 4).map(load)));
+  }
   return values;
 }
+function areaFilters(code: string, level: string, district: string, ward: string) {
+  return { province_code: code, district_code: level === "province" ? undefined : district,
+    ward_code: level === "ward" ? ward : undefined };
+}
+export function readAreaScopes(codes: string[], signal: AbortSignal, level: string, district: string, ward: string) {
+  return readEachArea(codes, async code => {
+    const query = areaFilters(code, level, district, ward);
+    const [cases, advice] = await Promise.all([
+      readRows("/api/areas/case-summary", { ...query, level, data_type: "predict_current", limit: 200 }, signal),
+      gateway.send<Row>("/api/areas/recommendations", { query, signal }),
+    ]);
+    return { code, cases, advice };
+  });
+}
+function readAreaGroups(codes: string[], signal: AbortSignal, level: string, district: string, ward: string, top: number) {
+  return readEachArea(codes, async code => {
+    const query = { ...areaFilters(code, level, district, ward), data_type: "predict_current", limit: top };
+    const [diseases, risks] = await Promise.all([
+      readRows("/api/areas/disease-summary", query, signal),
+      readRows("/api/areas/local-risks", query, signal),
+    ]);
+    return { code, diseases, risks };
+  });
+}
+
 export default function AreaStudy() {
   const { say } = useWords(),
     { operator } = useOperator();
@@ -122,15 +111,16 @@ export default function AreaStudy() {
         region,
       ).map((row) => String(row.code))
     : selected;
-  const data = useRead(
-    ["area-scopes", codes, level, district, ward, top],
-    (signal) => readAreaScopes(codes, signal, level, district, ward, top),
-    codes.length > 0 && !!locations.value && validSelection,
-    ["/api/areas/case-summary", "/api/areas/disease-summary", "/api/areas/local-risks", "/api/areas/recommendations"],
-  );
+  const ready = codes.length > 0 && !!locations.value && validSelection;
+  const scope = [codes, level, district, ward];
+  const data = useRead(["area-scopes", scope], signal => readAreaScopes(codes, signal, level, district, ward), ready,
+    ["/api/areas/case-summary", "/api/areas/recommendations"]);
+  const ranked = useRead(["area-groups", scope, top], signal => readAreaGroups(codes, signal, level, district, ward, top), ready,
+    ["/api/areas/disease-summary", "/api/areas/local-risks"]);
+  const groupsByArea = new Map(ranked.value?.map(item => [item.code, item]));
   return (
     <div className="mc-stack mc-area-study mc-analytics-page">
-      <AnalyticsFilterPanel refresh={data.reload}>
+      <AnalyticsFilterPanel refresh={() => { locations.reload(); data.reload(); ranked.reload(); }}>
         <ReadStatus data={locations}>
           <Failure
             error={locations.value?.mappingFailure}
@@ -209,9 +199,12 @@ export default function AreaStudy() {
               </Field>
             )}
 
-          <TopChoice value={top} change={setTop} />
         </ReadStatus>
       </AnalyticsFilterPanel>
+      <div className="mc-analysis-scope-row">
+        <TopChoice value={top} change={setTop} />
+        <span className="mc-muted">{say("Áp dụng cho nhóm bệnh nổi bật và bảng đánh giá khu vực.", "Applies to leading disease groups and local risk rows.")}</span>
+      </div>
       {!codes.length && (
         <Empty>
           {say(
@@ -226,14 +219,14 @@ export default function AreaStudy() {
             <AnalysisSummary items={[
               { label: say("Lượt trong phạm vi", "Encounters in scope"), value: countTotal(scope.cases.map(row => row.case_count)) },
               { label: say("Địa phương có số liệu", "Localities with data"), value: scope.cases.length },
-              { label: say("Nhóm hiển thị", "Displayed groups"), value: scope.diseases.length },
+              { label: say("Nhóm hiển thị", "Displayed groups"), value: groupsByArea.get(scope.code)?.diseases.length ?? "—" },
             ]} />
         </section>)}
         {data.value?.map(scope => <AnalyticsChartPanel key={scope.code} title={String(locations.value?.provinces.find(row => String(row.code) === scope.code)?.name || say("Toàn bộ dữ liệu", "All records"))}>
             <div className="mc-area-scope-content">
               <div>
                 <h3>{say("Lượt bệnh viện theo địa phương", "Hospital encounters by locality")}</h3>
-                <ChartDisplay stateKey="AreaStudy-ChartDisplay-0" title={say("Xếp hạng địa phương", "Locality ranking")} views={rankedViews} colorByCategory
+                <ChartDisplay stateKey="AreaStudy-ChartDisplay-0" title={say("Xếp hạng địa phương", "Locality ranking")} views={[rankedViews[0], annualViews[0], rankedViews[1]]} colorByCategory
                   categoryKind="locality"
                   records={scope.cases.map((row) => ({ ...row, label: row.area_name }))}
                   dimensions={[{ key: "case_count", label: say("Lượt", "Encounters") }]} />
@@ -241,9 +234,11 @@ export default function AreaStudy() {
               </div>
               <div>
                 <h3>{say("Nhóm bệnh nổi bật", "Leading disease groups")}</h3>
-                <AreaDiseasePie records={scope.diseases} top={top} />
+                <ReadStatus data={ranked}>{ranked.value && <AreaDiseasePie records={groupsByArea.get(scope.code)?.diseases ?? []} switchable />}</ReadStatus>
               </div>
             </div>
+            <ExploreData view="areas" stateKey={scope.code || "all"} filters={{ province: scope.code, level,
+              district: level === "province" ? undefined : district, ward: level === "ward" ? ward : undefined }} />
         </AnalyticsChartPanel>)}
         {data.value?.map(scope => <AnalyticsDataPanel key={scope.code} title={String(locations.value?.provinces.find(row => String(row.code) === scope.code)?.name || say("Toàn bộ dữ liệu", "All records"))}>
                 <ChartDataDetails stateKey="AreaStudy-ChartDataDetails-0" title={say("Lượt bệnh viện theo địa phương", "Hospital encounters by locality")}>
@@ -256,9 +251,9 @@ export default function AreaStudy() {
                     ]}
                   />
                 </ChartDataDetails>
-            <RecordGrid stateKey="AreaStudy-RecordGrid-1"
+            <ReadStatus data={ranked}>{ranked.value && <RecordGrid stateKey="AreaStudy-RecordGrid-1"
               title="Backend local risks"
-              records={scope.risks}
+              records={groupsByArea.get(scope.code)?.risks ?? []}
               columns={[
                 { key: "disease_group", label: say("Nhóm bệnh", "Disease") },
                 {
@@ -270,7 +265,7 @@ export default function AreaStudy() {
                   label: say("Mức do Backend trả", "Backend category"),
                 },
               ]}
-            />
+            />}</ReadStatus>
             <ul className="mc-advice">
               {Array.isArray(scope.advice.recommendations) &&
                 scope.advice.recommendations.map((advice, i) => (
@@ -296,6 +291,7 @@ export default function AreaStudy() {
             await gateway.send("/api/areas/sync-defaults", { method: "POST" });
             locations.reload();
             data.reload();
+            ranked.reload();
           }}
         >
           <p>

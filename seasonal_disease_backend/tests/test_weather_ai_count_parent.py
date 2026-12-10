@@ -2,6 +2,7 @@
 from dataclasses import replace
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -15,7 +16,7 @@ from app.database import get_db
 from app.models import User
 from app.parent_display_schemas import DisplaySettingsUpdate
 from app.routers import public, weather_ai_count_parent as routes
-from app.services.weather_ai_count_parent_service import WeatherAIParentCountService
+from app.services.weather_ai_count_parent_service import WeatherAIParentCountService, _group
 from app.services.parent_display_settings import save_display_settings
 from app.services.weather_ai_count_preview_service import CountPreviewError
 from app.services.weather_ai_count_runtime import CountRuntimeError
@@ -84,6 +85,17 @@ def test_configured_limit_caps_client_requests_without_changing_rank(client, ser
     assert actual['eligible_count'] == 221 and actual['returned_count'] == actual['top_k_requested'] == top_k
     assert [r['disease_group_id'] for r in actual['results']] == [r.disease_group_id for r in expected.results]
     assert all(len(r.explanation.factors) == 45 and r.explanation.additivity_max_abs_error <= 1e-6 for r in expected.results)
+    for result, native in zip(actual['results'], expected.results, strict=True):
+        assert native.explanation.output_space == 'raw_log_expected_encounter_count'
+        for factor in result['explanation']['factors']:
+            terms = [f.contribution_raw_log_count for f in native.explanation.factors
+                     if _group(f.feature_name) == factor['factor_id']]
+            signs = {math.copysign(1, value) for value in terms if value != 0}
+            value = factor['contribution_log_expected_count']
+            if len(signs) == 2:
+                assert factor['direction'] == 'MIXED' and value is None
+            else:
+                assert value == math.fsum(terms)
 
 
 def test_explicit_hidden_top_result_is_excluded_without_hiding_missing_policies(client, service, body):

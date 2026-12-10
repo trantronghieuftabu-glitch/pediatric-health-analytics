@@ -42,8 +42,21 @@ export function exactForecastDetails(
       row.disease_group === group.disease_group,
   );
 }
-export const runForecast = (last: string, horizon: number) =>
-  gateway.send("/api/forecast/run", {
+export type ForecastJob = { status: "idle" | "running" | "completed" | "failed"; id?: string; owned?: boolean };
+export type ForecastDataStatus = {
+  status: string;
+  latest_source_period: string | null;
+  next_forecast_period: string | null;
+};
+
+export const readForecastDataStatus = (signal: AbortSignal) =>
+  gateway.send<ForecastDataStatus>("/api/forecast/data-status", { signal });
+
+export const readForecastJob = (signal: AbortSignal) =>
+  gateway.send<ForecastJob>("/api/forecast/job-status", { signal });
+
+export const runForecast = () =>
+  gateway.send<ForecastJob>("/api/forecast/run", {
     method: "POST",
-    query: { last_completed_period: last || "auto", forecast_horizon: horizon },
+    query: { last_completed_period: "auto", forecast_horizon: 1 },
   });

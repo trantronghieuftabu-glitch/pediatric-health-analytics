@@ -82,34 +82,72 @@ it("import page shows a concise Vietnamese summary, the complete filename on dem
   mount("data-import");
   expect(await screen.findByText("257.771")).toBeVisible();
   expect(screen.getByText("52")).toBeVisible();
-  expect(screen.getByText("Đã có dữ liệu trong hệ thống")).toBeVisible();
+  expect(screen.getByText("Tổng bản ghi đã nhập")).toBeVisible();
   expect(screen.getByTitle("very-long-hospital-workbook-name.xlsx")).toBeVisible();
   expect(screen.queryByText("monthly_rows")).toBeNull(); expect(screen.queryByText("has_patient_data")).toBeNull(); expect(screen.queryByText("true")).toBeNull();
-  expect(screen.queryByRole("button", { name: "Xem trước" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Xem trước" })).toBeDisabled();
 });
 
 it("invalid file types are rejected in the UI without submitting a workbook", async () => {
-  const requests = backend(); mount("data-import"); await screen.findByLabelText("Workbook Excel (.xlsx)");
-  fireEvent.change(screen.getByLabelText("Workbook Excel (.xlsx)"), { target: { files: [new File(["test"], "wrong.xls")] } });
-  expect(screen.getByRole("alert")).toHaveTextContent("Chỉ hỗ trợ file Excel .xlsx");
+  const requests = backend(); mount("data-import"); await screen.findByLabelText("Chọn tệp Excel (.xlsx)");
+  fireEvent.change(screen.getByLabelText("Chọn tệp Excel (.xlsx)"), { target: { files: [new File(["test"], "wrong.xls")] } });
+  expect(screen.getByRole("alert")).toHaveTextContent("Chỉ hỗ trợ tệp Excel .xlsx");
   expect(screen.getByRole("button", { name: "Nhập dữ liệu" })).toBeDisabled();
   expect(requests.mock.calls.filter(([, request]) => request.method === "POST")).toHaveLength(0);
+});
+
+it("dragged workbooks must be previewed again after replacement and can be removed", async () => {
+  const requests = backend(url => url.pathname === "/api/import/predict-current/preview"
+    ? response({ valid_rows: 1, missing_columns: [], preview_token: "qa-preview-token" })
+    : undefined);
+  mount("data-import");
+  const picker = await screen.findByRole("button", { name: "Chọn tệp" });
+  const dropzone = picker.closest(".mc-import-dropzone")!;
+  const preview = screen.getByRole("button", { name: "Xem trước" });
+  const submit = screen.getByRole("button", { name: "Nhập dữ liệu" });
+  expect(screen.getAllByRole("button", { name: "Đặt lại" })).toHaveLength(1);
+
+  const first = new File([new Uint8Array(1500)], "dropped.xlsx");
+  fireEvent.dragEnter(dropzone, { dataTransfer: { types: ["Files"] } });
+  expect(dropzone).toHaveAttribute("data-dragging", "true");
+  fireEvent.drop(dropzone, { dataTransfer: { types: ["Files"], files: [first] } });
+  expect(dropzone).toHaveAttribute("data-dragging", "false");
+  expect(screen.getByText("dropped.xlsx")).toBeVisible();
+  expect(screen.getByText(/1,5\s*kB/i)).toBeVisible();
+  expect(submit).toBeDisabled();
+  await waitFor(() => expect(preview).toBeEnabled());
+  fireEvent.click(preview);
+  await waitFor(() => expect(submit).toBeEnabled());
+  const [{ body }] = requests.mock.calls.filter(([, req]) => req.method === "POST").map(([, req]) => req);
+  expect((body as FormData).get("file")).toBe(first);
+
+  const second = new File(["new"], "replacement.xlsx");
+  fireEvent.drop(dropzone, { dataTransfer: { types: ["Files"], files: [second] } });
+  expect(screen.getByText("replacement.xlsx")).toBeVisible();
+  expect(submit).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Bỏ chọn" }));
+  expect(screen.queryByText("replacement.xlsx")).toBeNull();
+  expect(preview).toBeDisabled();
+  expect(picker).toHaveFocus();
+  fireEvent.drop(dropzone, { dataTransfer: { types: ["Files"], files: [first, second] } });
+  expect(screen.getByRole("alert")).toHaveTextContent("Mỗi lần chỉ chọn một tệp Excel.");
+  expect(preview).toBeDisabled();
 });
 
 it("safe preview fields remain bound to the selected file, and confirmed uploads cannot be duplicated", async () => {
   let finish!: (response: Response) => void;
   const requests = backend((url, request) => {
-    if (url.pathname.endsWith("/parent-guide/preview")) return response({ sheet: "HuongDan-PhuHuynh", total_rows: 1, valid_rows: 1, invalid_rows: 0, missing_columns: [], sample_rows: [{ TENNHOMICD: "Nhóm mẫu", patient_name: "Private patient", patient_id: "Private ID" }] });
+    if (url.pathname.endsWith("/parent-guide/preview")) return response({ sheet: "HuongDan-PhuHuynh", total_rows: 1, valid_rows: 1, invalid_rows: 0, missing_columns: [], preview_token: "qa-preview-token", sample_rows: [{ TENNHOMICD: "Nhóm mẫu", patient_name: "Private patient", patient_id: "Private ID" }] });
     if (url.pathname.endsWith("/parent-guide") && request.method === "POST") return new Promise<Response>((resolve) => { finish = resolve; });
   });
   mount("data-import"); fireEvent.click(await screen.findByRole("button", { name: "Hướng dẫn phụ huynh" }));
-  const file = await screen.findByLabelText("Workbook Excel (.xlsx)");
+  const file = await screen.findByLabelText("Chọn tệp Excel (.xlsx)");
   fireEvent.change(file, { target: { files: [new File(["xlsx"], "guide.xlsx")] } });
   fireEvent.click(screen.getByRole("button", { name: "Xem trước" }));
   expect(await screen.findByText("Nhóm mẫu")).toBeVisible(); expect(screen.queryByText("Private patient")).toBeNull();
   expect(screen.queryByText("valid_rows")).toBeNull(); expect(screen.getByText("Dòng hợp lệ")).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "Nhập dữ liệu" }));
-  const dialog = screen.getByRole("dialog", { name: "Xác nhận nhập workbook?" });
+  const dialog = screen.getByRole("dialog", { name: "Xác nhận thay thế dữ liệu?" });
   expect(requests.mock.calls.filter(([url, request]) => String(url) === "/api/import/parent-guide" && request.method === "POST")).toHaveLength(0);
   const submit = within(dialog).getByRole("button", { name: "Xác nhận" }); fireEvent.click(submit); fireEvent.click(submit);
   await waitFor(() => expect(submit).toBeDisabled());
@@ -118,30 +156,66 @@ it("safe preview fields remain bound to the selected file, and confirmed uploads
   expect(await screen.findByText("Đã nhập dữ liệu thành công.")).toBeVisible();
   expect(screen.queryByText(/Private patient/)).toBeNull();
   expect(requests.mock.calls.filter(([url, request]) => String(url) === "/api/import/parent-guide" && request.method === "POST")).toHaveLength(1);
+  const submitted = requests.mock.calls.find(([url, request]) => String(url) === "/api/import/parent-guide" && request.method === "POST")![1].body as FormData;
+  expect(submitted.get("preview_token")).toBe("qa-preview-token");
+  expect(submitted.get("confirm_replacement")).toBe("true");
 });
 
 it("failed import retains confirmation and shows no false success or raw patient payload", async () => {
-  backend((url, request) => url.pathname === "/api/import/predict-current" && request.method === "POST" ? response({ detail: "invalid row: Private patient" }, 422) : undefined);
-  mount("data-import"); const file = await screen.findByLabelText("Workbook Excel (.xlsx)");
+  backend((url, request) => url.pathname === "/api/import/predict-current/preview"
+    ? response({ valid_rows: 1, missing_columns: [], preview_token: "qa-preview-token" })
+    : url.pathname === "/api/import/predict-current" && request.method === "POST" ? response({ detail: "invalid row: Private patient" }, 422) : undefined);
+  mount("data-import"); const file = await screen.findByLabelText("Chọn tệp Excel (.xlsx)");
   fireEvent.change(file, { target: { files: [new File(["xlsx"], "hospital.xlsx")] } });
+  fireEvent.click(screen.getByRole("button", { name: "Xem trước" }));
   await waitFor(() => expect(screen.getByRole("button", { name: "Nhập dữ liệu" })).toBeEnabled());
   fireEvent.click(screen.getByRole("button", { name: "Nhập dữ liệu" }));
   const dialog = screen.getByRole("dialog"); fireEvent.click(within(dialog).getByRole("button", { name: "Xác nhận" }));
-  expect(await within(dialog).findByRole("alert")).toHaveTextContent("File hoặc cấu trúc dữ liệu chưa hợp lệ");
+  expect(await within(dialog).findByRole("alert")).toHaveTextContent("Tệp hoặc cấu trúc dữ liệu chưa hợp lệ");
   expect(screen.queryByText(/Private patient/)).toBeNull(); expect(screen.queryByText("Đã nhập dữ liệu thành công.")).toBeNull();
+});
+
+it("English import localizes preview warnings and retains the safety instructions in conflicts", async () => {
+  backend((url, request) => {
+    if (url.pathname.endsWith("/predict-current/preview")) return response({
+      valid_rows: 1, missing_columns: [], preview_token: "qa-preview-token",
+      warnings: [
+        "Các dòng không hợp lệ sẽ không được lưu.",
+        "Dữ liệu thiếu các kỳ liền trước kỳ dự báo: 2025-03, 2025-04",
+      ],
+    });
+    if (url.pathname.endsWith("/predict-current") && request.method === "POST")
+      return response({ detail: "Workbook hoặc dữ liệu hiện hành đã thay đổi. Vui lòng xem trước lại." }, 409);
+  });
+  mount("data-import", "en");
+  const input = await screen.findByLabelText("Choose Excel workbook (.xlsx)");
+  fireEvent.change(input, { target: { files: [new File(["xlsx"], "hospital.xlsx")] } });
+  fireEvent.click(screen.getByRole("button", { name: "Preview" }));
+  expect(await screen.findByText("Invalid rows will not be saved.")).toBeVisible();
+  expect(screen.getByText("Data is missing for periods immediately before the forecast: 2025-03, 2025-04")).toBeVisible();
+  fireEvent.click(within(screen.getByRole("region", { name: "Hospital records" })).getByRole("button", { name: "Import data" }));
+  const dialog = screen.getByRole("dialog", { name: "Replace the current dataset?" });
+  expect(dialog).toHaveTextContent(/review the rows to be removed before confirming\./i);
+  fireEvent.click(within(dialog).getByRole("button", { name: "Confirm" }));
+  expect(await within(dialog).findByRole("alert")).toHaveTextContent("The workbook or the current data has changed. Preview the workbook again.");
 });
 
 it.each([
   ["Dữ liệu bệnh viện", "predict-current", { result: { changed: false } }],
   ["Danh mục mã bệnh", "disease-codes", { changed: false }],
 ])("shows no change after submitting an existing %s workbook", async (label, path, result) => {
-  backend((url, request) => url.pathname === `/api/import/${path}` && request.method === "POST" ? response(result) : undefined);
+  backend((url, request) => url.pathname === `/api/import/${path}/preview`
+    ? response({ valid_rows: 1, missing_columns: [], preview_token: "qa-preview-token", current_rows: 2, removed_rows: 1 })
+    : url.pathname === `/api/import/${path}` && request.method === "POST" ? response(result) : undefined);
   mount("data-import");
   fireEvent.click(await screen.findByRole("button", { name: label }));
-  const file = await screen.findByLabelText("Workbook Excel (.xlsx)");
+  const file = await screen.findByLabelText("Chọn tệp Excel (.xlsx)");
   fireEvent.change(file, { target: { files: [new File(["xlsx"], "duplicate.xlsx")] } });
   const submit = screen.getByRole("button", { name: "Nhập dữ liệu" });
+  expect(submit).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Xem trước" }));
   await waitFor(() => expect(submit).toBeEnabled());
+  expect(screen.getByText("Dòng loại khỏi bộ hiện hành")).toBeVisible();
   fireEvent.click(submit);
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Xác nhận" }));
   expect(await screen.findByText("Dữ liệu nhập trùng với dữ liệu hiện tại.")).toBeVisible();
@@ -215,7 +289,7 @@ it("SVG download uses the current report and reports a refused download without 
 
 it("an active import job disables new uploads and explains why", async () => {
   backend((url) => url.pathname === "/api/import/job-status" ? response({ active: true, job: { id: "qa" } }) : undefined);
-  mount("data-import"); const file = await screen.findByLabelText("Workbook Excel (.xlsx)");
+  mount("data-import"); const file = await screen.findByLabelText("Chọn tệp Excel (.xlsx)");
   fireEvent.change(file, { target: { files: [new File(["xlsx"], "hospital.xlsx")] } });
   expect(await screen.findByText("Đang có tác vụ nhập dữ liệu. Vui lòng chờ hoàn tất.")).toBeVisible();
   expect(screen.getByRole("button", { name: "Nhập dữ liệu" })).toBeDisabled();

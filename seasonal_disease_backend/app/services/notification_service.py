@@ -1,4 +1,4 @@
-"""Owner-scoped operations and best-effort post-commit business notifications."""
+"""Owner-scoped operations and transaction-aware business notifications."""
 from datetime import datetime
 import logging
 
@@ -92,21 +92,21 @@ class NotificationService:
         return self.db.execute(delete(Notification).where(self.owned())).rowcount
 
 
-def notify_completed(bind, user_id: int, kind: str, event_key: str) -> bool:
-    """Separate transaction AFTER success. No free-form client content, files or PII.
+def write_forecast_notification(db, user_id: int, event_key: str):
+    payload = NotificationCreate(type="forecast_completed",
+        title="Forecast hoàn tất / Forecast completed",
+        message="Kết quả dự báo đã được lưu. / Forecast results were saved.",
+        target_path="/?section=forecast", event_key=event_key)
+    return NotificationService(db, user_id).create(payload)
 
-    Failure is logged without SQL/parameters and never changes a committed operation.
-    There is no durable retry queue; an unavailable store can lose this optional notice.
-    """
+
+def notify_completed(bind, user_id: int, kind: str, event_key: str) -> bool:
+    """Legacy deployments retain the post-commit delivery policy."""
     try:
         if kind != "forecast":
             raise ValueError("Unsupported notification event")
-        payload = NotificationCreate(type="forecast_completed",
-            title="Forecast hoàn tất / Forecast completed",
-            message="Kết quả dự báo đã được lưu. / Forecast results were saved.",
-            target_path="/?section=forecast", event_key=event_key)
         with Session(bind=bind, autoflush=False) as db:
-            NotificationService(db, user_id).create(payload)
+            write_forecast_notification(db, user_id, event_key)
             db.commit()
         return True
     except Exception:
@@ -134,26 +134,28 @@ IMPORT_LABELS = {
 }
 
 
+def write_import_notifications(db, actor_id: int, import_kind: str, event_key: str):
+    label = IMPORT_LABELS[import_kind]
+    actor = db.execute(select(User.id, User.role, User.full_name).where(User.id == actor_id)).one()
+    payload = NotificationCreate(type="import_completed", title=f"Nhập {label} thành công",
+        message=f"{actor_label(actor)} đã nhập {label} thành công.",
+        target_path="/?section=data-import" if import_kind not in {"pubmed", "providers"} else None,
+        event_key=event_key)
+    recipients = db.scalars(select(User.id).where(
+        User.is_active.is_(True), User.role.in_(("admin", "staff"))).order_by(User.id)).all()
+    for user_id in recipients:
+        NotificationService(db, user_id).create(payload)
+
+
 def notify_import_completed(bind, actor_id: int, import_kind: str, event_key: str) -> bool:
-    """One private row per active Admin/Staff, committed atomically after Import."""
+    """Legacy deployments emit one row per active Admin/Staff after commit."""
     try:
-        label = IMPORT_LABELS[import_kind]  # Only server-defined import kinds.
         with Session(bind=bind, autoflush=False) as db:
             connection = db.connection()
-            # SQLite legacy mode does not BEGIN on SELECT. A dedupe SAVEPOINT
-            # must be inside a real transaction so a later recipient failure
-            # rolls back every copy, just as on SQL Server.
+            # SQLite legacy mode requires a real transaction before a dedupe SAVEPOINT.
             if connection.dialect.name == "sqlite" and not connection.connection.driver_connection.in_transaction:
                 connection.exec_driver_sql("BEGIN")
-            actor = db.execute(select(User.id, User.role, User.full_name).where(User.id == actor_id)).one()
-            payload = NotificationCreate(type="import_completed", title=f"Nhập {label} thành công",
-                message=f"{actor_label(actor)} đã nhập {label} thành công.",
-                target_path="/?section=data-import" if import_kind not in {"pubmed", "providers"} else None,
-                event_key=event_key)
-            recipients = db.scalars(select(User.id).where(
-                User.is_active.is_(True), User.role.in_(("admin", "staff"))).order_by(User.id)).all()
-            for user_id in recipients:
-                NotificationService(db, user_id).create(payload)
+            write_import_notifications(db, actor_id, import_kind, event_key)
             db.commit()
         return True
     except Exception:
@@ -169,28 +171,32 @@ def _effective_permissions(role, codes):
     return codes
 
 
-def notify_permissions_changed(bind, user_id: int, actor: str, *, old_role: str, new_role: str,
-                               old_permissions, new_permissions, event_key: str) -> bool:
-    """Notify only the affected account; no-op for identical effective access."""
+def write_permissions_notification(db, user_id: int, actor: str, *, old_role: str, new_role: str,
+                                   old_permissions, new_permissions, event_key: str):
+    before = _effective_permissions(old_role, old_permissions)
+    after = _effective_permissions(new_role, new_permissions)
+    if old_role == new_role and before == after:
+        return
+    message = f"{actor} đã thay đổi quyền tài khoản của bạn."
+    if old_role != new_role:
+        roles = {"admin": "Quản trị viên (Admin)", "staff": "Nhân viên (Staff)"}
+        message += f" Vai trò chuyển từ {roles[old_role]} thành {roles[new_role]}."
+    else:
+        labels = {p.code: p.label for p in PERMISSIONS}
+        for prefix, codes in (("Được cấp", after - before), ("Đã thu hồi", before - after)):
+            names = [labels[c] for c in sorted(codes) if c in labels]
+            if names:
+                message += f" {prefix}: {', '.join(names)}."
+    payload = NotificationCreate(type="permissions_changed", title="Quyền tài khoản đã thay đổi",
+        message=message[:950], event_key=event_key)
+    NotificationService(db, user_id).create(payload)
+
+
+def notify_permissions_changed(bind, user_id: int, actor: str, **change) -> bool:
+    """Legacy deployments notify only the affected account after commit."""
     try:
-        before = _effective_permissions(old_role, old_permissions)
-        after = _effective_permissions(new_role, new_permissions)
-        if old_role == new_role and before == after:
-            return True
-        message = f"{actor} đã thay đổi quyền tài khoản của bạn."
-        if old_role != new_role:
-            roles = {"admin": "Quản trị viên (Admin)", "staff": "Nhân viên (Staff)"}
-            message += f" Vai trò chuyển từ {roles[old_role]} thành {roles[new_role]}."
-        else:
-            labels = {p.code: p.label for p in PERMISSIONS}
-            for prefix, codes in (("Được cấp", after - before), ("Đã thu hồi", before - after)):
-                names = [labels[c] for c in sorted(codes) if c in labels]
-                if names:
-                    message += f" {prefix}: {', '.join(names)}."
-        payload = NotificationCreate(type="permissions_changed", title="Quyền tài khoản đã thay đổi",
-            message=message[:950], event_key=event_key)
         with Session(bind=bind, autoflush=False) as db:
-            NotificationService(db, user_id).create(payload)
+            write_permissions_notification(db, user_id, actor, **change)
             db.commit()
         return True
     except Exception:

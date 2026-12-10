@@ -11,7 +11,7 @@ from sqlalchemy import create_engine, event, select
 from sqlalchemy.orm import Session
 
 from app.database import engine as production_engine
-from app.models import ForecastResult, MonthlyStatistic, PatientRecord
+from app.models import ForecastResult, ImportLog, MonthlyStatistic, PatientRecord
 from app.routers.forecast import get_forecast_results, get_group_summary
 from app.services import forecast_service as forecast
 from test_audit_analytics_boundaries import harness, headers
@@ -35,7 +35,7 @@ def real_model():
 @pytest.fixture
 def db():
     engine = create_engine("sqlite://")
-    for model in (PatientRecord, MonthlyStatistic, ForecastResult):
+    for model in (PatientRecord, MonthlyStatistic, ForecastResult, ImportLog):
         model.__table__.create(engine)
     with Session(engine) as session:
         yield session

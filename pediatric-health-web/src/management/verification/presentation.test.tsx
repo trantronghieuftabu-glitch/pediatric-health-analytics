@@ -61,7 +61,7 @@ it("age summary retains the exact total and updates the range, period and actual
   expect(summary).toHaveTextContent("257.764");
   expect(summary).toHaveTextContent("Toàn bộ khoảng tuổi");
   expect(summary).toHaveTextContent("Tất cả kỳ");
-  expect(summary).toHaveTextContent("10 nhóm");
+  await waitFor(() => expect(summary).toHaveTextContent("10 nhóm"));
   expect(document.querySelector(".mc-age-study .mc-total")).toBeNull();
   fireEvent.change(screen.getByLabelText("Từ tháng tuổi"), { target: { value: "0" } });
   fireEvent.change(screen.getByLabelText("Đến tháng tuổi"), { target: { value: "12" } });
@@ -71,7 +71,7 @@ it("age summary retains the exact total and updates the range, period and actual
   expect(summary).toHaveTextContent("1.234");
   expect(summary).toHaveTextContent("0 – 12 tháng");
   expect(summary).toHaveTextContent("Kỳ 2025-04");
-  expect(summary).toHaveTextContent("3 nhóm");
+  await waitFor(() => expect(summary).toHaveTextContent("3 nhóm"));
   expect(summary).not.toHaveTextContent("257.764");
   const query = new URL(String(requests.mock.calls.filter(([url]) => String(url).startsWith("/api/dashboard/disease-by-age-range")).at(-1)![0]), "http://localhost");
   expect(query.searchParams.get("min_month_age")).toBe("0");
@@ -98,7 +98,7 @@ it("age summary keeps an empty result truthful instead of showing the requested 
   mount("age-analysis");
   const summary = await screen.findByLabelText("Tóm tắt khoảng tuổi");
   expect(within(summary).getByText("0", { selector: "dd" })).toBeVisible();
-  expect(summary).toHaveTextContent("0 nhóm");
+  await waitFor(() => expect(summary).toHaveTextContent("0 nhóm"));
   expect(summary).not.toHaveTextContent("10 nhóm");
 });
 
@@ -147,7 +147,7 @@ it("the monthly donut includes unlisted encounters and preserves Backend shares 
   const count = requests.mock.calls.length;
   fireEvent.change(select, { target: { value: "donut" } });
   const legend = within(screen.getByRole("list", { name: "Tỷ trọng các nhóm bệnh" }));
-  expect(legend.getByText("Các nhóm còn lại")).toBeVisible();
+  expect(legend.getByText("Khác (ngoài Top)")).toBeVisible();
   expect(legend.getByText("80%")).toBeVisible();
   expect(legend.getByText("12%")).toBeVisible();
   expect(legend.getByText("8%")).toBeVisible();
@@ -165,16 +165,34 @@ it("monthly donut is unavailable without a consistent denominator instead of nor
   expect(screen.getByRole("cell", { name: "12%" })).toBeInTheDocument();
 });
 
+it("monthly KPIs use observed source months and defer the comparison request to its tab", async () => {
+  const requests = backend(url => {
+    if (url.pathname === "/api/dashboard/summary-card") return response({ period: "2025-04", previous_period: "2025-03",
+      total_cases: 12, previous_month_cases: 0, change_percent: 100 });
+    if (url.pathname === "/api/dashboard/periods") return response([{ period: "2025-04" }]);
+    if (url.pathname === "/api/dashboard/monthly-comparison") return response([{ disease_group: "A", current_cases: 12, previous_cases: null }]);
+  });
+  mount("monthly-disease-analysis");
+  await waitFor(() => expect(screen.getAllByRole("definition").map(value => value.textContent)).toEqual(["12", "—", "—"]));
+  const comparisons = () => requests.mock.calls.filter(([url]) => String(url).includes("/monthly-comparison?"));
+  expect(comparisons()).toHaveLength(0);
+  fireEvent.click(screen.getByRole("tab", { name: "So sánh với tháng trước" }));
+  await openChartData("So sánh với tháng trước");
+  expect(within(screen.getByRole("table", { name: "Monthly change" })).getAllByRole("cell")[2]).toHaveTextContent("—");
+  expect(comparisons()).toHaveLength(1);
+  expect(String(comparisons()[0][0])).toContain("rank_by=current");
+});
+
 it("Dashboard opens with ranked bars and keeps the optional donut explicitly scoped to displayed groups", async () => {
   const requests = backend();
   mount();
-  const bars = await screen.findByRole("button", { name: "Thanh ngang" });
-  expect(bars).toHaveAttribute("aria-pressed", "true");
+  const choice = await screen.findByLabelText("Kiểu biểu đồ · Top nhóm bệnh");
+  expect(choice).toHaveValue("bars");
   expect(screen.queryByText("Tỷ trọng trong các nhóm đang hiển thị.")).toBeNull();
   const requestCount = requests.mock.calls.length;
-  fireEvent.click(screen.getByRole("button", { name: "Biểu đồ tròn" }));
+  fireEvent.change(choice, { target: { value: "donut" } });
   expect(screen.getByText("Tỷ trọng tính trên tổng lượt của Top 8.")).toBeVisible();
-  expect(bars).toHaveAttribute("aria-pressed", "false");
+  expect(choice).toHaveValue("donut");
   expect(requests.mock.calls.length).toBe(requestCount);
 });
 
@@ -193,17 +211,20 @@ it("Dashboard switches line/area and annual columns/line without another request
   expect(requests.mock.calls.length).toBe(count);
 });
 
-it("seasonal distribution defaults to packed bubbles and retains the same values in Treemap", async () => {
+it("seasonal distribution retains the same values in packed bubbles and Treemap", async () => {
   const requests = backend();
   mount("seasonal");
-  const select = await screen.findByLabelText("Kiểu biểu đồ · Nhóm bệnh trong mùa được chọn");
-  expect(select).toHaveValue("packed-bubble");
-  const figure = screen.getByRole("figure", { name: "Nhóm bệnh trong mùa được chọn" });
+  fireEvent.click(await screen.findByRole("tab", { name: "Nhóm bệnh" }));
+  const select = await screen.findByLabelText("Kiểu biểu đồ · Phân bố nhóm bệnh theo mùa");
+  expect(select).toHaveValue("horizontal");
+  fireEvent.change(select, { target: { value: "packed-bubble" } });
+  const figure = screen.getByRole("figure", { name: "Phân bố nhóm bệnh theo mùa" });
   await waitFor(() => expect(figure.querySelector("circle")).not.toBeNull());
   const cellsBefore = within(figure).getAllByRole("cell").map((cell) => cell.textContent);
   const count = requests.mock.calls.length;
   fireEvent.change(select, { target: { value: "treemap" } });
-  expect(within(screen.getByRole("figure", { name: "Nhóm bệnh trong mùa được chọn" })).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(cellsBefore);
+  expect(within(screen.getByRole("figure", { name: "Phân bố nhóm bệnh theo mùa" })).getAllByRole("cell")
+    .map(cell => cell.textContent?.replace(/ lượt$/, ""))).toEqual(cellsBefore);
   expect(requests.mock.calls.length).toBe(count);
 });
 
@@ -263,7 +284,7 @@ it("the workspace typography boundary is absent from Login", async () => {
 it("Forecast grouped bars identify the historical comparison and prediction without connecting diseases or labeling forecasts as actuals", async () => {
   backend();
   mount("forecast");
-  const figure = await screen.findByRole("figure", { name: "Forecast comparison" });
+  const figure = await screen.findByRole("figure", { name: "So sánh dự đoán" });
   expect(await within(figure).findByText("Kỳ trước")).toBeVisible();
   expect(within(figure).getByText("Dự báo")).toBeVisible();
   expect(within(figure).queryByText("Thực tế")).toBeNull();

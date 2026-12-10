@@ -1,13 +1,13 @@
 import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { backend, mount, operator, prepareDom, response } from "./backendScenario";
+import { backend, mount, operator, prepareDom, response, topic } from "./backendScenario";
 import { bibliographyTime } from "../knowledge/bibliographyPresentation";
 
 beforeEach(prepareDom);
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 const root="/api/medical-knowledge/reference-topics";
-const confirm=()=>fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:"Xác nhận"}));
-async function openTopic(){fireEvent.click(await screen.findByRole("button",{name:"Tài liệu"}));await screen.findByText("Topic đang bật");}
+const confirm=(name?:string)=>fireEvent.click(within(screen.getByRole("dialog",{name})).getByRole("button",{name:"Xác nhận"}));
+async function openTopic(){fireEvent.click(await screen.findByRole("button",{name:"Tài liệu"}));await screen.findByText("Hiển thị chủ đề đang bật");}
 
 it("global pause requires confirmation and sends only its independent CAS state",async()=>{
   let paused=false,version=1;
@@ -17,27 +17,27 @@ it("global pause requires confirmation and sends only its independent CAS state"
       return response({paused,version});
     }
   });mount("medical-knowledge");
-  fireEvent.click(await screen.findByRole("button",{name:"Tạm ẩn toàn bộ"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Tạm ẩn với phụ huynh"}));
   expect(requests.mock.calls.every(([,request])=>request.method==="GET")).toBe(true);
-  confirm();await screen.findByText("Đã tạm ẩn tài liệu theo Topic với phụ huynh.");
-  fireEvent.click(await screen.findByRole("button",{name:"Hiện lại theo cấu hình"}));confirm();
+  confirm();await screen.findByText("Đã tạm ẩn tài liệu theo chủ đề với phụ huynh.");
+  fireEvent.click(await screen.findByRole("button",{name:"Khôi phục hiển thị"}));confirm();
   await screen.findByText("Đã khôi phục hiển thị theo cấu hình riêng.");
   expect(requests.mock.calls.filter(([,request])=>request.method==="PATCH").map(([url])=>url)).toEqual([root+"/settings",root+"/settings"]);
 });
 
 it("a failed global pause stays open and never claims success",async()=>{
   backend((url,request)=>url.pathname===root+"/settings" && request.method==="PATCH" ? response({detail:{code:"BIBLIOGRAPHY_CONFLICT",message:"Trạng thái đã thay đổi."}},409):undefined);
-  mount("medical-knowledge");fireEvent.click(await screen.findByRole("button",{name:"Tạm ẩn toàn bộ"}));confirm();
+  mount("medical-knowledge");fireEvent.click(await screen.findByRole("button",{name:"Tạm ẩn với phụ huynh"}));confirm();
   expect(await within(screen.getByRole("dialog")).findByRole("alert")).toHaveTextContent("Trạng thái đã thay đổi");
-  expect(screen.queryByText("Đã tạm ẩn tài liệu theo Topic với phụ huynh.")).toBeNull();
+  expect(screen.queryByText("Đã tạm ẩn tài liệu theo chủ đề với phụ huynh.")).toBeNull();
 });
 
 it("topic visibility is confirmed separately from individual document visibility",async()=>{
   const requests=backend((url,request)=>url.pathname===root+"/9/visibility" && request.method==="PATCH" ? response({enabled:false,visibility_version:1}):undefined);
   mount("medical-knowledge");await openTopic();
-  expect(screen.getByText(/Tài liệu đang bật \/ tắt/)).toHaveTextContent("1 / 0");
-  fireEvent.click(screen.getByRole("button",{name:"Tắt topic"}));confirm();
-  await waitFor(()=>expect(screen.queryByRole("dialog")).toBeNull());
+  expect(screen.getByText("Tổng tài liệu liên kết").parentElement).toHaveTextContent("1");
+  fireEvent.click(screen.getByRole("button",{name:"Tắt hiển thị chủ đề"}));confirm("Tắt hiển thị chủ đề?");
+  await waitFor(()=>expect(screen.queryByRole("dialog",{name:"Tắt hiển thị chủ đề?"})).toBeNull());
   const writes=requests.mock.calls.filter(([,request])=>request.method==="PATCH");
   expect(writes).toHaveLength(1);expect(writes[0][0]).toBe(root+"/9/visibility");
   expect(JSON.parse(String(writes[0][1].body))).toEqual({enabled:false,expected_version:0});
@@ -47,7 +47,7 @@ it("keeps automated Topic controls and removes manual URL entry",async()=>{
   const requests=backend();
   mount("medical-knowledge");await openTopic();
   expect(screen.queryByRole("button",{name:"Thêm nguồn bằng URL"})).toBeNull();
-  expect(screen.getByRole("button",{name:"Tắt topic"})).toBeVisible();
+  expect(screen.getByRole("button",{name:"Tắt hiển thị chủ đề"})).toBeVisible();
   expect(requests.mock.calls.every(([url])=>!String(url).endsWith("/documents/manual"))).toBe(true);
 });
 
@@ -64,10 +64,10 @@ it("selects a Topic group in the modal by its report code and submits its origin
     if (url.pathname === root && request.method === "POST") return response({}, 201);
   });
   mount("medical-knowledge");
-  const create = await screen.findByRole("button", { name: "Thêm topic" });
+  const create = await screen.findByRole("button", { name: "Thêm chủ đề" });
   await waitFor(() => expect(create).toBeEnabled());
   fireEvent.click(create);
-  const editor = screen.getByRole("dialog", { name: "Tạo topic tài liệu" });
+  const editor = screen.getByRole("dialog", { name: "Tạo chủ đề tài liệu" });
   const trigger = within(editor).getByRole("button", { name: "Nhóm bệnh Các bệnh viêm phổi" });
   fireEvent.click(trigger);
   const popup = within(editor).getByRole("dialog", { name: "Nhóm bệnh" });
@@ -82,7 +82,7 @@ it("selects a Topic group in the modal by its report code and submits its origin
   expect(within(within(editor).getByRole("dialog", { name: "Nhóm bệnh" })).getByRole("option", { selected: true })).toHaveTextContent("Các bệnh đường ruột");
   fireEvent.keyDown(within(editor).getByRole("textbox", { name: "Tìm nhóm bệnh" }), { key: "Escape" });
   expect(editor).toBeVisible();
-  fireEvent.change(within(editor).getByLabelText("Tiêu đề topic"), { target: { value: "Topic thử nghiệm" } });
+  fireEvent.change(within(editor).getByLabelText("Tiêu đề chủ đề (không bắt buộc)"), { target: { value: "Topic thử nghiệm" } });
   fireEvent.click(within(editor).getByRole("button", { name: "Xác nhận" }));
   await waitFor(() => expect(requests.mock.calls.find(([url, request]) => url === root && request.method === "POST")).toBeDefined());
   const request = requests.mock.calls.find(([url, request]) => url === root && request.method === "POST")![1];
@@ -152,19 +152,72 @@ it("granted Staff can manage references but cannot see the global pause action",
   mount("medical-knowledge");await openTopic();
   expect(screen.queryByRole("button",{name:"Thêm nguồn bằng URL"})).toBeNull();
   expect(screen.queryByRole("link",{name:"Tài liệu tham khảo theo nhóm bệnh"})).toBeNull();
-  expect(screen.queryByRole("button",{name:"Tạm ẩn toàn bộ"})).toBeNull();
-  expect(screen.queryByRole("button",{name:"Nhật ký"})).toBeNull();
+  expect(screen.queryByRole("button",{name:"Tạm ẩn với phụ huynh"})).toBeNull();
+  expect(screen.queryByRole("button",{name:"Nhật ký hiển thị"})).toBeNull();
 });
 
 it("English uses the same controls and does not expose a fake migration success",async()=>{
   backend((url)=>url.pathname===root+"/settings" ? response({detail:{code:"BIBLIOGRAPHY_SCHEMA_UPGRADE_REQUIRED",message:"Migration v023 is required."}},503):undefined);
   mount("medical-knowledge","en");
   expect(await screen.findByRole("alert")).toHaveTextContent("Migration v023 is required");
-  expect(screen.queryByRole("button",{name:"Pause all Parent references"})).toBeNull();
+  expect(screen.queryByRole("button",{name:"Pause for parents"})).toBeNull();
 });
 
 it("audit UTC timestamps are labelled in the local healthcare timezone",()=>{
   expect(bibliographyTime("2026-11-13T07:30:00","vi")).toContain("14:30");
   expect(bibliographyTime("2026-11-13T07:30:00Z","en")).toContain("14:30");
   expect(bibliographyTime("invalid","vi")).toBe("—");
+});
+
+it("shows the disease group when title is blank and keeps search, counts and filters server-side", async () => {
+  const requests = backend(url => url.pathname === root ? response({
+    items: [{ ...topic, title: "", disease_name: "Các bệnh viêm phổi - Pneumonia",
+      documents_total: 1, documents_visible_to_parent: 0, bibliography_paused: true }],
+    total: 45, summary: { total: 45, with_documents: 12, without_documents: 33 },
+  }) : undefined);
+  mount("medical-knowledge");
+  const list = await screen.findByRole("table", { name: "Danh sách chủ đề" });
+  expect(within(list).getByText("Các bệnh viêm phổi")).toBeVisible();
+  expect(within(list).getByText("Nhiệt độ")).toBeVisible();
+  expect(within(list).getByText("Tạm ẩn toàn bộ")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Có tài liệu (12)" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("button", { name: "Tất cả (45)" })).toHaveAttribute("aria-pressed", "false");
+  expect(screen.getByLabelText("Trạng thái chủ đề")).toHaveValue("active");
+  expect(screen.queryByLabelText("Tình trạng tài liệu")).toBeNull();
+  expect(screen.getAllByRole("textbox")).toHaveLength(1);
+  expect(screen.getAllByRole("button", { name: "Đặt lại mặc định" })).toHaveLength(1);
+  const latestTopics = () => requests.mock.calls.map(([input]) => new URL(String(input), "http://localhost")).filter(url => url.pathname === root).at(-1)!;
+  expect(Object.fromEntries(latestTopics().searchParams)).toMatchObject({ documents: "with", include_archived: "false" });
+  fireEvent.click(screen.getByRole("button", { name: "Chưa có tài liệu (33)" }));
+  await waitFor(() => expect(latestTopics().searchParams.get("documents")).toBe("without"));
+  fireEvent.click(screen.getByRole("button", { name: "Tất cả (45)" }));
+  await waitFor(() => expect(latestTopics().searchParams.has("documents")).toBe(false));
+  fireEvent.click(screen.getByRole("button", { name: "Có tài liệu (12)" }));
+  fireEvent.change(screen.getByLabelText("Tìm chủ đề"), {target:{value:"viêm phổi"}});
+  fireEvent.change(screen.getByLabelText("Yếu tố"), {target:{value:"temperature"}});
+  fireEvent.change(screen.getByLabelText("Trạng thái chủ đề"), {target:{value:"all"}});
+  await waitFor(() => {
+    expect(Object.fromEntries(latestTopics().searchParams)).toMatchObject({
+      search: "viêm phổi", factor_key: "temperature", documents: "with", include_archived: "true", offset: "0",
+    });
+  });
+  expect(requests.mock.calls.some(([path]) => String(path) === root + "/9")).toBe(false);
+});
+
+it("opens visibility history on demand and reloads visibility and topic counts without a write", async () => {
+  const requests = backend(url => url.pathname === root + "/settings/history" ? response({ events: [] }) : undefined);
+  mount("medical-knowledge", "en");
+  const controls = await screen.findByRole("region", { name: "Topic reference visibility" });
+  const history = await screen.findByRole("button", { name: "Visibility history" });
+  const reads = (path: string) => requests.mock.calls.filter(([input]) =>
+    new URL(String(input), "http://localhost").pathname === path).length;
+  expect(reads(root + "/settings/history")).toBe(0);
+  fireEvent.click(history);
+  await waitFor(() => expect(reads(root + "/settings/history")).toBe(1));
+  await waitFor(() => expect(controls).toHaveTextContent("No changes recorded."));
+  const listReads = reads(root);
+  fireEvent.click(screen.getByRole("button", { name: "Reload status" }));
+  await waitFor(() => expect(reads(root)).toBeGreaterThan(listReads));
+  expect(reads(root + "/settings")).toBe(2);
+  expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
 });

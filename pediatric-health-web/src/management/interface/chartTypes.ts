@@ -2,6 +2,7 @@ import type { Row } from "../network/client";
 import type { ReactNode } from "react";
 export type ChartActions = { expand: () => void; canExpand: boolean };
 export type ChartMode = "line" | "bar" | "donut" | "area" | "combo" | "grouped" | "stacked" | "lollipop" | "treemap" | "small-multiples" | "packed-bubble";
+export type DonutLegendOptions = { label?: string; valueKey?: string; unit?: string };
 export type PlotProps = {
   /** Meaning of a category and a series, independent of the chosen chart shape. */
   categoryKind?: "period" | "month" | "year" | "disease" | "locality" | "fixed" | "item";
@@ -13,17 +14,21 @@ export type PlotProps = {
   title: string;
   scopeLabel?: string;
   horizontal?: boolean;
+  verticalStack?: boolean;
+  showAllTicks?: boolean;
   diverging?: boolean;
   showLegend?: boolean;
   colorByCategory?: boolean;
   percentage?: boolean;
   previewLimit?: number;
   scopeIsFinal?: boolean;
-  donutOtherLabel?: string;
+  donutLegend?: DonutLegendOptions;
   interactiveRange?: boolean;
   animate?: boolean;
   seriesInks?: Map<string, { color: string; dash?: string }>;
   tooltipFields?: { key: string; label: string }[];
   allowedModes?: ChartMode[];
   toolbar?: (actions: ChartActions) => ReactNode;
+  focusFollowsView?: boolean;
+  renderCanvas?: (expanded: boolean) => ReactNode;
 };

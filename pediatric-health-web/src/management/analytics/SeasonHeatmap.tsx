@@ -49,11 +49,11 @@ export function seasonCalendar(records: Row[], season: string) {
     return { year, month, value: excluded || value == null ? null : value as number, state: excluded ? "excluded" : value == null ? "missing" : "observed" };
   }) }));
 }
-export function SeasonHeatmap({ records, season }: { records: Row[]; season: string }) {
+export function SeasonHeatmap({ records, season, statePrefix = "season-heatmap" }: { records: Row[]; season: string; statePrefix?: string }) {
   const { say, language } = useWords();
   const tooltipId = useId();
   const [active, setActive] = useState<{ year: number; month: number }>();
-  const [offset, setOffset] = useSavedState("season-heatmap-offset", 0, rules.integer(0,1000000));
+  const [offset, setOffset] = useSavedState(statePrefix + "-offset", 0, rules.integer(0,1000000));
   const calendar = seasonCalendar(records, season);
   const observed = calendar.flatMap((year) => year.cells.filter((cell) => cell.value != null).map((cell) => cell.value as number));
   const maximum = Math.max(0, ...observed);
@@ -63,7 +63,6 @@ export function SeasonHeatmap({ records, season }: { records: Row[]; season: str
   const status = (cell: typeof calendar[number]["cells"][number]) => cell.state === "excluded" ? say("Ngoài mùa đang chọn", "Outside selected season") : cell.state === "missing" ? say("Thiếu dữ liệu", "Not observed") : say("Có dữ liệu", "Observed");
   if (!calendar.length) return <Empty>{say("Chưa có số liệu tháng/năm để tạo heatmap.", "No calendar observations are available for the heatmap.")}</Empty>;
   return <div className="mc-season-heatmap">
-    <p className="mc-muted">{say("Tổng lượt của tất cả nhóm bệnh", "Encounters across all disease groups")} · {season ? say(season, season === "Mùa mưa" ? "Rainy season" : "Dry season") : say("Tất cả mùa", "All seasons")} · {say("Không giới hạn theo Top nhóm", "Not limited to Top groups")}</p>
     <div className="mc-heatmap-scroll">
       <table className="mc-heatmap" aria-label={say("Heatmap lượt bệnh viện theo tháng và năm", "Hospital encounters by month and year heatmap")}>
         <thead><tr><th scope="col">{say("Năm / tháng", "Year / month")}</th>{Array.from({ length: 12 }, (_, i) => <th scope="col" key={i}>{i + 1}</th>)}</tr></thead>
@@ -85,8 +84,8 @@ export function SeasonHeatmap({ records, season }: { records: Row[]; season: str
       <span>{say("Nhiều", "High")} · {number(maximum)}</span></>}<span>— {say("Thiếu dữ liệu", "Not observed")}</span><span>· {say("Ngoài mùa đang chọn", "Outside selected season")}</span>
     </div>
     <div className="mc-heatmap-description">{current ? <div id={tooltipId} role="tooltip" className="mc-chart-tooltip"><strong>{say("Tháng", "Month")} {current.month}/{current.year}</strong><div><span>{status(current)}</span><b>{current.value == null ? "—" : `${number(current.value)} ${say("lượt", "encounters")}`}</b></div></div> : <p className="mc-muted">{say("Di chuột hoặc dùng bàn phím chọn ô để xem số liệu.", "Hover or focus a cell to inspect an observation.")}</p>}</div>
-    <ChartDataDetails stateKey="SeasonHeatmap-ChartDataDetails-0" title={say("Số liệu heatmap theo mùa", "Season heatmap observations")}>
-      <RecordGrid stateKey="SeasonHeatmap-RecordGrid-0" title={say("Số liệu heatmap theo mùa", "Season heatmap observations")} records={calendar.flatMap((year) => year.cells.filter((cell) => cell.state !== "excluded").map((cell) => ({ year: cell.year, month: cell.month, case_count: cell.value, status: status(cell) })))}
+    <ChartDataDetails stateKey={statePrefix + ":details"} title={say("Số liệu heatmap theo mùa", "Season heatmap observations")}>
+      <RecordGrid stateKey={statePrefix + ":rows"} title={say("Số liệu heatmap theo mùa", "Season heatmap observations")} records={calendar.flatMap((year) => year.cells.filter((cell) => cell.state !== "excluded").map((cell) => ({ year: cell.year, month: cell.month, case_count: cell.value, status: status(cell) })))}
         columns={[{ key: "year", label: say("Năm", "Year") }, { key: "month", label: say("Tháng", "Month") }, { key: "case_count", label: say("Lượt bệnh viện", "Hospital encounters") }, { key: "status", label: say("Trạng thái", "Status") }]} exportLabels />
     </ChartDataDetails>
   </div>;

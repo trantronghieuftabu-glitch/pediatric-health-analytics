@@ -140,21 +140,24 @@ it("time-series focus provides a range control and local filters without changin
   expect(JSON.stringify(records)).toBe(before);
 });
 
-it("a donut retains its complete denominator while aggregating its visual tail", async () => {
-  const rows = large.slice(0, 12);
-  render(<div className="mc-app"><Plot title="Composition" mode="donut" records={rows} dimensions={[{ key: "cases", label: "Lượt" }]} /></div>);
+it("a Top 10 donut keeps every group and its full scope when searching the expanded table", async () => {
+  const rows = large.slice(0, 10);
+  render(<div className="mc-app"><Plot title="Composition" mode="donut" categoryKind="disease" scopeIsFinal records={rows} dimensions={[{ key: "cases", label: "Lượt" }]} /></div>);
   const figure = screen.getByRole("figure", { name: "Composition" });
-  await waitFor(() => expect(figure.querySelectorAll(".recharts-pie-sector")).toHaveLength(8));
+  await waitFor(() => expect(figure.querySelectorAll(".recharts-pie-sector")).toHaveLength(10));
   const legend = screen.getByRole("list", { name: "Composition" });
-  expect(within(legend).getAllByRole("listitem")).toHaveLength(8);
+  expect(within(legend).getAllByRole("listitem")).toHaveLength(10);
   const fills = [...figure.querySelectorAll(".recharts-pie-sector path")].map((node) => node.getAttribute("fill"));
-  const swatches = [...legend.querySelectorAll("i")].map((node) => node.getAttribute("style"));
-  expect(swatches[0]).toContain(fills[0]!); expect(swatches[1]).toContain(fills[1]!);
+  const swatch = document.createElement("i");
+  expect([...legend.querySelectorAll("i")].map(node => node.style.background)).toEqual(fills.map(fill => {
+    swatch.style.background = fill!;
+    return swatch.style.background;
+  }));
   fireEvent.click(screen.getByRole("button", { name: "Phóng to · Composition" }));
   const dialog = screen.getByRole("dialog");
   expect(within(dialog).queryByLabelText("Số mục hiển thị")).toBeNull();
-  fireEvent.change(within(dialog).getByLabelText("Tìm trong bảng dữ liệu"), { target: { value: "012" } });
-  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(8);
+  fireEvent.change(within(dialog).getByLabelText("Tìm trong bảng dữ liệu"), { target: { value: "010" } });
+  expect(dialog.querySelectorAll(".recharts-pie-sector")).toHaveLength(10);
 });
 
 it("table page size, sort, search and full CSV keep all permitted rows", () => {

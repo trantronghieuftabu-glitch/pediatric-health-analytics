@@ -3,15 +3,15 @@
 Backend FastAPI/SQLAlchemy, Microsoft SQL Server 2025 Express; Frontend React 18, TypeScript, Vite 6 và Recharts.
 
 Hai hệ thống AI hiện hành:
-- Forecast mùa vụ: **Extra Trees**, 15 đặc trưng, scikit-learn **1.5.2**, dự báo đệ quy 1–3 tháng.
+- Forecast mùa vụ: **Extra Trees**, 15 đặc trưng, scikit-learn **1.5.2**. Dashboard và màn Dự báo số ca bệnh chạy nền cho đúng một tháng sau kỳ dữ liệu thực tế mới nhất.
 - Weather AI: **Count V2**, 221 models Poisson, 45 đặc trưng, số lượt H14; SHAP giải thích trên log-count. Parent không fallback sang Binary V3; endpoint V3 cũ trả 410.
 
-## Phiên bản 25/11/2026
+## Tính năng bản 10/12/2026
 
-- Cổng Phụ huynh gồm Home, Dự báo và Triệu chứng, với carousel tự động, footer dùng chung và tra cứu triệu chứng có dấu hoặc không dấu.
-- Quản trị viên đặt số nhóm bệnh hiển thị mặc định là 5. Thư viện tài liệu theo nhóm bệnh được quản lý riêng với Topic tự động theo yếu tố.
-- Dashboard và 12 màn Analytics dùng bộ lọc Top đồng bộ, tìm kiếm nhóm bệnh hoặc mã ICD, popup chi tiết và tooltip theo số nhóm hiển thị.
-- Đợt kiểm tra cuối sửa cách đếm Forecast, xử lý Import trùng, thông báo và phản hồi khi Forecast gặp lỗi. Xem [tóm tắt kiểm tra](GRADUATION_FINAL_SYSTEM_AUDIT.md).
+- Dashboard và Dự báo số ca bệnh tự xác định tháng kế tiếp. Forecast Worker xử lý nền, giữ lịch sử theo phiên bản nguồn và thông báo cho người chạy khi giao dịch lưu kết quả hoàn tất.
+- Analytics theo nhóm bệnh và bệnh cụ thể hỗ trợ bộ lọc, màn **Toàn bộ số liệu**, drill-down và xuất dữ liệu. Import có bước xem trước và kiểm soát xung đột với Forecast.
+- Admin/Staff quản lý tài liệu theo chủ đề và thư viện tham khảo chung theo nhóm bệnh. Cổng phụ huynh có Home, Dự báo, tra cứu triệu chứng, định vị GPS hoặc chọn địa phương và biểu đồ đóng góp SHAP.
+- GPS, thời tiết và tìm kiếm tài liệu y khoa trực tuyến phụ thuộc quyền trình duyệt, kết nối và dịch vụ bên ngoài. Kiểm thử source không xác nhận các dịch vụ đó đang khả dụng.
 
 ## Phạm vi source công khai
 
@@ -43,8 +43,6 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 Tự ghi kết quả lệnh cuối vào `SECRET_KEY` trong `.env`; không chia sẻ hay commit giá trị đó. Điền `DATABASE_URL` trỏ tới database đã được phê duyệt/khởi tạo đúng schema. Backend từ chối phục vụ khi khóa không hợp lệ hoặc schema SQL Server chưa sẵn sàng.
 
-Môi trường local `seasonal_backend` đã có trên máy tác giả vẫn dùng được; không cần cài đè. Một `.venv` cũ tạo bằng Python 3.14 không tự trở thành môi trường 3.11 sau khi sửa requirements: hãy tạo môi trường 3.11 mới riêng.
-
 Chỉ chạy ứng dụng sau khi đã có database hợp lệ:
 
 ```powershell
@@ -57,7 +55,7 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 Xem [hướng dẫn vận hành](docs/sqlserver_migration/OPERATIONS.md). SQL Server/ODBC phải được cài riêng. Ví dụ trong `.env.example` dùng instance local `.\SQLEXPRESS`, Windows Authentication và tên database `Graduation_PediatricHealth`; sửa theo máy triển khai của mình.
 
-Startup MSSQL chỉ đọc marker/checksum, bảng và constraint. Bản hiện hành dùng 47 bảng. Migration v024/v025 tạo Notifications và hỗ trợ thông báo đổi quyền. v026 loại bỏ cột ngày sinh và sử dụng tháng tuổi. v027 bổ sung cấu hình hiển thị và thư viện tài liệu theo nhóm bệnh cho phụ huynh. Source có schema/migration scripts nhưng **không có database hoặc snapshot dữ liệu đã được phép phân phối**. Provisioning một database mới cần quy trình riêng được người quản trị phê duyệt và dữ liệu an toàn. Không tự chèn marker xác minh, chạy baseline lên database đang dùng hoặc sao chép database bệnh viện để vượt readiness.
+Startup MSSQL đọc marker/checksum, bảng và constraint. Môi trường nghiệm thu dùng 50 bảng đến v028, gồm phiên bản dữ liệu, lịch sử Forecast và danh mục 63 tỉnh. Xem [vòng đời dữ liệu v028](docs/sqlserver_migration/V028_DATA_LIFECYCLE.md). Gói source công khai có script schema và migration, còn database và snapshot phải được cấp riêng theo quy trình của người quản trị.
 
 ## Artifacts riêng
 
@@ -88,6 +86,8 @@ Reports hiện xuất CSV/HTML và ảnh PNG/SVG; không hứa xuất PDF native
 
 ## Kiểm thử
 
+Hai kiểm thử dùng phản hồi XML PubMed gốc và một kiểm thử dùng workbook lịch sử tự bỏ qua khi thiếu tài nguyên riêng. Các kiểm thử dùng dữ liệu tổng hợp vẫn chạy được.
+
 ```powershell
 # Frontend, trong pediatric-health-web
 npm.cmd test -- --maxWorkers=1 --minWorkers=1
@@ -100,6 +100,6 @@ $env:SECRET_KEY = 'synthetic-tests-only-not-for-deployment-0001'
 python -m pytest tests/test_notifications.py tests/test_admin_account_high_risk.py tests/test_disease_analytics.py
 ```
 
-Tests dùng tài khoản/dữ liệu giả lập. Không để biến môi trường kiểm thử dùng cho triển khai. Không đặt `GRADUATION_SQLSERVER_TEST_DATABASE` thành database thật. Full Backend suite còn có kiểm tra model thật, parity lịch sử, tích hợp SQL Server và bản ghi phản hồi XML từ nhà cung cấp dùng cho test lịch sử. Các tài nguyên được cấp riêng khi phù hợp quyền phân phối. Vì vậy, gói source-only không giả vờ đã có các tài nguyên này.
+Tests dùng tài khoản/dữ liệu giả lập. Không để biến môi trường kiểm thử dùng cho triển khai. Không đặt `GRADUATION_SQLSERVER_TEST_DATABASE` thành database thật. Full Backend suite còn có kiểm tra model thật và parity lịch sử cần các tài nguyên private đã được cấp; gói source-only không giả vờ đã có các tài nguyên này.
 
-Các tài liệu nghiên cứu, curation/benchmark hoặc mô hình cũ là bằng chứng lịch sử, không thay thế hướng dẫn cài đặt này.
+Các tài liệu nghiên cứu, curation/benchmark hoặc mô hình cũ là bằng chứng lịch sử, không thay thế hướng dẫn cài đặt này. Chưa nghiệm thu browser thực tế hoặc triển khai Internet chỉ từ kết quả unit tests/build.

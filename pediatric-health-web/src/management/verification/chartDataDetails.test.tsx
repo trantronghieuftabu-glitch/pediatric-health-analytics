@@ -1,30 +1,36 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { backend, countResult, mount, prepareDom, response } from "./backendScenario";
 import { openChartData } from "./chartDetailsScenario";
 
 beforeEach(prepareDom);
+beforeAll(async () => { await import("../dashboard/Dashboard"); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 const chartTables = [
   ["dashboard", "Lượt bệnh viện theo kỳ", "Periods"],
   ["dashboard", "Lượt bệnh viện theo năm", "Years"],
-  ["dashboard", "Kết quả Forecast đã lưu", "Saved forecasts"],
-  ["seasonal", "Phân bố nhóm bệnh theo mùa", "Season observations"],
+  ["dashboard", "Kết quả dự đoán đã lưu", "Kết quả dự đoán đã lưu"],
+  ["seasonal", "Chi tiết nhóm bệnh trong mùa", "Chi tiết nhóm bệnh trong mùa"],
+  ["seasonal", "Tháng có số lượt trung bình lớn nhất", "Tháng có số lượt trung bình lớn nhất"],
   ["age-analysis", "Nhóm bệnh theo độ tuổi", "Age observations"],
   ["monthly-disease-analysis", "So sánh với tháng trước", "Monthly change"],
   ["gender-analysis", "Phân bố giới tính", "Gender totals"],
   ["gender-analysis", "Giới tính theo nhóm bệnh", "Disease gender"],
   ["disease-trend-analysis", "Xu hướng theo kỳ", "Trend observations"],
   ["areas", "Lượt bệnh viện theo địa phương", "Regional records"],
-  ["forecast", "Lượt bệnh viện trước và sau dự báo", "Forecast groups"],
+  ["forecast", "Lượt bệnh viện trước và sau dự báo", "Nhóm dự đoán"],
   ["reports", "Bảng báo cáo", "Bảng báo cáo"],
 ];
 
 it.each(chartTables)("%s: %s starts collapsed and toggles without refetch or lost search", async (page, label, title) => {
   const requests = backend(); mount(page);
+  if (page === "seasonal") fireEvent.click(await screen.findByRole("tab", { name: "Nhóm bệnh" }));
+  if (page === "monthly-disease-analysis" || page === "gender-analysis" && label === "Giới tính theo nhóm bệnh") {
+    fireEvent.click(await screen.findByRole("tab", { name: label }));
+  }
   const button = await screen.findByRole("button", { name: `Xem số liệu · ${label}` });
   expect(button).toHaveAttribute("type", "button");
   expect(button).toHaveAttribute("aria-expanded", "false");
@@ -88,8 +94,6 @@ it("a large detail table keeps sort, page size and current page across collapse,
 it.each([
   ["users", "Account directory"],
   ["parent-disease-eligibility", "Count disease policies"],
-  ["medical-knowledge", "Reference topics"],
-  ["seasonal", "Season peaks"],
   ["areas", "Backend local risks"],
 ])("standalone %s table stays visible and bounded", async (page, title) => {
   backend(); mount(page);
@@ -100,11 +104,20 @@ it.each([
   expect(screen.getByLabelText(`${title} · Số dòng mỗi trang`)).toBeVisible();
 });
 
+it("keeps the medical topics table bounded while using only the server pagination", async () => {
+  backend(); mount("medical-knowledge");
+  const table = await screen.findByRole("table", { name: "Danh sách chủ đề" });
+  expect(table).toBeVisible();
+  expect(table.closest(".mc-chart-data")).toBeNull();
+  expect(within(table).getAllByRole("row").length).toBeLessThanOrEqual(21);
+  expect(screen.getAllByRole("navigation", { name: "Phân trang" })).toHaveLength(1);
+});
+
 it("Forecast age-detail actions remain available after revealing the chart data", async () => {
   const requests = backend(); mount("forecast");
   await openChartData("Lượt bệnh viện trước và sau dự báo");
   fireEvent.click(screen.getByRole("button", { name: "Theo độ tuổi" }));
-  expect(screen.getByRole("table", { name: "Exact Forecast age detail" })).toBeVisible();
+  expect(screen.getByRole("table", { name: "Chi tiết dự đoán theo tuổi" })).toBeVisible();
   expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
 });
 
@@ -113,7 +126,7 @@ it("Age period-detail actions preserve the selected group without another reques
   await openChartData("Nhóm bệnh theo độ tuổi");
   const count = requests.mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Theo kỳ" }));
-  expect(screen.getByRole("region", { name: "Nhóm kiểm thử A" })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Chi tiết nhóm bệnh theo kỳ" })).toHaveTextContent("Nhóm kiểm thử A");
   const toggle = screen.getByRole("button", { name: "Thu gọn số liệu · Nhóm bệnh theo độ tuổi" });
   fireEvent.click(toggle); fireEvent.click(toggle);
   expect(screen.getByRole("figure", { name: "Age period distribution" })).toBeVisible();

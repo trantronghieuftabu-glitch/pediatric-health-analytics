@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useSavedState, stateRules as rules } from "../state/screenState";
 import {
-  PlayCircle,
-  RefreshCw,
   Database,
   CalendarDays,
   Layers,
@@ -16,25 +14,27 @@ import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
 import { useOperator } from "../security/Identity";
 import { can } from "../security/authority";
-import { Card, ReadStatus, ConfirmAction } from "../interface/Elements";
-import { CategoryLegend } from "../interface/CategoryLegend";
+import { Card, ReadStatus } from "../interface/Elements";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { ChartDisplay, timelineViews } from "../interface/ChartDisplay";
-import { Plot, palette, chartLabel, donutColor } from "../interface/Plot";
+import { ChartToolbar, ChartTypeChoice } from "../interface/ChartToolbar";
+import { Plot, palette, chartLabel } from "../interface/Plot";
 import { observations, calendarSeries } from "../analytics/observations";
-import { forecastRecords, runForecast } from "../forecasting/forecastApi";
-import { refreshActivity } from "../personal/activity";
+import { forecastRecords } from "../forecasting/forecastApi";
+import { ForecastToolbar, ForecastRunConfirmation, useForecastDataStatus, useForecastJob } from "../forecasting/ForecastJob";
 import { AnnualEncounters } from "./AnnualEncounters";
-import { chartLimits, compositionRecords } from "../interface/chartPolicy";
+import { chartLimits } from "../interface/chartPolicy";
 import { TopChoice } from "../analytics/Controls";
+import { ExploreData } from "../analytics/ExploreData";
 export default function Dashboard() {
   const { say, language } = useWords(),
     { operator } = useOperator();
   const [limit, setLimit] = useSavedState("top", 8, rules.oneOf(chartLimits)),
     [presentation, setPresentation] = useSavedState<"donut" | "bars">("top-view", "bars", rules.oneOf(["donut","bars"])),
     [confirm, setConfirm] = useState(false);
-  const data = useRead(["dashboard", limit], async (signal) => {
+  const forecastJob = useForecastJob();
+  const data = useRead(["dashboard", limit, forecastJob.completedId], async (signal) => {
     const [overview, monthly, years, groups] = await Promise.all([
       gateway.send<Row>("/api/dashboard/overview", {
         signal,
@@ -50,14 +50,16 @@ export default function Dashboard() {
     return { overview, monthly, years, groups };
   });
   const permittedForecast = can(operator!, "feature.forecast");
+  const forecastStatus = data.value?.overview.forecast_data_status;
+  const forecastVersioned = data.value?.overview.forecast_versioned === true;
+  const forecastData = useForecastDataStatus(permittedForecast);
+  const forecastPeriod = forecastData.value?.next_forecast_period ?? "";
   const groups: Row[] = (data.value?.groups ?? []).map(row => ({ ...row, label: row.disease_group }));
-  const otherLabel = say(`Khác trong Top ${limit}`, `Other within Top ${limit}`);
-  const slices = compositionRecords(groups, "case_count", otherLabel);
   const groupTotal = groups.reduce((sum, row) => sum + Number(row.case_count), 0);
   const saved = useRead(
-    "dashboard-forecast",
-    (signal) => forecastRecords("group-summary", "", signal),
-    permittedForecast,
+    ["dashboard-forecast", forecastPeriod, forecastJob.completedId],
+    (signal) => forecastRecords("group-summary", forecastPeriod, signal),
+    permittedForecast && Boolean(forecastPeriod),
   );
   const metrics = [
     {
@@ -76,37 +78,21 @@ export default function Dashboard() {
       Icon: Layers,
     },
     {
-      title: say("Kết quả dự báo", "Saved forecasts"),
+      title: forecastVersioned ? say("Kết quả dự báo hiện hành", "Current forecast results")
+        : forecastStatus === "stale" ? say("Kết quả dự báo cần cập nhật", "Saved forecasts need refresh") : say("Kết quả dự báo", "Saved forecasts"),
       value: permittedForecast ? data.value?.overview.total_forecast_results : null,
       Icon: Activity,
     },
   ];
   return (
     <div className="mc-stack mc-dashboard">
-      <div className="mc-toolbar">
-        {permittedForecast && (
-          <button
-            className="mc-primary"
-            disabled={!data.value}
-            onClick={() => setConfirm(true)}
-          >
-            <PlayCircle size={18} />
-            {say("Chạy dự báo", "Run forecast")}
-          </button>
-        )}
-        <div className="mc-toolbar-end">
-          <TopChoice value={limit} change={setLimit} label={say("Top nhóm bệnh", "Top disease groups")} />
-          <button
-            onClick={() => {
-              data.reload();
-              saved.reload();
-            }}
-          >
-            <RefreshCw size={17} />
-            {say("Làm mới", "Refresh")}
-          </button>
-        </div>
-      </div>
+      <ForecastToolbar data={forecastData} run={permittedForecast ? () => setConfirm(true) : undefined} refresh={() => {
+        data.reload();
+        forecastData.reload();
+        saved.reload();
+      }}>
+        <TopChoice value={limit} change={setLimit} label={say("Top nhóm bệnh", "Top disease groups")} />
+      </ForecastToolbar>
       <dl className="mc-kpi-strip" aria-label={say("Tóm tắt dữ liệu bệnh viện", "Hospital data summary")}>
         {metrics.map(({ title, value, Icon }, index) => (
           <div key={title}>
@@ -118,6 +104,13 @@ export default function Dashboard() {
           </div>
         ))}
       </dl>
+      {forecastVersioned && (forecastStatus === "stale" || forecastStatus === "unverified") && (
+        <p role="status" className="mc-muted">
+          {forecastStatus === "stale"
+            ? say("Dữ liệu nguồn đã đổi. Cần chạy dự đoán để có kết quả hiện hành.", "The source changed. Run Forecast for current results.")
+            : say("Kết quả dự báo cũ đang được lưu với nguồn chưa xác minh.", "Legacy forecast results are retained with an unverified source.")}
+        </p>
+      )}
       <ReadStatus data={data}>
         {data.value && (
           <div className="mc-dashboard-columns">
@@ -157,21 +150,6 @@ export default function Dashboard() {
               className="mc-dashboard-top"
               icon={<Trophy size={19} />}
               title={say("Top nhóm bệnh", "Leading disease groups")}
-              tools={
-                <div className="mc-segments">
-                  {(["bars", "donut"] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      aria-pressed={presentation === mode}
-                      onClick={() => setPresentation(mode)}
-                    >
-                      {mode === "donut"
-                        ? say("Biểu đồ tròn", "Donut")
-                        : say("Thanh ngang", "Bars")}
-                    </button>
-                  ))}
-                </div>
-              }
             >
               <p className="mc-muted">{say(`${groups.length} nhóm hiển thị · ${groupTotal.toLocaleString("vi-VN")} lượt trong Top ${limit}`, `${groups.length} displayed groups · ${groupTotal.toLocaleString("en")} encounters in Top ${limit}`)}</p>
               {presentation === "donut" && <p className="mc-muted">
@@ -181,19 +159,22 @@ export default function Dashboard() {
                 )}
               </p>}
               <Plot stateKey="Dashboard-Plot-0"
-                categoryKind="disease" previewLimit={limit} scopeIsFinal donutOtherLabel={otherLabel}
+                categoryKind="disease" previewLimit={limit} scopeIsFinal
+                donutLegend={{ label: say("Chú thích nhóm bệnh", "Disease group legend") }}
+                focusFollowsView toolbar={actions => <ChartToolbar title="Top groups" actions={actions}>
+                  <ChartTypeChoice title={say("Top nhóm bệnh", "Leading disease groups")} value={presentation} change={setPresentation}
+                    options={[{ id: "bars", vi: "Thanh ngang", en: "Bars" }, { id: "donut", vi: "Biểu đồ tròn", en: "Donut" }]} />
+                </ChartToolbar>}
                 title="Top groups"
                 mode={presentation === "donut" ? "donut" : "bar"}
                 colorByCategory
-                showLegend={false}
+                showLegend={presentation === "donut"}
                 horizontal={presentation === "bars"}
                 records={groups}
                 dimensions={[
                   { key: "case_count", label: say("Lượt", "Encounters") },
                 ]}
               />
-              {presentation === "donut" && <CategoryLegend records={slices}
-                valueKey="case_count" label={say("Chú thích nhóm bệnh", "Disease group legend")} formatLabel={(value) => chartLabel(value, language)} color={(_, index) => donutColor(slices[index], index)} />}
               <ChartDataDetails stateKey="Dashboard-top-detail" title={say("Lượt theo nhóm bệnh", "Encounters by disease group")}>
                 <RecordGrid stateKey="Dashboard-top-records" title={say("Lượt theo nhóm bệnh", "Encounters by disease group")} records={groups}
                   columns={[{ key: "label", label: say("Nhóm bệnh", "Disease group") }, { key: "case_count", label: say("Lượt", "Encounters") }]} />
@@ -228,9 +209,10 @@ export default function Dashboard() {
           </div>
         )}
       </ReadStatus>
+      <ExploreData view="dashboard" />
       {permittedForecast && (
-        <Card title={say("Kết quả Forecast đã lưu", "Saved Forecast results")}>
-          <ReadStatus data={saved}>
+        <Card title={say("Kết quả dự đoán đã lưu", "Saved Forecast results")}>
+          <ReadStatus data={forecastData.loading || forecastData.error ? forecastData : saved}>
             {!!saved.value?.length && <Plot stateKey="Dashboard-Plot-1"
               title={say("Kỳ trước và dự báo theo nhóm bệnh", "Previous period and forecasts by disease group")}
               mode="combo"
@@ -240,9 +222,9 @@ export default function Dashboard() {
                 { key: "predicted_cases", label: say("Dự báo", "Forecast") },
               ]}
             />}
-            <ChartDataDetails stateKey="Dashboard-ChartDataDetails-2" title={say("Kết quả Forecast đã lưu", "Saved Forecast results")}>
+            <ChartDataDetails stateKey="Dashboard-ChartDataDetails-2" title={say("Kết quả dự đoán đã lưu", "Saved Forecast results")}>
               <RecordGrid stateKey="Dashboard-RecordGrid-2"
-                title="Saved forecasts"
+                title={say("Kết quả dự đoán đã lưu", "Saved forecasts")}
                 records={saved.value || []}
                 columns={[
                   { key: "forecast_period", label: say("Kỳ", "Period") },
@@ -257,25 +239,7 @@ export default function Dashboard() {
           </ReadStatus>
         </Card>
       )}
-      {confirm && (
-        <ConfirmAction
-          title={say("Chạy dự báo và lưu kết quả?", "Run and save Forecast?")}
-          dismiss={() => setConfirm(false)}
-          accept={async () => {
-            await runForecast("", 1);
-            refreshActivity(operator!.id);
-            data.reload();
-            saved.reload();
-          }}
-        >
-          <p>
-            {say(
-              "Kết quả sẽ được lưu theo kỳ dữ liệu đã nhập. Kiểm tra dữ liệu trước khi tiếp tục.",
-              "Results will be stored for the imported data period. Verify input data before continuing.",
-            )}
-          </p>
-        </ConfirmAction>
-      )}
+      {confirm && forecastData.value && <ForecastRunConfirmation data={forecastData.value} dismiss={() => setConfirm(false)} />}
     </div>
   );
 }

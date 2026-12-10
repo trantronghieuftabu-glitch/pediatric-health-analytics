@@ -1,0 +1,72 @@
+.mc-workspace .mc-season-study { gap: 16px; }
+
+.mc-season-study .mc-season-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--mc-line);
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+.mc-season-study :is(.mc-season-scope, .mc-season-group-scope) .mc-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  margin: 0;
+}
+.mc-season-study :is(.mc-season-scope, .mc-season-group-scope) .mc-field span { white-space: nowrap; }
+.mc-season-study :is(.mc-season-scope, .mc-season-group-scope) select {
+  min-height: 40px;
+  min-width: 132px;
+  background: var(--mc-input);
+}
+.mc-season-study .mc-season-scope .mc-analysis-filter-actions > button {
+  min-height: 40px;
+  padding: 7px 12px;
+}
+.mc-season-study .mc-season-group-scope { display: flex; align-items: center; }
+.mc-season-study .mc-season-overview-grid,
+.mc-season-study .mc-season-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.mc-season-tables > .mc-panel { align-self: start; }
+.mc-season-tables h2 { margin: 0; }
+.mc-season-tables .mc-panel-description { margin: 4px 0 0; }
+.mc-season-study .mc-season-chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+.mc-season-chart-heading { flex: 1 1 224px; min-width: 0; }
+.mc-season-chart-heading h2 { margin: 0; }
+.mc-season-chart-heading .mc-panel-description { margin: 4px 0 0; }
+.mc-season-month .mc-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.mc-season-month .mc-field > span { white-space: nowrap; }
+.mc-season-study .mc-season-overview-grid .mc-chart-shell > .mc-chart-block > .mc-plot { height: 300px; }
+.mc-season-study .mc-season-tables .mc-record-tools { padding-block-start: 12px; }
+@container analytics (min-width: 840px) {
+  .mc-season-study .mc-season-overview-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .mc-season-study .mc-season-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container analytics (max-width: 520px) {
+  .mc-season-study .mc-season-scope .mc-analysis-filter-actions { width: 100%; }
+  .mc-season-study .mc-season-scope .mc-analysis-filter-actions > button { flex: 1; font-size: 12px; }
+  .mc-season-study .mc-season-time-trend :is(.mc-chart-shell, .mc-focus-canvas) > .mc-chart-block { overflow-x: auto; }
+  .mc-season-study .mc-season-time-trend :is(.mc-chart-shell, .mc-focus-canvas) > .mc-chart-block > .mc-plot { min-width: 490px; }
+}

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
 import unicodedata
 
@@ -12,6 +11,9 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import DiseaseKnowledge, ForecastResult, PatientRecord, User
 from app.security import require_admin_permission, require_permission
+from app.services import area_service
+from app.services.dataset_lifecycle import current_forecast_rows, forecast_data_status, lifecycle_enabled
+from app.services.province_catalog import province_regions_from_sql
 from app.services.area_service import (
     apply_area_filters,
     get_province_options,
@@ -20,8 +22,6 @@ from app.services.area_service import (
 )
 
 router = APIRouter(prefix="/api/areas", tags=["Areas"])
-
-PROVINCE_REGIONS_JSON = Path("uploads") / "province_regions" / "province_regions.json"
 
 
 def _serialize_area(row) -> dict:
@@ -49,12 +49,15 @@ def _classify_area_risk(case_count: int, forecast_risk: str | None = None) -> st
 
 
 def _forecast_risk_map(db: Session) -> dict[str, str]:
-    latest = db.query(func.max(ForecastResult.forecast_period)).scalar()
+    if forecast_data_status(db) != "current":
+        return {}
+    current = current_forecast_rows(db)
+    latest = db.query(func.max(ForecastResult.forecast_period)).filter(current).scalar()
     if not latest:
         return {}
     rows = (
         db.query(ForecastResult.disease_group, ForecastResult.risk_level)
-        .filter(ForecastResult.forecast_period == latest)
+        .filter(ForecastResult.forecast_period == latest, current)
         .all()
     )
     rank = {"Cao": 3, "Trung bình": 2, "Thấp": 1}
@@ -88,11 +91,10 @@ def _find_disease_knowledge(disease_group: str, rows: list[DiseaseKnowledge]) ->
     target = _normalize_text(disease_group)
     if not target:
         return None
-    for row in rows:
-        source = _normalize_text(f"{row.disease_group} {row.title}")
-        if target in source or source in target:
-            return row
-    return None
+    matches = [row for row in rows if _normalize_text(row.disease_group) == target]
+    exact = [row for row in matches if row.disease_group.casefold() == disease_group.casefold()]
+    candidates = exact or matches
+    return candidates[0] if len(candidates) == 1 else None
 
 
 @router.get("/provinces")
@@ -103,11 +105,13 @@ def list_provinces(
 
 
 @router.get("/province-regions")
-def list_province_regions():
-    if not PROVINCE_REGIONS_JSON.exists():
+def list_province_regions(db: Session = Depends(get_db)):
+    if lifecycle_enabled(db):
+        return province_regions_from_sql(db)
+    if not area_service.PROVINCE_REGIONS_JSON.exists():
         raise HTTPException(status_code=404, detail="Chưa import file phân miền tỉnh/thành.")
     try:
-        return json.loads(PROVINCE_REGIONS_JSON.read_text(encoding="utf-8"))
+        return json.loads(area_service.PROVINCE_REGIONS_JSON.read_text(encoding="utf-8"))
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Không đọc được file phân miền tỉnh/thành: {e}")
 
@@ -261,4 +265,6 @@ def sync_defaults(
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin_permission("admin.assign_permissions")),
 ):
+    if lifecycle_enabled(db):
+        raise HTTPException(409, "Danh mục SQL hiện hành được quản lý qua Import phân miền.")
     return {"message": "Da dong bo danh muc khu vuc mac dinh.", "inserted": seed_default_areas(db)}

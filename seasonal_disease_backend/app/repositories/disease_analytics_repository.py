@@ -83,11 +83,26 @@ class DiseaseAnalyticsRepository:
         names = {row["icd_code"]: row for row in self.identities([row["icd_code"] for row in rows])} if rows else {}
         return {"items": [{**row, **names[row["icd_code"]]} for row in rows], "total": total, "offset": offset, "limit": limit}
 
-    def identities(self, codes):
+    def names(self, codes=None, filters=None):
+        query = self.source(self.code.label("icd_code"), self.name.label("recorded_name"))
+        if filters is not None:
+            query = self.scoped(query, filters, codes)
+        elif codes is not None:
+            query = query.where(self.code.in_(codes))
+        return self.stable(query.where(P.main_icd.is_not(None), P.main_icd != "").distinct())
+
+    def matching_names(self, term, filters, codes):
+        # Match before DISTINCT to keep long name values out of the sort.
+        pattern = "%" + term.replace("!", "!!").replace("%", "!%").replace("_", "!_").replace("[", "![") + "%"
+        name = func.translate(self.name, "đĐ", "dD").collate("Latin1_General_100_CI_AI")
+        query = self.scoped(self.source(self.code).where(P.main_icd.is_not(None), P.main_icd != "",
+                                                       name.like(pattern, escape="!")), filters, codes)
+        return set(self.db.scalars(query.distinct()))
+
+    def identities(self, codes, *, filters=None):
         # Reduce large NVARCHAR(MAX) names before the final aggregates. COUNT(name)
         # still ignores NULL, exactly like COUNT(DISTINCT name) in the old query.
-        names = self.stable(self.source(self.code.label("icd_code"), self.name.label("recorded_name"))
-            .where(self.code.in_(codes)).distinct()).subquery()
+        names = self.names(codes, filters).subquery()
         query = select(names.c.icd_code, func.min(names.c.recorded_name).label("recorded_name"),
             func.count(names.c.recorded_name).label("name_variants")).group_by(names.c.icd_code)
         return [dict(row) for row in self.db.execute(query).mappings()]
@@ -119,7 +134,7 @@ class DiseaseAnalyticsRepository:
         scope = {key: int(rows[0][key]) if rows else 0 for key in ("total_encounters", "disease_count", "missing_icd_encounters")}
         return scope, [row["icd_code"] for row in rows if row["valid_code"]]
 
-    def aggregate(self, view, filters, codes):
+    def aggregate_query(self, view, filters, codes):
         dimensions = {
             "seasonal": [("year", P.year), ("category", P.season)],
             "age": [("category", P.age_group)],
@@ -129,8 +144,11 @@ class DiseaseAnalyticsRepository:
             "areas": [("category", P.province_code), ("area_name", P.province_name)],
         }[view]
         columns = [self.code.label("icd_code"), *(field.label(key) for key, field in dimensions), func.count(P.id).label("encounters")]
-        query = self.scoped(self.source(*columns), filters, codes).group_by(self.code, *(field for _, field in dimensions))
-        query = query.order_by(self.code, *(field for _, field in dimensions)).limit(MAX_ROWS + 1)
+        return self.scoped(self.source(*columns), filters, codes).group_by(self.code, *(field for _, field in dimensions))
+
+    def aggregate(self, view, filters, codes):
+        query = self.aggregate_query(view, filters, codes)
+        query = query.order_by(*(column for column in query.selected_columns if column.key != "encounters")).limit(MAX_ROWS + 1)
         return [dict(row) for row in self.db.execute(query).mappings()]
 
     def coverage(self, filters):

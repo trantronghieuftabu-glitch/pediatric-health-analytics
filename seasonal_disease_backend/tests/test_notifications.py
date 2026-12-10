@@ -2,6 +2,8 @@
 from datetime import datetime
 from pathlib import Path
 import hashlib
+from threading import Event
+from time import monotonic, sleep
 from unittest.mock import Mock
 
 import pytest
@@ -281,6 +283,7 @@ def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_pa
     _, factory, _, tokens = sandbox
     monkeypatch.chdir(tmp_path)  # Import router's historical mkdir is confined to TEMP.
     from app.routers import import_data
+    monkeypatch.setattr(import_data, "_preview_signature", lambda *_: "fixture-token")
     monkeypatch.setattr(import_data, "save_file_temp", lambda _: tmp_path / "synthetic.xlsx")
     monkeypatch.setattr(import_data, "replace_single_file_from_path", lambda *args: "synthetic.xlsx")
     monkeypatch.setattr(import_data, "record_predict_current_import", lambda *_: None)
@@ -291,7 +294,7 @@ def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_pa
         db.add(User(id=3, username="business-saved", role="staff", password_hash="unused"))
         db.commit()
         db.expunge_all()  # Notification delivery must not refresh the expired actor.
-        return {"total_codes": 1, "changed": True} if path == "disease-codes" else {"saved_rows": 1, "monthly_rows": 1}
+        return {"total_codes": 1, "changed": True} if path == "disease-codes" else {"saved_rows": 1, "monthly_rows": 1, "changed": True}
     monkeypatch.setattr(import_data, function_name, business)
     app = FastAPI(); app.include_router(import_data.router)
     def db_override():
@@ -299,7 +302,8 @@ def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_pa
     app.dependency_overrides[database.get_db] = db_override
     with TestClient(app) as client:
         result = client.post("/api/import/" + path, headers=tokens[1],
-                             files={"file": ("synthetic.xlsx", b"fixture", "application/octet-stream")})
+                             files={"file": ("synthetic.xlsx", b"fixture", "application/octet-stream")},
+                             data={"preview_token": "fixture-token", "confirm_replacement": "true"})
     assert result.status_code == (200 if succeeds else 400)
     with factory() as db:
         notices = db.scalars(select(Notification)).all()
@@ -327,11 +331,12 @@ def test_forecast_emits_without_loading_or_changing_model(sandbox, monkeypatch, 
     app.dependency_overrides[database.get_db] = db_override
     with TestClient(app) as client:
         result = client.post("/api/forecast/run", headers=tokens[1])
-    assert result.status_code == (200 if succeeds else 400)
+        assert result.status_code == 202
+        assert wait_for_forecast(client, tokens[1])["status"] == ("completed" if succeeds else "failed")
     with factory() as db:
         notices = db.scalars(select(Notification)).all()
         assert len(notices) == (1 if succeeds else 0)
-        if succeeds: assert notices[0].type == "forecast_completed"
+        if succeeds: assert notices[0].type == "forecast_completed" and notices[0].user_id == 1
 
 
 def test_unexpected_forecast_failure_does_not_expose_diagnostics_or_notify(sandbox, monkeypatch):
@@ -344,10 +349,45 @@ def test_unexpected_forecast_failure_does_not_expose_diagnostics_or_notify(sandb
     monkeypatch.setattr(forecast, "run_forecast", fail)
     client.app.include_router(forecast.router)
     result = client.post("/api/forecast/run", headers=tokens[1])
-    assert "private-path-marker" not in result.text
-    assert result.status_code == 500
+    assert result.status_code == 202
+    status = wait_for_forecast(client, tokens[1])
+    assert status == {"id": result.json()["id"], "status": "failed", "owned": True}
     with factory() as db:
         assert not db.scalars(select(Notification)).all()
+
+
+def wait_for_forecast(client, headers):
+    deadline = monotonic() + 5
+    while monotonic() < deadline:
+        status = client.get("/api/forecast/job-status", headers=headers).json()
+        if status["status"] in ("completed", "failed"):
+            return status
+        sleep(0.01)
+    raise AssertionError("Forecast job did not finish")
+
+
+def test_forecast_accepts_once_and_keeps_status_after_client_disconnect(sandbox, monkeypatch):
+    _, _, client, tokens = sandbox
+    from app.routers import forecast
+    release = Event()
+
+    def business(**_kwargs):
+        assert release.wait(5)
+
+    monkeypatch.setattr(forecast, "run_forecast", business)
+    client.app.include_router(forecast.router)
+    assert client.get("/api/forecast/job-status").status_code == 401
+    assert client.get("/api/forecast/job-status", headers=tokens[1]).json() == {"status": "idle"}
+    first = client.post("/api/forecast/run", headers=tokens[1])
+    assert first.status_code == 202
+    try:
+        with TestClient(client.app) as second:
+            shared = second.get("/api/forecast/job-status", headers=tokens[2]).json()
+            assert shared == {"id": first.json()["id"], "status": "running", "owned": False}
+            assert second.post("/api/forecast/run", headers=tokens[2]).status_code == 409
+    finally:
+        release.set()
+    assert wait_for_forecast(client, tokens[1])["status"] == "completed"
 
 
 @pytest.fixture
@@ -428,6 +468,7 @@ def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, m
     _, factory, _, tokens = shared_accounts
     monkeypatch.chdir(tmp_path)
     from app.routers import import_data
+    monkeypatch.setattr(import_data, "_preview_signature", lambda *_: "fixture-token")
     monkeypatch.setattr(import_data, "save_file_temp", lambda _: tmp_path / "synthetic.xlsx")
     monkeypatch.setattr(import_data, "replace_single_file_from_path", lambda *args: "synthetic.xlsx")
     monkeypatch.setattr(import_data, "record_predict_current_import", lambda *_: None)
@@ -439,7 +480,8 @@ def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, m
     app.dependency_overrides[database.get_db] = db_override
     with TestClient(app) as client:
         assert client.post("/api/import/" + path, headers=tokens[2],
-                           files={"file": ("synthetic.xlsx", b"fixture")}).status_code == 200
+                           files={"file": ("synthetic.xlsx", b"fixture")},
+                           data={"preview_token": "fixture-token", "confirm_replacement": "true"}).status_code == 200
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(Notification)) == 0
 
@@ -470,16 +512,13 @@ def test_auxiliary_import_refuses_second_request_while_busy(shared_accounts, mon
         assert db.scalar(select(func.count()).select_from(Notification)) == 0
 
 
-@pytest.mark.parametrize("path,function_name", [
-    ("parent-guide/preview", "preview_parent_guide_file"),
-    ("province-regions/preview", "preview_province_regions_file"),
-])
-def test_import_preview_never_notifies(shared_accounts, monkeypatch, tmp_path, path, function_name):
+@pytest.mark.parametrize("path", ["parent-guide/preview", "province-regions/preview"])
+def test_import_preview_never_notifies(shared_accounts, monkeypatch, tmp_path, path):
     _, factory, _, tokens = shared_accounts
     monkeypatch.chdir(tmp_path)
     from app.routers import import_data
-    monkeypatch.setattr(import_data, "save_file_temp", lambda _: tmp_path / "synthetic.xlsx")
-    monkeypatch.setattr(import_data, function_name, lambda *_: {"total_rows": 1})
+    monkeypatch.setattr(import_data, "_preview_signature", lambda *_: "fixture-token")
+    monkeypatch.setattr(import_data, "_run_import", lambda *_, inspect_only: {"total_rows": 1} if inspect_only else pytest.fail("Preview called writer"))
     app = FastAPI(); app.include_router(import_data.router)
     def db_override():
         with factory() as db: yield db

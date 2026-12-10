@@ -1,5 +1,5 @@
-SOURCE ONLY — 25/11/2026
+SOURCE ONLY — 10/12/2026
 
-Excluded: hospital workbooks and patient records, database files and backups, real environment files and credentials, raw provider-response fixtures, notebooks, private research datasets and outputs, model weights and the pinned Count V2 runtime bundle.
+Excluded: hospital workbooks and patient records, databases and backups, real environment files and credentials, PubMed provider-response XML, notebooks, private research data and output, model weights, Count V2 runtime bundle and unverified assets.
 
-See README for the model contract, authorized private artifacts, database prerequisites and synthetic tests that do not rely on those resources.
+See README for dependency locks, model contracts, private resource prerequisites and source-only tests.

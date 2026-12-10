@@ -1,0 +1,244 @@
+.parent-modern .modern-shap-presentation {
+  --shap-up: #319b83;
+  --shap-down: #e89b67;
+  --shap-neutral: #94a8a1;
+  min-width: 0;
+  padding: 16px 20px 14px;
+}
+
+.parent-modern .modern-shap-view-picker {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  width: fit-content;
+  margin: 0 0 14px auto;
+  padding: 3px;
+  border: 1px solid var(--parent-border);
+  border-radius: 10px;
+  background: #eef6f1;
+}
+
+.parent-modern .modern-shap-view-picker button {
+  min-height: 36px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--parent-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.parent-modern .modern-shap-view-picker button[aria-pressed=true] {
+  background: white;
+  border-color: var(--parent-border);
+  color: var(--parent-dark);
+}
+
+.parent-modern .modern-contribution {
+  --contribution-columns: minmax(115px, 26%) minmax(0, 1fr);
+  --contribution-pad: 14px;
+  --contribution-label-space: 60px;
+  background: #f7faf8;
+  border-radius: 12px;
+  padding: 16px 0;
+}
+
+.parent-modern .modern-contribution-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 var(--contribution-pad) 14px;
+}
+
+.parent-modern .modern-contribution-heading h3 { margin: 0; }
+.parent-modern .modern-contribution-heading p { margin: 3px 0 0; font-size: 14px; }
+.parent-modern .modern-contribution > p { margin: 0 var(--contribution-pad); }
+
+.parent-modern .modern-contribution-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--parent-muted);
+  font-size: 14px;
+}
+.parent-modern .modern-contribution-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.parent-modern .modern-contribution-legend li::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--shap-direction);
+}
+.parent-modern .modern-shap-presentation [data-direction=up] { --shap-direction: var(--shap-up); }
+.parent-modern .modern-shap-presentation [data-direction=down] { --shap-direction: var(--shap-down); }
+.parent-modern .modern-shap-presentation [data-direction=neutral] { --shap-direction: var(--shap-neutral); }
+
+.parent-modern .modern-contribution-row { position: relative; }
+.parent-modern .modern-contribution-point,
+.parent-modern .modern-contribution-scale {
+  display: grid;
+  grid-template-columns: var(--contribution-columns);
+  gap: 12px;
+  align-items: stretch;
+  width: 100%;
+  padding-inline: var(--contribution-pad);
+  text-align: left;
+}
+.parent-modern .modern-contribution-point {
+  min-height: 44px;
+  color: var(--parent-dark);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.parent-modern .modern-contribution-point:hover,
+.parent-modern .modern-contribution-point:focus-visible { background: #ebf4ef; }
+.parent-modern .modern-contribution-name { align-self: center; }
+.parent-modern .modern-contribution-value {
+  position: absolute;
+  top: 50%;
+  transform: translate(6px, -50%);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.parent-modern [data-direction=down] .modern-contribution-value { transform: translate(calc(-100% - 6px), -50%); }
+.parent-modern .modern-contribution-plot {
+  position: relative;
+}
+.parent-modern .modern-contribution-track {
+  position: absolute;
+  inset: 0 var(--contribution-label-space);
+  background: linear-gradient(to right, #e1ebe5 1px, transparent 1px) left / 25% 100% repeat-x;
+  border-right: 1px solid #e1ebe5;
+}
+.parent-modern .modern-contribution-track::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: #778e82;
+}
+.parent-modern .modern-contribution-bar {
+  position: absolute;
+  top: 50%;
+  height: 15px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  background: var(--shap-direction);
+}
+.parent-modern [data-direction=up] .modern-contribution-bar { left: 50%; }
+.parent-modern [data-direction=down] .modern-contribution-bar { right: 50%; }
+.parent-modern [data-direction=neutral] .modern-contribution-bar {
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.parent-modern .modern-contribution-scale > div {
+  position: relative;
+  grid-column: 2;
+  margin-inline: var(--contribution-label-space);
+  min-height: 22px;
+  padding-top: 5px;
+  color: var(--parent-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.parent-modern .modern-contribution-scale span { position: absolute; left: 50%; transform: translateX(-50%); }
+.parent-modern .modern-contribution-scale span:first-child:not(:only-child) { left: 0; transform: none; }
+.parent-modern .modern-contribution-scale span:last-child:not(:only-child) { right: 0; left: auto; transform: none; }
+
+.parent-modern .modern-contribution-tooltip {
+  position: absolute;
+  inset: calc(100% - 3px) var(--contribution-pad) auto auto;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: min(330px, calc(100% - 2 * var(--contribution-pad)));
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #234137;
+  color: #fff;
+  box-shadow: 0 6px 18px #183d2c38;
+  font-size: 14px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.parent-modern .modern-factor-extra {
+  margin: 14px var(--contribution-pad, 0px) 0;
+  padding: 12px 0 0 10px;
+  border-top: 1px solid var(--parent-border);
+}
+.parent-modern .modern-factor-extra h4 {
+  color: var(--parent-dark);
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+.parent-modern .modern-contribution .modern-factor-extra h4::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 7px;
+  border-radius: 3px;
+  background: var(--shap-neutral);
+}
+.parent-modern .modern-factor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 8px 16px;
+  list-style: none;
+}
+.parent-modern .modern-factor-list li { min-width: 0; color: var(--parent-dark); }
+.parent-modern .modern-factor-list p { color: var(--parent-muted); font-size: 14px; }
+.parent-modern .modern-factor-cards [role=tabpanel] {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f7faf8;
+  border-radius: 10px;
+}
+.parent-modern .modern-shap-note { margin-top: 12px; color: var(--parent-muted); font-size: 14px; }
+.parent-modern .modern-shap-refresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eef6f1;
+  font-size: 14px;
+}
+.parent-modern .modern-shap-refresh a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--parent-dark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .parent-modern .modern-shap-presentation { padding: 12px 4px; }
+  .parent-modern .modern-contribution { --contribution-pad: 10px; --contribution-label-space: 52px; }
+  .parent-modern .modern-contribution-point {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px 8px;
+    padding-block: 5px;
+  }
+  .parent-modern .modern-contribution-plot { min-height: 19px; }
+  .parent-modern .modern-contribution-scale { grid-template-columns: minmax(0, 1fr); }
+  .parent-modern .modern-contribution-scale > div { grid-column: 1; }
+  .parent-modern .modern-contribution-bar { height: 12px; }
+}

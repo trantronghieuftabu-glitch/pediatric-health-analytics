@@ -1,5 +1,13 @@
 .mc-workspace .mc-chart-data { margin-top: 16px; min-width: 0; }
+.mc-workspace .mc-chart-data-decorated { border: 1px solid var(--mc-line); border-radius: 16px; background: var(--mc-surface); box-shadow: 0 8px 24px rgb(20 45 32 / 6%); overflow: hidden; }
+.mc-workspace .mc-chart-data-decorated .mc-chart-data-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; background: var(--mc-soft); border-bottom: 1px solid var(--mc-line); }
+.mc-workspace .mc-chart-data-title { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+.mc-workspace .mc-chart-data-title h2 { margin: 0; color: var(--mc-ink); font-size: var(--mc-type-section); line-height: 1.25; }
+.mc-workspace .mc-chart-data-title p { margin: 4px 0 0; color: var(--mc-muted); font-size: 13px; line-height: 1.45; }
+.mc-workspace .mc-chart-data-icon { display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px; background: var(--mc-surface); color: var(--mc-green); }
+.mc-workspace .mc-chart-data-decorated > [id] { padding: 0 18px 18px; }
 .mc-workspace button.mc-chart-data-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 8px; margin-left: -8px; border-color: transparent; background: transparent; color: var(--mc-green); font-size: 13px; font-weight: 500; line-height: 1.5; text-align: left; }
+.mc-workspace .mc-chart-data-decorated button.mc-chart-data-toggle { flex: 0 0 auto; margin-left: 0; border: 1px solid var(--mc-line); border-radius: 999px; padding-inline: 12px; background: var(--mc-surface); }
 .mc-workspace button.mc-chart-data-toggle:hover { background: var(--mc-soft); color: var(--mc-green-dark); }
 .mc-workspace button.mc-chart-data-toggle:focus-visible { outline: 2px solid var(--mc-focus); outline-offset: 2px; }
 .mc-workspace .mc-chart-data-toggle[aria-expanded="true"] > svg { transform: rotate(90deg); }
@@ -8,4 +16,8 @@
 .mc-workspace .mc-report-export { display: flex; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
 @media print {
   .mc-workspace .mc-chart-data-toggle { display: none; }
+}
+@media (max-width: 640px) {
+  .mc-workspace .mc-chart-data-decorated .mc-chart-data-heading { align-items: flex-start; flex-direction: column; }
+  .mc-workspace .mc-chart-data-decorated .mc-chart-data-toggle { width: 100%; justify-content: center; }
 }

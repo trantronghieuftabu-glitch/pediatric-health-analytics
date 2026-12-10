@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, ImageOff, Pause, Play, ShieldCheck } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
 import { LOGIN_SLIDES } from '../loginSlides';
 import { useParentHeroCarousel } from './ParentHeroCarousel';
 import './parent-forecast-hero.css';
@@ -24,6 +25,43 @@ const SLIDES = [
   },
 ] as const;
 
+function ForecastHeroLayout({ copy, media, children }: { copy: ReactNode; media: ReactNode; children?: ReactNode }) {
+  return <div className="modern-container parent-forecast-hero-inner">
+    <div className="parent-forecast-hero-copy">
+      {copy}
+      <p className="parent-forecast-hero-note">
+        <ShieldCheck size={18} aria-hidden="true" />
+        <span>Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán hoặc tư vấn y tế.</span>
+      </p>
+    </div>
+    <div className="parent-forecast-hero-media">
+      <div className="parent-forecast-hero-frame">{media}</div>
+    </div>
+    {children}
+  </div>;
+}
+
+export function ParentResultHero({ title, rank }: { title: string; rank: number }) {
+  const heading = useId();
+  const [imageFailed, setImageFailed] = useState(false);
+  const { image } = SLIDES[0];
+
+  return <section className="parent-forecast-hero parent-forecast-hero--result" aria-labelledby={heading}>
+    <ForecastHeroLayout
+      copy={<>
+        <p className="parent-forecast-hero-label">Kết quả dự báo</p>
+        <h1 id={heading}>{title}</h1>
+        <p className="parent-forecast-hero-description">Kết quả tham khảo theo độ tuổi, giới tính của trẻ và bối cảnh thời tiết.</p>
+        <p className="parent-forecast-hero-rank">Xếp hạng <strong>#{rank}</strong> trong kết quả đã lưu</p>
+      </>}
+      media={imageFailed
+        ? <p className="parent-forecast-hero-fallback"><ImageOff size={22} aria-hidden="true" />Không tải được ảnh minh họa.</p>
+        : <img src={image.src} alt="Ảnh minh họa mẹ và con trong phòng khách." width={image.width} height={image.height}
+            style={{ objectPosition: image.position }} decoding="async" onError={() => setImageFailed(true)} />}
+    />
+  </section>;
+}
+
 export function ParentForecastHero() {
   const carousel = useParentHeroCarousel(SLIDES.length);
   const activeIndex = Math.max(0, carousel.displayed);
@@ -37,9 +75,8 @@ export function ParentForecastHero() {
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) carousel.setFocused(false);
       }}>
-      <div className="modern-container parent-forecast-hero-inner">
-        <div className="parent-forecast-hero-copy">
-          <div className="parent-forecast-hero-headlines">
+      <ForecastHeroLayout
+        copy={<div className="parent-forecast-hero-headlines">
             {SLIDES.map((slide, index) => (
               <div key={slide.label} className="parent-forecast-hero-headline" aria-hidden={index !== activeIndex}>
                 <p className="parent-forecast-hero-label">{slide.label}</p>
@@ -47,14 +84,8 @@ export function ParentForecastHero() {
                 <p className="parent-forecast-hero-description">{slide.description}</p>
               </div>
             ))}
-          </div>
-          <p className="parent-forecast-hero-note"><ShieldCheck size={18} aria-hidden="true" />
-            <span>Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán hoặc tư vấn y tế.</span>
-          </p>
-        </div>
-
-        <div className="parent-forecast-hero-media">
-          <div className="parent-forecast-hero-frame">
+          </div>}
+        media={<>
             {carousel.displayed < 0 && (
               <p className="parent-forecast-hero-fallback" role="status">
                 <ImageOff size={22} aria-hidden="true" />
@@ -67,9 +98,7 @@ export function ParentForecastHero() {
                 decoding="async" {...{ fetchpriority: index === 0 ? 'high' : 'low' }}
                 onLoad={() => carousel.imageLoaded(index)} onError={() => carousel.imageFailed(index)} />
             ))}
-          </div>
-        </div>
-
+        </>}>
         <div className="parent-forecast-hero-controls" role="group" aria-label="Điều khiển trình chiếu">
           <button type="button" aria-label="Slide trước" disabled={carousel.ready.length < 2} onClick={() => carousel.step(-1)}>
             <ChevronLeft size={19} aria-hidden="true" />
@@ -92,7 +121,7 @@ export function ParentForecastHero() {
         <span className="sr-only" aria-live={carousel.canRotate ? 'off' : 'polite'} aria-atomic="true">
           {`Slide ${activeIndex + 1} trên ${SLIDES.length}. ${SLIDES[activeIndex].title}`}
         </span>
-      </div>
+      </ForecastHeroLayout>
     </section>
   );
 }

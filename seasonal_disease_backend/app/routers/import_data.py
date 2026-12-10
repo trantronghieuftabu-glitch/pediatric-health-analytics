@@ -1,20 +1,30 @@
 ﻿from pathlib import Path
+import hashlib
+import hmac
 import json
 import logging
 import re
 import shutil
 import uuid
 from datetime import datetime
-from fastapi import APIRouter, Depends, File, UploadFile, HTTPException, Query
+from typing import Literal
+from fastapi import APIRouter, Depends, File, Form, UploadFile, HTTPException, Query
 from openpyxl import load_workbook
 from sqlalchemy.orm import Session
-from sqlalchemy import or_
+from sqlalchemy import func, or_, select
+from sqlalchemy.exc import OperationalError
 
+from app import config
 from app.database import get_db
+from app.services import area_service
+from app.services.dataset_lifecycle import DatasetBusy, dataset_operation, lifecycle_enabled
+from app.services.province_catalog import province_regions_from_sql
+from app.models import ForecastResult
 from app.models import DiseaseCode, DiseaseKnowledge, ImportLog, MonthlyStatistic, PatientRecord, User
 from app.security import get_current_user, require_permission
-from app.services.notification_service import notify_import_completed
+from app.services.notification_service import notify_import_completed, write_import_notifications
 from app.services.import_service import (
+    ImportConflict,
     import_disease_codes,
     import_parent_guide_file,
     import_patient_file,
@@ -44,7 +54,6 @@ PARENT_GUIDE_DIR = UPLOAD_DIR / "parent_guide"
 PROVINCE_REGIONS_DIR = UPLOAD_DIR / "province_regions"
 PROVINCE_REGIONS_EXCEL_DIR = PROVINCE_REGIONS_DIR / "excel"
 TEMP_UPLOAD_DIR = UPLOAD_DIR / "_tmp"
-PROVINCE_REGIONS_JSON = PROVINCE_REGIONS_DIR / "province_regions.json"
 PREDICT_CURRENT_META = PREDICT_CURRENT_DIR / "latest_import.json"
 
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -54,6 +63,10 @@ PARENT_GUIDE_DIR.mkdir(exist_ok=True)
 PROVINCE_REGIONS_DIR.mkdir(exist_ok=True)
 PROVINCE_REGIONS_EXCEL_DIR.mkdir(exist_ok=True)
 TEMP_UPLOAD_DIR.mkdir(exist_ok=True)
+
+
+def _last_import(db, data_type):
+    return db.query(ImportLog).filter_by(data_type=data_type).order_by(ImportLog.id.desc()).first()
 
 
 def _safe_upload_name(upload_file: UploadFile) -> str:
@@ -95,8 +108,12 @@ def save_file_temp(upload_file: UploadFile) -> Path:
     suffix = Path(safe_name).suffix or ".upload"
     temp_path = TEMP_UPLOAD_DIR / f"{uuid.uuid4().hex}{suffix}"
     upload_file.file.seek(0)
-    with open(temp_path, "wb") as f:
-        shutil.copyfileobj(upload_file.file, f)
+    try:
+        with open(temp_path, "wb") as f:
+            shutil.copyfileobj(upload_file.file, f)
+    except OSError:
+        cleanup_temp_file(temp_path)
+        raise
     return temp_path
 
 
@@ -154,166 +171,162 @@ def import_job_status(
     return get_import_job_status()
 
 
-@router.post("/predict-current")
-def import_predict_current(
-    file: UploadFile = File(...),
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """
-    Import file predict_current.xlsx (chỉ cần sheet DS-BenhNhan).
-    File này dùng để phân tích và dự đoán ca bệnh tháng tiếp theo.
-    Yêu cầu: import DS-MaBenh của người dùng qua /api/import/disease-codes trước.
-    """
-    actor_id = current_user.id
-    if not _is_excel_upload(file):
-        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
+ImportKind = Literal["predict-current", "disease-codes", "parent-guide", "province-regions"]
+IMPORT_NAMES = {
+    "predict-current": ("patient", "DS-BenhNhan"),
+    "disease-codes": ("disease-codes", "DS-MaBenh"),
+    "parent-guide": ("parent-guide", "Hướng dẫn phụ huynh"),
+    "province-regions": ("province-regions", "Phân miền tỉnh/thành"),
+}
 
-    # Kiểm tra có DS-MaBenh người dùng để map ICD -> nhóm bệnh.
-    # Dữ liệu train của model nằm riêng trong app/ml/seasonal_forecast_data,
-    # không dùng để map dữ liệu người dùng hiện tại.
-    user_codes_count = db.query(DiseaseCode).count()
-    if user_codes_count == 0:
-        raise HTTPException(
-            status_code=400,
-            detail="Chưa có bảng mã bệnh (DS-MaBenh) trong hệ thống. "
-                   "Hãy import DS-MaBenh trước, sau đó mới import DS-BenhNhan."
-        )
 
-    safe_name = _safe_upload_name(file)
-    try:
-        job = start_import_job("patient", "DS-BenhNhan", safe_name, current_user.username)
-    except RuntimeError as e:
-        raise HTTPException(status_code=409, detail=str(e))
+def _file_digest(file):
+    file.seek(0)
+    digest = hashlib.file_digest(file, "sha256").hexdigest()
+    file.seek(0)
+    return digest
 
-    try:
-        result = import_patient_file(
-            db=db,
-            file_path=file.file,
-            data_type="predict_current",
-            source_file=safe_name,
-            imported_by=current_user.username,
-            import_codes=False,
-        )
-    except Exception:
-        # Parser and database errors may contain raw workbook data.
-        detail = "Không thể nhập dữ liệu bệnh viện. Kiểm tra sheet DS-BenhNhan, cột bắt buộc và dữ liệu ngày khám, mã bệnh."
-        finish_import_job(job["id"], success=False, error=detail)
-        raise HTTPException(status_code=400, detail=detail) from None
 
-    finish_import_job(job["id"], success=True)
-    if result.get("saved_patient_records", 0) > 0 or result.get("monthly_rows", 0) > 0:
+def _preview_signature(db, kind, file, actor_id):
+    revision = db.scalar(select(func.max(ImportLog.id)))
+    forecast = db.scalar(select(func.max(ForecastResult.id)))
+    versioned = lifecycle_enabled(db)
+    region = None
+    if not versioned:
         try:
-            record_predict_current_import(safe_name)
-        except OSError:
-            logger.warning("Patient import committed; optional local metadata was not updated.")
-        notify_import_completed(db.get_bind(), actor_id, "patient", "import:" + job["id"])
-
-    return {
-        "message": UNCHANGED_IMPORT if result.get("changed") is False else "Import dữ liệu predict_current thành công.",
-        "result": result,
-    }
+            region = hashlib.sha256(area_service.PROVINCE_REGIONS_JSON.read_bytes()).hexdigest()
+        except FileNotFoundError:
+            pass
+    message = json.dumps([kind, actor_id, _safe_upload_name(file), _file_digest(file.file),
+                          revision, forecast, region, versioned], separators=(",", ":"))
+    return hmac.new(config.SECRET_KEY.encode(), message.encode(), "sha256").hexdigest()
 
 
-@router.post("/disease-codes")
-def import_disease_codes_endpoint(
-    file: UploadFile = File(...),
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Import riêng file DS-MaBenh và chỉ lưu file sau khi validate thành công."""
-    actor_id = current_user.id
-    if not _is_excel_upload(file):
-        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
-
-    safe_name = _safe_upload_name(file)
-    try:
-        job = start_import_job("disease-codes", "DS-MaBenh", safe_name, current_user.username)
-    except RuntimeError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-
-    temp_path = None
-    try:
-        temp_path = save_file_temp(file)
-        result = import_disease_codes(db, str(temp_path))
-        if result["changed"]:
-            replace_single_file_from_path(temp_path, DISEASE_CODES_DIR, safe_name)
-    except HTTPException as e:
-        finish_import_job(job["id"], success=False, error=e.detail)
-        raise
-    except Exception as e:
-        finish_import_job(job["id"], success=False, error=str(e))
-        raise HTTPException(status_code=400, detail=str(e))
-    finally:
-        cleanup_temp_file(temp_path)
-
-    finish_import_job(job["id"], success=True)
-    if result["changed"]:
-        notify_import_completed(db.get_bind(), actor_id, "disease-codes", "import:" + job["id"])
-
-    return {
-        "message": "Import bảng mã bệnh (DS-MaBenh) thành công." if result["changed"] else UNCHANGED_IMPORT,
-        **result,
-        "file": safe_name,
-    }
-
-@router.post("/parent-guide/preview")
-def preview_parent_guide_endpoint(
-    file: UploadFile = File(...),
-    current_user: User = Depends(get_current_user),
-):
-    """Preview Excel file for parent-facing disease guidance before importing."""
-    if not _is_excel_upload(file):
-        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
-
+def _run_import(db, file, kind, username, *, inspect_only, before_commit=None):
+    name = _safe_upload_name(file)
+    options = {"before_commit": before_commit} if before_commit is not None else {}
+    if kind == "predict-current":
+        return import_patient_file(db=db, file_path=file.file, data_type="predict_current",
+                                   source_file=name, imported_by=username, inspect_only=inspect_only, **options)
     temp_path = save_file_temp(file)
     try:
-        return preview_parent_guide_file(str(temp_path))
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        if kind == "disease-codes":
+            result = import_disease_codes(db, str(temp_path), source_file=name, imported_by=username,
+                                          inspect_only=inspect_only, **options)
+            archive = DISEASE_CODES_DIR
+        elif kind == "parent-guide":
+            result = import_parent_guide_file(db, str(temp_path), name, username, inspect_only=inspect_only, **options)
+            if inspect_only:
+                result = {**preview_parent_guide_file(str(temp_path)), **result}
+            archive = PARENT_GUIDE_DIR
+        else:
+            result = import_province_regions_file(db, str(temp_path), name,
+                str(area_service.PROVINCE_REGIONS_JSON), username, inspect_only=inspect_only, **options)
+            if inspect_only:
+                result = {**preview_province_regions_file(str(temp_path)), **result}
+            archive = PROVINCE_REGIONS_EXCEL_DIR
+        if not inspect_only and result.get("changed") and not result.get("incomplete"):
+            try:
+                replace_single_file_from_path(temp_path, archive, name)
+            except OSError:
+                logger.warning("Catalog import committed; optional workbook archive could not be updated.")
+                result["warning"] = "Dữ liệu đã được cập nhật. Không thể cập nhật bản Excel lưu kèm."
+        return result
     finally:
         cleanup_temp_file(temp_path)
 
 
-@router.post("/parent-guide")
-def import_parent_guide_endpoint(
-    file: UploadFile = File(...),
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+def _import_error(error):
+    if isinstance(error, HTTPException):
+        return error
+    if isinstance(error, DatasetBusy):
+        return HTTPException(409, "Đang có lần Import, xem trước hoặc Forecast khác. Vui lòng thử lại.")
+    if isinstance(error, ImportConflict):
+        return HTTPException(409, str(error))
+    if isinstance(error, OperationalError):
+        return HTTPException(503, "Kho dữ liệu tạm thời không truy cập được. Hãy kiểm tra trạng thái trước khi thử lại.")
+    if isinstance(error, OSError):
+        return HTTPException(503, "Không thể hoàn thành thao tác với tệp Import. Hãy kiểm tra trạng thái dữ liệu trước khi thử lại.")
+    return HTTPException(400, "File hoặc cấu trúc dữ liệu chưa hợp lệ. Kiểm tra sheet và các cột bắt buộc.")
+
+
+@router.post("/{kind}/preview")
+def preview_import(
+    kind: ImportKind, file: UploadFile = File(...),
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user),
 ):
-    """Import parent-facing disease guidance into disease_knowledge."""
-    actor_id = current_user.id
     if not _is_excel_upload(file):
-        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
-
-    safe_name = _safe_upload_name(file)
+        raise HTTPException(400, "Chỉ hỗ trợ file .xlsx.")
     try:
-        job = start_import_job("parent-guide", "Hướng dẫn phụ huynh", safe_name, current_user.username)
-    except RuntimeError as e:
-        raise HTTPException(status_code=409, detail=str(e))
+        with dataset_operation(db):
+            token = _preview_signature(db, kind, file, current_user.id)
+            result = _run_import(db, file, kind, current_user.username, inspect_only=True)
+    except Exception as error:
+        raise _import_error(error) from None
+    warnings = []
+    if result.get("removed_rows"):
+        warnings.append("Workbook này sẽ thay thế toàn bộ. Các dòng cũ không có trong file mới sẽ không còn trong bộ dữ liệu hiện hành.")
+    if result.get("invalid_rows"):
+        warnings.append("Các dòng không hợp lệ sẽ không được lưu.")
+    if result.get("unmapped_icd_rows"):
+        warnings.append("Một số lượt khám không ánh xạ được ICD và sẽ nằm trong nhóm Không rõ.")
+    if result.get("unknown_province_rows"):
+        warnings.append("Một số lượt khám chưa xác định được tỉnh.")
+    if result.get("unknown_gender_rows"):
+        warnings.append("Một số lượt khám có giới tính thiếu hoặc chưa chuẩn hóa.")
+    if result.get("missing_forecast_periods"):
+        warnings.append("Dữ liệu thiếu các kỳ liền trước kỳ dự báo: " + ", ".join(result["missing_forecast_periods"]))
+    if result.get("new_group_count"):
+        warnings.append("Danh mục có nhóm mới. Kiểm tra tương thích riêng với danh mục Extra Trees và Count V2.")
+    if kind == "predict-current" and result.get("dependent_rows"):
+        warnings.append("Kết quả Forecast đã lưu sẽ cần cập nhật nếu dữ liệu thay đổi.")
+    return {**result, "missing_columns": [], "preview_token": token, "warnings": warnings}
 
-    temp_path = None
+
+@router.post("/{kind}")
+def confirm_import(
+    kind: ImportKind, file: UploadFile = File(...), preview_token: str | None = Form(None),
+    confirm_replacement: bool = Form(False),
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user),
+):
+    if not _is_excel_upload(file):
+        raise HTTPException(400, "Chỉ hỗ trợ file .xlsx.")
+    name = _safe_upload_name(file)
+    actor_id, username = current_user.id, current_user.username
+    job_kind, label = IMPORT_NAMES[kind]
     try:
-        temp_path = save_file_temp(file)
-        result = import_parent_guide_file(db, str(temp_path), safe_name, current_user.username)
-        if result.get("saved_rows", 0) > 0:
-            replace_single_file_from_path(temp_path, PARENT_GUIDE_DIR, safe_name)
-    except HTTPException as e:
-        finish_import_job(job["id"], success=False, error=e.detail)
-        raise
-    except Exception as e:
-        finish_import_job(job["id"], success=False, error=str(e))
-        raise HTTPException(status_code=400, detail=str(e))
-    finally:
-        cleanup_temp_file(temp_path)
-
-    finish_import_job(job["id"], success=True)
-    if result.get("saved_rows", 0) > 0:
-        notify_import_completed(db.get_bind(), actor_id, "parent-guide", "import:" + job["id"])
-    return {
-        "message": UNCHANGED_IMPORT if result.get("changed") is False else "Import hướng dẫn phụ huynh thành công.",
-        "result": result,
-    }
+        job = start_import_job(job_kind, label, name, username)
+    except RuntimeError as error:
+        raise HTTPException(409, str(error)) from None
+    try:
+        with dataset_operation(db):
+            if not preview_token or not hmac.compare_digest(preview_token, _preview_signature(db, kind, file, actor_id)):
+                raise HTTPException(409, "Workbook hoặc dữ liệu hiện hành đã thay đổi. Vui lòng xem trước lại.")
+            if not confirm_replacement:
+                raise HTTPException(409, "Cần xác nhận thay thế bộ dữ liệu hiện hành.")
+            atomic = lifecycle_enabled(db)
+            event_key = "import:" + job["id"]
+            options = {"before_commit": lambda tx: write_import_notifications(tx, actor_id, job_kind, event_key)} if atomic else {}
+            result = _run_import(db, file, kind, username, inspect_only=False, **options)
+            if result.get("changed") and not result.get("incomplete"):
+                if kind == "predict-current":
+                    try:
+                        record_predict_current_import(name)
+                    except OSError:
+                        logger.warning("Patient import committed; optional local metadata was not updated.")
+                        result["warning"] = "Dữ liệu đã được cập nhật. Metadata tệp cục bộ chưa cập nhật."
+                if not atomic:
+                    notify_import_completed(db.get_bind(), actor_id, job_kind, event_key)
+    except Exception as error:
+        db.rollback()
+        response = _import_error(error)
+        finish_import_job(job["id"], success=False, error=response.detail)
+        raise response from None
+    finish_import_job(job["id"], success=not result.get("incomplete"), error=result.get("warning"))
+    message = result.get("warning") or (UNCHANGED_IMPORT if result.get("changed") is False else "Import hoàn tất.")
+    if kind == "disease-codes":
+        return {"message": message, "file": name, **result}
+    return {"message": message, "result": result}
 
 
 @router.get("/parent-guide/status")
@@ -322,11 +335,12 @@ def get_parent_guide_status(
     current_user: User = Depends(get_current_user),
 ):
     total = db.query(DiseaseKnowledge).count()
+    latest = _last_import(db, "parent_guide")
     files_in_dir = [f.name for f in PARENT_GUIDE_DIR.iterdir() if f.is_file()]
     return {
         "has_parent_guide": total > 0,
         "total_rows": total,
-        "uploaded_file": files_in_dir[0] if files_in_dir else None,
+        "uploaded_file": latest.file_name if latest else next(iter(files_in_dir), None),
     }
 
 
@@ -371,92 +385,33 @@ def list_parent_guide(
     }
 
 
-@router.post("/province-regions/preview")
-def preview_province_regions_endpoint(
-    file: UploadFile = File(...),
-    current_user: User = Depends(get_current_user),
-):
-    """Preview Excel file for province/city to region mapping before importing."""
-    if not _is_excel_upload(file):
-        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
-
-    temp_path = save_file_temp(file)
-    try:
-        return preview_province_regions_file(str(temp_path))
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    finally:
-        cleanup_temp_file(temp_path)
-
-
-@router.post("/province-regions")
-def import_province_regions_endpoint(
-    file: UploadFile = File(...),
+@router.get("/province-regions/status")
+def get_province_regions_status(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Import province/city to north/central/south mapping used by Area insights."""
-    actor_id = current_user.id
-    if not _is_excel_upload(file):
-        raise HTTPException(status_code=400, detail="Chỉ hỗ trợ file .xlsx.")
-
-    safe_name = _safe_upload_name(file)
-    try:
-        job = start_import_job("province-regions", "Phân miền tỉnh/thành", safe_name, current_user.username)
-    except RuntimeError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-
-    temp_path = None
-    try:
-        temp_path = save_file_temp(file)
-        result = import_province_regions_file(
-            db=db,
-            file_path=str(temp_path),
-            source_file=safe_name,
-            output_json_path=str(PROVINCE_REGIONS_JSON),
-            imported_by=current_user.username,
-        )
-        if result.get("saved_rows", 0) > 0:
-            replace_single_file_from_path(temp_path, PROVINCE_REGIONS_EXCEL_DIR, safe_name)
-    except HTTPException as e:
-        finish_import_job(job["id"], success=False, error=e.detail)
-        raise
-    except Exception as e:
-        finish_import_job(job["id"], success=False, error=str(e))
-        raise HTTPException(status_code=400, detail=str(e))
-    finally:
-        cleanup_temp_file(temp_path)
-
-    finish_import_job(job["id"], success=True)
-    if result.get("saved_rows", 0) > 0:
-        notify_import_completed(db.get_bind(), actor_id, "province-regions", "import:" + job["id"])
-    return {
-        "message": UNCHANGED_IMPORT if result.get("changed") is False else "Import phân miền tỉnh/thành thành công.",
-        "result": result,
-    }
-
-
-@router.get("/province-regions/status")
-def get_province_regions_status(
-    current_user: User = Depends(get_current_user),
-):
+    if lifecycle_enabled(db):
+        regions = province_regions_from_sql(db)
+        latest = _last_import(db, "province_regions")
+        return {"has_province_regions": bool(regions), "total_rows": len(regions),
+                "uploaded_file": latest.file_name if latest else None}
     uploaded_files = [
         f.name
         for f in PROVINCE_REGIONS_EXCEL_DIR.iterdir()
         if f.is_file() and f.suffix.lower() == ".xlsx"
     ]
     total_rows = 0
-    if PROVINCE_REGIONS_JSON.exists():
+    if area_service.PROVINCE_REGIONS_JSON.exists():
         try:
-            import json
-            total_rows = len(json.loads(PROVINCE_REGIONS_JSON.read_text(encoding="utf-8")))
+            total_rows = len(json.loads(area_service.PROVINCE_REGIONS_JSON.read_text(encoding="utf-8")))
         except Exception:
             total_rows = 0
 
+    latest = _last_import(db, "province_regions")
     return {
-        "has_province_regions": PROVINCE_REGIONS_JSON.exists(),
+        "has_province_regions": area_service.PROVINCE_REGIONS_JSON.exists(),
         "total_rows": total_rows,
-        "uploaded_file": uploaded_files[0] if uploaded_files else None,
+        "uploaded_file": latest.file_name if latest else next(iter(uploaded_files), None),
     }
 
 
@@ -469,6 +424,7 @@ def get_disease_codes_status(
     Kiểm tra trạng thái bảng mã bệnh trong hệ thống.
     """
     total = db.query(DiseaseCode).count()
+    latest = _last_import(db, "disease_codes")
 
     # Kiểm tra file trong thư mục
     files_in_dir = [f.name for f in DISEASE_CODES_DIR.iterdir() if f.is_file()]
@@ -480,7 +436,7 @@ def get_disease_codes_status(
         "has_disease_codes": total > 0,
         "total_codes": total,
         "distinct_groups": distinct_groups,
-        "uploaded_file": files_in_dir[0] if files_in_dir else None,
+        "uploaded_file": latest.file_name if latest else next(iter(files_in_dir), None),
     }
 
 
@@ -500,12 +456,7 @@ def get_patient_data_status(
         .distinct()
         .count()
     )
-    latest_log = (
-        db.query(ImportLog)
-        .filter(ImportLog.data_type == "predict_current")
-        .order_by(ImportLog.created_at.desc())
-        .first()
-    )
+    latest_log = _last_import(db, "predict_current")
     import_meta = read_predict_current_import_meta()
 
     return {

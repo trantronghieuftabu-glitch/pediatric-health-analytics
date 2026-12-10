@@ -8,7 +8,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from sqlalchemy.orm import Session
-from app.services.notification_service import notify_import_completed
+from app.services.dataset_lifecycle import lifecycle_enabled
+from app.services.notification_service import notify_import_completed, write_import_notifications
 
 from app.config import (
     GROQ_API_KEY,
@@ -445,12 +446,16 @@ class MedicalKnowledgePubMedService:
                         already_in_topic_library=not topic_link_created,
                     )
                 )
+            atomic = lifecycle_enabled(self.db) if data_changed else False
+            event_key = "import:" + uuid4().hex
+            if atomic:
+                write_import_notifications(self.db, added_by, "pubmed", event_key)
             self.db.commit()
         except Exception:
             self.db.rollback()
             raise
-        if data_changed:
-            notify_import_completed(self.db.get_bind(), added_by, "pubmed", "import:" + uuid4().hex)
+        if data_changed and not atomic:
+            notify_import_completed(self.db.get_bind(), added_by, "pubmed", event_key)
         return PubMedImportResponse(
             topic_id=topic.id,
             count=len(imported),

@@ -5,6 +5,53 @@ from app.notification_models import (
     SCHEMA_VERSION, SCHEMA_CHECKSUM, PERMISSIONS_SCHEMA_VERSION, PERMISSIONS_SCHEMA_CHECKSUM,
 )
 from app.parent_display_models import V027_VERSION, V027_CHECKSUM
+from app.data_lifecycle_models import V028_VERSION, V028_CHECKSUM
+
+
+def require_snapshot_index(connection, table, name, keys, predicate=None):
+    rows = connection.execute(text(
+        "SELECT c.name,i.is_unique,i.is_disabled,i.filter_definition,ic.is_descending_key "
+        "FROM sys.indexes i JOIN sys.index_columns ic ON i.object_id=ic.object_id AND i.index_id=ic.index_id "
+        "JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id "
+        "WHERE i.object_id=OBJECT_ID(:table) AND i.name=:name AND ic.key_ordinal>0 ORDER BY ic.key_ordinal"
+    ), {"table": "dbo." + table, "name": name}).all()
+    if ([row[0] for row in rows] != keys or
+            any(not row[1] or row[2] or row[4] for row in rows)):
+        raise RuntimeError(f"Unexpected SQL Server snapshot index {name}")
+    actual = rows[0][3]
+    if actual is not None:
+        actual = actual.translate(str.maketrans("", "", "[]() \t\r\n")).casefold()
+    if actual != predicate:
+        raise RuntimeError(f"Unexpected SQL Server snapshot index filter for {name}")
+
+
+def require_v028_layout(connection):
+    if (connection.scalar(text("SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID(N'dbo') "
+                               "AND name IN (N'dataset_versions',N'forecast_runs',N'province_regions')")) != 3
+            or connection.scalar(text("SELECT COL_LENGTH(N'dbo.forecast_results',N'forecast_run_id')")) != 8
+            or connection.scalar(text("SELECT COL_LENGTH(N'dbo.province_regions',N'display_name')")) != 510
+            or connection.scalar(text(
+                "SELECT COUNT(*) FROM sys.columns WHERE object_id=OBJECT_ID(N'dbo.forecast_results') "
+                "AND name=N'forecast_run_id' AND is_nullable=1 AND TYPE_NAME(user_type_id)=N'bigint'"
+            )) != 1
+            or connection.scalar(text(
+                "SELECT COUNT(*) FROM sys.foreign_keys WHERE is_disabled=0 AND is_not_trusted=0 "
+                "AND delete_referential_action=0 AND update_referential_action=0 "
+                "AND name IN(N'fk_forecast_result_run',N'fk_forecast_run_dataset',N'fk_dataset_version_import',N'fk_province_region_province')"
+            )) != 4
+            or connection.scalar(text(
+                "SELECT COUNT(*) FROM sys.check_constraints WHERE is_disabled=0 AND is_not_trusted=0 "
+                "AND name IN(N'ck_dataset_version_shape',N'ck_forecast_run_shape',N'ck_province_region_shape')"
+            )) != 3
+            or connection.scalar(text("SELECT COUNT(*) FROM dbo.province_regions")) != 63
+            or not connection.scalar(text("SELECT COUNT_BIG(*) FROM dbo.dataset_versions"))):
+        raise RuntimeError("SQL Server v028 layout or initial catalogue is incomplete")
+    require_snapshot_index(connection, "monthly_statistics", "uq_monthly_statistics_snapshot",
+                           ["data_type", "period", "disease_group", "age_group"])
+    require_snapshot_index(connection, "forecast_results", "uq_forecast_results_snapshot",
+                           ["forecast_period", "disease_group", "age_group"], "forecast_run_idisnull")
+    require_snapshot_index(connection, "forecast_results", "uq_forecast_results_run_snapshot",
+                           ["forecast_run_id", "forecast_period", "disease_group", "age_group"], "forecast_run_idisnotnull")
 
 
 def require_sqlserver_schema(engine):
@@ -46,6 +93,15 @@ def require_sqlserver_schema(engine):
                                       "AND name IN (N'parent_display_settings',N'parent_disease_references')")) != 2:
                 raise RuntimeError("SQL Server v027 tables are missing")
             expected_tables += 2
+            lifecycle = connection.scalar(text("SELECT checksum_sha256 FROM schema_migrations WHERE version_id=:version"),
+                                          {"version": V028_VERSION})
+            if lifecycle is not None:
+                if lifecycle != V028_CHECKSUM:
+                    raise RuntimeError("SQL Server v028 checksum does not match this release")
+                require_v028_layout(connection)
+                expected_tables += 3
+            elif connection.scalar(text("SELECT COL_LENGTH(N'dbo.forecast_results',N'forecast_run_id')")) is not None:
+                raise RuntimeError("SQL Server v028 column exists without its marker")
         if connection.scalar(text("SELECT count(*) FROM sys.tables WHERE is_ms_shipped=0")) != expected_tables:
             raise RuntimeError("SQL Server table inventory does not match the baseline")
         return connection.scalar(text("SELECT DB_NAME()"))

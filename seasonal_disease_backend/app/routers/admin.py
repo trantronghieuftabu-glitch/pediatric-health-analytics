@@ -3,6 +3,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -10,7 +11,8 @@ from app.models import LoginSession, User, UserPermission, UserProfile
 from app.permissions import ADMIN_PERMISSION_CODES, PERMISSION_CODES, feature_permission_codes, permission_dicts
 from app.schemas import UserCreate, UserOut
 from app.security import get_user_permissions, hash_password, require_admin, require_admin_permission
-from app.services.notification_service import actor_label, notify_permissions_changed
+from app.services.dataset_lifecycle import lifecycle_enabled
+from app.services.notification_service import actor_label, notify_permissions_changed, write_permissions_notification
 
 router = APIRouter(prefix="/api/admin", tags=["Admin"])
 
@@ -18,6 +20,16 @@ router = APIRouter(prefix="/api/admin", tags=["Admin"])
 # "kỹ thuật viên") trực tiếp từ UI — BE chỉ kiểm tra format chứ không khoá
 # danh sách cố định.
 DEFAULT_ROLES = ["admin", "staff"]
+
+
+def _commit_access_change(db, user_id, actor, **change):
+    atomic = lifecycle_enabled(db)
+    event_key = "permissions:" + uuid4().hex
+    if atomic:
+        write_permissions_notification(db, user_id, actor, event_key=event_key, **change)
+    db.commit()
+    if not atomic:
+        notify_permissions_changed(db.get_bind(), user_id, actor, event_key=event_key, **change)
 
 
 def _validate_role(role: str) -> str:
@@ -189,9 +201,8 @@ def update_user_role(
     default_codes = ADMIN_PERMISSION_CODES if role == "admin" else feature_permission_codes()
     for code in default_codes:
         db.add(UserPermission(user_id=user.id, permission_code=code))
-    db.commit()
-    notify_permissions_changed(db.get_bind(), user_id, actor, old_role=old_role, new_role=role,
-        old_permissions=old_permissions, new_permissions=default_codes, event_key="permissions:" + uuid4().hex)
+    _commit_access_change(db, user_id, actor, old_role=old_role, new_role=role,
+                          old_permissions=old_permissions, new_permissions=default_codes)
     db.refresh(user)
 
     return _serialize_user(db, user)
@@ -250,9 +261,8 @@ def update_user_permissions(
     actor = actor_label(admin)
     role, old_permissions = user.role, get_user_permissions(db, user)
     new_permissions = _set_user_permissions(db, user, payload.permissions)
-    db.commit()
-    notify_permissions_changed(db.get_bind(), user_id, actor, old_role=role, new_role=role,
-        old_permissions=old_permissions, new_permissions=new_permissions, event_key="permissions:" + uuid4().hex)
+    _commit_access_change(db, user_id, actor, old_role=role, new_role=role,
+                          old_permissions=old_permissions, new_permissions=new_permissions)
     db.refresh(user)
     return _serialize_user(db, user)
 
@@ -296,11 +306,18 @@ def delete_user(
     if user.id == admin.id:
         raise HTTPException(status_code=400, detail="Không thể xóa chính tài khoản admin đang đăng nhập.")
 
-    db.query(UserPermission).filter(UserPermission.user_id == user.id).delete()
-    db.query(UserProfile).filter(UserProfile.user_id == user.id).delete()
-    db.query(LoginSession).filter(LoginSession.user_id == user.id).delete()
-    db.delete(user)
-    db.commit()
+    try:
+        db.query(UserPermission).filter(UserPermission.user_id == user.id).delete()
+        db.query(UserProfile).filter(UserProfile.user_id == user.id).delete()
+        db.query(LoginSession).filter(LoginSession.user_id == user.id).delete()
+        db.delete(user)
+        db.commit()
+    except IntegrityError as error:
+        db.rollback()
+        detail = str(error.orig)
+        if "(547)" not in detail and "FOREIGN KEY constraint failed" not in detail:
+            raise
+        raise HTTPException(409, "Tài khoản còn được tham chiếu trong dữ liệu nghiệp vụ. Có thể vô hiệu hóa để giữ lịch sử.") from None
     return {"message": "Đã xóa tài khoản."}
 
 

@@ -131,6 +131,7 @@ it("the gender filter finds bilingual names and applies or clears the canonical 
   const requests = backend(url => url.pathname === "/api/dashboard/disease-groups"
     ? response([{ disease_group: disease }]) : undefined);
   mount("gender-analysis");
+  fireEvent.click(await screen.findByRole("tab", { name: "Giới tính theo nhóm bệnh" }));
   const trigger = await screen.findByRole("button", { name: "Nhóm bệnh Tất cả" });
   fireEvent.click(trigger);
   const search = screen.getByRole("textbox", { name: "Tìm nhóm bệnh" });

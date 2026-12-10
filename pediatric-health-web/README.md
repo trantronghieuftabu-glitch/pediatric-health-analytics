@@ -47,7 +47,7 @@ Build nằm ở `dist/`. Production hosting cần SPA fallback và `/api` cùng 
 
 ## Nguồn gốc và nghiệm thu
 
-Ảnh Login mới ở `public/images/management/consultation.png`, được tạo riêng bằng công cụ image generation tích hợp; prompt lưu trong metadata ảnh. Đây là hình minh họa, không phải hồ sơ bệnh nhân. Be Vietnam Pro và các asset Parent dùng chung giữ nguyên license/provenance.
+Ảnh minh họa cổng Phụ huynh có ghi nguồn trong [SOURCES.md](public/assets/parent/SOURCES.md). Font được phát hành kèm giấy phép tương ứng.
 
 Giữ ghi nhận nguồn gốc lịch sử: legacy UI ban đầu có nguồn Figma https://www.figma.com/design/sMHLlc2sqPaUF5d6tZHbYj/H%E1%BB%87-th%E1%BB%91ng-ph%C3%A2n-t%C3%ADch-d%E1%BB%AF-li%E1%BB%87u. Các báo cáo cũ trong `docs/` là bằng chứng lịch sử, không phải kiến trúc hoặc số test hiện hành.
 

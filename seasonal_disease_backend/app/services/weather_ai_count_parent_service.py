@@ -80,7 +80,7 @@ def project_explanation(item, response):
         "humidity": weather_values("humidity_mean_", "%"),
         "wind": weather_values("wind_speed_mean_", "km/h"),
         "precipitation": weather_values("precipitation_sum_", "mm", "Tổng lượng mưa"),
-        "weather": "Điều kiện thời tiết hôm nay",
+        "weather": f"Mã thời tiết hôm nay: {float(raw['weather_code_current']):g}",
     }
     factors, selectors = [], []
     positive = {key: math.fsum(x for x in values if x > 0) for key, values in grouped.items()}
@@ -94,7 +94,10 @@ def project_explanation(item, response):
         up, down = any(x > 0 for x in contributions), any(x < 0 for x in contributions)
         direction = "MIXED" if up and down else "UP" if up else "DOWN" if down else "NEUTRAL"
         label, group = LABELS[key]
-        factors.append(ParentCountFactor(factor_id=key, display_name=label, display_value=values[key], direction=direction, group=group))
+        factors.append(ParentCountFactor(
+            factor_id=key, display_name=label, display_value=values[key], direction=direction, group=group,
+            contribution_log_expected_count=None if direction == "MIXED" else net[key],
+        ))
         if net[key] > 1e-12:
             kind, selector_key, value = ("AGE", "age_group", response.age_group) if key == "age" else (
                 ("SEX", "gender", response.gender) if key == "gender" else (

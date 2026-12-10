@@ -233,7 +233,7 @@ it("active discovery reports its exact reason without a false queue success", as
     await screen.findByRole("button", { name: "Tìm nguồn ngay" }),
   );
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Topic này đang được tìm nguồn.",
+    "Chủ đề này đang được tìm nguồn.",
   );
 });
 it("an unmapped region never substitutes stale national data", async () => {

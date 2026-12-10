@@ -19,8 +19,8 @@ export default function ModernParentPortal() {
   const factors = state.response?.results[0]?.explanation.factors;
   const temperature = todayWeather(factors?.find(f => f.factor_id === 'temperature')?.display_value, '°C');
   const humidity = todayWeather(factors?.find(f => f.factor_id === 'humidity')?.display_value, '%');
-  const location = state.selectedProvince?.name
-    ?? (state.locationMode === 'gps' && state.coords ? 'Vị trí định vị' : 'Chưa chọn');
+  const location = state.locationName
+    ?? (state.locationMode === 'gps' && state.coords ? state.t('parent.location.gpsName') : 'Chưa chọn');
   return <div className="parent-modern" data-testid="parent-modern">
     <a className="modern-skip-link" href="#thong-tin">Chuyển đến thông tin của trẻ</a>
     <ParentHeader current="forecast" />

@@ -1,5 +1,5 @@
 import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useCountPrediction } from './useCountPrediction';
 import { buildSnapshot, readSnapshot, saveSnapshot, SNAPSHOT_PREFIX, SNAPSHOT_TTL_MS } from './explanationSnapshot';
 import { parentCountFixture } from '@/test/parentCountFixtures';
@@ -8,6 +8,7 @@ import { ParentResults } from './ParentResults';
 import { ModernShapDetails } from './ModernShapDetails';
 import ParentExplanationPage from './ParentExplanationPage';
 import { useParentWeather } from './useParentWeather';
+import { resolveParentProvince } from './parentLocation';
 import { I18nProvider } from '@/lib/i18n';
 import * as api from '@/lib/api';
 import { getParentDiseaseReferences } from '@/lib/parentDiseaseReferences';
@@ -23,6 +24,13 @@ const busy=vi.fn();
 const context={ageGroup:request.age_group,gender:request.gender,location:'Khu vực thử nghiệm',anchorDate:'2026-10-15',temperature:null,humidity:null};
 const knowledge={symptoms:['Triệu chứng từ fixture'],prevention:['Hướng dẫn từ fixture'],warning:'Cảnh báo từ fixture',source:'Fixture cô lập'};
 beforeEach(()=>{vi.clearAllMocks();localStorage.clear();});
+const originalGeolocation = Object.getOwnPropertyDescriptor(navigator, 'geolocation');
+afterEach(() => {
+  if (originalGeolocation) Object.defineProperty(navigator, 'geolocation', originalGeolocation);
+  else Reflect.deleteProperty(navigator, 'geolocation');
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 function pending<T>(){let resolve!:(v:T)=>void,reject!:(e:Error)=>void;const promise=new Promise<T>((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};}
 it('uses the Count boundary, rejects stale resolution/rejection/finally after context changes',async()=>{
  const a=pending<ReturnType<typeof parentCountFixture>>();vi.mocked(predictPublicParentCountV2).mockReturnValue(a.promise);
@@ -56,8 +64,44 @@ it('round-trips a Count-only snapshot; rejects group mismatch, raw tokens, expir
 it('keeps SHAP display directions and values from the server and keyboard-operable tabs',()=>{
  const result=parentCountFixture().results[0];const original=JSON.stringify(result);render(<ModernShapDetails prediction={result}/>);
  fireEvent.click(screen.getByText('Chi tiết yếu tố ảnh hưởng đến dự đoán'));
+ expect(screen.getByRole('button',{name:'Dạng thẻ'})).toHaveAttribute('aria-pressed','true');
+ expect(screen.getByRole('link',{name:'Tạo kết quả mới'})).toHaveAttribute('href','/phu-huynh/du-bao#thong-tin');
+ fireEvent.click(screen.getByRole('button',{name:'Biểu đồ'}));
+ expect(screen.queryByRole('list',{name:/Đóng góp SHAP/})).not.toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Dạng thẻ'}));
  fireEvent.click(screen.getByRole('tab',{name:/Ảnh hưởng kết hợp/}));expect(screen.getByRole('tabpanel')).toHaveTextContent(result.explanation.factors.find(f=>f.direction==='MIXED')!.display_value);
  fireEvent.keyDown(screen.getByRole('tab',{name:/Ảnh hưởng kết hợp/}),{key:'Home'});expect(screen.getByRole('tab',{name:/Làm dự đoán tăng/})).toHaveAttribute('aria-selected','true');expect(JSON.stringify(result)).toBe(original);
+});
+it('shows signed, zero and mixed contributions without inventing a bar or refetching', () => {
+ const result = parentCountFixture().results[0];
+ const [up, down, zero, mixed] = result.explanation.factors;
+ Object.assign(up, { direction: 'UP', contribution_log_expected_count: 0.5 });
+ Object.assign(down, { direction: 'DOWN', contribution_log_expected_count: -1.25 });
+ Object.assign(zero, { direction: 'NEUTRAL', contribution_log_expected_count: 0 });
+ Object.assign(mixed, { direction: 'MIXED', contribution_log_expected_count: null });
+ const fetcher = vi.fn();
+ vi.stubGlobal('fetch', fetcher);
+ render(<ModernShapDetails prediction={result} />);
+ fireEvent.click(screen.getByText('Chi tiết yếu tố ảnh hưởng đến dự đoán'));
+ expect(screen.getByRole('button', { name: 'Biểu đồ' })).toHaveAttribute('aria-pressed', 'true');
+ const chart = screen.getByRole('list', { name: /Đóng góp SHAP/ });
+ const point = (factor: typeof up) => within(chart).getByRole('button', { name: new RegExp(factor.display_name) });
+ expect(within(chart).getAllByRole('button')).toEqual([point(down), point(up), point(zero)]);
+ expect(point(zero)).toHaveAttribute('data-direction', 'neutral');
+ expect(point(down)).toHaveTextContent('-1,25');
+ expect(point(down).querySelector('.modern-contribution-value')).toHaveStyle({ left: '0%' });
+ expect(point(up).querySelector('.modern-contribution-value')).toHaveStyle({ left: '70%' });
+ expect(point(zero).querySelector('.modern-contribution-value')).toHaveStyle({ left: '50%' });
+ fireEvent.focus(point(down));
+ expect(screen.getByRole('tooltip')).toHaveTextContent(down.display_value);
+ expect(screen.getByRole('tooltip')).toHaveTextContent('log số lượt khám kỳ vọng');
+ fireEvent.keyDown(point(down), { key: 'Escape' });
+ expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+ expect(screen.getByText(mixed.display_name)).toBeVisible();
+ fireEvent.click(screen.getByRole('button', { name: 'Dạng thẻ' }));
+ fireEvent.click(screen.getByRole('button', { name: 'Biểu đồ' }));
+ expect(screen.getByRole('list', { name: /Đóng góp SHAP/ })).toBeVisible();
+ expect(fetcher).not.toHaveBeenCalled();
 });
 it('keeps all five group identities, guidance and snapshot links together while navigating',async()=>{
  const response=parentCountFixture();response.eligible_count=5;response.returned_count=5;
@@ -95,6 +139,82 @@ it('sends age, gender and coordinates without a client-controlled limit',async()
  await act(()=>result.current.run());expect(predictPublicParentCountV2).toHaveBeenCalledWith({age_group:'1-5 tuổi',gender:'Nữ',latitude:10.8,longitude:106.6,timezone:'Asia/Ho_Chi_Minh'},expect.any(AbortSignal));
  expect(result.current.ageGroup).toBe('1-5 tuổi');expect(result.current.gender).toBe('Nữ');
 });
+const gpsPoint = { latitude: 10.346, longitude: 107.0843 };
+const gpsResponse = {
+  lookupSource: 'coordinates', countryCode: 'VN', principalSubdivision: 'Thành phố Hồ Chí Minh',
+  localityInfo: { informative: [{ name: 'Ba Ria - Vung Tau Province', isoCode: 'VN-43' }] },
+};
+const locations = [
+  { code: '79', name: 'Hồ Chí Minh', latitude: 10.8, longitude: 106.6, is_active: true },
+  { code: '77', name: 'Bà Rịa - Vũng Tàu', latitude: 10.5, longitude: 107.2, is_active: true },
+  { code: '46', name: 'Huế', is_active: true },
+];
+const aliases = [{ province_code: '46', province_name: 'Huế', aliases: ['Thừa Thiên Huế', 'TT Hue'] }];
+
+it('resolves English, Vietnamese and historic aliases without assigning a retained merger name to the old province', () => {
+  expect(resolveParentProvince({ currentNames: ['Thua Thien-Hue'], historicalNames: [] }, locations, aliases).historicalProvince?.code).toBe('46');
+  expect(resolveParentProvince({ currentNames: ['Thành phố Hồ Chí Minh'], historicalNames: [] }, locations, aliases).historicalProvince).toBeNull();
+  expect(resolveParentProvince({ currentNames: ['Ho Chi Minh City'], historicalNames: ['Ba Ria - Vung Tau Province', 'Bà Rịa - Vũng Tàu'] }, locations, aliases).historicalProvince?.code).toBe('77');
+});
+
+function mockGeolocation(code?: number) {
+  Object.defineProperty(navigator, 'geolocation', {
+    configurable: true,
+    value: {
+      getCurrentPosition: vi.fn((success, failure) => code
+        ? failure({ code })
+        : success({ coords: gpsPoint })),
+    },
+  });
+}
+
+it.each(['resolved', 'offline', 'timeout', 'foreign'] as const)('keeps actual GPS weather coordinates when reverse lookup is %s', async scenario => {
+  mockGeolocation();
+  vi.mocked(api.listAreaProvinces).mockResolvedValueOnce(locations);
+  vi.mocked(predictPublicParentCountV2).mockResolvedValue(parentCountFixture());
+  const fetcher = vi.fn(async (url: string | URL, init?: RequestInit) => {
+    if (url === '/api/areas/province-regions') return Response.json(aliases);
+    const requestUrl = new URL(url);
+    expect(requestUrl.searchParams.get('latitude')).toBe(String(gpsPoint.latitude));
+    expect(requestUrl.searchParams.get('longitude')).toBe(String(gpsPoint.longitude));
+    if (scenario === 'offline') throw new TypeError('Failed to fetch');
+    if (scenario === 'timeout') return new Promise<Response>((_, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+    });
+    return Response.json(scenario === 'foreign' ? { ...gpsResponse, countryCode: 'KH' } : gpsResponse);
+  });
+  vi.stubGlobal('fetch', fetcher);
+  const { result } = renderHook(useParentWeather, { wrapper: I18nProvider });
+  await waitFor(() => expect(result.current.initialLoading).toBe(false));
+  if (scenario === 'timeout') vi.useFakeTimers();
+  act(() => result.current.requestLocation());
+  expect(result.current.locationReady).toBe(true);
+  if (scenario === 'timeout') {
+    expect(result.current.resolvingProvince).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(6000));
+    expect(fetcher.mock.calls[1][1]?.signal?.aborted).toBe(true);
+    vi.useRealTimers();
+  }
+  await waitFor(() => expect(result.current.resolvingProvince).toBe(false));
+  if (scenario === 'resolved') {
+    expect(result.current.locationName).toBe('Thành phố Hồ Chí Minh');
+    expect(result.current.gpsProvince?.historicalProvince?.code).toBe('77');
+  } else expect(result.current.gpsProvince).toBeNull();
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  await act(() => result.current.run());
+  expect(predictPublicParentCountV2).toHaveBeenCalledWith(expect.objectContaining(gpsPoint), expect.any(AbortSignal));
+});
+
+it('allows manual selection after GPS permission is denied', async () => {
+  mockGeolocation(1);
+  const { result } = renderHook(useParentWeather, { wrapper: I18nProvider });
+  await waitFor(() => expect(result.current.initialLoading).toBe(false));
+  act(() => result.current.requestLocation());
+  expect(result.current.locationFailure).toBe('parent.location.permissionDenied');
+  expect(result.current.locationReady).toBe(false);
+  act(() => { result.current.chooseManual(); result.current.chooseProvince('HCM'); });
+  expect(result.current.locationReady).toBe(true);
+});
 it('can retry startup options after an unavailable backend without enabling a V3 fallback',async()=>{
  vi.mocked(api.getPublicWeatherAIOptions).mockRejectedValueOnce(new Error('unavailable'));
  const {result}=renderHook(()=>useParentWeather(),{wrapper:I18nProvider});
@@ -114,6 +234,7 @@ it('opens the Count explanation with separate, group-scoped general links withou
  expect(screen.getByRole('heading',{name:'Các bệnh viêm phổi'})).toBeVisible();
  expect(screen.getByText('Cảnh báo từ fixture')).toBeVisible();
  fireEvent.click(screen.getByText('Chi tiết yếu tố ảnh hưởng đến dự đoán'));
+ fireEvent.click(screen.getByRole('button',{name:'Dạng thẻ'}));
  expect(screen.getByRole('tablist')).toBeVisible();expect(predictPublicParentCountV2).not.toHaveBeenCalled();
  expect(await screen.findByRole('link',{name:'Nguồn chung'})).toHaveAttribute('href','https://example.org/guide');
  expect(screen.getByRole('heading',{name:'Tài liệu liên quan đến yếu tố giải thích'})).toBeVisible();

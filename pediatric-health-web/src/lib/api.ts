@@ -425,7 +425,7 @@ export function runForecast(lastCompletedPeriod = 'auto', horizon = 1) {
     last_completed_period: lastCompletedPeriod,
     forecast_horizon: String(horizon),
   });
-  return request<{ message: string; result: unknown }>(`/api/forecast/run?${qs.toString()}`, {
+  return request<{ id: string; status: 'running'; owned: true }>(`/api/forecast/run?${qs.toString()}`, {
     method: 'POST',
   });
 }

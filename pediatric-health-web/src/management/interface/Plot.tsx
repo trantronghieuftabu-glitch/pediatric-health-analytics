@@ -1,9 +1,9 @@
 import { useId, useMemo, useRef, useState } from "react";
 import {
   ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip, Legend, LabelList, Treemap, Brush,
-  LineChart, Line, AreaChart, Area, ComposedChart, BarChart, Bar, PieChart, Pie, Cell, ReferenceLine,
+  LineChart, Line, AreaChart, Area, ComposedChart, BarChart, Bar, Cell, ReferenceLine,
 } from "recharts";
-import { CategoryLegend } from "./CategoryLegend";
+import { Donut } from "./Donut";
 import { ChartTooltip as TooltipPanel, viewportTooltip, type TooltipPoint } from "./ChartTooltip";
 import { Maximize2 } from "lucide-react";
 import { ChartFocusDialog } from "./ChartFocusDialog";
@@ -15,13 +15,12 @@ import { useSavedState, stateRules as rules } from "../state/screenState";
 import { Empty } from "./Elements";
 import { SmallMultiples } from "./SmallMultiples";
 import { PackedBubble } from "./PackedBubble";
-import { calendarRecords, chartCategory, chartLimit, compositionRecords, timeCategory } from "./chartPolicy";
+import { calendarRecords, chartCategory, chartLimit, timeCategory } from "./chartPolicy";
 
 export const palette = [
   "var(--mc-chart-series-1, var(--mc-chart-green))", "var(--mc-chart-series-2, var(--mc-chart-blue))", "var(--mc-chart-series-3, var(--mc-chart-teal))",
   "var(--mc-chart-series-4, var(--mc-chart-purple))", "var(--mc-chart-series-5, var(--mc-chart-amber))", "var(--mc-chart-series-6, var(--mc-chart-rose))", "var(--mc-chart-series-7, var(--mc-chart-yellow))",
 ];
-export const donutColor = (row: Row, index: number) => row.other ? "var(--mc-muted)" : palette[index] ?? "var(--mc-ink)";
 const shorten = (value: unknown, max = 20) => {
   const text = String(value ?? "");
   return text.length > max ? text.slice(0, max - 1) + "…" : text;
@@ -156,28 +155,21 @@ export function Plot(props: PlotProps) {
   const records = useMemo(() => calendarRecords(props), [props.records, props.categoryKind, props.dimensions]);
   const preview = props.scopeIsFinal || props.mode === "donut" || wholeComposition || temporal || category === "fixed" ? records : records.slice(0, limit);
   const dimensions = !props.scopeIsFinal && temporal && props.seriesKind !== "year" && props.mode !== "small-multiples" ? props.dimensions.slice(0, 10) : props.dimensions;
-  const complex = records.length > limit || props.scopeIsFinal && category === "disease" || props.dimensions.length > 1 || props.diverging || props.mode === "combo";
+  const complex = props.focusFollowsView && records.length > 0 || records.length > limit || props.scopeIsFinal && category === "disease" || props.dimensions.length > 1 || props.diverging || props.mode === "combo";
   const full = { ...props, seriesInks: inks.current };
   return <div className="mc-chart-shell">
     {props.toolbar ? props.toolbar({ expand: () => setFocused(true), canExpand: Boolean(complex) }) : complex && <div className="mc-chart-actions">
       {(preview.length < props.records.length || dimensions.length < props.dimensions.length) && <small>{say("Bản xem gọn · mở chi tiết để xem đủ dữ liệu", "Compact view · open details for all observations")}</small>}
       <button type="button" aria-label={`${say("Phóng to", "Expand chart")} · ${props.title}`} onClick={() => setFocused(true)}><Maximize2 size={16} />{say("Xem chi tiết", "View details")}</button>
     </div>}
-    <PlotCanvas {...full} records={preview} dimensions={dimensions} />
-    {focused && <ChartFocusDialog plot={full} close={() => setFocused(false)} renderChart={(options) => <PlotCanvas {...options} />} />}
+    {props.renderCanvas?.(false) ?? <PlotCanvas {...full} records={preview} dimensions={dimensions} />}
+    {focused && <ChartFocusDialog plot={full} close={() => setFocused(false)} renderChart={(options) => props.renderCanvas?.(true) ?? <PlotCanvas {...options} />} />}
   </div>;
 }
 function PlotCanvas({
-  records: source, dimensions, mode = "line", title, scopeLabel, stateKey, horizontal = false, diverging = false, showLegend = true, colorByCategory = false, percentage = false, interactiveRange = false, seriesInks, animate = true, tooltipFields, categoryKind, seriesKind, donutOtherLabel,
+  records, dimensions, mode = "line", title, scopeLabel, stateKey, horizontal = false, verticalStack = false, showAllTicks = false, diverging = false, showLegend = true, colorByCategory = false, percentage = false, interactiveRange = false, seriesInks, animate = true, tooltipFields, categoryKind, seriesKind, donutLegend,
 }: PlotProps) {
   const { say, language } = useWords();
-  const records = useMemo(() => {
-    if (mode !== "donut" || !dimensions.length) return source;
-    const field = dimensions[0].key;
-    const slices = compositionRecords(source, field, donutOtherLabel ?? say("Khác (các nhóm còn lại)", "Other groups (combined)"));
-    const total = slices.reduce((sum, row) => sum + Number(row[field]), 0);
-    return slices.map(row => ({ ...row, share: total > 0 ? (Number(row[field]) / total * 100).toFixed(1) + "%" : null }));
-  }, [source, dimensions, mode, donutOtherLabel, say]);
   const [hiddenSeries, setHiddenSeries] = useSavedState<string[]>(`legend:${stateKey || title}`, [], rules.strings());
   const lineInks = useRef(seriesInks || new Map<string, SeriesInk>());
   const gradientId = useId().replace(/:/g, "");
@@ -193,7 +185,17 @@ function PlotCanvas({
   if (mode === "small-multiples") return <SmallMultiples stateKey={stateKey} records={records} dimensions={dimensions} title={title} inks={seriesInks} animate={animate} interactiveRange={interactiveRange} />;
   if (mode === "donut" && !records.some((row) => Number(row[dimensions[0].key]) > 0))
     return <Empty>{say("Chưa có giá trị dương để biểu diễn tỷ trọng.", "No positive observations to display as a composition.")}</Empty>;
-  const counts = seriesKind != null || mode === "stacked";
+  if (mode === "donut") return <Donut records={records} valueKey={dimensions[0].key} title={title}
+    formatLabel={value => chartLabel(value, language)} unit={dimensions[0].unit}
+    legend={showLegend ? donutLegend : false} fields={tooltipFields} animate={animate} />;
+  const counts = !percentage && (seriesKind != null || mode === "stacked");
+  const normalizedStack = percentage && verticalStack && mode === "stacked";
+  const chartRecords = normalizedStack ? records.map(row => {
+    const values = dimensions.map(({ key }) => row[key]);
+    const total = values.every(value => value != null && Number.isFinite(Number(value)) && Number(value) >= 0)
+      ? values.reduce<number>((sum, value) => sum + Number(value), 0) : 0;
+    return { ...row, ...Object.fromEntries(dimensions.map(({ key }, index) => [key, total ? Number(values[index]) / total * 100 : null])) };
+  }) : records;
   const categoryInk = colorByCategory ? (row?: Row) => categoryColor(row?.label) : undefined;
   if (horizontal) {
     const shown = records;
@@ -236,25 +238,21 @@ function PlotCanvas({
     </figure>;
   }
   const axisNumber = (value: number) => new Intl.NumberFormat(language === "vi" ? "vi-VN" : "en", { maximumFractionDigits: 2 }).format(value);
-  const horizontalSeries = mode === "grouped" || mode === "stacked" || mode === "lollipop";
+  const horizontalSeries = mode === "grouped" || mode === "stacked" && !verticalStack || mode === "lollipop";
   const visible = records;
   const legend = <Legend iconSize={9} content={<ChartLegend interactive={interactiveLegend} hidden={hiddenSeries} inks={lineInks.current}
     toggle={(label) => setHiddenSeries((hidden) => hidden.includes(label) ? hidden.filter((item) => item !== label) : [...hidden, label])} />} />;
   const axes = <>
     <CartesianGrid stroke="var(--mc-chart-grid, var(--mc-line))" vertical={false} strokeDasharray="3 5" />
-    <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={24} tickFormatter={(value) => shorten(chartLabel(value, language))} tick={{ fill: "var(--mc-muted)", fontSize: "var(--mc-type-chart)" }} dy={8} height={40} />
-    <YAxis tickLine={false} axisLine={false} width={80} tickFormatter={axisNumber} tick={{ fill: "var(--mc-muted)", fontSize: "var(--mc-type-chart)" }} />
-    <Tooltip {...viewportTooltip} filterNull={!tooltipFields?.length && !counts} content={<ChartTooltip fields={tooltipFields} counts={counts}
+    <XAxis dataKey="label" tickLine={false} axisLine={false} minTickGap={24} interval={showAllTicks ? 0 : undefined} tickFormatter={(value) => shorten(chartLabel(value, language))} tick={{ fill: "var(--mc-muted)", fontSize: "var(--mc-type-chart)" }} dy={8} height={40} />
+    <YAxis tickLine={false} axisLine={false} width={80} domain={percentage ? [0, 100] : undefined}
+      tickFormatter={value => `${axisNumber(value)}${percentage ? "%" : ""}`} tick={{ fill: "var(--mc-muted)", fontSize: "var(--mc-type-chart)" }} />
+    <Tooltip {...viewportTooltip} filterNull={!tooltipFields?.length && !counts} content={<ChartTooltip fields={tooltipFields} counts={counts} stacked={!percentage && verticalStack && mode === "stacked"}
       color={mode === "bar" && dimensions.length === 1 ? categoryInk : undefined} />} cursor={mode === "bar" ? { fill: "var(--mc-soft)" } : { stroke: "var(--mc-line)" }} />
     {showLegend && legend}
     {interactiveRange && <Brush dataKey="label" height={24} stroke="var(--mc-green)" fill="var(--mc-surface)" travellerWidth={8} tickFormatter={(value) => String(value)} />}
   </>;
-  const chart = mode === "donut" ? <PieChart>
-    <Pie data={records} dataKey={dimensions[0].key} nameKey="label" innerRadius="60%" outerRadius="85%" paddingAngle={2} stroke="var(--mc-surface)" strokeWidth={2} {...motion}>
-      {records.map((row, i) => <Cell key={i} fill={donutColor(row, i)} />)}
-    </Pie>
-    <Tooltip {...viewportTooltip} content={<ChartTooltip fields={tooltipFields ?? [{ key: "share", label: say("Tỷ trọng", "Share") }]} />} />
-  </PieChart> : horizontalSeries ? <BarChart data={visible} layout="vertical" margin={{ top: 12, right: 24, bottom: 8, left: 0 }} barCategoryGap="24%">
+  const chart = horizontalSeries ? <BarChart data={visible} layout="vertical" margin={{ top: 12, right: 24, bottom: 8, left: 0 }} barCategoryGap="24%">
     <CartesianGrid stroke="var(--mc-chart-grid, var(--mc-line))" horizontal={false} strokeDasharray="3 5" />
     <XAxis type="number" tickFormatter={axisNumber} tickLine={false} axisLine={false} tick={{ fill: "var(--mc-muted)", fontSize: "var(--mc-type-chart)" }} />
     <YAxis type="category" dataKey="label" width={176} tickFormatter={(value) => shorten(chartLabel(value, language), 30)} tickLine={false} axisLine={false} tick={{ fill: "var(--mc-ink)", fontSize: "var(--mc-type-chart)" }} />
@@ -293,9 +291,9 @@ function PlotCanvas({
     </linearGradient>)}</defs>
     {axes}
     {dimensions.map((dimension, i) => <Area key={dimension.key} type="monotoneX" dataKey={dimension.key} name={dimension.label} unit={dimension.unit} stroke={seriesColor(dimension, i)} fill={`url(#${gradientId}-${i})`} fillOpacity={1} strokeWidth={2.5} connectNulls={false} {...motion} />)}
-  </AreaChart> : mode === "bar" ? <BarChart data={records} barCategoryGap="24%" margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+  </AreaChart> : mode === "bar" || verticalStack && mode === "stacked" ? <BarChart data={chartRecords} barCategoryGap="24%" margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
     {axes}
-    {dimensions.map((dimension, i) => <Bar key={dimension.key} dataKey={dimension.key} name={dimension.label} unit={dimension.unit} fill={dimension.color || palette[i % palette.length]} maxBarSize={44} radius={[6, 6, 0, 0]} {...motion}>
+    {dimensions.map((dimension, i) => <Bar key={dimension.key} dataKey={dimension.key} name={dimension.label} unit={normalizedStack ? "%" : dimension.unit} fill={dimension.color || palette[i % palette.length]} maxBarSize={44} stackId={mode === "stacked" ? "observed-counts" : undefined} radius={mode === "stacked" ? 0 : [6, 6, 0, 0]} {...motion}>
       {colorByCategory && records.map((row, index) => <Cell key={index} fill={categoryColor(row.label)} />)}
     </Bar>)}
   </BarChart> : <LineChart data={records} margin={{ top: 12, right: 16, left: 0, bottom: 0 }}>
@@ -307,7 +305,5 @@ function PlotCanvas({
     <ResponsiveContainer width="100%" height="100%" minWidth={0}>{chart}</ResponsiveContainer>
   </figure>
     {timeCategory(chartCategory({ categoryKind, records })) && <ChartValues title={title} records={records} dimensions={dimensions} language={language} />}
-    {mode === "donut" && showLegend && <CategoryLegend records={records} valueKey={dimensions[0].key} label={title}
-      formatLabel={(value) => chartLabel(value, language)} color={(_, index) => donutColor(records[index], index)} unit={dimensions[0].unit} />}
   </div>;
 }

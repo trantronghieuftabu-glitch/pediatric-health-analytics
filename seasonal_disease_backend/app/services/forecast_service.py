@@ -7,8 +7,13 @@ import pandas as pd
 import joblib
 from sklearn import __version__ as SKLEARN_VERSION
 from sqlalchemy.orm import Session
+from sqlalchemy.pool import NullPool
 
+from app.database import build_engine
 from app.models import ForecastResult, PatientRecord
+from app.services.dataset_lifecycle import database_utcnow, lifecycle_enabled
+from app.services.dataset_versions import feature_checksum, require_current_dataset, require_dataset_checksum, store_forecast_run
+from app.services.forecast_executor import compute_forecast
 from app.services.data_processing_service import (
     month_to_season_vn,
     load_disease_codes,
@@ -147,16 +152,17 @@ def _load_train_monthly_from_excel_cached(file_path: str, mtime: float) -> pd.Da
     return monthly_stats
 
 
-def get_train_monthly_stats_df() -> pd.DataFrame:
-    if not TRAIN_HISTORY_PATH.exists():
+def get_train_monthly_stats_df(training_path=None) -> pd.DataFrame:
+    training_path = TRAIN_HISTORY_PATH if training_path is None else training_path
+    if not training_path.exists():
         raise FileNotFoundError(
             "Không tìm thấy file train_history.xlsx đi kèm model tại "
             f"{TRAIN_HISTORY_PATH}. File này cần có 2 sheet: DS-BenhNhan và DS-MaBenh."
         )
 
     return _load_train_monthly_from_excel_cached(
-        str(TRAIN_HISTORY_PATH),
-        TRAIN_HISTORY_PATH.stat().st_mtime,
+        str(training_path),
+        training_path.stat().st_mtime,
     ).copy()
 
 
@@ -346,14 +352,12 @@ def _validate_window(predict_monthly: pd.DataFrame, forecast_period: str) -> Non
         )
 
 
-def run_forecast(db: Session, last_completed_period: str = "auto", forecast_horizon: int = 1):
+def _calculate_forecast(predict_monthly, train_monthly, last_completed_period, forecast_horizon):
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
             f"Không tìm thấy artifact Extra Trees đã triển khai tại {MODEL_PATH}."
         )
 
-    predict_monthly = get_monthly_stats_df(db, "predict_current")
-    train_monthly = get_monthly_stats_df(db, "train_history")
 
     if predict_monthly.empty:
         raise ValueError(
@@ -364,7 +368,6 @@ def run_forecast(db: Session, last_completed_period: str = "auto", forecast_hori
         raise ValueError(
             "Chưa đọc được dữ liệu train_history đi kèm model. Hãy kiểm tra app/ml/seasonal_forecast_data/train_history.xlsx."
         )
-
     last_completed_period = get_last_completed_period(predict_monthly, last_completed_period)
     forecast_periods = get_forecast_periods(last_completed_period, forecast_horizon)
 
@@ -449,7 +452,7 @@ def run_forecast(db: Session, last_completed_period: str = "auto", forecast_hori
             )
 
             all_results.append(
-                ForecastResult(
+                dict(
                     forecast_period=row["forecast_period"],
                     disease_group=row["disease_target"],
                     age_group=row["age_group"],
@@ -496,7 +499,7 @@ def run_forecast(db: Session, last_completed_period: str = "auto", forecast_hori
 
         for forecast_period in forecast_periods:
             all_results.append(
-                ForecastResult(
+                dict(
                     forecast_period=forecast_period,
                     disease_group=disease_group,
                     age_group=age_group,
@@ -508,11 +511,6 @@ def run_forecast(db: Session, last_completed_period: str = "auto", forecast_hori
                 )
             )
 
-    # Xóa kết quả cũ của các tháng dự báo rồi lưu lại
-    db.query(ForecastResult).delete(synchronize_session=False)
-    db.add_all(all_results)
-    db.commit()
-
     response = {
         "last_completed_period": last_completed_period,
         "forecast_periods": forecast_periods,
@@ -520,7 +518,6 @@ def run_forecast(db: Session, last_completed_period: str = "auto", forecast_hori
         "untrained_groups_count": len(untrained_rows),
         "untrained_groups": untrained_rows,
     }
-
     if untrained_rows:
         response["warning"] = (
             f"Có {len(untrained_rows)} nhóm bệnh - độ tuổi xuất hiện trong dữ liệu hiện tại "
@@ -529,4 +526,59 @@ def run_forecast(db: Session, last_completed_period: str = "auto", forecast_hori
             "lại model và cập nhật file train_history.xlsx đi kèm model."
         )
 
+    return all_results, response
+
+
+def _read_and_calculate_forecast(database_url, training_path, last_completed_period, forecast_horizon):
+    engine = build_engine(database_url, poolclass=NullPool)
+    try:
+        with Session(engine, autoflush=False) as source:
+            monthly = get_monthly_stats_df(source, "predict_current")
+            checksum = feature_checksum(monthly)
+            dataset_id = require_dataset_checksum(source, checksum)
+    finally:
+        engine.dispose()
+
+    # Release the SQL read session before opening Excel or loading Extra Trees.
+    rows, response = _calculate_forecast(
+        monthly, get_train_monthly_stats_df(training_path), last_completed_period, forecast_horizon,
+    )
+    return dataset_id, checksum, rows, response
+
+
+def run_forecast(db: Session, last_completed_period: str = "auto", forecast_horizon: int = 1,
+                 *, before_commit=None, isolated_compute=False):
+    if isolated_compute:
+        # The caller still owns the independent, database-wide operation lock.
+        # The API has no business transaction while the worker is computing.
+        db.rollback()
+        version_id, checksum, rows, response = compute_forecast(
+            _read_and_calculate_forecast, db.get_bind().url, TRAIN_HISTORY_PATH,
+            last_completed_period, forecast_horizon,
+        )
+        if require_dataset_checksum(db, checksum) != version_id:
+            raise ValueError("Phiên bản dữ liệu nguồn đã thay đổi trong khi chạy dự báo.")
+    else:
+        monthly = get_monthly_stats_df(db, "predict_current")
+        train = get_monthly_stats_df(db, "train_history")
+        version_id = require_current_dataset(db, monthly) if lifecycle_enabled(db) else None
+        rows, response = _calculate_forecast(monthly, train, last_completed_period, forecast_horizon)
+
+    results = [ForecastResult(**row) for row in rows]
+    # One database timestamp for the entire successful run.
+    generated_at = database_utcnow(db)
+    run_id = None
+    if version_id is not None:
+        metadata = json.loads(MODEL_METADATA_PATH.read_text(encoding="utf-8"))
+        run_id = store_forecast_run(db, version_id, metadata, response["last_completed_period"],
+                                    forecast_horizon, results, generated_at)
+        response.update(forecast_run_id=run_id, dataset_version_id=version_id)
+    else:
+        for result in results:
+            result.created_at = generated_at
+        db.query(ForecastResult).delete(synchronize_session=False)
+        db.add_all(results)
+    if before_commit is not None:
+        before_commit(db, run_id)
+    db.commit()
     return response

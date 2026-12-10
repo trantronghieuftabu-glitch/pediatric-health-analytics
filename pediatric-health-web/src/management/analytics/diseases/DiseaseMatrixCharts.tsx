@@ -80,22 +80,33 @@ function ProvinceTile({ x = 0, y = 0, width = 0, height = 0, depth = 0, id = "",
   </g>;
 }
 
-export function DiseasePartitions({ data, series }: { data: DiseaseAnalysis; series: DiseaseSeries[] }) {
+export function DiseasePartitions({ data, series, genderMode = "share", areaBars = false }: {
+  data: DiseaseAnalysis; series: DiseaseSeries[]; genderMode?: "donut" | "share" | "columns" | "stacked"; areaBars?: boolean;
+}) {
   const { say } = useWords();
-  if (data.view === "gender" && series.length > 1) return <GenderComparison data={data} series={series} />;
+  if (data.view === "gender" && genderMode !== "donut") return <GenderComparison data={data} series={series} mode={genderMode} />;
   return <div className={data.view === "gender" ? "mc-disease-waffles" : "mc-disease-treemaps"}>{series.map(s =>
-    <PartitionChart key={s.code} data={data} series={s} unknown={say("Chưa xác định", "Unspecified")} />)}</div>;
+    <PartitionChart key={s.code} data={data} series={s} unknown={say("Chưa xác định", "Unspecified")} areaBars={areaBars} />)}</div>;
 }
-function PartitionChart({ data, series, unknown }: { data: DiseaseAnalysis; series: DiseaseSeries; unknown: string }) {
+function PartitionChart({ data, series, unknown, areaBars }: { data: DiseaseAnalysis; series: DiseaseSeries; unknown: string; areaBars: boolean }) {
   const { say, language } = useWords();
   const [selected, select] = useState<string | null>(null);
   const items = diseasePartitions(data, series.code, unknown), sum = items.reduce((n, item) => n + item.value, 0);
   const active = items.find(item => item.id === selected), gender = data.view === "gender";
   const motion = useChartMotion(items.length);
-  return <figure className="mc-disease-facet" aria-label={`${gender ? say("Số lượt theo giới tính", "Encounters by gender") : say("Số lượt theo địa phương", "Encounters by province")} · ${series.code}`} data-chart-kind={gender ? "donut" : "treemap"}>
+  const max = areaBars ? Math.max(1, ...items.map(item => item.value)) : 1;
+  const detail = <div className="mc-partition-detail" aria-live="polite">{active && <PartitionTooltip item={active} code={series.code} total={sum} />}</div>;
+  const bars = areaBars && <><ol className="mc-province-list mc-province-bars" aria-label={say("Xếp hạng địa phương", "Province ranking")}>
+    {items.map(item => <li key={item.id}><button type="button" aria-pressed={selected === item.id}
+      onFocus={() => select(item.id)} onMouseEnter={() => select(item.id)} onClick={() => select(item.id)}>
+      <span>{item.label}</span><b>{numberText(item.value, language)}</b>
+      <span className="mc-province-bar-track" aria-hidden="true"><span style={{ width: (item.value / max * 100) + "%", background: item.color }} /></span>
+    </button></li>)}
+  </ol>{detail}</>;
+  return <figure className="mc-disease-facet" aria-label={`${gender ? say("Số lượt theo giới tính", "Encounters by gender") : say("Số lượt theo địa phương", "Encounters by province")} · ${series.code}`} data-chart-kind={gender ? "donut" : areaBars ? "province-bars" : "treemap"}>
     <DiseaseCaption series={series} />
     {sum !== series.total ? <p role="alert">{say("Tổng phân loại chưa khớp tổng của mã ICD. Hãy tải lại số liệu; biểu đồ tỷ trọng tạm không hiển thị.", "Category counts do not match the ICD total. Reload statistics; composition is withheld.")}</p> : !sum ?
-      <p className="mc-empty">{say("Không có lượt trong bộ lọc này.", "No encounters in this scope.")}</p> : <>
+      <p className="mc-empty">{say("Không có lượt trong bộ lọc này.", "No encounters in this scope.")}</p> : areaBars ? bars : <>
       <div className={`mc-partition-layout ${gender ? "mc-partition-gender" : "mc-partition-area"}`}>
       <div className={gender ? "mc-donut-canvas" : "mc-treemap-canvas"}>
         {gender ? <><ResponsiveContainer width="100%" height="100%" minWidth={0}><PieChart><Pie data={items} nameKey="label" dataKey="value" innerRadius="63%" outerRadius="86%" stroke="var(--mc-surface)" strokeWidth={2}
@@ -114,7 +125,7 @@ function PartitionChart({ data, series, unknown }: { data: DiseaseAnalysis; seri
         </button></li>)}
       </ul></> : <><h3>{say("Địa phương", "Provinces")}</h3><p className="mc-disease-chart-hint">{say(`${items.length} tỉnh / phân loại · đủ ${numberText(sum, language)} lượt`, `${items.length} provinces / categories · all ${numberText(sum, language)} encounters`)}</p>
         <ol className="mc-province-list">{items.map(item => <li key={item.id}><button type="button" aria-pressed={selected === item.id} onClick={() => select(item.id)}><i style={{ background: item.color }} /><span>{item.label}</span><b>{numberText(item.value, language)}</b></button></li>)}</ol></>}
-      <div className="mc-partition-detail" aria-live="polite">{active && <PartitionTooltip item={active} code={series.code} total={sum} />}</div>
+      {detail}
       </div></div>
     </>}
   </figure>;
@@ -132,12 +143,14 @@ export function genderColumns(data: DiseaseAnalysis, unknown: string) {
   });
   return { categories, rows, valid: rows.every(row => categories.reduce((sum, _, i) => sum + Number((row as Row)[`raw${i}`]), 0) === row.total) };
 }
-function GenderComparison({ data, series }: { data: DiseaseAnalysis; series: DiseaseSeries[] }) {
+function GenderComparison({ data, series, mode }: { data: DiseaseAnalysis; series: DiseaseSeries[]; mode: "share" | "columns" | "stacked" }) {
   const { say, language } = useWords(), uid = useId().replace(/:/g, "");
   const { categories, rows, valid } = genderColumns(data, say("Chưa xác định", "Unspecified"));
   const motion = useChartMotion(rows.length * categories.length);
   if (!valid) return <p role="alert">{say("Tổng phân loại chưa khớp. Hãy tải lại.", "Category totals do not match. Reload.")}</p>;
-  return <figure className="mc-gender-comparison" aria-label={say("Số lượt theo giới tính", "Encounters by gender")} data-chart-kind="gender-100">
+  const share = mode === "share";
+  return <figure className="mc-gender-comparison" aria-label={say("Số lượt theo giới tính", "Encounters by gender")} data-chart-kind={share ? "gender-100" : `gender-${mode}`}>
+    <p className="mc-disease-chart-hint">{share ? say("Tỷ trọng tính trên tổng lượt của từng mã ICD.", "Shares use the total encounters of each ICD code.") : say("Đơn vị: lượt ghi nhận.", "Unit: recorded encounters.")}</p>
     <div className="mc-gender-patterns">{categories.map((category, i) => <span key={category}><i style={{ background: i === 0 ? "var(--mc-accent)" : `repeating-linear-gradient(${i * 45}deg,var(--mc-accent) 0 2px,var(--mc-surface) 2px 5px)` }} />{category}</span>)}</div>
     <div className="mc-disease-cartesian-scroll"><div style={{ minWidth: Math.max(400,series.length*120), height: 320 }}>
     <ResponsiveContainer width="100%" height="100%" minWidth={0}><BarChart data={rows} accessibilityLayer margin={{ top: 12, right: 20, left: 0, bottom: 8 }}>
@@ -147,7 +160,7 @@ function GenderComparison({ data, series }: { data: DiseaseAnalysis; series: Dis
       </pattern>))}</defs>
       <CartesianGrid vertical={false} stroke="var(--mc-chart-grid)" strokeDasharray="3 5" />
       <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--mc-ink)" }} />
-      <YAxis domain={[0,100]} tickFormatter={v => v+"%"} axisLine={false} tickLine={false} width={55} tick={{ fontSize: 12, fill: "var(--mc-muted)" }} />
+      <YAxis domain={share ? [0,100] : undefined} allowDecimals={share} tickFormatter={v => share ? v+"%" : numberText(Number(v), language)} axisLine={false} tickLine={false} width={55} tick={{ fontSize: 12, fill: "var(--mc-muted)" }} />
       <Tooltip {...viewportTooltip} content={({ active, payload, label, coordinate }) => {
         if (!active || !payload?.length) return null;
         const row = payload[0].payload;
@@ -159,7 +172,7 @@ function GenderComparison({ data, series }: { data: DiseaseAnalysis; series: Dis
             value: `${numberText(Number(row[`raw${i}`]), language)} · ${numberText(Number(row[`p${i}`]), language)}%`,
           }))} />;
       }} />
-      {categories.map((category, i) => <Bar key={category} dataKey={`p${i}`} stackId="gender" name={category} maxBarSize={80} {...motion}>
+      {categories.map((category, i) => <Bar key={category} dataKey={`${share ? "p" : "raw"}${i}`} stackId={mode === "columns" ? undefined : "gender"} name={category} maxBarSize={80} {...motion}>
         {series.map(s => <Cell key={s.code} fill={`url(#${uid}-${s.key}-${i})`} />)}
       </Bar>)}
     </BarChart></ResponsiveContainer></div></div>

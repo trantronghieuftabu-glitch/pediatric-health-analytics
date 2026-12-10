@@ -107,12 +107,14 @@ export function ConfirmAction({
   accept,
   dismiss,
   blocked = false,
+  busyLabel,
 }: {
   title: string;
   children: ReactNode;
   accept: () => Promise<void>;
   dismiss: () => void;
   blocked?: boolean;
+  busyLabel?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null),
     lock = useRef(false);
@@ -177,7 +179,7 @@ export function ConfirmAction({
             {say("Hủy", "Cancel")}
           </button>
           <button className="mc-primary" disabled={busy || blocked}>
-            {busy ? say("Đang lưu…", "Saving…") : say("Xác nhận", "Confirm")}
+            {busy ? (busyLabel ?? say("Đang lưu…", "Saving…")) : say("Xác nhận", "Confirm")}
           </button>
         </footer>
       </form>

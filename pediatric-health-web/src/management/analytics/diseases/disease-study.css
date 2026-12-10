@@ -15,9 +15,7 @@
 .mc-workspace .mc-icd-chart-card > header { padding-bottom: 0; margin-bottom: 0; gap: 14px; align-items: start; }
 .mc-workspace .mc-icd-chart-card > header > button { flex-shrink: 0; font-size: 12px; min-height: 36px; padding: 7px 10px; }
 .mc-workspace .mc-disease-chart { min-width: 0; color: var(--mc-ink); font-variant-numeric: tabular-nums; }
-.mc-workspace .mc-disease-chart-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.mc-workspace .mc-disease-chart-tools > span { font-size: 13px; color: var(--mc-muted); }
-.mc-workspace .mc-disease-chart-tools button { font-size: 13px; padding: 7px 10px; min-height: 36px; }
+.mc-workspace .mc-disease-visual-system > .mc-chart-toolbar { margin-bottom: 12px; }
 .mc-workspace .mc-disease-legend { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 12px 0 0; margin: 0; }
 .mc-workspace .mc-disease-legend li { min-width: 0; max-width: 100%; border-bottom: 0; flex: 1 1 170px; }
 .mc-workspace .mc-disease-legend li:last-child { border-bottom: 0; }
@@ -143,10 +141,9 @@
 .mc-workspace .mc-icd-summary dd { margin: 5px 0 0; font-size: 28px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .mc-workspace .mc-icd-composition { padding: 16px; min-width: 0; border: 1px solid var(--mc-line); border-radius: 12px; background: color-mix(in srgb,var(--mc-soft) 50%,var(--mc-surface)); }
 .mc-workspace .mc-icd-composition h3 { margin: 0; font-size: 14px; font-weight: 600; }
-.mc-workspace .mc-icd-composition-ring { position: relative; width: 100%; height: 205px; }
-.mc-workspace .mc-icd-composition-ring > span, .mc-workspace .mc-donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; text-align: center; pointer-events: none; }
-.mc-workspace .mc-icd-composition-ring b, .mc-workspace .mc-donut-center b { font-size: 24px; font-weight: 600; }
-.mc-workspace .mc-icd-composition-ring small, .mc-workspace .mc-donut-center small { color: var(--mc-muted); font-size: 12px; }
+.mc-workspace .mc-donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; text-align: center; pointer-events: none; }
+.mc-workspace .mc-donut-center b { font-size: 24px; font-weight: 600; }
+.mc-workspace .mc-donut-center small { color: var(--mc-muted); font-size: 12px; }
 .mc-workspace .mc-icd-composition ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .mc-workspace .mc-icd-composition li { display: grid; grid-template-columns: 8px minmax(0,1fr) auto; gap: 8px; align-items: start; font-size: 12px; }
 .mc-workspace .mc-icd-composition li i { width: 7px; height: 7px; border-radius: 50%; margin-top: 6px; }
@@ -170,6 +167,10 @@
 .mc-workspace .mc-province-list button[aria-pressed="true"] { background: var(--mc-soft); }
 .mc-workspace .mc-province-list i { flex-shrink: 0; width: 7px; height: 7px; margin-top: 5px; border-radius: 2px; }
 .mc-workspace .mc-province-list span { margin-right: auto; overflow-wrap: anywhere; }
+.mc-workspace .mc-province-bars button { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5px 12px; }
+.mc-workspace .mc-province-bars b { font-variant-numeric:tabular-nums; }
+.mc-workspace .mc-province-bars .mc-province-bar-track { grid-column:1/-1; display:block; width:100%; background:var(--mc-soft); border-radius:3px; }
+.mc-workspace .mc-province-bar-track span { display:block; height:6px; border-radius:3px; }
 .mc-workspace[data-admin-theme="midnight"] .mc-heat-table button[data-level]:not([data-level="missing"]):not([data-level="zero"]) { background: color-mix(in srgb,var(--mc-accent) var(--heat-dark),var(--mc-surface)); color: var(--mc-ink); }
 .mc-workspace[data-admin-theme="midnight"] .mc-heat-scale > i { background: linear-gradient(90deg,var(--mc-surface),color-mix(in srgb,var(--mc-accent) 32%,var(--mc-surface))); }
 .mc-workspace .mc-icd-controls-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; }

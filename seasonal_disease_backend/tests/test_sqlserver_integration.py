@@ -18,7 +18,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import User, UserPermission, LoginSession, DiseaseCode, PatientRecord, MonthlyStatistic, ForecastResult
+from app.models import User, UserPermission, LoginSession, DiseaseCode, DiseaseKnowledge, PatientRecord, MonthlyStatistic, ForecastResult
 from app.security import hash_password
 from app.bibliography_schemas import BibliographyPauseUpdate, TopicVisibilityUpdate, ManualBibliographyLink
 from app.services.bibliography_controls import global_state, change_global, change_topic, BibliographyConflict
@@ -122,7 +122,11 @@ def test_real_startup_readiness_without_ddl_or_seed(sql_engine, monkeypatch):
     try:
         with TestClient(main.app) as client:
             assert client.get('/').status_code==200
-            assert len(client.get('/api/public/disease-knowledge').json())==311
+            with sql_engine.connect() as connection:
+                knowledge_count = connection.scalar(select(func.count()).select_from(DiseaseKnowledge.__table__))
+            assert knowledge_count > 0
+            guidance = client.get('/api/public/disease-knowledge')
+            assert guidance.status_code == 200 and len(guidance.json()) == knowledge_count
             assert client.get('/api/dashboard/overview').status_code==401
         assert statements
     finally:
@@ -168,7 +172,9 @@ def test_real_login_permissions_sessions_and_read_api(sql_db):
             assert response.status_code==200,(path,response.status_code)
         disease=sql_db.scalar(select(MonthlyStatistic.disease_group).order_by(MonthlyStatistic.id).limit(1))
         assert client.get('/api/dashboard/disease-trend',headers=headers,params={'disease_group':disease}).status_code==200
-        assert len(client.get('/api/public/disease-knowledge').json()) == 311
+        guidance = client.get('/api/public/disease-knowledge')
+        assert guidance.status_code == 200
+        assert len(guidance.json()) == sql_db.scalar(select(func.count()).select_from(DiseaseKnowledge))
         assert client.get('/api/auth/me',headers=headers).status_code == 200
         staff_login = client.post('/api/auth/login',data={"username":staff.username,"password":password})
         staff_headers={"Authorization":"Bearer "+staff_login.json()['access_token']}
@@ -324,21 +330,43 @@ def test_real_forecast_model_and_persisted_results(sql_db):
     import joblib
     import numpy as np
     from app.services import forecast_service as forecast
+    from app.services.dataset_lifecycle import lifecycle_enabled, result_run_id
 
     # The migrated snapshot predates the age fix; do not treat its predictions
     # (936 old age combinations) as ground truth for the corrected model input.
     history=forecast.get_monthly_stats_df(sql_db,'predict_current')
     train=forecast.get_train_monthly_stats_df()
     combinations=train[['disease_group','age_group']].drop_duplicates()
-    inputs=forecast.build_prediction_input(history,combinations,'2025-05')
+    actual_month = history.period.max()
+    next_month = str(pd.Period(actual_month, freq='M') + 1)
+    inputs=forecast.build_prediction_input(history,combinations,next_month)
     model=joblib.load(forecast.MODEL_PATH)
     features=forecast._prepare_model_features(model,inputs)
     predictions=np.round(np.clip(model.predict(features),0,None)).astype(int)
     expected={(row.forecast_period,row.disease_target,row.age_group):(int(row.previous_cases),int(prediction))
               for row,prediction in zip(inputs.itertuples(),predictions)}
-    result=forecast.run_forecast(sql_db,last_completed_period='2025-04',forecast_horizon=1)
-    actual={(r.forecast_period,r.disease_group,r.age_group):(r.previous_cases,r.predicted_cases) for r in sql_db.scalars(select(ForecastResult))}
-    assert result['rows']==len(expected)==len(combinations) and actual==expected
+    known = set(combinations.itertuples(index=False, name=None))
+    observed = history.groupby(['disease_group', 'age_group'])['case_count']
+    recent = history[history.period == actual_month].groupby(['disease_group', 'age_group']).case_count.sum()
+    untrained = {(next_month, group, age): (int(recent.get((group, age), 0)), 0)
+                 for group, age in observed.groups if (group, age) not in known}
+    verified = lifecycle_enabled(sql_db)
+    legacy_count = select(func.count(ForecastResult.id)).where(result_run_id.is_(None))
+    before = sql_db.scalar(legacy_count) if verified else None
+    result=forecast.run_forecast(sql_db)
+    assert result['last_completed_period'] == actual_month and result['forecast_periods'] == [next_month]
+    query = select(ForecastResult)
+    if verified:
+        query = query.where(result_run_id == result['forecast_run_id'])
+        assert sql_db.scalar(legacy_count) == before
+    actual = {}
+    for row in sql_db.scalars(query):
+        key = (row.forecast_period, row.disease_group, row.age_group)
+        assert key not in actual
+        assert (row.trend == 'Không thể dự đoán') == (key in untrained)
+        actual[key] = (row.previous_cases, row.predicted_cases)
+    assert result['rows'] == len(expected) + len(untrained)
+    assert actual == {**expected, **untrained}
 
 
 def test_real_count_221_ranking_shap_and_policy(sql_db):

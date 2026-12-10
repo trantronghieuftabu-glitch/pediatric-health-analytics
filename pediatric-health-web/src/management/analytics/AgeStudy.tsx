@@ -3,15 +3,18 @@ import { useSavedState, useSavedChoiceCheck, stateRules as rules } from "../stat
 import { gateway, numeric, type Row } from "../network/client";
 import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
-import { Field, ReadStatus, Failure } from "../interface/Elements";
-import { Plot } from "../interface/Plot";
+import { Field, ReadStatus, Failure, Empty } from "../interface/Elements";
+import { ChartDisplay, compositionViews, annualViews, timelineViews, seasonalViews } from "../interface/ChartDisplay";
+import { SearchableCombobox } from "../interface/SearchableCombobox";
+import { useDiseaseGroupChoices } from "../interface/useDiseaseGroupChoices";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { observations, inclusiveAges, calendarSeries } from "./observations";
 import { PeriodChoice, TopChoice, groupColumns } from "./Controls";
 import { AnalysisSummary } from "./AnalysisSummary";
+import { ExploreData } from "./ExploreData";
 export default function AgeStudy() {
-  const { say } = useWords();
+  const { say, language } = useWords();
   const [period, setPeriod] = useSavedState("period", "", rules.period),
     [lower, setLower] = useSavedState("lower", "", rules.age),
     [upper, setUpper] = useSavedState("upper", "", rules.age),
@@ -33,26 +36,18 @@ export default function AgeStudy() {
   } catch (error) {
     invalid = error;
   }
-  const results = useRead(
-    ["age", period, lower, upper, top],
-    async (signal) => {
-      const query = { period, ...age };
-      const [total, groups] = await Promise.all([
-        gateway.send<Row>("/api/dashboard/cases-by-age-range", {
-          query,
-          signal,
-        }),
-        observations("disease-by-age-range", { ...query, limit: top }, signal),
-      ]);
-      numeric(total.total_cases);
-      return { total, groups };
-    },
-    !invalid && !!periods.value && validPeriod,
-    ["/api/dashboard/cases-by-age-range", "/api/dashboard/disease-by-age-range"],
-  );
-  const selected = results.value?.groups.find(
+  const scope = { period, ...age };
+  const ready = !invalid && !!periods.value && validPeriod;
+  const total = useRead(["age-total", scope], async signal => {
+    const result = await gateway.send<Row>("/api/dashboard/cases-by-age-range", { query: scope, signal });
+    return numeric(result.total_cases);
+  }, ready, "/api/dashboard/cases-by-age-range");
+  const results = useRead(["age-ranking", scope, top],
+    signal => observations("disease-by-age-range", { ...scope, limit: top }, signal), ready, "/api/dashboard/disease-by-age-range");
+  const selected = results.value?.find(
     (row) => row.disease_group === focus,
   );
+  const groupChoices = useDiseaseGroupChoices((results.value ?? []).map(row => ({ value: String(row.disease_group), label: String(row.disease_group) })));
   const ageRange = age.min_month_age != null && age.max_month_age != null
     ? say(`${age.min_month_age} – ${age.max_month_age} tháng`, `${age.min_month_age}–${age.max_month_age} months`)
     : age.min_month_age != null
@@ -62,7 +57,7 @@ export default function AgeStudy() {
         : say("Toàn bộ khoảng tuổi", "All ages");
   return (
     <div className="mc-stack mc-age-study mc-analytics-page">
-      <AnalyticsFilterPanel refresh={results.reload} status={invalid || periods.error ? <Failure error={invalid || periods.error} retry={periods.error ? periods.reload : undefined} /> : undefined}>
+      <AnalyticsFilterPanel refresh={() => { periods.reload(); total.reload(); results.reload(); }} status={invalid || periods.error ? <Failure error={invalid || periods.error} retry={periods.error ? periods.reload : undefined} /> : undefined}>
 
           <PeriodChoice
             records={periods.value || []}
@@ -87,26 +82,25 @@ export default function AgeStudy() {
               onChange={(e) => setUpper(e.target.value)}
             />
           </Field>
-          <TopChoice value={top} change={setTop} />
-
       </AnalyticsFilterPanel>
+      <div className="mc-analysis-scope-row"><TopChoice value={top} change={setTop} /></div>
+      <ReadStatus data={total}>{total.value != null && <AnalysisSummary label={say("Tóm tắt khoảng tuổi", "Age interval summary")} items={[
+        { label: say("Tổng lượt trong khoảng tuổi", "Encounters in the age interval"), value: total.value.toLocaleString(language === "vi" ? "vi-VN" : "en") },
+        { label: say("Khoảng lọc", "Filter range"), value: <>{ageRange}<small>{period ? say(`Kỳ ${period}`, `Period ${period}`) : say("Tất cả kỳ", "All periods")}</small></> },
+        { label: say("Số nhóm hiển thị", "Displayed groups"), value: results.value ? say(`${results.value.length} nhóm`, `${results.value.length} groups`) : "—" },
+      ]} />}</ReadStatus>
       <ReadStatus data={results}>
         {results.value && (
           <>
-            <AnalysisSummary label={say("Tóm tắt khoảng tuổi", "Age interval summary")} items={[
-              { label: say("Tổng lượt trong khoảng tuổi", "Encounters in the age interval"), value: Number(results.value.total.total_cases).toLocaleString("vi-VN") },
-              { label: say("Khoảng lọc", "Filter range"), value: <>{ageRange}<small>{period ? say(`Kỳ ${period}`, `Period ${period}`) : say("Tất cả kỳ", "All periods")}</small></> },
-              { label: say("Số nhóm hiển thị", "Displayed groups"), value: say(`${results.value.groups.length} nhóm`, `${results.value.groups.length} groups`) },
-            ]} />
             <Card
               title={say("Nhóm bệnh theo độ tuổi", "Disease groups by age")}
             >
-              <Plot stateKey="AgeStudy-Plot-0"
+              <ChartDisplay stateKey="AgeStudy-Plot-0"
                 categoryKind="disease" previewLimit={top} scopeIsFinal
                 title="Age groups"
-                mode="lollipop"
+                views={[seasonalViews[1], ...compositionViews]}
                 colorByCategory
-                records={results.value.groups.map((row) => ({
+                records={results.value.map((row) => ({
                   ...row,
                   label: row.disease_group,
                 }))}
@@ -116,29 +110,11 @@ export default function AgeStudy() {
               />
 
             </Card>
-            {selected && (
-              <div id="age-period-detail" tabIndex={-1}>
-              <Card title={String(selected.disease_group)}>
-                <Plot stateKey="AgeStudy-Plot-1"
-                  categoryKind="period"
-                  title="Age period distribution"
-                  records={calendarSeries(
-                    Array.isArray(selected.period_distribution)
-                      ? selected.period_distribution
-                      : [],
-                  )}
-                  dimensions={[
-                    { key: "cases", label: say("Lượt", "Encounters") },
-                  ]}
-                />
-              </Card>
-              </div>
-            )}
             <AnalyticsDataPanel title={say("Số liệu chi tiết", "Detailed counts")}>
               <ChartDataDetails stateKey="AgeStudy-ChartDataDetails-0" title={say("Nhóm bệnh theo độ tuổi", "Disease groups by age")}>
                 <RecordGrid stateKey="AgeStudy-RecordGrid-0"
                   title="Age observations"
-                  records={results.value.groups}
+                  records={results.value}
                   columns={groupColumns}
                   actions={(row) => (
                     <button onClick={() => setFocus(String(row.disease_group))}>
@@ -151,9 +127,23 @@ export default function AgeStudy() {
                 {say(`Xem biểu đồ theo kỳ: ${selected.disease_group}`, `View period chart: ${selected.disease_group}`)}
               </a></p>}
             </AnalyticsDataPanel>
+            <div id="age-period-detail" tabIndex={-1}>
+              <Card title={say("Chi tiết nhóm bệnh theo kỳ", "Disease group detail by period")}
+                description={selected && String(selected.disease_group)}
+                tools={<SearchableCombobox label={say("Nhóm bệnh theo kỳ", "Disease group by period")}
+                  searchLabel={say("Tìm nhóm bệnh", "Find disease group")} placeholder={say("Chọn nhóm đang hiển thị", "Choose a displayed group")}
+                  value={selected ? focus : ""} options={[{ value: "", label: say("Chọn nhóm đang hiển thị", "Choose a displayed group") }, ...groupChoices]} onChange={setFocus} />}>
+                {selected ? <ChartDisplay stateKey="AgeStudy-Plot-1" categoryKind="period" title="Age period distribution"
+                  views={[timelineViews[0], annualViews[0]]}
+                  records={calendarSeries(Array.isArray(selected.period_distribution) ? selected.period_distribution : [])}
+                  dimensions={[{ key: "cases", label: say("Lượt", "Encounters") }]} />
+                  : <Empty>{say("Chọn một nhóm trong danh sách hoặc bảng số liệu.", "Choose a group from the list or the data table.")}</Empty>}
+              </Card>
+            </div>
           </>
         )}
       </ReadStatus>
+      <ExploreData view="age" filters={scope} enabled={ready} />
     </div>
   );
 }

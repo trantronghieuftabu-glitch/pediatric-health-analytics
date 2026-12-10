@@ -19,7 +19,7 @@ it.each([
   ["trend", "gradient-area", ".recharts-area"], ["areas", "bubble-matrix", "circle"],
 ] as const)("%s renders its actual new chart geometry, keeping ICDs separate", async (view, kind, mark) => {
   render(<DiseaseChart data={icdResult(view, ["G01", "G01*"])} title="Biểu đồ kiểm thử" />);
-  const figures = screen.getAllByRole("figure");
+  const figures = screen.getAllByRole("figure").filter(figure => !figure.closest(".mc-icd-composition"));
   expect(figures).toHaveLength(view === "monthly" ? 2 : 1);
   figures.forEach(figure => expect(figure).toHaveAttribute("data-chart-kind", kind));
   await waitFor(() => figures.forEach(figure => expect(figure.querySelectorAll(mark).length).toBeGreaterThan(0)));
@@ -141,7 +141,7 @@ it("trend emphasis preserves all five lines without calling the API", async () =
   fireEvent.click(buttons[2]);
   expect(buttons[2]).toHaveAttribute("aria-pressed", "true");
   expect(buttons[0]).toHaveAttribute("aria-pressed", "false");
-  await waitFor(() => expect(screen.getByRole("figure").querySelectorAll(".recharts-area")).toHaveLength(5));
+  await waitFor(() => expect(screen.getByRole("figure", { name: "Diễn biến số lượt theo thời gian" }).querySelectorAll(".recharts-area")).toHaveLength(5));
   expect(calls.mock.calls).toHaveLength(count);
 });
 

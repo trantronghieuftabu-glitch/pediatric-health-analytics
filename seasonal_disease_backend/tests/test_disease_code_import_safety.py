@@ -51,13 +51,21 @@ def valid_row(**changes):
 
 @pytest.mark.parametrize("sheet", ["DS-MaBenh", "DS_MaBenh", "MaBenh"])
 def test_valid_catalog_preserves_sheet_aliases_header_trim_and_dedupe(db, tmp_path, sheet):
-    path = workbook(tmp_path, [valid_row(), valid_row(MAICD=" a09 ", TENICD="Latest disease")], sheet)
+    path = workbook(tmp_path, [valid_row(), valid_row(MAICD=" a09 ")], sheet)
     frame = pd.read_excel(path, sheet_name=sheet)
     frame.columns = [f" {column} " for column in frame.columns]
     frame.to_excel(path, sheet_name=sheet, index=False)
     import_service.import_disease_codes(db, path)
     import_service.import_disease_codes(db, path)
-    assert codes(db) == [("A09", "Latest disease", "New intestinal group", None, None, None)]
+    assert codes(db) == [("A09", "New disease", "New intestinal group", None, None, None)]
+
+
+def test_conflicting_icd_duplicate_is_rejected(db, tmp_path):
+    before = codes(db)
+    path = workbook(tmp_path, [valid_row(), valid_row(MAICD=" a09 ", TENICD="Conflicting name")])
+    with pytest.raises(import_service.ImportConflict, match="ánh xạ"):
+        import_service.import_disease_codes(db, path)
+    assert codes(db) == before
 
 
 def test_optional_catalog_metadata_is_preserved(db, tmp_path):
@@ -163,11 +171,11 @@ def test_database_failure_rolls_back_delete_and_partial_replacement(db, tmp_path
     assert not db.in_transaction() or db.is_active
 
 
-@pytest.mark.parametrize("bad_row, error", [
-    ({"MAICD": "A09"}, "thiếu cột bắt buộc"),
-    (valid_row(TENNHOMICD=" "), "thiếu giá trị bắt buộc"),
+@pytest.mark.parametrize("bad_row", [
+    {"MAICD": "A09"},
+    valid_row(TENNHOMICD=" "),
 ])
-def test_upload_returns_controlled_error_and_preserves_mapping_and_workbook(db, tmp_path, monkeypatch, bad_row, error):
+def test_upload_returns_controlled_error_and_preserves_mapping_and_workbook(db, tmp_path, monkeypatch, bad_row):
     monkeypatch.chdir(tmp_path)
     from app.database import get_db
     from app.models import User
@@ -195,9 +203,9 @@ def test_upload_returns_controlled_error_and_preserves_mapping_and_workbook(db, 
     before = codes(db)
     path = workbook(tmp_path, [bad_row])
     with TestClient(app) as client:
-        response = client.post("/api/import/disease-codes", files={"file": ("new.xlsx", Path(path).read_bytes(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")})
+        response = client.post("/api/import/disease-codes/preview", files={"file": ("new.xlsx", Path(path).read_bytes(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")})
     assert response.status_code == 400
-    assert error in response.json()["detail"]
+    assert "chưa hợp lệ" in response.json()["detail"]
     assert codes(db) == before
     assert old_file.read_bytes() == b"previous workbook"
     assert list(temp_dir.iterdir()) == []
@@ -229,6 +237,8 @@ def test_patient_import_keeps_unknown_icd_fallback_and_reimport_contract(db, tmp
 
 def test_original_workbook_schema_still_loads():
     path = Path(__file__).resolve().parents[2] / "Train_5" / "train_history.xlsx"
+    if not path.is_file():
+        pytest.skip("Original training workbook is distributed separately")
     frame = load_disease_codes(str(path))
     assert len(frame) == 12230
     assert frame[["MAICD", "TENICD", "TENNHOMICD"]].notna().all().all()
@@ -281,7 +291,11 @@ def test_patient_upload_ignores_birth_date(db, patient_import_client, fields, mo
         "gender": "Nam", **fields,
     }]).to_excel(data, sheet_name="DS-BenhNhan", index=False)
 
-    response = client.post("/api/import/predict-current", files={"file": ("synthetic.xlsx", data.getvalue())})
+    files = {"file": ("synthetic.xlsx", data.getvalue())}
+    preview = client.post("/api/import/predict-current/preview", files=files)
+    assert preview.status_code == 200, preview.text
+    response = client.post("/api/import/predict-current", files=files,
+                           data={"preview_token": preview.json()["preview_token"], "confirm_replacement": "true"})
     assert response.status_code == 200, response.text
     assert response.json()["result"]["saved_patient_records"] == 1
     assert "date_of_birth" not in {column["name"] for column in inspect(db.connection()).get_columns("patient_records")}
@@ -301,7 +315,7 @@ def test_patient_upload_ignores_birth_date(db, patient_import_client, fields, mo
         assert "date_of_birth" not in payload and "DOB-CELL-SENTINEL" not in payload
 
 
-@pytest.mark.parametrize("route", ["disease-codes", "parent-guide/preview", "parent-guide", "province-regions/preview", "province-regions"])
+@pytest.mark.parametrize("route", ["disease-codes/preview", "parent-guide/preview", "province-regions/preview"])
 def test_auxiliary_upload_rejects_workbook_that_could_archive_birth_dates(db, patient_import_client, route):
     client, _, temp_dir = patient_import_client
     before = codes(db)
@@ -328,7 +342,9 @@ def test_patient_import_failure_does_not_publish_raw_details(db, patient_import_
         raise ValueError("date_of_birth=QA-RAW-SENTINEL")
 
     monkeypatch.setattr(import_data, "import_patient_file", fail)
-    response = client.post("/api/import/predict-current", files={"file": ("bad.xlsx", b"test")})
+    monkeypatch.setattr(import_data, "_preview_signature", lambda *_: "fixture-token")
+    response = client.post("/api/import/predict-current", files={"file": ("bad.xlsx", b"test")},
+                           data={"preview_token": "fixture-token", "confirm_replacement": "true"})
     assert response.status_code == 400
     status = client.get("/api/import/job-status").json()["last_finished"]
     assert status["status"] == "failed"

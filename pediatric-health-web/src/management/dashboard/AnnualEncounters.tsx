@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useSavedState, stateRules as rules } from "../state/screenState";
 import { Bar, BarChart, CartesianGrid, Cell, Dot, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Row } from "../network/client";
@@ -6,6 +6,9 @@ import { useChartMotion } from "../theme/AdminTheme";
 import { useWords } from "../state/locale";
 import { Empty } from "../interface/Elements";
 import { ChartTooltip, viewportTooltip } from "../interface/ChartTooltip";
+import { ChartToolbar, ChartTypeChoice } from "../interface/ChartToolbar";
+import { annualViews } from "../interface/ChartDisplay";
+import { Plot } from "../interface/Plot";
 
 export const completeYearColor = "var(--mc-success)";
 export const partialYearColor = "var(--mc-warning)";
@@ -46,12 +49,24 @@ export function YearCoverageTooltip({ active, payload, coordinate }: any) {
 }
 
 export function AnnualEncounters({ years, monthly }: { years: Row[]; monthly: Row[] }) {
-  const { say, language } = useWords();
+  const { say } = useWords();
   const [view, setView] = useSavedState("annual-chart-view", "column", rules.oneOf(["column","line"]));
-  const legendId = useId();
   const records = annualCoverage(years, monthly);
-  const motion = useChartMotion(records.length);
   const title = say("Lượt bệnh viện theo năm", "Hospital encounters by year");
+  return <Plot title={title} categoryKind="year" scopeIsFinal focusFollowsView records={records}
+    dimensions={[{ key: "case_count", label: say("Tổng lượt", "Total encounters") }]}
+    toolbar={actions => <ChartToolbar title={title} actions={actions}>
+      <ChartTypeChoice title={title} options={annualViews} value={view} change={setView} />
+    </ChartToolbar>}
+    renderCanvas={expanded => <AnnualCanvas records={records} view={view} title={title} expanded={expanded} />} />;
+}
+
+function AnnualCanvas({ records, view, title, expanded }: {
+  records: ReturnType<typeof annualCoverage>; view: string; title: string; expanded: boolean;
+}) {
+  const { say, language } = useWords();
+  const legendId = useId();
+  const motion = useChartMotion(records.length);
   const color = (row: typeof records[number]) => row.observedMonths == null ? "var(--mc-unknown)" : row.complete ? completeYearColor : partialYearColor;
   const axes = <>
     <CartesianGrid stroke="var(--mc-line)" vertical={false} strokeDasharray="3 5" />
@@ -61,14 +76,7 @@ export function AnnualEncounters({ years, monthly }: { years: Row[]; monthly: Ro
     <Tooltip {...viewportTooltip} shared={view === "column" ? false : undefined} content={<YearCoverageTooltip />} cursor={view === "column" ? { fill: "var(--mc-soft)" } : { stroke: "var(--mc-line)" }} />
   </>;
   return <div className="mc-chart-display">
-    <div className="mc-chart-viewbar"><label className="mc-chart-choice">
-      <span className="mc-sr">{say("Kiểu biểu đồ", "Chart type")} · {title}</span>
-      <select value={view} onChange={(event) => setView(event.target.value)}>
-        <option value="column">{say("Biểu đồ cột", "Columns")}</option>
-        <option value="line">{say("Biểu đồ đường", "Line")}</option>
-      </select>
-    </label></div>
-    {!records.length ? <Empty /> : <figure className="mc-plot" aria-label={title} aria-describedby={legendId}>
+    {!records.length ? <Empty /> : <figure className="mc-plot" aria-label={title} aria-describedby={legendId} style={expanded ? { height: 430 } : undefined}>
       <figcaption className="mc-sr">{title}</figcaption>
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         {view === "column" ? <BarChart data={records} margin={{ top: 10, right: 12, left: 0, bottom: 0 }} barCategoryGap="24%">

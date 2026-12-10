@@ -1,175 +1,129 @@
-import { useSavedState, stateRules as rules } from "../state/screenState";
-import { ChartColumn, ChartLine } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import { useSavedState, useScreenMemory, stateRules as rules } from "../state/screenState";
 import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
 import { Field, ReadStatus } from "../interface/Elements";
-import { ChartDisplay, seasonalViews, distributionViews } from "../interface/ChartDisplay";
-import { Plot } from "../interface/Plot";
+import { distributionViews, seasonalViews } from "../interface/ChartDisplay";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
+import { AnalysisSummary, RefreshAnalysis } from "./AnalysisSummary";
+import { AnalysisTabs, useAnalysisTab } from "./AnalysisTabs";
+import { ExploreData } from "./ExploreData";
 import { TopChoice } from "./Controls";
-import { SeasonHeatmap, monthsForSeason } from "./SeasonHeatmap";
-import { SeasonOverview, loadSeasonProfile } from "./SeasonOverview";
-import { AnalysisSummary } from "./AnalysisSummary";
-import { AnalyticsFilterPanel, AnalyticsChartPanel as Card, AnalyticsDataPanel } from "./AnalyticsLayout";
+import { SeasonChart, donutView, groupedColumnView, horizontalView } from "./SeasonChart";
+import { SeasonOverview, loadSeasonProfile, type SeasonProfile } from "./SeasonOverview";
+import { SeasonTimeline } from "./SeasonTimeline";
+import "./season-pilot.css";
+
+const sections = ["overview", "groups", "time"] as const;
+
 export default function SeasonStudy() {
-  const { say } = useWords();
-  const [season, setSeason] = useSavedState("season", "", rules.oneOf(["", "Mùa mưa", "Mùa khô"])),
-    [top, setTop] = useSavedState("top", 10, rules.oneOf([5,8,10])),
-    [month, setMonth] = useSavedState("month", 1, rules.integer(1,12)),
-    [timeView, setTimeView] = useSavedState("time-view", "comparison", rules.oneOf(["comparison","heatmap"]));
-  const allowedMonths = monthsForSeason(season);
-  const effectiveMonth = allowedMonths.includes(month) ? month : allowedMonths[0];
-  const observationsQuery = useRead(
-    ["seasonal-profile", season, top],
-    signal => loadSeasonProfile(signal, season, top),
-    true, "/api/dashboard/seasonal-profile",
-  );
-  return (
-    <div className="mc-stack mc-season-study mc-analytics-page">
-      <AnalyticsFilterPanel refresh={observationsQuery.reload} status={say("Mùa áp dụng cho toàn bộ biểu đồ. Top chỉ giới hạn nhóm bệnh; tháng so sánh chỉ áp dụng biểu đồ cùng tháng qua các năm.", "Season applies to all charts. Top limits disease groups; comparison month only affects the same-month comparison.")}>
-        <Field
-          label={say(
-            "Tháng so sánh qua các năm",
-            "Calendar month across years",
-          )}
-        >
-          <select
-            value={effectiveMonth}
-            onChange={(e) => setMonth(Number(e.target.value))}
-          >
-            {allowedMonths.map(value => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label={say("Mùa", "Season")}>
-          <select value={season} onChange={(e) => setSeason(e.target.value)}>
-            <option value="">{say("Tất cả mùa", "All seasons")}</option>
-            <option value="Mùa mưa">{say("Mùa mưa", "Rainy season")}</option>
-            <option value="Mùa khô">{say("Mùa khô", "Dry season")}</option>
-          </select>
-        </Field>
+  const { say, language } = useWords();
+  const memory = useScreenMemory();
+  const [section, setSection] = useAnalysisTab(sections);
+  const [season, setSeason] = useSavedState("season", "", rules.oneOf(["", "Mùa mưa", "Mùa khô"]));
+  const [top, setTop] = useSavedState("top", 10, rules.oneOf([5, 8, 10]));
+  const [month, setMonth] = useSavedState("month", 1, rules.integer(1, 12));
+  const seasonLabel = season === "Mùa mưa" ? say("Mùa mưa", "Rainy season") :
+    season === "Mùa khô" ? say("Mùa khô", "Dry season") : say("Tất cả mùa", "All seasons");
+  const titles = {
+    overview: say("Tổng quan", "Overview"),
+    groups: say("Nhóm bệnh", "Disease groups"),
+    time: say("Theo thời gian", "Over time"),
+  };
+  const profile = useRead(["seasonal-profile", season, top],
+    signal => loadSeasonProfile(signal, season, top), true, "/api/dashboard/seasonal-profile");
+  const number = new Intl.NumberFormat(language === "vi" ? "vi-VN" : "en");
+
+  return <div className="mc-analytics-page mc-season-study">
+    <section className="mc-season-scope" aria-label={say("Bộ lọc phân tích", "Analysis filters")}>
+      <Field label={say("Mùa", "Season")}>
+        <select value={season} onChange={event => setSeason(event.target.value)}>
+          <option value="">{say("Tất cả mùa", "All seasons")}</option>
+          <option value="Mùa mưa">{say("Mùa mưa", "Rainy season")}</option>
+          <option value="Mùa khô">{say("Mùa khô", "Dry season")}</option>
+        </select>
+      </Field>
+      <div className="mc-analysis-filter-actions">
+        <button type="button" onClick={memory?.reset}>
+          <RotateCcw size={16} aria-hidden="true" />{say("Đặt lại mặc định", "Reset defaults")}
+        </button>
+        <RefreshAnalysis refresh={profile.reload} />
+      </div>
+    </section>
+
+    <AnalysisTabs tabs={sections} titles={titles} value={section} change={setSection}
+      label={say("Các góc phân tích theo mùa", "Season analysis views")}>
+      {section === "groups" && <div className="mc-season-group-scope">
         <TopChoice value={top} change={setTop} />
-        <Field label={say("Hiển thị theo thời gian", "Calendar view")}><select value={timeView} onChange={(event) => setTimeView(event.target.value)}>
-                  <option value="comparison">{say("Cùng tháng qua các năm", "Same month across years")}</option>
-                  <option value="heatmap">{say("Heatmap tháng/năm", "Month/year heatmap")}</option>
-                </select></Field>
-      </AnalyticsFilterPanel>
-      <ReadStatus data={observationsQuery}>
-        {observationsQuery.value && (
-          <>
-            <AnalysisSummary items={[
-              { label: say("Tổng lượt trong mùa đang lọc", "Total encounters in the season filter"), value: observationsQuery.value.total_cases },
-              { label: say("Nhóm hiển thị", "Displayed groups"), value: observationsQuery.value.groups.length },
-              { label: say("Mùa đang chọn", "Selected season"), value: season || say("Tất cả mùa", "All seasons") },
-            ]} />
-            <SeasonOverview data={observationsQuery.value} />
-            <div className="mc-analytics-chart-grid">
-              <Card title={say("So sánh mùa", "Season comparison")} icon={<ChartColumn size={19} />} description={say("Top nhóm bệnh trong mùa đang lọc", "Top disease groups in the season filter")}>
-                <ChartDisplay stateKey="SeasonStudy-ChartDisplay-0"
-                  categoryKind="disease" previewLimit={top} scopeIsFinal
-                  title={say("So sánh mùa", "Season comparison")}
-                  views={seasonalViews}
-                  records={observationsQuery.value.contrast.map((row) => ({
-                    ...row,
-                    label: row.disease_group,
-                  }))}
-                  dimensions={[
-                    {
-                      key: "dry_season_cases",
-                      label: say("Mùa khô", "Dry season"),
-                      color: "var(--mc-chart-amber)",
-                    },
-                    {
-                      key: "rainy_season_cases",
-                      label: say("Mùa mưa", "Rainy season"),
-                      color: "var(--mc-chart-teal)",
-                    },
-                  ]}
-                />
-              </Card>
-              <Card
-                icon={<ChartLine size={19} />}
-                title={timeView === "heatmap" ? say("Lượt bệnh viện theo tháng/năm", "Hospital encounters by month and year") : say("Cùng tháng qua các năm", "Same month across years")}
-                description={timeView === "heatmap" ? season || say("Tất cả mùa", "All seasons") : say(`Tháng ${effectiveMonth} · Mùa đang lọc`, `Month ${effectiveMonth} · Active season filter`)}
-
-              >
-                {timeView === "heatmap" ? <SeasonHeatmap records={observationsQuery.value.monthly} season={season} /> : <Plot stateKey="SeasonStudy-Plot-0"
-                  categoryKind="year"
-                  title="Year over year"
-                  records={observationsQuery.value.monthly.filter(row => row.month === effectiveMonth).map((row) => ({
-                    ...row,
-                    label: row.year,
-                  }))}
-                  dimensions={[
-                    { key: "case_count", label: say("Lượt", "Encounters") },
-                  ]}
-                />}
-              </Card>
-            </div>
-            <Card
-              title={say(
-                "Phân bố nhóm bệnh theo mùa",
-                "Observed seasonal disease groups",
-              )}
-            >
-              <ChartDisplay stateKey="SeasonStudy-ChartDisplay-1"
-                categoryKind="disease" previewLimit={top} scopeIsFinal
-                title={say("Nhóm bệnh trong mùa được chọn", "Disease groups in the selected season")}
-                views={distributionViews}
-                allowedModes={["packed-bubble", "treemap"]}
-                scopeLabel={`${season || say("Tất cả mùa", "All seasons")} · ${say("Các nhóm đang hiển thị", "Displayed groups")}`}
-                colorByCategory
-                records={observationsQuery.value.groups.map((row) => ({ ...row, label: row.disease_group }))}
-                dimensions={[{ key: "case_count", label: say("Lượt bệnh viện", "Hospital encounters") }]}
-              />
-
-            </Card>
-            <AnalyticsDataPanel title={say("Chi tiết nhóm bệnh trong mùa", "Seasonal disease detail")}>
-              <ChartDataDetails stateKey="SeasonStudy-ChartDataDetails-0" title={say("Phân bố nhóm bệnh theo mùa", "Seasonal disease distribution")}>
-                <RecordGrid stateKey="SeasonStudy-RecordGrid-0"
-                  title="Season observations"
-                  records={observationsQuery.value.groups}
-                  columns={[
-                    {
-                      key: "disease_group",
-                      label: say("Nhóm bệnh", "Disease group"),
-                    },
-                    { key: "season", label: say("Mùa", "Season") },
-                    { key: "case_count", label: say("Lượt", "Encounters") },
-                  ]}
-                />
-              </ChartDataDetails>
-            </AnalyticsDataPanel>
-            <AnalyticsDataPanel
-              description={say("Trung bình theo tháng có dữ liệu qua các năm · Mùa đang lọc", "Average across observed years for each month · Active season filter")}
-              title={say(
-                "Tháng có số lượt trung bình lớn nhất",
-                "Peak observed months",
-              )}
-            >
-              <RecordGrid stateKey="SeasonStudy-RecordGrid-1"
-                title="Season peaks"
-                records={observationsQuery.value.peaks}
-                columns={[
-                  {
-                    key: "disease_group",
-                    label: say("Nhóm bệnh", "Disease group"),
-                  },
-                  { key: "peak_month", label: say("Tháng", "Month") },
-                  {
-                    key: "avg_cases",
-                    label: say("Lượt trung bình", "Average encounters"),
-                  },
-                ]}
-              />
-            </AnalyticsDataPanel>
-          </>
-        )}
+      </div>}
+      <ReadStatus data={profile}>
+        {profile.value && (section === "overview" ? <>
+          <AnalysisSummary items={[
+            { label: say("Tổng lượt trong mùa đang lọc", "Total encounters in the season filter"), value: number.format(profile.value.total_cases) },
+            { label: say("Mùa đang chọn", "Selected season"), value: seasonLabel },
+            { label: say("Tháng có dữ liệu", "Observed months"), value: number.format(profile.value.observed_periods) },
+          ]} />
+          <SeasonOverview data={profile.value} />
+        </> : section === "groups" ? <SeasonGroups data={profile.value} seasonLabel={seasonLabel} /> :
+          <SeasonTimeline data={profile.value} season={season} month={month} changeMonth={setMonth} />)}
       </ReadStatus>
+      <ExploreData view="seasonal" filters={{ season }} stateKey={section} />
+    </AnalysisTabs>
+  </div>;
+}
+
+function SeasonGroups({ data, seasonLabel }: { data: SeasonProfile; seasonLabel: string }) {
+  const { say, language } = useWords();
+  const number = new Intl.NumberFormat(language === "vi" ? "vi-VN" : "en");
+  const distribution = say("Phân bố nhóm bệnh theo mùa", "Observed seasonal disease groups");
+  const details = say("Chi tiết nhóm bệnh trong mùa", "Seasonal disease detail");
+  const peaks = say("Tháng có số lượt trung bình lớn nhất", "Peak observed months");
+  const scope = say("Trong các nhóm đang hiển thị", "Within the displayed groups");
+  const unit = say(" lượt", " encounters");
+  return <>
+    <AnalysisSummary items={[
+      { label: say("Nhóm bệnh hiển thị", "Displayed disease groups"), value: data.groups.length },
+      { label: say("Tổng lượt trong các nhóm hiển thị", "Encounters in the displayed groups"), value: number.format(data.groups.reduce((sum, row) => sum + Number(row.case_count), 0)) },
+    ]} />
+    <SeasonChart stateKey="SeasonStudy-ChartDisplay-1" title={distribution} categoryKind="disease" colorByCategory
+      description={scope} scopeLabel={seasonLabel + " · " + scope}
+      views={[{ ...horizontalView, vi: "Thanh xếp hạng", en: "Ranked bars" }, donutView, distributionViews[1], distributionViews[0]]}
+      records={data.groups.map(row => ({ ...row, label: row.disease_group }))}
+      dimensions={[{ key: "case_count", label: say("Lượt bệnh viện", "Hospital encounters"), unit }]} />
+    <SeasonChart stateKey="SeasonStudy-ChartDisplay-0" title={say("So sánh mùa", "Season comparison")} categoryKind="disease"
+      description={say("Top nhóm bệnh trong mùa đang lọc", "Top disease groups in the season filter")}
+      views={[groupedColumnView,
+        { ...seasonalViews[0], vi: "Thanh ngang theo nhóm", en: "Grouped horizontal bars" },
+        { ...seasonalViews[1], vi: "So sánh Lollipop", en: "Lollipop comparison" }]}
+      records={data.contrast.map(row => ({ ...row, label: row.disease_group }))}
+      dimensions={[
+        { key: "dry_season_cases", label: say("Mùa khô", "Dry season"), color: "var(--mc-chart-amber)", unit },
+        { key: "rainy_season_cases", label: say("Mùa mưa", "Rainy season"), color: "var(--mc-chart-teal)", unit },
+      ]} />
+    <div className="mc-season-tables">
+      <section className="mc-panel" aria-label={details}>
+        <h2>{details}</h2>
+        <ChartDataDetails stateKey="SeasonStudy-ChartDataDetails-0" title={details}>
+          <RecordGrid stateKey="SeasonStudy-RecordGrid-0" title={details}
+            records={data.groups} columns={[
+            { key: "disease_group", label: say("Nhóm bệnh", "Disease group") },
+            { key: "season", label: say("Mùa", "Season"), render: () => seasonLabel },
+            { key: "case_count", label: say("Lượt", "Encounters") },
+          ]} />
+        </ChartDataDetails>
+      </section>
+      <section className="mc-panel" aria-label={peaks}>
+        <h2>{peaks}</h2>
+        <p className="mc-panel-description">{say("Trung bình theo tháng có dữ liệu qua các năm.", "Average across observed years for each month.")}</p>
+        <ChartDataDetails stateKey="SeasonStudy-ChartDataDetails-1" title={peaks}>
+          <RecordGrid stateKey="SeasonStudy-RecordGrid-1" title={peaks} records={data.peaks} columns={[
+            { key: "disease_group", label: say("Nhóm bệnh", "Disease group") },
+            { key: "peak_month", label: say("Tháng", "Month") },
+            { key: "avg_cases", label: say("Lượt trung bình", "Average encounters") },
+          ]} />
+        </ChartDataDetails>
+      </section>
     </div>
-  );
+  </>;
 }

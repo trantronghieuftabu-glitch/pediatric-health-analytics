@@ -428,6 +428,13 @@ const vi: LocaleMessages = {
   'parent.location.coords': 'Tọa độ: {{latitude}}, {{longitude}}',
   'parent.location.getGps': 'Lấy định vị',
   'parent.location.retryGps': 'Lấy lại định vị',
+  'parent.location.findingProvince': 'Đang xác định tỉnh/thành phố…',
+  'parent.location.resolved': 'Đã xác định vị trí',
+  'parent.location.gpsName': 'Vị trí hiện tại',
+  'parent.location.unknownProvince': 'Chưa xác định được tỉnh/thành phố. Bạn có thể xem kết quả theo vị trí hiện tại hoặc tự chọn.',
+  'parent.location.permissionDenied': 'Bạn chưa cho phép định vị. Hãy cấp quyền hoặc chọn Tự chọn.',
+  'parent.location.unavailable': 'Không lấy được vị trí. Hãy thử lại hoặc chọn Tự chọn.',
+  'parent.location.reloadProvinces': 'Tải lại danh sách tỉnh/thành phố',
   'parent.location.coordsOnly':
     'Đã lấy vị trí để lấy thời tiết: {{latitude}}, {{longitude}}.',
   'parent.location.deniedMessage':

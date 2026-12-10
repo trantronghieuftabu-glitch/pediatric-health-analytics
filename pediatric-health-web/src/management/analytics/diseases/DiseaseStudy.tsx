@@ -9,11 +9,13 @@ import { useRead } from "../../state/resources";
 import { useWords } from "../../state/locale";
 import { Field, ReadStatus, Empty } from "../../interface/Elements";
 import { PeriodPicker } from "../../interface/PeriodPicker";
+import { SearchableCombobox } from "../../interface/SearchableCombobox";
 import { RecordGrid } from "../../interface/RecordGrid";
 import { ChartDataDetails } from "../../interface/ChartDataDetails";
 import { DiseaseChart } from "./DiseaseChart";
 import type { Row } from "../../network/client";
-import { diseaseOptions, diseaseAnalysis, diseasePeriods, diseaseChart, diseaseReadError, emptySelection, isDiseaseSelection, type DiseaseSelection, type DiseaseView } from "./diseaseApi";
+import { diseaseOptions, diseaseAnalysis, diseasePeriods, diseaseChart, diseaseReadError, diseaseScope, emptySelection, isDiseaseSelection, type DiseaseSelection, type DiseaseView } from "./diseaseApi";
+import { ExploreData } from "../ExploreData";
 import { DiseasePicker } from "./DiseasePicker";
 import "./disease-study.css";
 
@@ -88,7 +90,10 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
             <label className="mc-icd-check"><input type="checkbox" checked={selection.includeUnknown} onChange={e => update({ includeUnknown: e.target.checked })} />{say("Tính cả lượt chưa có tháng tuổi", "Include encounters missing age in months")}</label>
           </>}
           {view === "gender" && <Field label={say("Giới tính", "Gender")}><select value={selection.gender} onChange={e => update({ gender: e.target.value })}><option value="">{say("Tất cả (gồm chưa xác định)", "All, including unspecified")}</option>{options.value?.genders.map(gender => <option key={gender}>{gender}</option>)}</select></Field>}
-          {view === "areas" && <Field label={say("Tỉnh/thành phố", "Province")}><select value={selection.province} onChange={e => update({ province: e.target.value })}><option value="">{say("Tất cả địa phương", "All provinces")}</option><option value="__unknown">{unknown}</option>{options.value?.provinces.map(p => <option key={p.code} value={p.code}>{p.code} · {p.name || unknown}</option>)}</select></Field>}
+          {view === "areas" && <SearchableCombobox label={say("Tỉnh/thành phố", "Province")} searchLabel={say("Tìm địa phương", "Find a province")}
+            placeholder={say("Tất cả địa phương", "All provinces")} value={selection.province} onChange={province => update({ province })}
+            options={[{ value: "", label: say("Tất cả địa phương", "All provinces") }, { value: "__unknown", label: unknown },
+              ...(options.value?.provinces ?? []).map(p => ({ value: p.code, label: p.code + " · " + (p.name || unknown) }))]} />}
     </AnalyticsFilterPanel>
     <ReadStatus data={{ ...results, error: diseaseReadError(results.error) }}>
       {results.value && <>
@@ -126,5 +131,6 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
         </AnalyticsDataPanel>
       </>}
     </ReadStatus>
+    <ExploreData kind="icd" view={view} filters={diseaseScope(selection)} codes={codes} enabled={valid} />
   </div>;
 }
