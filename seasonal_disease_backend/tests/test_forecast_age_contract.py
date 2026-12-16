@@ -280,3 +280,37 @@ def test_read_api_contract_and_forecast_permission(harness, endpoint, account, s
         assert row["disease_group"] == "Fixture" and row["predicted_cases"] == 2
         if endpoint == "results":
             assert row["age_group"] == "1-5 tuổi"
+
+
+def test_forecast_status_warns_about_low_latest_volume_without_shifting_period():
+    from datetime import datetime
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+
+    from app.models import MonthlyStatistic, PatientRecord
+    from app.routers.forecast import _forecast_window, _source_coverage
+
+    engine = create_engine("sqlite:///:memory:")
+    for model in (MonthlyStatistic, PatientRecord):
+        model.__table__.create(engine)
+    with Session(engine) as db:
+        db.add(PatientRecord(data_type="predict_current", check_in_date=datetime(2025, 4, 30),
+            disease_group="Synthetic", age_group="Unknown", period="2025-04",
+            year=2025, month=4, season="Spring"))
+        db.add_all(MonthlyStatistic(data_type="predict_current", period=period,
+            year=int(period[:4]), month=int(period[-2:]), case_count=count,
+            season="Spring", disease_group="Synthetic", age_group="Unknown")
+            for period, count in (("2024-12", 90), ("2025-01", 100), ("2025-02", 100),
+                                  ("2025-03", 110), ("2025-04", 65)))
+        db.commit()
+        latest, next_period = _forecast_window(db)
+        assert (latest, next_period) == ("2025-04", "2025-05")
+        assert _source_coverage(db, latest) == {
+            "source_missing_periods": [], "source_coverage_warning": True,
+        }
+        db.query(MonthlyStatistic).filter_by(period="2025-03").delete()
+        db.commit()
+        assert _source_coverage(db, latest) == {
+            "source_missing_periods": ["2025-03"], "source_coverage_warning": False,
+        }

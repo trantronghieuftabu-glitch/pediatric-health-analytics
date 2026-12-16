@@ -94,8 +94,8 @@ class NotificationService:
 
 def write_forecast_notification(db, user_id: int, event_key: str):
     payload = NotificationCreate(type="forecast_completed",
-        title="Forecast hoàn tất / Forecast completed",
-        message="Kết quả dự báo đã được lưu. / Forecast results were saved.",
+        title="Dự đoán đã hoàn thành",
+        message="Kết quả dự đoán đã được lưu.",
         target_path="/?section=forecast", event_key=event_key)
     return NotificationService(db, user_id).create(payload)
 

@@ -6,14 +6,16 @@ Hai hệ thống AI hiện hành:
 - Forecast mùa vụ: **Extra Trees**, 15 đặc trưng, scikit-learn **1.5.2**. Dashboard và màn Dự báo số ca bệnh chạy nền cho đúng một tháng sau kỳ dữ liệu thực tế mới nhất.
 - Weather AI: **Count V2**, 221 models Poisson, 45 đặc trưng, số lượt H14; SHAP giải thích trên log-count. Parent không fallback sang Binary V3; endpoint V3 cũ trả 410.
 
-## Tính năng bản 10/12/2026
+## Tính năng bản nghiệm thu 11/12/2026
 
 - Dashboard và Dự báo số ca bệnh tự xác định tháng kế tiếp. Forecast Worker xử lý nền, giữ lịch sử theo phiên bản nguồn và thông báo cho người chạy khi giao dịch lưu kết quả hoàn tất.
 - Analytics theo nhóm bệnh và bệnh cụ thể hỗ trợ bộ lọc, màn **Toàn bộ số liệu**, drill-down và xuất dữ liệu. Import có bước xem trước và kiểm soát xung đột với Forecast.
 - Admin/Staff quản lý tài liệu theo chủ đề và thư viện tham khảo chung theo nhóm bệnh. Cổng phụ huynh có Home, Dự báo, tra cứu triệu chứng, định vị GPS hoặc chọn địa phương và biểu đồ đóng góp SHAP.
 - GPS, thời tiết và tìm kiếm tài liệu y khoa trực tuyến phụ thuộc quyền trình duyệt, kết nối và dịch vụ bên ngoài. Kiểm thử source không xác nhận các dịch vụ đó đang khả dụng.
 
-## Phạm vi source công khai
+Bản 11/12/2026 yêu cầu SQL Server v028 khi khởi động, giới hạn thử đăng nhập thất bại theo nguồn kết nối và thu hồi các phiên khác khi đổi mật khẩu. Dashboard và màn Dự báo cảnh báo khi thiếu kỳ dữ liệu hoặc số lượt tháng cuối thấp bất thường. Kỳ dự đoán vẫn là tháng kế tiếp. Danh sách thông báo hiển thị theo VI/EN.
+
+## Phạm vi mã nguồn
 
 Gói source sạch không kèm dữ liệu bệnh viện, workbook train/predict, Database/SQL backup, notebooks có output, logs, `.env`, model binaries hoặc Count V2 bundle. Việc có model trong project local **không chứng minh có quyền phân phối công khai**. Metadata Extra Trees chỉ mô tả contract, không thay thế trọng số model.
 
@@ -49,13 +51,13 @@ Chỉ chạy ứng dụng sau khi đã có database hợp lệ:
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-`.env.example` tắt Parent Count vì source công khai không chứa bundle. Khi đã có bundle **được phép dùng**, đặt `WEATHER_AI_COUNT_V2_PARENT_ENABLED=true` có chủ đích. Bật cờ khi chưa có bundle sẽ làm preload thất bại; không có model thay thế ngầm. Không thay đổi `.env` của một hệ thống đang dùng chỉ để thử source.
+`.env.example` tắt Parent Count vì bản phát hành mã nguồn không chứa bundle. Khi đã có bundle **được phép dùng**, đặt `WEATHER_AI_COUNT_V2_PARENT_ENABLED=true` có chủ đích. Bật cờ khi chưa có bundle sẽ làm preload thất bại; không có model thay thế ngầm. Không thay đổi `.env` của một hệ thống đang dùng chỉ để thử source.
 
 ## SQL Server
 
 Xem [hướng dẫn vận hành](docs/sqlserver_migration/OPERATIONS.md). SQL Server/ODBC phải được cài riêng. Ví dụ trong `.env.example` dùng instance local `.\SQLEXPRESS`, Windows Authentication và tên database `Graduation_PediatricHealth`; sửa theo máy triển khai của mình.
 
-Startup MSSQL đọc marker/checksum, bảng và constraint. Môi trường nghiệm thu dùng 50 bảng đến v028, gồm phiên bản dữ liệu, lịch sử Forecast và danh mục 63 tỉnh. Xem [vòng đời dữ liệu v028](docs/sqlserver_migration/V028_DATA_LIFECYCLE.md). Gói source công khai có script schema và migration, còn database và snapshot phải được cấp riêng theo quy trình của người quản trị.
+Startup SQL Server yêu cầu v028 và kiểm tra marker, checksum, 50 bảng cùng các ràng buộc. Schema v028 gồm phiên bản dữ liệu, lịch sử Forecast và danh mục 63 tỉnh. Xem [vòng đời dữ liệu v028](docs/sqlserver_migration/V028_DATA_LIFECYCLE.md). Bản phát hành mã nguồn có script schema và migration, còn database và snapshot phải được cấp riêng theo quy trình của người quản trị.
 
 ## Artifacts riêng
 
@@ -90,7 +92,7 @@ Hai kiểm thử dùng phản hồi XML PubMed gốc và một kiểm thử dùn
 
 ```powershell
 # Frontend, trong pediatric-health-web
-npm.cmd test -- --maxWorkers=1 --minWorkers=1
+npm.cmd test -- --maxWorkers=1
 npm.cmd run typecheck
 npm.cmd run build
 

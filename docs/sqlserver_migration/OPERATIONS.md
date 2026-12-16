@@ -18,11 +18,12 @@ Dùng môi trường mới Python 3.11 theo README hoặc Conda `seasonal_backen
 ## Schema và các script
 
 - Baseline có 44 bảng, sau Notifications có 45, sau v027 có 47 và sau v028 có **50 bảng**.
-- Bản hiện hành xác minh baseline, snapshot-import marker, Notifications v024/v025, cặp marker/schema v026, checksum và trusted FK/CHECK. Bản nghiệm thu dùng v028.
+- Backend chính thức yêu cầu SQL Server **v028 với 50 bảng**. Startup kiểm tra marker, checksum, các cột và chỉ mục cần thiết, danh mục 63 tỉnh và ràng buộc FK/CHECK. Trình kiểm tra schema độc lập có thể đọc schema cũ để kiểm thử và chuẩn bị migration.
+- Với `GRADUATION_ENV=production`, Backend yêu cầu SQL Server.
 - Startup MSSQL chỉ kiểm tra; không `create_all`, migrate SQLite, seed hoặc sửa dữ liệu. Worker có thể ghi sau khi ứng dụng thực sự được phép chạy; đọc schema không đồng nghĩa mọi API đều chỉ đọc.
 - `migrations/sqlserver_baseline_v1.sql` là baseline frozen. `migrations/v024_notifications.sql` và `v025_notification_permissions.sql` là các extension được áp dụng riêng sau phê duyệt/backup. Không chạy lại trên database đang dùng chỉ để thử source.
-- `migrations/v026_patient_month_age.sql` đồng bộ nhóm tuổi theo tháng tuổi đã ghi nhận, cập nhật `monthly_statistics` và bỏ riêng cột ngày sinh bệnh nhi. Trước khi áp dụng, phục hồi bản backup checksum thành database kiểm thử rồi đối chiếu lượt khám, nhóm tuổi, dữ liệu không liên quan và khả năng rollback. Backend hỗ trợ schema v1 trước khi chuyển đổi và kiểm tra cặp marker/cột sau v026. Startup không chạy migration.
-- `migrations/v027_parent_display.sql` yêu cầu schema sau v026 và bổ sung `parent_display_settings` cùng `parent_disease_references`, nâng tổng số lên **47 bảng**. Chạy riêng sau khi phê duyệt và xác minh bản backup mới. Script chạy trong một transaction, kiểm tra checksum và ràng buộc. Khi chưa áp dụng, Count V2 dùng giới hạn mặc định 5, còn hai chức năng quản trị mới cần v027. Triển khai Backend và Frontend cùng phiên bản để trình duyệt dùng giới hạn do máy chủ trả về.
+- `migrations/v026_patient_month_age.sql` đồng bộ nhóm tuổi theo tháng tuổi đã ghi nhận, cập nhật `monthly_statistics` và bỏ riêng cột ngày sinh bệnh nhi. Trước khi áp dụng, phục hồi bản backup checksum thành database kiểm thử rồi đối chiếu lượt khám, nhóm tuổi, dữ liệu không liên quan và khả năng rollback. Trình kiểm tra migration đối chiếu marker và cột sau v026.
+- `migrations/v027_parent_display.sql` yêu cầu schema sau v026 và bổ sung `parent_display_settings` cùng `parent_disease_references`, nâng tổng số lên **47 bảng**. Chạy riêng sau khi phê duyệt và xác minh bản backup mới. Script chạy trong một transaction, kiểm tra checksum và ràng buộc. Migration này là điều kiện trước v028. Triển khai Backend và Frontend cùng phiên bản để trình duyệt dùng giới hạn do máy chủ trả về.
 - [v028](V028_DATA_LIFECYCLE.md) bổ sung phiên bản dữ liệu, lịch sử Forecast và danh mục phân miền. Dùng bản sao QA, backup đã phục hồi thử và trình chạy có kiểm tra marker/checksum trước triển khai.
 - `scripts/migrate_sqlserver.py` dành cho quy trình migration có snapshot/evidence được phép, không phải lệnh cài tự động cho người tải source. Không tự tạo marker xác minh hoặc đưa workbook bệnh viện lên GitHub để vượt readiness.
 
@@ -52,6 +53,10 @@ npm.cmd run dev
 Frontend: `http://127.0.0.1:5173`; API: `http://127.0.0.1:8000/docs`. Startup SQL Server thành công ghi `Database verified: mssql / <database>`.
 
 Source-only không chứa AI artifacts. Template tắt Parent Count; chỉ bật lại có chủ đích khi bundle đã được cấp và kiểm tra pin. Forecast cần artifact và tham chiếu train được phép; không tự thay bằng dữ liệu bệnh viện public, model cũ hoặc kết quả retrain.
+
+## Đăng nhập
+
+Backend giới hạn 10 lần thử thất bại trong 60 giây theo nguồn kết nối. Địa chỉ IPv6 được gộp theo dải /64. Mỗi tiến trình giữ bộ đếm riêng trong bộ nhớ. Khi đi qua proxy, cấu hình Uvicorn chỉ tin cậy các địa chỉ proxy được kiểm soát. SQL Server yêu cầu token có phiên hợp lệ. Đổi mật khẩu thu hồi các phiên khác trong cùng giao dịch và giữ phiên hiện tại.
 
 ## Dừng và sao lưu
 

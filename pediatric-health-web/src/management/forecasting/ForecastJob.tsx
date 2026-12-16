@@ -117,7 +117,10 @@ export function ForecastToolbar({ data, run, refresh, children }: {
         </div>
       </div>
     </div>
-    {run && <ForecastStatusRow data={data} />}
+    {run && <>
+      <ForecastStatusRow data={data} />
+      {data.value && <ForecastSourceWarning data={data.value} />}
+    </>}
   </section>;
 }
 
@@ -149,6 +152,20 @@ function ForecastStatusRow({ data }: { data: ReturnType<typeof useForecastDataSt
   </div>;
 }
 
+function ForecastSourceWarning({ data }: { data: ForecastDataStatus }) {
+  const { say } = useWords();
+  const missing = data.source_missing_periods?.map(formatForecastMonth).join(", ");
+  if (missing) return <p className="mc-muted" role="status">
+    {say(`Chưa có số liệu cho các tháng cần thiết (${missing}). Hãy kiểm tra bộ dữ liệu đã nhập.`,
+      `Required months are missing (${missing}). Check the imported dataset.`)}
+  </p>;
+  if (!data.source_coverage_warning) return null;
+  return <p className="mc-muted" role="status">
+    {say("Tháng cuối có ít lượt khám hơn hẳn các tháng trước. Hãy kiểm tra xem dữ liệu đã được nhập đủ chưa.",
+      "The latest month has substantially fewer visits than earlier months. Check whether the import is complete.")}
+  </p>;
+}
+
 export function ForecastRunConfirmation({ data, dismiss }: { data: ForecastDataStatus; dismiss: () => void }) {
   const { running, start } = useForecastJob();
   const { say } = useWords();
@@ -164,5 +181,6 @@ export function ForecastRunConfirmation({ data, dismiss }: { data: ForecastDataS
       ? say(`Dữ liệu thực tế đến tháng ${formatForecastMonth(latest)}. Hệ thống sẽ dự đoán tháng ${formatForecastMonth(next)}.`,
         `Actual data through ${formatForecastMonth(latest)}. The system will forecast ${formatForecastMonth(next)}.`)
       : say("Chưa có dữ liệu lượt khám để dự đoán.", "No encounter data is available for forecasting.")}</p>
+    <ForecastSourceWarning data={data} />
   </ConfirmAction>;
 }

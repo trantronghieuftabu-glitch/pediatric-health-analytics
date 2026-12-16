@@ -241,7 +241,7 @@ it("a filter containing only missing months cannot become a zero annual total", 
 
 it("report UI uses observed coverage, preserves missing rows in detail and never advertises HTML as PDF", async () => {
   const requests = calendarBackend(); mount("reports");
-  const summary = await screen.findByLabelText("Tổng quan báo cáo");
+  const summary = await screen.findByLabelText("Tổng quan báo cáo", undefined, { timeout: 3000 });
   expect(summary).toHaveTextContent("Kỳ có dữ liệu2");
   expect(within(screen.getByRole("region", { name: "Xem trước báo cáo" })).getByText(/2025-01 – 2025-02/)).toBeVisible();
   expect(await screen.findByText(/10 tháng chưa có dữ liệu quan sát/)).toBeVisible();

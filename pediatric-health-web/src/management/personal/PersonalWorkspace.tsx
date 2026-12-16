@@ -13,7 +13,7 @@ import {
 } from "../interface/Elements";
 import { Pager, RecordGrid } from "../interface/RecordGrid";
 import { useActivity, useNotificationPreference } from "./activity";
-import { notificationPageSize } from "./notificationApi";
+import { notificationPageSize, presentNotification } from "./notificationApi";
 function Profile() {
   const { say } = useWords(),
     { operator, revalidate, signOut } = useOperator();
@@ -182,6 +182,7 @@ function Profile() {
               setPassword("");
               setConfirmation("");
               setCurrentPassword("");
+              sessions.reload();
             }
             if (action.type === "others")
               await gateway.send("/api/auth/sessions/revoke-others", {
@@ -210,7 +211,7 @@ function Profile() {
   );
 }
 function Inbox() {
-  const { say } = useWords();
+  const { say, language } = useWords();
   const { operator } = useOperator();
   const [offset, setOffset] = useState(0), [confirmClear, setConfirmClear] = useState(false);
   const activity = useActivity(operator!.id, offset);
@@ -234,7 +235,7 @@ function Inbox() {
         </div>
       }
     >
-      <p className="mc-muted">{say("Thông báo của tài khoản về nhập dữ liệu dùng chung, Forecast của bạn và thay đổi quyền truy cập.", "Account notifications for shared imports, your Forecast runs and access changes.")}</p>
+      <p className="mc-muted">{say("Thông báo của tài khoản về nhập dữ liệu dùng chung, các dự đoán bạn thực hiện và thay đổi quyền truy cập.", "Account notifications for shared imports, your Forecast runs and access changes.")}</p>
       <p className="mc-muted">{say("Lịch sử cũ trên trình duyệt được giữ nguyên và không tự nhập vào danh sách này.", "Old browser history is preserved and is not imported into this inbox.")}</p>
       <p role="status">{unread === undefined ? say("Chưa tải được số chưa đọc.", "Unread count is unavailable.") : say(`${unread} thông báo chưa đọc`, `${unread} unread notifications`)}</p>
       <Failure error={activity.actionError} retry={retry} />
@@ -243,7 +244,7 @@ function Inbox() {
         title={say("Danh sách thông báo", "Notification list")}
         exportLabels
         exportFilename="graduation-notifications.csv"
-        records={items.map((item) => ({ ...item, readStatus: item.read_at ? say("Đã đọc", "Read") : say("Chưa đọc", "Unread") })) as unknown as Row[]}
+        records={items.map((item) => ({ ...presentNotification(item, language), readStatus: item.read_at ? say("Đã đọc", "Read") : say("Chưa đọc", "Unread") })) as unknown as Row[]}
         columns={[
           { key: "title", label: say("Nội dung", "Message") },
           { key: "message", label: say("Chi tiết", "Details") },
@@ -266,7 +267,7 @@ function Inbox() {
       </ReadStatus>
       {confirmClear && <ConfirmAction title={say("Xóa tất cả thông báo của tài khoản?", "Clear this account's notifications?")}
         dismiss={() => setConfirmClear(false)} accept={async () => { await activity.clear(); setOffset(0); }}>
-        <p>{say("Lịch sử thông báo trên server sẽ bị xóa. Dữ liệu nghiệp vụ được giữ nguyên.", "Server notifications will be deleted. Business records remain unchanged.")}</p>
+        <p>{say("Lịch sử thông báo trên máy chủ sẽ bị xóa. Dữ liệu nghiệp vụ được giữ nguyên.", "Server notifications will be deleted. Business records remain unchanged.")}</p>
       </ConfirmAction>}
     </Card>
   );

@@ -1,11 +1,13 @@
-﻿from fastapi import APIRouter, Depends, Query, HTTPException
+﻿from statistics import median
+
+from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import ForecastResult, MonthlyStatistic, PatientRecord, User
-from app.periods import MONTH_PERIOD_PATTERN
+from app.periods import MONTH_PERIOD_PATTERN, previous_period
 from app.security import get_current_user_read_only, require_permission, user_has_permission
 from app.services.dataset_lifecycle import (
     DatasetBusy, current_forecast_rows, forecast_data_status, latest_dataset_version,
@@ -27,6 +29,24 @@ def _forecast_window(db: Session) -> tuple[str | None, str | None]:
     year, month = latest.year, latest.month
     following = f"{year + 1}-01" if month == 12 else f"{year}-{month + 1:02d}"
     return f"{year}-{month:02d}", following
+
+
+def _source_coverage(db: Session, latest: str | None) -> dict:
+    if latest is None:
+        return {"source_missing_periods": [], "source_coverage_warning": False}
+    history = [latest]
+    for _ in range(4):
+        history.append(previous_period(history[-1]))
+    totals = dict(db.execute(
+        select(MonthlyStatistic.period, func.sum(MonthlyStatistic.case_count))
+        .where(MonthlyStatistic.data_type == "predict_current", MonthlyStatistic.period.in_(history))
+        .group_by(MonthlyStatistic.period)
+    ).all())
+    missing = sorted(period for period in history if not totals.get(period))
+    # An unusually low volume merits a check. It cannot establish coverage or
+    # change the actual-data month or the forecast target.
+    low_volume = not missing and totals[latest] < 0.7 * median(totals[p] for p in history[1:])
+    return {"source_missing_periods": missing, "source_coverage_warning": low_volume}
 
 
 @router.post("/run", status_code=202)
@@ -66,6 +86,7 @@ def get_data_status(
     forecast_window = {
         "latest_source_period": latest_source_period,
         "next_forecast_period": next_forecast_period,
+        **_source_coverage(db, latest_source_period),
     }
     if not lifecycle_enabled(db):
         return {"status": status, **forecast_window}

@@ -1,7 +1,12 @@
+from collections import deque
 from datetime import datetime
+from ipaddress import IPv6Address, ip_address, ip_network
+from threading import Lock
+from time import monotonic
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, Field
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -17,6 +22,64 @@ from app.security import (
 )
 
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
+
+_LOGIN_WINDOW = 60
+_LOGIN_ATTEMPTS = 10
+_MAX_LOGIN_SOURCES = 4096
+_login_attempts: dict[str, deque[float]] = {}
+_login_attempts_lock = Lock()
+
+
+def _login_source(request: Request) -> str:
+    # Uvicorn resolves proxy headers only from its configured trusted proxies.
+    host = _client_ip(request) or "unknown"
+    try:
+        address = ip_address(host)
+    except ValueError:
+        return host
+    if isinstance(address, IPv6Address):
+        if address.ipv4_mapped is not None:
+            return str(address.ipv4_mapped)
+        return str(ip_network(f"{address}/64", strict=False))
+    return str(address)
+
+
+def _reserve_login_attempt(source: str) -> tuple[str, float]:
+    now = monotonic()
+    cutoff = now - _LOGIN_WINDOW
+    with _login_attempts_lock:
+        if source not in _login_attempts and len(_login_attempts) >= _MAX_LOGIN_SOURCES:
+            for key, attempts in list(_login_attempts.items()):
+                if not attempts or attempts[-1] <= cutoff:
+                    del _login_attempts[key]
+            if len(_login_attempts) >= _MAX_LOGIN_SOURCES:
+                source = "overflow"
+        attempts = _login_attempts.setdefault(source, deque())
+        while attempts and attempts[0] <= cutoff:
+            attempts.popleft()
+        if len(attempts) >= _LOGIN_ATTEMPTS:
+            retry = max(1, int(attempts[0] + _LOGIN_WINDOW - now) + 1)
+            raise HTTPException(429, "Thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.",
+                                headers={"Retry-After": str(retry)})
+        attempts.append(now)
+    return source, now
+
+
+def _release_login_attempt(source: str, attempt: float) -> None:
+    with _login_attempts_lock:
+        attempts = _login_attempts.get(source)
+        if attempts and attempt in attempts:
+            attempts.remove(attempt)
+            if not attempts:
+                del _login_attempts[source]
+
+
+def _locked_account(db: Session, user_id: int):
+    # Serialize SQL Server session creation with password changes on this account.
+    query = select(User.password_hash, User.is_active).where(User.id == user_id)
+    query = query.with_hint(User, "WITH (UPDLOCK, ROWLOCK)", dialect_name="mssql")
+    return db.execute(query).one_or_none()
+
 
 
 class ChangePasswordPayload(BaseModel):
@@ -47,9 +110,6 @@ def _serialize_user(db: Session, user: User) -> dict:
 
 
 def _client_ip(request: Request) -> str | None:
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
     return request.client.host if request.client else None
 
 
@@ -78,12 +138,17 @@ def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db),
 ):
+    source, attempt = _reserve_login_attempt(_login_source(request))
     user = db.query(User).filter(User.username == form_data.username).first()
+    password_hash = user.password_hash if user else None
 
-    if not user or not verify_password(form_data.password, user.password_hash):
+    if password_hash is None or not verify_password(form_data.password, password_hash):
         raise HTTPException(status_code=401, detail="Sai tên đăng nhập hoặc mật khẩu.")
 
-    if not user.is_active:
+    credentials = _locked_account(db, user.id)
+    if credentials is None or credentials.password_hash != password_hash:
+        raise HTTPException(401, "Sai tên đăng nhập hoặc mật khẩu.")
+    if not credentials.is_active:
         raise HTTPException(status_code=403, detail="Tài khoản đã bị khóa.")
 
     session = LoginSession(
@@ -103,6 +168,7 @@ def login(
         }
     )
 
+    _release_login_attempt(source, attempt)
     return TokenResponse(access_token=token)
 
 
@@ -139,14 +205,21 @@ def change_password(
     payload: ChangePasswordPayload,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    current_sid: int | None = Depends(get_current_session_id),
 ):
-    if not verify_password(payload.current_password, current_user.password_hash):
+    previous_hash = current_user.password_hash
+    if not verify_password(payload.current_password, previous_hash):
         raise HTTPException(status_code=400, detail="Mật khẩu hiện tại không đúng.")
 
     if payload.current_password == payload.new_password:
         raise HTTPException(status_code=400, detail="Mật khẩu mới phải khác mật khẩu cũ.")
 
-    current_user.password_hash = hash_password(payload.new_password)
+    new_hash = hash_password(payload.new_password)
+    credentials = _locked_account(db, current_user.id)
+    if credentials is None or not credentials.is_active or credentials.password_hash != previous_hash:
+        raise HTTPException(409, "Thông tin đăng nhập vừa thay đổi. Vui lòng thử lại.")
+    current_user.password_hash = new_hash
+    _revoke_other_sessions(db, current_user.id, current_sid)
     db.commit()
 
     return {"message": "Đổi mật khẩu thành công."}
@@ -195,20 +268,15 @@ def revoke_other_sessions(
     current_user: User = Depends(get_current_user),
     current_sid: int | None = Depends(get_current_session_id),
 ):
-    query = db.query(LoginSession).filter(
-        LoginSession.user_id == current_user.id,
-        LoginSession.revoked_at.is_(None),
-    )
-
-    if current_sid is not None:
-        query = query.filter(LoginSession.id != current_sid)
-
-    sessions = query.all()
-    now = datetime.utcnow()
-
-    for s in sessions:
-        s.revoked_at = now
-
+    revoked = _revoke_other_sessions(db, current_user.id, current_sid)
     db.commit()
+    return {"revoked": revoked}
 
-    return {"revoked": len(sessions)}
+
+def _revoke_other_sessions(db: Session, user_id: int, current_sid: int | None) -> int:
+    statement = update(LoginSession).where(
+        LoginSession.user_id == user_id, LoginSession.revoked_at.is_(None),
+    )
+    if current_sid is not None:
+        statement = statement.where(LoginSession.id != current_sid)
+    return db.execute(statement.values(revoked_at=datetime.utcnow())).rowcount

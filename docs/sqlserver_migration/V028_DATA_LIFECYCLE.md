@@ -1,6 +1,6 @@
 # Graduation — Vòng đời dữ liệu v028
 
-Bản phát hành 10/12/2026 đã nghiệm thu với schema v028. Các bước dưới đây dành cho quản trị viên có quyền sử dụng database và bản sao QA.
+Bản 11/12/2026 yêu cầu schema v028 khi khởi động ứng dụng với SQL Server. Các bước dưới đây dành cho quản trị viên có quyền sử dụng database và bản sao QA.
 
 ## Kiến trúc
 
@@ -41,7 +41,7 @@ Trên v028, bốn luồng Excel, Forecast, đổi vai trò/quyền và các lu�
 | `uq_forecast_results_snapshot` | Giữ các khóa `(forecast_period, disease_group, age_group)` và giới hạn cho các dòng có `forecast_run_id IS NULL`. |
 | `uq_forecast_results_run_snapshot` | Unique trên `(forecast_run_id, forecast_period, disease_group, age_group)` cho các dòng đã xác minh, để nhiều lần chạy hoặc dòng lịch sử có thể chứa cùng kỳ/nhóm/tuổi. |
 
-File migration là `seasonal_disease_backend/migrations/v028_data_lifecycle.sql`. Marker `graduation_data_lifecycle_v028` dùng SHA-256 `38ba6e4bb203145897ad3424c7be31dfb69ec7b3a72346e959ad86bdd9999a7d` của script DDL chuẩn hóa LF. Trình chạy `scripts/migrate_v028.py` kiểm tra checksum, readiness v027, database đích, danh mục địa phương và index trước khi thay đổi. DDL, dữ liệu khởi tạo, kiểm tra sau khi ghi và marker cùng một transaction. Nếu chạy lại với marker hợp lệ, lệnh chỉ xác minh. Readiness tiếp tục hỗ trợ database v027.
+File migration là `seasonal_disease_backend/migrations/v028_data_lifecycle.sql`. Marker `graduation_data_lifecycle_v028` dùng SHA-256 `38ba6e4bb203145897ad3424c7be31dfb69ec7b3a72346e959ad86bdd9999a7d` của script DDL chuẩn hóa LF. Trình chạy `scripts/migrate_v028.py` kiểm tra checksum, readiness v027, database đích, danh mục địa phương và index trước khi thay đổi. DDL, dữ liệu khởi tạo, kiểm tra sau khi ghi và marker cùng một transaction. Nếu chạy lại với marker hợp lệ, lệnh chỉ xác minh. Trình kiểm tra độc lập tiếp tục hỗ trợ database v027 để chuẩn bị migration.
 
 ## Triển khai có kiểm soát
 

@@ -214,6 +214,7 @@ def test_pending_state_is_not_flushed_by_reads(sandbox, monkeypatch):
 
 def test_optional_schema_readiness_preserves_baseline_without_migration():
     from app.parent_display_models import V027_VERSION
+    from app.data_lifecycle_models import V028_VERSION
     from app.schema_readiness import require_sqlserver_schema
     from app.sqlserver_contract import CHECKSUM, PATIENT_MONTH_AGE_VERSION, PATIENT_MONTH_AGE_CHECKSUM
     for installed, permissions_installed, patient_marker, dob_width, error in (
@@ -235,7 +236,7 @@ def test_optional_schema_readiness_preserves_baseline_without_migration():
                 return PERMISSIONS_SCHEMA_CHECKSUM if permissions_installed else None
             if params and params.get("version") == PATIENT_MONTH_AGE_VERSION:
                 return patient_marker
-            if params and params.get("version") == V027_VERSION:
+            if params and params.get("version") in {V027_VERSION, V028_VERSION}:
                 return None
             if "COL_LENGTH" in sql: return dob_width
             if "graduation_sqlite_import_v1" in sql: return 1
@@ -250,6 +251,8 @@ def test_optional_schema_readiness_preserves_baseline_without_migration():
                 require_sqlserver_schema(engine)
         else:
             assert require_sqlserver_schema(engine) == "synthetic"
+            with pytest.raises(RuntimeError, match="migration v028 is required"):
+                require_sqlserver_schema(engine, require_v028=True)
 
 
 def test_mssql_ddl_and_frozen_baseline_preserved():

@@ -95,8 +95,10 @@ async def lifespan(_: FastAPI):
     validate_security_configuration()
     if engine.dialect.name == "mssql":
         from app.schema_readiness import require_sqlserver_schema
-        database_name = require_sqlserver_schema(engine)
+        database_name = require_sqlserver_schema(engine, require_v028=True)
         logging.getLogger("uvicorn.error").info("Database verified: mssql / %s", database_name)
+    elif os.getenv("GRADUATION_ENV", "").strip().lower() == "production":
+        raise RuntimeError("Graduation production requires SQL Server migration v028")
     else:
         # v023 bibliography requires an explicit, approved migration.
         Base.metadata.create_all(bind=engine, tables=[table for table in Base.metadata.sorted_tables

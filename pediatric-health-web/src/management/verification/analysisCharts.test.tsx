@@ -21,7 +21,7 @@ it("Forecast uses two grouped bars, explicit chart ordering, full source names a
   mount("forecast");
   const chart = await screen.findByRole("figure", { name: "So sánh dự đoán" });
   expect(chart.querySelector(".recharts-line")).toBeNull();
-  expect(chart.querySelectorAll(".recharts-bar")).toHaveLength(2);
+  await waitFor(() => expect(chart.querySelectorAll(".recharts-bar")).toHaveLength(2));
   const names = () => [...chart.querySelectorAll(".recharts-yAxis .recharts-cartesian-axis-tick")].map((tick) => tick.textContent);
   expect(names()).toEqual(["Disease B", "Disease A"]);
   expect(screen.getByText(/Một số nhóm chưa có số liệu kỳ trước/)).toBeVisible();
@@ -36,7 +36,7 @@ it("Forecast uses two grouped bars, explicit chart ordering, full source names a
   fireEvent.click(screen.getByRole("button", { name: "Phóng to · So sánh dự đoán" }));
   const dialog = screen.getByRole("dialog", { name: "So sánh dự đoán" });
   expect(within(dialog).queryByLabelText("Kiểu biểu đồ")).toBeNull();
-  expect(within(dialog).getByRole("figure").querySelectorAll(".recharts-xAxis .recharts-cartesian-axis-tick")).toHaveLength(2);
+  await waitFor(() => expect(within(dialog).getByRole("figure").querySelectorAll(".recharts-xAxis .recharts-cartesian-axis-tick")).toHaveLength(2));
   fireEvent.click(within(dialog).getByRole("button", { name: "Đóng biểu đồ" }));
   expect(requests.mock.calls.length).toBe(count);
   expect(JSON.stringify(rows)).toBe(original);

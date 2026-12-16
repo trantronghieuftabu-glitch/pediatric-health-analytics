@@ -44,6 +44,23 @@ export function Field({
     </label>
   );
 }
+const apiTranslations: Record<string, [string, string]> = {
+  "Sai tên đăng nhập hoặc mật khẩu.": ["Sai tên đăng nhập hoặc mật khẩu.", "Incorrect username or password."],
+  "Tài khoản đã bị khóa.": ["Tài khoản đã bị khóa.", "This account is locked."],
+  "Thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.": ["Thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.", "Too many sign-in attempts. Try again later."],
+  "Mật khẩu hiện tại không đúng.": ["Mật khẩu hiện tại không đúng.", "The current password is incorrect."],
+  "Mật khẩu mới phải khác mật khẩu cũ.": ["Mật khẩu mới phải khác mật khẩu cũ.", "The new password must differ from the old password."],
+  "Thông tin đăng nhập vừa thay đổi. Vui lòng thử lại.": ["Thông tin đăng nhập vừa thay đổi. Vui lòng thử lại.", "The credentials just changed. Try again."],
+  "Không xác thực được tài khoản.": ["Phiên đăng nhập không còn hợp lệ.", "Your session is no longer valid."],
+  "Không tìm thấy session.": ["Không tìm thấy phiên đăng nhập.", "The session could not be found."],
+  "Đang nhập dữ liệu, xem trước hoặc chạy một dự đoán khác. Vui lòng thử lại.": ["Đang nhập dữ liệu, xem trước hoặc chạy một dự đoán khác. Vui lòng thử lại.", "An import, preview or another forecast is running. Try again."],
+  "Chưa thể tiếp nhận yêu cầu dự đoán. Vui lòng thử lại.": ["Chưa thể tiếp nhận yêu cầu dự đoán. Vui lòng thử lại.", "The forecast could not be started. Try again."],
+  DATABASE_BUSY_RETRY: ["Dữ liệu đang bận. Vui lòng thử lại.", "The database is busy. Try again."],
+  DATABASE_UNAVAILABLE: ["Kết nối dữ liệu tạm thời không khả dụng. Vui lòng thử lại.", "The database connection is temporarily unavailable. Try again."],
+  "Failed to fetch": ["Không thể kết nối máy chủ. Vui lòng thử lại.", "Could not reach the server. Try again."],
+  "Load failed": ["Không thể kết nối máy chủ. Vui lòng thử lại.", "Could not reach the server. Try again."],
+};
+
 export function Failure({
   error,
   retry,
@@ -53,16 +70,18 @@ export function Failure({
 }) {
   const { say } = useWords();
   if (!error) return null;
+  const key = error instanceof ApiFailure && error.code ? error.code : error instanceof Error ? error.message : "";
+  const translated = Object.hasOwn(apiTranslations, key) ? apiTranslations[key] : undefined;
   return (
     <div role="alert" className="mc-error">
       <span>
-        {error instanceof Error
+        {translated ? say(...translated) : error instanceof Error
           ? error.message
           : say(
               "Không thể hoàn tất thao tác.",
               "The operation could not be completed.",
             )}
-        {error instanceof ApiFailure && error.code && (
+        {error instanceof ApiFailure && error.code && !translated && (
           <small>{error.code}</small>
         )}
       </span>

@@ -244,3 +244,44 @@ def test_revoked_admin_session_cannot_bulk_create_reset_or_revoke(sandbox):
     assert client.post("/api/admin/users/2/reset-password", headers=token, json={"password": "unused-password"}).status_code == 401
     assert client.post("/api/auth/sessions/revoke-others", headers=token).status_code == 401
     assert counts(factory) == before
+
+
+def test_login_rate_limit_is_temporary_and_not_account_based(sandbox, monkeypatch):
+    client, _ = sandbox
+    monkeypatch.setattr(auth, "_login_attempts", {})
+    clock = [100.0]
+    monkeypatch.setattr(auth, "monotonic", lambda: clock[0])
+    for attempt in range(auth._LOGIN_ATTEMPTS):
+        result = client.post("/api/auth/login",
+            data={"username": f"unknown-{attempt}", "password": "wrong"},
+            headers={"X-Forwarded-For": f"192.0.2.{attempt + 1}"})
+        assert result.status_code == 401
+    limited = client.post("/api/auth/login", data={"username": "staff", "password": PASSWORD})
+    assert limited.status_code == 429 and int(limited.headers["Retry-After"]) > 0
+    with monkeypatch.context() as source:
+        source.setattr(auth, "_login_source", lambda _request: "192.0.2.60")
+        assert login(client)
+    clock[0] += auth._LOGIN_WINDOW + 1
+    assert login(client)
+
+
+def test_own_password_change_revokes_other_sessions_and_requires_fresh_password(sandbox):
+    client, _ = sandbox
+    current = login(client)
+    other_session = login(client)
+    another_user = login(client, "other")
+    payload = {"current_password": PASSWORD, "new_password": "new-isolated-fixture-password"}
+    assert client.post("/api/auth/change-password", headers=current, json=payload).status_code == 200
+    assert client.get("/api/auth/me", headers=current).status_code == 200
+    assert client.get("/api/auth/me", headers=other_session).status_code == 401
+    assert client.get("/api/auth/me", headers=another_user).status_code == 200
+    assert client.post("/api/auth/login", data={"username": "staff", "password": PASSWORD}).status_code == 401
+    assert login(client, password=payload["new_password"])
+
+
+def test_signed_token_without_expiry_is_rejected(sandbox):
+    client, _ = sandbox
+    from jose import jwt
+
+    token = jwt.encode({"sub": "staff"}, security.SECRET_KEY, algorithm=security.ALGORITHM)
+    assert client.get("/api/auth/me", headers={"Authorization": "Bearer " + token}).status_code == 401

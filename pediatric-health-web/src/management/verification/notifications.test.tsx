@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { refreshActivity, useActivity, activityKey, notificationPreferenceKey, notificationsEnabled, setNotificationsEnabled, useNotificationPreference } from "../personal/activity";
-import { notificationApi, type Notification } from "../personal/notificationApi";
+import { notificationApi, presentNotification, type Notification } from "../personal/notificationApi";
 import { backend, mount, operator, prepareDom, response } from "./backendScenario";
 import { gateway } from "../network/client";
 
@@ -12,6 +12,19 @@ const notice = (id: number, title = `Notice ${id}`) => ({
   created_at: "2026-11-20T03:00:00+00:00", read_at: null as string | null,
   target_path: "/?section=data-import",
 });
+it("localizes stored notification formats without changing their identity", () => {
+  const forecast = { ...notice(5, "Forecast hoàn tất / Forecast completed"), type: "forecast_completed" };
+  expect(presentNotification(forecast, "vi")).toMatchObject({ id: 5, title: "Dự đoán đã hoàn thành" });
+  expect(presentNotification(forecast, "en")).toMatchObject({ id: 5, title: "Forecast completed" });
+  const permission = { ...notice(6, "Quyền tài khoản đã thay đổi"), type: "permissions_changed",
+    message: "Quản trị viên QA đã thay đổi quyền tài khoản của bạn. Được cấp: Dự báo. Đã thu hồi: Báo cáo." };
+  expect(presentNotification(permission, "en").message)
+    .toBe("Administrator QA changed your account permissions. Granted: Forecast. Revoked: Reports.");
+  const imported = { ...notice(7, "Nhập tài liệu tham khảo PubMed thành công"),
+    message: "Nhân viên QA đã nhập tài liệu tham khảo PubMed thành công." };
+  expect(presentNotification(imported, "en").message).toBe("Staff member QA imported PubMed references.");
+});
+
 function inboxServer(initial: Notification[] = [notice(1), notice(2)]) {
   let rows = initial;
   const requests = backend((url, request) => {
@@ -41,7 +54,7 @@ it("renders shared imports, personal Forecast and permission changes with the sa
   ]);
   mount("notifications"); const grid = await table();
   expect(await screen.findByText("Nhập bảng mã bệnh thành công")).toBeInTheDocument();
-  expect(screen.getByText("Forecast hoàn tất")).toBeInTheDocument();
+  expect(screen.getByText("Dự đoán đã hoàn thành")).toBeInTheDocument();
   expect(screen.getByText(message)).toBeInTheDocument();
   await waitFor(() => expect(bell().querySelector("span")).toHaveTextContent("3"));
   const row = within(grid).getByText("Quyền tài khoản đã thay đổi").closest("tr")!;

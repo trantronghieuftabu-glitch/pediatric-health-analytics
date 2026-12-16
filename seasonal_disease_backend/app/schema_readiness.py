@@ -46,6 +46,20 @@ def require_v028_layout(connection):
             or connection.scalar(text("SELECT COUNT(*) FROM dbo.province_regions")) != 63
             or not connection.scalar(text("SELECT COUNT_BIG(*) FROM dbo.dataset_versions"))):
         raise RuntimeError("SQL Server v028 layout or initial catalogue is incomplete")
+    # Validate the columns consumed by runtime even when the marker and
+    # the table names exist. These projections perform no writes or row reads.
+    connection.execute(text(
+        "SELECT TOP (0) id,content_sha256,encounter_count,feature_rows,from_period,to_period,import_log_id,created_at "
+        "FROM dbo.dataset_versions"
+    ))
+    connection.execute(text(
+        "SELECT TOP (0) id,dataset_version_id,model_sha256,model_training_cutoff,last_completed_period,horizon,"
+        "result_rows,created_at FROM dbo.forecast_runs"
+    ))
+    connection.execute(text(
+        "SELECT TOP (0) province_code,display_name,region_code,region_name,aliases,display_order "
+        "FROM dbo.province_regions"
+    ))
     require_snapshot_index(connection, "monthly_statistics", "uq_monthly_statistics_snapshot",
                            ["data_type", "period", "disease_group", "age_group"])
     require_snapshot_index(connection, "forecast_results", "uq_forecast_results_snapshot",
@@ -54,7 +68,7 @@ def require_v028_layout(connection):
                            ["forecast_run_id", "forecast_period", "disease_group", "age_group"], "forecast_run_idisnotnull")
 
 
-def require_sqlserver_schema(engine):
+def require_sqlserver_schema(engine, *, require_v028=False):
     with engine.connect() as connection:
         row = connection.execute(text("SELECT checksum_sha256 FROM schema_migrations WHERE version_id=:version"),
             {"version": VERSION}).first()
@@ -83,6 +97,10 @@ def require_sqlserver_schema(engine):
                 raise RuntimeError("SQL Server patient schema change is missing its v026 marker")
         elif patient_month_age != PATIENT_MONTH_AGE_CHECKSUM or legacy_dob_column is not None:
             raise RuntimeError("SQL Server v026 marker or patient schema does not match this release")
+        lifecycle = connection.scalar(text("SELECT checksum_sha256 FROM schema_migrations WHERE version_id=:version"),
+                                      {"version": V028_VERSION})
+        if require_v028 and lifecycle is None:
+            raise RuntimeError("SQL Server migration v028 is required before starting Graduation")
         parent_display = connection.scalar(text("SELECT checksum_sha256 FROM schema_migrations WHERE version_id=:version"),
                                            {"version": V027_VERSION})
         if parent_display is not None:
@@ -93,8 +111,6 @@ def require_sqlserver_schema(engine):
                                       "AND name IN (N'parent_display_settings',N'parent_disease_references')")) != 2:
                 raise RuntimeError("SQL Server v027 tables are missing")
             expected_tables += 2
-            lifecycle = connection.scalar(text("SELECT checksum_sha256 FROM schema_migrations WHERE version_id=:version"),
-                                          {"version": V028_VERSION})
             if lifecycle is not None:
                 if lifecycle != V028_CHECKSUM:
                     raise RuntimeError("SQL Server v028 checksum does not match this release")
@@ -102,6 +118,8 @@ def require_sqlserver_schema(engine):
                 expected_tables += 3
             elif connection.scalar(text("SELECT COL_LENGTH(N'dbo.forecast_results',N'forecast_run_id')")) is not None:
                 raise RuntimeError("SQL Server v028 column exists without its marker")
+        elif lifecycle is not None:
+            raise RuntimeError("SQL Server v028 marker is present without its v027 prerequisite")
         if connection.scalar(text("SELECT count(*) FROM sys.tables WHERE is_ms_shipped=0")) != expected_tables:
             raise RuntimeError("SQL Server table inventory does not match the baseline")
         return connection.scalar(text("SELECT DB_NAME()"))

@@ -46,7 +46,7 @@ def _credentials_exception() -> HTTPException:
 
 def _decode_token(token: str) -> dict:
     try:
-        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM], options={"require_exp": True})
     except JWTError:
         raise _credentials_exception()
 
@@ -70,7 +70,12 @@ def _authenticate_current_user(
 
     sid = payload.get("sid")
 
+    if sid is None and db.get_bind().dialect.name == "mssql":
+        raise _credentials_exception()
+
     if sid is not None:
+        if type(sid) is not int or sid <= 0:
+            raise _credentials_exception()
         session = db.query(LoginSession).filter(LoginSession.id == sid).first()
 
         if not session or session.user_id != user.id or session.revoked_at is not None:

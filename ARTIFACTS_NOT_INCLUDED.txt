@@ -1,4 +1,4 @@
-SOURCE ONLY — 10/12/2026
+SOURCE ONLY — VALIDATED 11/12/2026
 
 Excluded: hospital workbooks and patient records, databases and backups, real environment files and credentials, PubMed provider-response XML, notebooks, private research data and output, model weights, Count V2 runtime bundle and unverified assets.
 

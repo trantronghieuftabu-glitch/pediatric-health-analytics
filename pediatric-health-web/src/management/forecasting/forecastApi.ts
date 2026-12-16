@@ -47,6 +47,8 @@ export type ForecastDataStatus = {
   status: string;
   latest_source_period: string | null;
   next_forecast_period: string | null;
+  source_missing_periods?: string[];
+  source_coverage_warning?: boolean;
 };
 
 export const readForecastDataStatus = (signal: AbortSignal) =>
