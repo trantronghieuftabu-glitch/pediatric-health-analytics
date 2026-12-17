@@ -1,13 +1,16 @@
-﻿from pathlib import Path
+﻿from io import SEEK_END
+from pathlib import Path
 import hashlib
 import hmac
 import json
 import logging
 import re
 import shutil
+from struct import Struct
 import uuid
 from datetime import datetime
 from typing import Literal
+from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 from fastapi import APIRouter, Depends, File, Form, UploadFile, HTTPException, Query
 from openpyxl import load_workbook
 from sqlalchemy.orm import Session
@@ -46,6 +49,14 @@ router = APIRouter(
 
 # Thư mục upload riêng cho từng loại file
 logger = logging.getLogger(__name__)
+MAX_WORKBOOK_BYTES = 64 * 1024 * 1024
+MAX_WORKBOOK_EXPANDED_BYTES = 128 * 1024 * 1024
+MAX_WORKBOOK_PART_BYTES = 96 * 1024 * 1024
+MAX_WORKBOOK_PARTS = 256
+MAX_WORKBOOK_DIRECTORY_BYTES = 256 * 1024
+ZIP_END_RECORD = Struct("<4s4H2LH")
+WORKBOOK_EXPANSION_ERROR = "Tệp Excel vượt giới hạn kích thước hoặc số thành phần sau giải nén."
+INVALID_WORKBOOK = "Không đọc được cấu trúc workbook Excel."
 UNCHANGED_IMPORT = "Dữ liệu nhập trùng với dữ liệu hiện tại."
 UPLOAD_DIR = Path("uploads")
 PREDICT_CURRENT_DIR = UPLOAD_DIR / "predict_current"
@@ -77,6 +88,47 @@ def _is_excel_upload(upload_file: UploadFile) -> bool:
     return _safe_upload_name(upload_file).lower().endswith(".xlsx")
 
 
+def _validate_upload(file: UploadFile) -> None:
+    if not _is_excel_upload(file):
+        raise HTTPException(400, "Chỉ hỗ trợ file .xlsx.")
+    size = file.size
+    if size is None:
+        size = file.file.seek(0, SEEK_END)
+        file.file.seek(0)
+    if size > MAX_WORKBOOK_BYTES:
+        raise HTTPException(413, "Tệp Excel vượt giới hạn 64 MiB.")
+    try:
+        # Check the ZIP directory before ZipFile allocates one object per entry.
+        tail_size = min(size, ZIP_END_RECORD.size + 65535)
+        file.file.seek(size - tail_size)
+        tail = file.file.read(tail_size)
+        start = tail.rfind(b"PK\x05\x06")
+        if start < 0 or len(tail) - start < ZIP_END_RECORD.size:
+            raise BadZipFile
+        _, disk, directory_disk, disk_parts, parts, directory_size, directory_offset, comment_size = (
+            ZIP_END_RECORD.unpack_from(tail, start)
+        )
+        if parts > MAX_WORKBOOK_PARTS or directory_size > MAX_WORKBOOK_DIRECTORY_BYTES:
+            raise HTTPException(413, WORKBOOK_EXPANSION_ERROR)
+        if (disk or directory_disk or disk_parts != parts or tail[max(0, start - 20):start - 16] == b"PK\x06\x07"
+                or directory_offset + directory_size != size - tail_size + start
+                or start + ZIP_END_RECORD.size + comment_size != len(tail)):
+            raise BadZipFile
+        with ZipFile(file.file) as archive:
+            entries = archive.infolist()
+            if len(entries) != parts or len(entries) != len({entry.filename for entry in entries}):
+                raise BadZipFile
+            if any(entry.compress_type not in (ZIP_STORED, ZIP_DEFLATED) or entry.flag_bits & 1 for entry in entries):
+                raise BadZipFile
+            if (sum(entry.file_size for entry in entries) > MAX_WORKBOOK_EXPANDED_BYTES
+                    or any(entry.file_size > MAX_WORKBOOK_PART_BYTES for entry in entries)):
+                raise HTTPException(413, WORKBOOK_EXPANSION_ERROR)
+    except BadZipFile:
+        raise HTTPException(400, INVALID_WORKBOOK) from None
+    finally:
+        file.file.seek(0)
+
+
 def save_file_temp(upload_file: UploadFile) -> Path:
     """Stage auxiliary workbooks only after checking for patient data."""
     upload_file.file.seek(0)
@@ -102,7 +154,7 @@ def save_file_temp(upload_file: UploadFile) -> Path:
     except HTTPException:
         raise
     except Exception:
-        raise HTTPException(status_code=400, detail="Không đọc được cấu trúc workbook Excel.") from None
+        raise HTTPException(status_code=400, detail=INVALID_WORKBOOK) from None
 
     safe_name = _safe_upload_name(upload_file)
     suffix = Path(safe_name).suffix or ".upload"
@@ -255,8 +307,7 @@ def preview_import(
     kind: ImportKind, file: UploadFile = File(...),
     db: Session = Depends(get_db), current_user: User = Depends(get_current_user),
 ):
-    if not _is_excel_upload(file):
-        raise HTTPException(400, "Chỉ hỗ trợ file .xlsx.")
+    _validate_upload(file)
     try:
         with dataset_operation(db):
             token = _preview_signature(db, kind, file, current_user.id)
@@ -289,8 +340,7 @@ def confirm_import(
     confirm_replacement: bool = Form(False),
     db: Session = Depends(get_db), current_user: User = Depends(get_current_user),
 ):
-    if not _is_excel_upload(file):
-        raise HTTPException(400, "Chỉ hỗ trợ file .xlsx.")
+    _validate_upload(file)
     name = _safe_upload_name(file)
     actor_id, username = current_user.id, current_user.username
     job_kind, label = IMPORT_NAMES[kind]

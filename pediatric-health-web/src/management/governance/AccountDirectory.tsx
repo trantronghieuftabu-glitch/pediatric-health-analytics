@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useUnsavedChanges } from "../state/screenState";
 import { gateway, type Row } from "../network/client";
+import { publishWorkspaceChange } from "../state/workspaceChanges";
 import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
 import { can, type Operator } from "../security/authority";
@@ -202,11 +203,9 @@ export default function AccountDirectory() {
         });
       }
       if (type === "delete") await gateway.send(url, { method: "DELETE" });
-      if (
-        user.id === operator!.id &&
-        (type === "permissions" || type === "role")
-      )
-        await revalidate();
+      const revalidateHere = user.id === operator!.id && (type === "permissions" || type === "role");
+      publishWorkspaceChange({ kind: "access", userId: user.id }, !revalidateHere);
+      if (revalidateHere) await revalidate();
       setSuccess(say("Đã lưu thay đổi.", "Changes saved."));
     }
     setPassword("");

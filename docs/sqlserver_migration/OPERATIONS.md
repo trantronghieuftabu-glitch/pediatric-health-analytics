@@ -58,8 +58,14 @@ Source-only không chứa AI artifacts. Template tắt Parent Count; chỉ bật
 
 Backend giới hạn 10 lần thử thất bại trong 60 giây theo nguồn kết nối. Địa chỉ IPv6 được gộp theo dải /64. Mỗi tiến trình giữ bộ đếm riêng trong bộ nhớ. Khi đi qua proxy, cấu hình Uvicorn chỉ tin cậy các địa chỉ proxy được kiểm soát. SQL Server yêu cầu token có phiên hợp lệ. Đổi mật khẩu thu hồi các phiên khác trong cùng giao dịch và giữ phiên hiện tại.
 
+## Vận hành Import
+
+Giới hạn workbook là 64 MiB trên tệp gửi lên, 128 MiB tổng dung lượng sau giải nén, 96 MiB mỗi thành phần và 256 thành phần ZIP. Máy chủ kiểm tra thư mục ZIP trước khi đọc workbook. Dùng workbook đúng mẫu và kiểm tra bản xem trước.
+
+Nếu mất phản hồi sau khi gửi tệp, kiểm tra trạng thái ở màn Nhập dữ liệu, tên tệp và thời điểm nhập gần nhất. Thao tác đã tiếp nhận có thể hoàn tất dù trình duyệt đã ngắt kết nối. Nếu thực sự cần thử lại, lấy token xem trước mới.
+
 ## Dừng và sao lưu
 
 Dừng bằng Ctrl+C trong đúng terminal đã mở. Không kill hàng loạt tiến trình hoặc dừng dịch vụ SQL Server khác.
 
-Backup/restore, migration và sao chép dữ liệu thật chỉ do người quản trị thực hiện sau phê duyệt, đúng database đích, với bản backup mới được kiểm tra. Không đặt `.bak`, SQLite, `.env`, token hoặc dữ liệu bệnh nhi trong gói source công khai. Các báo cáo migration cũ mô tả thời điểm chuyển đổi, không thay thế kiểm tra trạng thái database hiện tại.
+Backup/restore, migration và sao chép dữ liệu thật chỉ do người quản trị thực hiện sau phê duyệt, đúng database đích, với bản backup mới được kiểm tra. Không đặt `.bak`, SQLite, `.env`, token hoặc dữ liệu bệnh nhi trong gói phát hành mã nguồn. Các báo cáo migration cũ mô tả thời điểm chuyển đổi, không thay thế kiểm tra trạng thái database hiện tại.

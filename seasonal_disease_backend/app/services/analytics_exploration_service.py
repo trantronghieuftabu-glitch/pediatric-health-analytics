@@ -8,7 +8,7 @@ from app.periods import MONTH_PERIOD_PATTERN, previous_period
 from app.repositories.analytics_exploration_repository import group_counts, icd_counts
 from app.repositories.disease_analytics_repository import DiseaseAnalyticsRepository
 from app.services.analytics_group_queries import gender_bucket
-from app.services.disease_analytics_service import identity
+from app.services.disease_analytics_service import DiseaseAnalyticsError, identity
 
 
 SORT_FIELDS = {
@@ -121,19 +121,17 @@ def explore(db, kind, view, filters, *, codes=None, group_keys=None, period=None
             ward=None, level="province", ranking="default", entity=None, search="", sort="case_count",
             direction="desc", offset=0, limit=20, export_all=False):
     group_view = kind == "groups"
-    group_entity = entity[2:] if group_view and entity is not None else None
     term = normalize(search.strip())
     name_matches = set()
     with db.no_autoflush:
         if group_view:
             aggregates = group_counts(db, view, filters, period=period, month=month, district=district, ward=ward,
-                                      level=level, entity=group_entity)
+                                      level=level, entity=None)
         else:
             repository = DiseaseAnalyticsRepository(db)
-            requested = [entity] if entity is not None and (codes is None or entity in codes) else codes
-            aggregates = icd_counts(db, view, filters, requested, detail=entity is not None)
+            aggregates = icd_counts(db, view, filters, codes, detail=False)
             if term and aggregates:
-                name_matches = matching_names(db, repository, term, filters, requested)
+                name_matches = matching_names(db, repository, term, filters, codes)
         if not group_view and view in ("monthly", "trend", "seasonal"):
             source_periods = repository.coverage(filters)
         else:
@@ -149,16 +147,17 @@ def explore(db, kind, view, filters, *, codes=None, group_keys=None, period=None
         key = "g:" + (row["entity"] or "") if group_view else row["entity"]
         if group_view and selections and key not in selections:
             continue
-        if not group_view and entity is not None and codes is not None and entity not in codes:
-            continue
         grouped[key].append(row)
 
     rows = []
+    compare_observed_months = group_view and view == "monthly" and ranking == "comparison" and last in observed
     for key, entries in grouped.items():
         cases = sum(r["encounters"] for r in entries)
         if group_view and view == "monthly":
             cases = sum(r["encounters"] for r in entries if r.get("period") == last)
-        if not cases:
+        # A prior-only group has zero encounters in an observed current month.
+        # Keep it in the comparison without adding its prior encounters to the share denominator.
+        if not cases and not (compare_observed_months and any(row["encounters"] > 0 for row in entries)):
             continue
         combined = counts_for_view(view, entries, seasons, observed, first, last, cases)
         if group_view:
@@ -194,7 +193,20 @@ def explore(db, kind, view, filters, *, codes=None, group_keys=None, period=None
     if not group_view and sort != "disease_name":
         with db.no_autoflush:
             attach_names(repository, items, filters)
+    details = []
+    if entity is not None and rows:
+        entries = grouped[entity]
+        if view in ("age", "areas"):
+            with db.no_autoflush:
+                entries = (group_counts(db, view, filters, period=period, month=month, district=district, ward=ward,
+                                        level=level, entity=entity[2:]) if group_view
+                           else icd_counts(db, view, filters, [entity], detail=True))
+            if sum(row["encounters"] for row in entries) != rows[0]["case_count"]:
+                raise DiseaseAnalyticsError(
+                    "ANALYTICS_SCOPE_CHANGED", "Dữ liệu vừa thay đổi. Vui lòng tải lại phân tích.", status=409,
+                )
+        details = drill_down(view, entries, observed, first, last, group_view)
     return {"items": items, "total": total, "offset": start,
             "scope_count": scope_count, "scope_cases": scope_cases, "observed_periods": coverage,
             "first_period": first, "last_period": last,
-            "details": drill_down(view, grouped[entity], observed, first, last, group_view) if entity and rows else []}
+            "details": details}

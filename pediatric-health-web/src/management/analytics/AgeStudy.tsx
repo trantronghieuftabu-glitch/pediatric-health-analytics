@@ -133,7 +133,7 @@ export default function AgeStudy() {
                 tools={<SearchableCombobox label={say("Nhóm bệnh theo kỳ", "Disease group by period")}
                   searchLabel={say("Tìm nhóm bệnh", "Find disease group")} placeholder={say("Chọn nhóm đang hiển thị", "Choose a displayed group")}
                   value={selected ? focus : ""} options={[{ value: "", label: say("Chọn nhóm đang hiển thị", "Choose a displayed group") }, ...groupChoices]} onChange={setFocus} />}>
-                {selected ? <ChartDisplay stateKey="AgeStudy-Plot-1" categoryKind="period" title="Age period distribution"
+                {selected ? <ChartDisplay stateKey="AgeStudy-Plot-1" categoryKind="period" title={say("Phân bố độ tuổi theo kỳ", "Age period distribution")}
                   views={[timelineViews[0], annualViews[0]]}
                   records={calendarSeries(Array.isArray(selected.period_distribution) ? selected.period_distribution : [])}
                   dimensions={[{ key: "cases", label: say("Lượt", "Encounters") }]} />

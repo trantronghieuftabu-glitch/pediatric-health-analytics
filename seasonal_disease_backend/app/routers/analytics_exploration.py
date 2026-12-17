@@ -68,8 +68,8 @@ def read_exploration(
         raise HTTPException(422, "Định danh nhóm bệnh không hợp lệ.")
     try:
         validate_filters(filters)
+        return explore(db, kind, view, filters, codes=codes, group_keys=groups, period=period, month=month,
+                       district=district, ward=ward, level=level, ranking=ranking, entity=entity, search=search,
+                       sort=sort, direction=direction, offset=offset, limit=limit, export_all=export_all)
     except DiseaseAnalyticsError as error:
         raise HTTPException(error.status, {"code": error.code, "message": error.message}) from error
-    return explore(db, kind, view, filters, codes=codes, group_keys=groups, period=period, month=month,
-                   district=district, ward=ward, level=level, ranking=ranking, entity=entity, search=search,
-                   sort=sort, direction=direction, offset=offset, limit=limit, export_all=export_all)

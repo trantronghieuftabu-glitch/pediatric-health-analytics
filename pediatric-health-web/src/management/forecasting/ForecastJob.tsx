@@ -4,6 +4,7 @@ import { ConfirmAction } from "../interface/Elements";
 import { refreshActivity } from "../personal/activity";
 import { useWords } from "../state/locale";
 import { useRead } from "../state/resources";
+import { publishWorkspaceChange } from "../state/workspaceChanges";
 import { useScreenMemory } from "../state/screenState";
 import { readForecastDataStatus, readForecastJob, runForecast, type ForecastDataStatus } from "./forecastApi";
 
@@ -22,6 +23,7 @@ export function ForecastJobScope({ userId, watch, children }: { userId: number; 
   const revision = useRef(0);
   const submitting = useRef(false);
   const lastCompletion = useRef<string>();
+  const runningId = useRef<string>();
   const monitoring = watch || job?.status === "running";
 
   useEffect(() => {
@@ -40,10 +42,17 @@ export function ForecastJobScope({ userId, watch, children }: { userId: number; 
         const status = await readForecastJob(controller.signal);
         if (controller.signal.aborted || observedRevision !== revision.current || submitting.current) return;
         setJob(status);
-        if (status.status === "running") interval = 1500;
+        if (status.status === "running") {
+          interval = 1500;
+          runningId.current = status.id;
+        }
         if (status.status === "completed" && status.id !== lastCompletion.current) {
           lastCompletion.current = status.id;
           setCompletedId(status.id);
+          if (status.id && status.id === runningId.current) {
+            runningId.current = undefined;
+            publishWorkspaceChange({ kind: "forecast" }, false);
+          }
           if (status.owned) refreshActivity(userId);
         }
       } catch {
@@ -68,7 +77,9 @@ export function ForecastJobScope({ userId, watch, children }: { userId: number; 
     setAccepting(true);
     revision.current++;
     try {
-      setJob(await runForecast());
+      const accepted = await runForecast();
+      runningId.current = accepted.id;
+      setJob(accepted);
     } finally {
       submitting.current = false;
       setAccepting(false);

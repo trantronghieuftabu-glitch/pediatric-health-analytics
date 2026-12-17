@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useAnalyticsReadScope } from "./AnalyticsReadScope";
+import { useAnalyticsReadScope, useDatasetRevision } from "./AnalyticsReadScope";
 
 export const ANALYTICS_TIMEOUT_MS = 45_000;
 
@@ -11,8 +11,9 @@ export function useRead<T>(
   endpoints?: string | readonly string[],
 ) {
   const scope = useAnalyticsReadScope();
+  const datasetRevision = useDatasetRevision();
   const [refresh, setRefresh] = useState(0);
-  const fingerprint = JSON.stringify([scope, endpoints, identity, enabled, refresh]);
+  const fingerprint = JSON.stringify([scope, endpoints, identity, enabled, refresh, datasetRevision]);
   const loader = useRef(fetcher);
   loader.current = fetcher;
   const [snapshot, setSnapshot] = useState<{

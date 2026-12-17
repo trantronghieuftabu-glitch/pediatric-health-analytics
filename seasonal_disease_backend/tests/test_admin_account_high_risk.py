@@ -285,3 +285,41 @@ def test_signed_token_without_expiry_is_rejected(sandbox):
 
     token = jwt.encode({"sub": "staff"}, security.SECRET_KEY, algorithm=security.ALGORITHM)
     assert client.get("/api/auth/me", headers={"Authorization": "Bearer " + token}).status_code == 401
+
+
+def test_saving_same_role_keeps_custom_grants_without_notification(sandbox, monkeypatch):
+    client, _ = sandbox
+
+    def unexpected_notification(*args, **kwargs):
+        pytest.fail("same-role save must not write an access event")
+
+    monkeypatch.setattr(admin, "_commit_access_change", unexpected_notification)
+    response = client.patch("/api/admin/users/2/role", json={"role": "staff"}, headers=headers())
+    assert response.status_code == 200
+    assert response.json()["permissions"] == ["feature.dashboard"]
+
+
+def test_blocks_removal_of_only_active_admin_who_can_assign_permissions(sandbox):
+    client, factory = sandbox
+    with factory() as db:
+        db.get(User, 3).is_active = False
+        db.add_all(UserPermission(user_id=5, permission_code=code)
+                   for code in ("admin.toggle_user", "admin.delete_user"))
+        db.commit()
+    assert client.patch("/api/admin/users/1/permissions", headers=headers(),
+                        json={"permissions": ["admin.create_user"]}).status_code == 409
+    assert client.patch("/api/admin/users/1/active", headers=headers("explicit"),
+                        json={"is_active": False}).status_code == 409
+    assert client.delete("/api/admin/users/1", headers=headers("explicit")).status_code == 409
+    with factory() as db:
+        assert db.get(User, 1).is_active
+
+
+def test_create_user_trims_login_identity_and_rejects_short_password(sandbox):
+    client, _ = sandbox
+    body = {"username": "  deep-fixture  ", "password": PASSWORD, "role": "staff"}
+    assert client.post("/api/admin/users", headers=headers(), json={**body, "password": "x"}).status_code == 400
+    created = client.post("/api/admin/users", headers=headers(), json=body)
+    assert created.status_code == 200 and created.json()["username"] == "deep-fixture"
+    assert client.post("/api/admin/users", headers=headers(), json=body).status_code == 400
+    assert login(client, "deep-fixture")

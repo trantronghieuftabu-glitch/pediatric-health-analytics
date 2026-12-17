@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { gateway } from "../network/client";
+import { subscribeWorkspaceChange } from "../state/workspaceChanges";
 import { verifiedOperator, type Operator } from "./authority";
 interface Identity {
   operator: Operator | null;
@@ -76,6 +77,24 @@ export function IdentityScope({ children }: { children: ReactNode }) {
       window.removeEventListener("graduation-auth-expired", expired);
     };
   }, []);
+  useEffect(() => {
+    if (!operator) return;
+    let focusAt = 0;
+    const refresh = () => { void revalidate().catch(() => {}); };
+    const unsubscribe = subscribeWorkspaceChange(change => {
+      if (change.kind === "access" && change.userId === operator.id) refresh();
+    });
+    const focus = () => {
+      if (Date.now() - focusAt < 2000) return;
+      focusAt = Date.now();
+      refresh();
+    };
+    window.addEventListener("focus", focus);
+    return () => {
+      unsubscribe();
+      window.removeEventListener("focus", focus);
+    };
+  }, [operator?.id]);
   async function signIn(username: string, password: string) {
     if (entering.current) return;
     entering.current = true;

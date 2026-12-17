@@ -6,14 +6,16 @@ Hai hệ thống AI hiện hành:
 - Forecast mùa vụ: **Extra Trees**, 15 đặc trưng, scikit-learn **1.5.2**. Dashboard và màn Dự báo số ca bệnh chạy nền cho đúng một tháng sau kỳ dữ liệu thực tế mới nhất.
 - Weather AI: **Count V2**, 221 models Poisson, 45 đặc trưng, số lượt H14; SHAP giải thích trên log-count. Parent không fallback sang Binary V3; endpoint V3 cũ trả 410.
 
-## Tính năng bản nghiệm thu 11/12/2026
+## Tính năng bản nghiệm thu 16–17/12/2026
 
 - Dashboard và Dự báo số ca bệnh tự xác định tháng kế tiếp. Forecast Worker xử lý nền, giữ lịch sử theo phiên bản nguồn và thông báo cho người chạy khi giao dịch lưu kết quả hoàn tất.
 - Analytics theo nhóm bệnh và bệnh cụ thể hỗ trợ bộ lọc, màn **Toàn bộ số liệu**, drill-down và xuất dữ liệu. Import có bước xem trước và kiểm soát xung đột với Forecast.
 - Admin/Staff quản lý tài liệu theo chủ đề và thư viện tham khảo chung theo nhóm bệnh. Cổng phụ huynh có Home, Dự báo, tra cứu triệu chứng, định vị GPS hoặc chọn địa phương và biểu đồ đóng góp SHAP.
 - GPS, thời tiết và tìm kiếm tài liệu y khoa trực tuyến phụ thuộc quyền trình duyệt, kết nối và dịch vụ bên ngoài. Kiểm thử source không xác nhận các dịch vụ đó đang khả dụng.
 
-Bản 11/12/2026 yêu cầu SQL Server v028 khi khởi động, giới hạn thử đăng nhập thất bại theo nguồn kết nối và thu hồi các phiên khác khi đổi mật khẩu. Dashboard và màn Dự báo cảnh báo khi thiếu kỳ dữ liệu hoặc số lượt tháng cuối thấp bất thường. Kỳ dự đoán vẫn là tháng kế tiếp. Danh sách thông báo hiển thị theo VI/EN.
+Bản phát hành yêu cầu SQL Server v028. Lưu lại cùng vai trò giữ nguyên quyền tùy chỉnh. Thay đổi quyền bảo vệ quản trị viên cuối cùng còn quyền phân quyền. Đặt lại mật khẩu và khóa tài khoản thu hồi phiên. Các tab làm mới dữ liệu khi Import hoặc Forecast hoàn tất. Analytics giữ mẫu số của bộ lọc khi mở chi tiết và hủy dữ liệu xuất nếu phạm vi đã đổi. So sánh tháng hiển thị nhóm giảm về 0 nếu kỳ mới đã có quan sát.
+
+Excel nhập tối đa 64 MiB. Máy chủ cũng kiểm tra kích thước sau giải nén và số thành phần trước khi đọc workbook. Sau khi mất phản hồi Import, kiểm tra trạng thái tác vụ và nhật ký trước khi gửi lại.
 
 ## Phạm vi mã nguồn
 
@@ -67,7 +69,7 @@ Chỉ cấp khi đã xác minh quyền sử dụng/phân phối:
 |---|---|
 | Extra Trees | `seasonal_disease_backend/app/ml/seasonal_disease_extra_trees.joblib` |
 | Contract Extra Trees | `seasonal_disease_backend/app/ml/seasonal_disease_extra_trees.metadata.json` |
-| Tham chiếu lịch sử train | `seasonal_disease_backend/app/ml/seasonal_forecast_data/train_history.xlsx` — không nằm trong gói công khai |
+| Tham chiếu lịch sử train | `seasonal_disease_backend/app/ml/seasonal_forecast_data/train_history.xlsx` — cấp riêng cho môi trường được phép sử dụng |
 | Count V2 | `weather_disease_ai_count_v2/runtime_bundle/count_v2/` — toàn bộ manifest/schema/catalog và models theo pin |
 
 Hash Extra Trees và phiên bản nằm trong metadata. Pin manifest Count nằm trong `app/services/weather_ai_count_catalog.py`; runtime kiểm tra từng artifact. Không dùng archive model cũ, retrain hay sửa hash để thay thế bundle thiếu. Dữ liệu lịch sử cần được giải quyết bằng nguồn đã được phép và phù hợp contract; không tự thay workbook thật bằng workbook giả rồi coi kết quả là tương đương mô hình đã huấn luyện.

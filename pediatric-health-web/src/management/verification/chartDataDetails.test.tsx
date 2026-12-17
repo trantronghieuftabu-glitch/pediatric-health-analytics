@@ -129,7 +129,7 @@ it("Age period-detail actions preserve the selected group without another reques
   expect(screen.getByRole("region", { name: "Chi tiết nhóm bệnh theo kỳ" })).toHaveTextContent("Nhóm kiểm thử A");
   const toggle = screen.getByRole("button", { name: "Thu gọn số liệu · Nhóm bệnh theo độ tuổi" });
   fireEvent.click(toggle); fireEvent.click(toggle);
-  expect(screen.getByRole("figure", { name: "Age period distribution" })).toBeVisible();
+  expect(screen.getByRole("figure", { name: "Phân bố độ tuổi theo kỳ" })).toBeVisible();
   expect(requests.mock.calls.length).toBe(count);
 });
 

@@ -6,7 +6,6 @@ from time import monotonic
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, Field
-from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -18,6 +17,8 @@ from app.security import (
     get_current_user,
     get_user_permissions,
     hash_password,
+    lock_account,
+    revoke_sessions,
     verify_password,
 )
 
@@ -72,13 +73,6 @@ def _release_login_attempt(source: str, attempt: float) -> None:
             attempts.remove(attempt)
             if not attempts:
                 del _login_attempts[source]
-
-
-def _locked_account(db: Session, user_id: int):
-    # Serialize SQL Server session creation with password changes on this account.
-    query = select(User.password_hash, User.is_active).where(User.id == user_id)
-    query = query.with_hint(User, "WITH (UPDLOCK, ROWLOCK)", dialect_name="mssql")
-    return db.execute(query).one_or_none()
 
 
 
@@ -145,7 +139,7 @@ def login(
     if password_hash is None or not verify_password(form_data.password, password_hash):
         raise HTTPException(status_code=401, detail="Sai tên đăng nhập hoặc mật khẩu.")
 
-    credentials = _locked_account(db, user.id)
+    credentials = lock_account(db, user.id)
     if credentials is None or credentials.password_hash != password_hash:
         raise HTTPException(401, "Sai tên đăng nhập hoặc mật khẩu.")
     if not credentials.is_active:
@@ -215,11 +209,11 @@ def change_password(
         raise HTTPException(status_code=400, detail="Mật khẩu mới phải khác mật khẩu cũ.")
 
     new_hash = hash_password(payload.new_password)
-    credentials = _locked_account(db, current_user.id)
+    credentials = lock_account(db, current_user.id)
     if credentials is None or not credentials.is_active or credentials.password_hash != previous_hash:
         raise HTTPException(409, "Thông tin đăng nhập vừa thay đổi. Vui lòng thử lại.")
     current_user.password_hash = new_hash
-    _revoke_other_sessions(db, current_user.id, current_sid)
+    revoke_sessions(db, current_user.id, current_sid)
     db.commit()
 
     return {"message": "Đổi mật khẩu thành công."}
@@ -268,15 +262,6 @@ def revoke_other_sessions(
     current_user: User = Depends(get_current_user),
     current_sid: int | None = Depends(get_current_session_id),
 ):
-    revoked = _revoke_other_sessions(db, current_user.id, current_sid)
+    revoked = revoke_sessions(db, current_user.id, current_sid)
     db.commit()
     return {"revoked": revoked}
-
-
-def _revoke_other_sessions(db: Session, user_id: int, current_sid: int | None) -> int:
-    statement = update(LoginSession).where(
-        LoginSession.user_id == user_id, LoginSession.revoked_at.is_(None),
-    )
-    if current_sid is not None:
-        statement = statement.where(LoginSession.id != current_sid)
-    return db.execute(statement.values(revoked_at=datetime.utcnow())).rowcount

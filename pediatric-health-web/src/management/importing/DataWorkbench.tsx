@@ -11,13 +11,12 @@ import {
   ConfirmAction,
 } from "../interface/Elements";
 import { RecordGrid, Pager } from "../interface/RecordGrid";
-import { refreshActivity } from "../personal/activity";
-import { useOperator } from "../security/Identity";
+import { publishWorkspaceChange } from "../state/workspaceChanges";
 import { useForecastJob } from "../forecasting/ForecastJob";
 import { importStatus, importLabel, importValue, importTable, importError, importWarning, importFileSize } from "./importPresentation";
 import "./import-reports.css";
 
-type ImportOutcome = { changed?: boolean; warning?: string; result?: { changed?: boolean; warning?: string } };
+type ImportOutcome = { changed?: boolean; incomplete?: boolean; warning?: string; result?: { changed?: boolean; incomplete?: boolean; warning?: string } };
 
 const kinds = [
   {
@@ -76,7 +75,6 @@ export function validImportPreview(preview: Row | undefined) {
 }
 export default function DataWorkbench() {
   const { say, language } = useWords();
-  const { operator } = useOperator();
   const forecast = useForecastJob();
   const screen = useScreenMemory();
   const [kindId, setKindId] = useSavedState('kind', 'predict-current', rules.oneOf(['predict-current','disease-codes','parent-guide','province-regions'])),
@@ -415,7 +413,8 @@ export default function DataWorkbench() {
               status.reload();
               rows.reload();
               job.reload();
-              refreshActivity(operator!.id);
+              const result = response.result ?? response;
+              if (result.changed && !result.incomplete) publishWorkspaceChange({ kind: "import" });
             } catch (error) {
               throw importError(error, language);
             } finally {

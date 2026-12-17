@@ -45,6 +45,13 @@ export function Field({
   );
 }
 const apiTranslations: Record<string, [string, string]> = {
+  ANALYTICS_SCOPE_CHANGED: ["Dữ liệu vừa thay đổi. Vui lòng tải lại phân tích.", "The data just changed. Refresh this analysis."],
+  "Phải giữ ít nhất một quản trị viên đang hoạt động có quyền phân quyền tài khoản.": ["Phải giữ ít nhất một quản trị viên đang hoạt động có quyền phân quyền tài khoản.", "Keep at least one active administrator who can assign account permissions."],
+  "Đang có thay đổi quyền tài khoản. Vui lòng thử lại.": ["Đang có thay đổi quyền tài khoản. Vui lòng thử lại.", "Account permissions are being changed. Try again."],
+  "Tài khoản quản trị phải có ít nhất một quyền quản trị nâng cao.": ["Tài khoản quản trị phải có ít nhất một quyền quản trị nâng cao.", "An administrator must have at least one administrative permission."],
+  "Nhân viên không được cấp quyền quản trị.": ["Nhân viên không được cấp quyền quản trị.", "Staff accounts cannot be granted administrative permissions."],
+  "Không tìm thấy tài khoản.": ["Không tìm thấy tài khoản.", "The account could not be found."],
+  "Mật khẩu phải có ít nhất 6 ký tự.": ["Mật khẩu phải có ít nhất 6 ký tự.", "The password must have at least six characters."],
   "Sai tên đăng nhập hoặc mật khẩu.": ["Sai tên đăng nhập hoặc mật khẩu.", "Incorrect username or password."],
   "Tài khoản đã bị khóa.": ["Tài khoản đã bị khóa.", "This account is locked."],
   "Thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.": ["Thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.", "Too many sign-in attempts. Try again later."],

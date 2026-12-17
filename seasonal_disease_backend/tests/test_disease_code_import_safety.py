@@ -343,7 +343,9 @@ def test_patient_import_failure_does_not_publish_raw_details(db, patient_import_
 
     monkeypatch.setattr(import_data, "import_patient_file", fail)
     monkeypatch.setattr(import_data, "_preview_signature", lambda *_: "fixture-token")
-    response = client.post("/api/import/predict-current", files={"file": ("bad.xlsx", b"test")},
+    data = BytesIO()
+    pd.DataFrame([{"QA": "fixture"}]).to_excel(data, index=False)
+    response = client.post("/api/import/predict-current", files={"file": ("synthetic.xlsx", data.getvalue())},
                            data={"preview_token": "fixture-token", "confirm_replacement": "true"})
     assert response.status_code == 400
     status = client.get("/api/import/job-status").json()["last_finished"]

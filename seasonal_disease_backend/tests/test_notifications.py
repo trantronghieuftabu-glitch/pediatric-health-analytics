@@ -1,5 +1,6 @@
 """Notification behavior on synthetic in-memory data only. No app lifespan/real SQL."""
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 import hashlib
 from threading import Event
@@ -9,6 +10,7 @@ from unittest.mock import Mock
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from openpyxl import Workbook
 from pydantic import ValidationError
 from sqlalchemy import create_engine, event, func, select
 from sqlalchemy.dialects import mssql
@@ -26,6 +28,15 @@ from app.services.notification_service import (
     NotificationService, notify_completed, notify_import_completed, notify_permissions_changed,
 )
 from app.routers import notifications
+
+
+@pytest.fixture(scope="module")
+def workbook_upload():
+    contents = BytesIO()
+    workbook = Workbook()
+    workbook.active.append(["QA fixture"])
+    workbook.save(contents)
+    return contents.getvalue()
 
 
 @pytest.fixture
@@ -249,6 +260,7 @@ def test_optional_schema_readiness_preserves_baseline_without_migration():
         if error:
             with pytest.raises(RuntimeError, match=error):
                 require_sqlserver_schema(engine)
+
         else:
             assert require_sqlserver_schema(engine) == "synthetic"
             with pytest.raises(RuntimeError, match="migration v028 is required"):
@@ -282,7 +294,7 @@ def test_mssql_ddl_and_frozen_baseline_preserved():
     ("parent-guide", "import_parent_guide_file"), ("province-regions", "import_province_regions_file"),
 ])
 @pytest.mark.parametrize("succeeds", [True, False])
-def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_path, path, function_name, succeeds):
+def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_path, path, function_name, succeeds, workbook_upload):
     _, factory, _, tokens = sandbox
     monkeypatch.chdir(tmp_path)  # Import router's historical mkdir is confined to TEMP.
     from app.routers import import_data
@@ -305,7 +317,7 @@ def test_import_emits_only_after_completed_business(sandbox, monkeypatch, tmp_pa
     app.dependency_overrides[database.get_db] = db_override
     with TestClient(app) as client:
         result = client.post("/api/import/" + path, headers=tokens[1],
-                             files={"file": ("synthetic.xlsx", b"fixture", "application/octet-stream")},
+                             files={"file": ("synthetic.xlsx", workbook_upload, "application/octet-stream")},
                              data={"preview_token": "fixture-token", "confirm_replacement": "true"})
     assert result.status_code == (200 if succeeds else 400)
     with factory() as db:
@@ -467,7 +479,7 @@ def test_import_actor_without_display_name_is_identifiable_without_disclosing_em
     ("predict-current", "import_patient_file"), ("disease-codes", "import_disease_codes"),
     ("parent-guide", "import_parent_guide_file"), ("province-regions", "import_province_regions_file"),
 ])
-def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, monkeypatch, tmp_path, path, function_name):
+def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, monkeypatch, tmp_path, path, function_name, workbook_upload):
     _, factory, _, tokens = shared_accounts
     monkeypatch.chdir(tmp_path)
     from app.routers import import_data
@@ -483,14 +495,14 @@ def test_empty_import_result_does_not_claim_data_was_imported(shared_accounts, m
     app.dependency_overrides[database.get_db] = db_override
     with TestClient(app) as client:
         assert client.post("/api/import/" + path, headers=tokens[2],
-                           files={"file": ("synthetic.xlsx", b"fixture")},
+                           files={"file": ("synthetic.xlsx", workbook_upload)},
                            data={"preview_token": "fixture-token", "confirm_replacement": "true"}).status_code == 200
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(Notification)) == 0
 
 
 @pytest.mark.parametrize("path", ["parent-guide", "province-regions"])
-def test_auxiliary_import_refuses_second_request_while_busy(shared_accounts, monkeypatch, path):
+def test_auxiliary_import_refuses_second_request_while_busy(shared_accounts, monkeypatch, path, workbook_upload):
     _, factory, _, tokens = shared_accounts
     from app.routers import import_data
     monkeypatch.setattr(import_data, "save_file_temp", lambda _: pytest.fail("Busy imports must not stage files"))
@@ -506,7 +518,7 @@ def test_auxiliary_import_refuses_second_request_while_busy(shared_accounts, mon
     try:
         with TestClient(app) as client:
             result = client.post("/api/import/" + path, headers=tokens[2],
-                                 files={"file": ("second.xlsx", b"fixture")})
+                                 files={"file": ("second.xlsx", workbook_upload)})
         assert result.status_code == 409
         assert "already-running.xlsx" in result.json()["detail"]
     finally:
@@ -516,7 +528,7 @@ def test_auxiliary_import_refuses_second_request_while_busy(shared_accounts, mon
 
 
 @pytest.mark.parametrize("path", ["parent-guide/preview", "province-regions/preview"])
-def test_import_preview_never_notifies(shared_accounts, monkeypatch, tmp_path, path):
+def test_import_preview_never_notifies(shared_accounts, monkeypatch, tmp_path, path, workbook_upload):
     _, factory, _, tokens = shared_accounts
     monkeypatch.chdir(tmp_path)
     from app.routers import import_data
@@ -528,7 +540,7 @@ def test_import_preview_never_notifies(shared_accounts, monkeypatch, tmp_path, p
     app.dependency_overrides[database.get_db] = db_override
     with TestClient(app) as client:
         assert client.post("/api/import/" + path, headers=tokens[2],
-                           files={"file": ("synthetic.xlsx", b"fixture")}).status_code == 200
+                           files={"file": ("synthetic.xlsx", workbook_upload)}).status_code == 200
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(Notification)) == 0
 
@@ -561,7 +573,7 @@ def test_account_change_notifies_only_affected_user(shared_accounts, path, body,
 
 @pytest.mark.parametrize("user_id,path,body", [
     (1, "permissions", {"permissions": ["feature.forecast", "feature.data_import", "feature.forecast"]}),
-    (3, "role", {"role": "admin"}),  # Legacy Admin => explicit full Admin: same access.
+    (3, "role", {"role": "admin"}),  # Reapplying the legacy Admin role is a no-op.
     (1, "active", {"is_active": False}),
 ])
 def test_no_effective_permission_change_or_unrelated_update_does_not_notify(shared_accounts, user_id, path, body):
@@ -571,12 +583,14 @@ def test_no_effective_permission_change_or_unrelated_update_does_not_notify(shar
         assert db.scalar(select(func.count()).select_from(Notification)) == 0
 
 
-def test_same_role_with_changed_default_permissions_notifies(shared_accounts):
+def test_same_role_preserves_explicit_permissions_and_sends_no_notification(shared_accounts):
     _, factory, client, tokens = shared_accounts
-    assert client.patch("/api/admin/users/1/role", json={"role": "staff"}, headers=tokens[2]).status_code == 200
     with factory() as db:
-        row = db.scalars(select(Notification)).one()
-        assert row.user_id == 1 and "Được cấp" in row.message
+        before = security.get_user_permissions(db, db.get(User, 1))
+    response = client.patch("/api/admin/users/1/role", json={"role": "staff"}, headers=tokens[2])
+    assert response.status_code == 200 and response.json()["permissions"] == before
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(Notification)) == 0
 
 
 def test_self_permission_change_notifies_only_self(shared_accounts):
@@ -694,3 +708,51 @@ def test_readiness_rejects_invalid_v025_or_missing_v024(permissions_checksum, ba
     engine.connect.return_value.__exit__ = Mock(return_value=False)
     with pytest.raises(RuntimeError, match="permission extension"):
         require_sqlserver_schema(engine)
+
+
+def test_workbook_limit_applies_before_inspection_or_import_job(monkeypatch):
+    from io import BytesIO
+    from starlette.datastructures import UploadFile
+    from fastapi import HTTPException
+    from app.routers import import_data
+
+    monkeypatch.setattr(import_data, "MAX_WORKBOOK_BYTES", 2)
+    for route in (import_data.preview_import, import_data.confirm_import):
+        with pytest.raises(HTTPException) as result:
+            route("predict-current", UploadFile(BytesIO(b"abc"), filename="fixture.xlsx", size=3))
+        assert result.value.status_code == 413
+
+
+@pytest.mark.parametrize("limit", ["MAX_WORKBOOK_DIRECTORY_BYTES", "MAX_WORKBOOK_PARTS",
+                                 "MAX_WORKBOOK_EXPANDED_BYTES", "MAX_WORKBOOK_PART_BYTES"])
+def test_workbook_archive_limits_reject_before_reading_workbook_parts(monkeypatch, limit):
+    from zipfile import ZipFile
+
+    from fastapi import HTTPException
+    from starlette.datastructures import UploadFile
+
+    from app.routers import import_data
+
+    contents = BytesIO()
+    workbook = Workbook()
+    workbook.active.append(["QA fixture"])
+    workbook.save(contents)
+    with ZipFile(contents) as archive:
+        parts = archive.infolist()
+    threshold = {
+        "MAX_WORKBOOK_DIRECTORY_BYTES": 1,
+        "MAX_WORKBOOK_PARTS": len(parts) - 1,
+        "MAX_WORKBOOK_EXPANDED_BYTES": sum(part.file_size for part in parts) - 1,
+        "MAX_WORKBOOK_PART_BYTES": max(part.file_size for part in parts) - 1,
+    }[limit]
+    monkeypatch.setattr(import_data, limit, threshold)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("Archive members must not be read before the resource checks")
+
+    monkeypatch.setattr(ZipFile, "open", unexpected)
+    for route in (import_data.preview_import, import_data.confirm_import):
+        with pytest.raises(HTTPException) as result:
+            route("predict-current", UploadFile(contents, filename="fixture.xlsx", size=contents.getbuffer().nbytes))
+        assert result.value.status_code == 413
+        assert contents.tell() == 0

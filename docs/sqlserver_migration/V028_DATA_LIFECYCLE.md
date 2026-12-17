@@ -1,6 +1,6 @@
 # Graduation — Vòng đời dữ liệu v028
 
-Bản 11/12/2026 yêu cầu schema v028 khi khởi động ứng dụng với SQL Server. Các bước dưới đây dành cho quản trị viên có quyền sử dụng database và bản sao QA.
+Bản phát hành yêu cầu schema v028 khi khởi động ứng dụng với SQL Server. Các bước dưới đây dành cho quản trị viên có quyền sử dụng database và bản sao QA.
 
 ## Kiến trúc
 

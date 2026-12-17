@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRead, useTask } from "../state/resources";
 import { notificationApi } from "./notificationApi";
-const changed = "sd-notifications-change";
+import { publishWorkspaceChange, subscribeWorkspaceChange } from "../state/workspaceChanges";
 const preferenceChanged = "graduation-notification-preference-change";
 /** Invalidation only: trusted business events are created by the Backend. */
 export function refreshActivity(userId: number) {
-  window.dispatchEvent(new CustomEvent(changed, { detail: { userId } }));
+  publishWorkspaceChange({ kind: "notifications", userId });
 }
 export function activityKey(userId: number) {
   if (!Number.isSafeInteger(userId) || userId <= 0) throw new Error("Missing activity owner");
@@ -59,14 +59,11 @@ export function useActivity(userId: number, offset?: number) {
   const count = useRead(["notification-count", userId], signal => notificationApi.unread(signal));
   const page = useRead(["notification-page", userId, offset], signal => notificationApi.list(offset ?? 0, signal), offset !== undefined);
   const command = useTask(userId);
-  useEffect(() => {
-    const sync = (event: Event) => {
-      if (!(event instanceof CustomEvent) || event.detail?.userId !== userId) return;
-      count.reload(); page.reload();
-    };
-    window.addEventListener(changed, sync);
-    return () => window.removeEventListener(changed, sync);
-  }, [userId]);
+  useEffect(() => subscribeWorkspaceChange(change => {
+    if (change.kind === "forecast" || (change.kind !== "import" && change.userId !== userId)) return;
+    count.reload();
+    page.reload();
+  }), [userId]);
   const change = (operation: () => Promise<unknown>) => command.perform(async () => {
     await operation();
     refreshActivity(userId);

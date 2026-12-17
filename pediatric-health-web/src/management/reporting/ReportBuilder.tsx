@@ -4,6 +4,7 @@ import { Download, RefreshCw } from "lucide-react";
 import { periodIsValid, readRows, type Row } from "../network/client";
 import { useWords } from "../state/locale";
 import { useRead } from "../state/resources";
+import { useForecastJob } from "../forecasting/ForecastJob";
 import { can } from "../security/authority";
 import { useOperator } from "../security/Identity";
 import { Field, ReadStatus, Failure, Empty } from "../interface/Elements";
@@ -29,6 +30,7 @@ const monthName = (period: string, language: "vi" | "en") => `${language === "vi
 
 export default function ReportBuilder() {
   const { say, language } = useWords(), { operator } = useOperator();
+  const { completedId } = useForecastJob();
   const [kind, setKind] = useSavedState<ReportKind>('report-kind', 'calendar', rules.oneOf(reportTypes.filter(item => can(operator!, item.permission)).map(item => item.id))), [from, setFrom] = useSavedState('from', '', rules.period), [to, setTo] = useSavedState('to', '', rules.period);
   const [forecastPeriod, setForecastPeriod] = useSavedState('forecast-period', '', rules.period), [disease, setDisease] = useSavedState('disease', '', rules.text(512));
   const [top, setTop] = useSavedState('top', 10, rules.oneOf([5,8,10])), [chartOrder, setChartOrder] = useSavedState('chart-order', 'value', rules.oneOf(['value','source']));
@@ -40,7 +42,7 @@ export default function ReportBuilder() {
   const diseaseFilterAvailable = kind !== "calendar" && kind !== "annual";
   const periods = useRead("reports-period-catalogue", (signal) => readRows("/api/dashboard/periods", { data_type: "predict_current" }, signal));
   const observedPeriods = useMemo(() => [...new Set((periods.value || []).map((row) => String(row.period)).filter(periodIsValid))].sort(), [periods.value]);
-  const forecasts = useRead("reports-stored-forecast-periods", (signal) => loadReport("forecast", "", "", signal), kind === "forecast" && can(operator!, "feature.forecast"));
+  const forecasts = useRead(["reports-stored-forecast-periods", completedId], (signal) => loadReport("forecast", "", "", signal), kind === "forecast" && can(operator!, "feature.forecast"));
   const forecastPeriods = useMemo(() => [...new Set((forecasts.value || []).map((row) => String(row.forecast_period)).filter(periodIsValid))].sort(), [forecasts.value]);
   const activeForecast = forecastPeriods.includes(forecastPeriod) ? forecastPeriod : forecastPeriods.at(-1) || "";
   const historicalValid = (!from || (periodIsValid(from) && (!observedPeriods.length || observedPeriods.includes(from)))) &&

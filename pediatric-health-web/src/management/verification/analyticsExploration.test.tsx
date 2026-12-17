@@ -1,4 +1,4 @@
-﻿import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+﻿import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { csvContent } from "../interface/RecordGrid";
 import { backend, mount, prepareDom, response, selectIcdCodes } from "./backendScenario";
@@ -75,4 +75,39 @@ it("labels a manually selected ICD scope and waits for an explicit switch before
 it("exports formula-like text safely while preserving numeric negative differences", () => {
   const result = csvContent([{ a: "  =1+1", b: -3, c: "\t@function", d: "ï¼‹foo" }], ["a", "b", "c", "d"]);
   expect(result).toContain(`"'  =1+1","-3","'\t@function","'ï¼‹foo"`);
+});
+
+it("discards delayed table rows and export when search changes before the previous reply", async () => {
+  let finishOldTable: ((value: Response) => void) | undefined;
+  let finishExport: ((value: Response) => void) | undefined;
+  const row = (name: string) => ({ entity: "g:" + name, disease_group: name, case_count: 4, share: 4 });
+  const calls = backend(url => {
+    if (url.pathname !== "/api/analytics/explore/groups/age") return;
+    if (url.searchParams.has("export_all")) return new Promise(resolve => { finishExport = resolve; });
+    const search = url.searchParams.get("search");
+    if (search === "Earlier") return new Promise(resolve => { finishOldTable = resolve; });
+    return response(payload([row(search === "Later" ? "Current row" : "Initial row")], 0, 1));
+  });
+  mount("age-analysis");
+  await open();
+  const cell = await screen.findByRole("cell", { name: "Initial row" });
+  const search = document.querySelector<HTMLInputElement>(".mc-explore-data .mc-record-tools input")!;
+  const standard = URL;
+  vi.stubGlobal("URL", class extends standard {
+    static createObjectURL() { return "blob:delayed-export"; }
+    static revokeObjectURL() {}
+  });
+  const anchor = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  fireEvent.click(within(cell.closest(".mc-records") as HTMLElement).getByRole("button", { name: "CSV" }));
+  await waitFor(() => expect(finishExport).toBeDefined());
+  fireEvent.change(search, { target: { value: "Earlier" } });
+  await act(async () => finishExport!(response(payload([row("Old export")], 0, 1))));
+  expect(anchor).not.toHaveBeenCalled();
+  await waitFor(() => expect(finishOldTable).toBeDefined());
+  fireEvent.change(search, { target: { value: "Later" } });
+  await screen.findByRole("cell", { name: "Current row" });
+  await act(async () => finishOldTable!(response(payload([row("Delayed row")], 0, 1))));
+  expect(screen.queryByRole("cell", { name: "Delayed row" })).toBeNull();
+  expect(screen.getByRole("cell", { name: "Current row" })).toBeVisible();
+  expect(calls.mock.calls.some(([url]) => String(url).includes("search=Later"))).toBe(true);
 });

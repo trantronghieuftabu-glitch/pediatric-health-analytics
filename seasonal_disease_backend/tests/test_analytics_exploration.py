@@ -71,6 +71,30 @@ def test_group_search_follows_aggregation_and_keeps_scope_and_missing_month(clie
                                 {"period": "2025-03", "case_count": 6, "observed": True}]
 
 
+def test_monthly_comparison_includes_groups_that_disappear_in_an_observed_month(client):
+    db = client.app.dependency_overrides[get_db]()
+    db.add(MonthlyStatistic(data_type="predict_current", period="2025-02", year=2025, month=2,
+                            season="Mùa khô", disease_group="Previous only", age_group="1-5 tuổi", case_count=5))
+    db.commit()
+    params = {"period": "2025-03", "export_all": True}
+    distribution = read(client, "groups/monthly", **params)
+    comparison = read(client, "groups/monthly", **params, ranking="comparison")
+    assert comparison["scope_cases"] == distribution["scope_cases"] == 870
+    assert comparison["scope_count"] == distribution["scope_count"] + 1
+    entity = "g:Previous only"
+    assert not any(item["entity"] == entity for item in distribution["items"])
+    row = next(item for item in comparison["items"] if item["entity"] == entity)
+    assert (row["current_cases"], row["previous_cases"], row["change_percent"], row["share"]) == (0, 5, -100, 0)
+    detail = read(client, "groups/monthly", period="2025-03", ranking="comparison", entity=entity)
+    assert detail["items"] == [row]
+    assert detail["details"] == [{"period": "2025-02", "case_count": 5, "observed": True},
+                                 {"period": "2025-03", "case_count": 0, "observed": True}]
+    only_previous = read(client, "groups/monthly", period="2025-03", ranking="comparison", groups=[entity])
+    assert only_previous["scope_cases"] == 0 and only_previous["items"][0]["share"] is None
+    missing_month = read(client, "groups/monthly", period="2025-04", ranking="comparison")
+    assert missing_month["items"] == [] and missing_month["scope_cases"] == 0
+
+
 @pytest.mark.parametrize("direction", ["asc", "desc"])
 def test_paging_and_export_match_including_tied_counts(client, direction):
     query = dict(period="2025-03", direction=direction, limit=50)
@@ -102,3 +126,39 @@ def test_permissions_and_invalid_queries(client):
     assert client.get("/api/analytics/explore/groups/areas", headers=auth("staff")).status_code == 403
     assert client.get("/api/analytics/explore/icd/age?min_month_age=9&max_month_age=2").status_code == 422
     assert client.get("/api/analytics/explore/icd/trend?limit=25").status_code == 422
+
+
+@pytest.mark.parametrize("route,params", [
+    ("groups/gender", {"period": "2025-03"}),
+    ("groups/age", {"period": "2025-03"}),
+    ("groups/areas", {}),
+    ("icd/trend", {"from_period": "2025-01", "to_period": "2025-03"}),
+    ("icd/age", {}),
+    ("icd/areas", {}),
+])
+def test_drilldown_preserves_filtered_list_denominator(client, route, params):
+    result = read(client, route, **params)
+    selected = result["items"][0]
+    detail = read(client, route, **params, entity=selected["entity"])
+    assert detail["scope_count"] == result["scope_count"] > 1
+    assert detail["scope_cases"] == result["scope_cases"] > selected["case_count"]
+    assert detail["items"] == [selected]
+    assert sum(row["case_count"] or 0 for row in detail["details"]) == selected["case_count"]
+
+
+def test_drilldown_requests_refresh_if_data_changes_between_queries(client, monkeypatch):
+    from app.services import analytics_exploration_service as service
+
+    original = service.group_counts
+
+    def changed(db, view, filters, **kwargs):
+        result = original(db, view, filters, **kwargs)
+        if kwargs["entity"] is not None:
+            result[0]["encounters"] += 1
+        return result
+
+    monkeypatch.setattr(service, "group_counts", changed)
+    response = client.get("/api/analytics/explore/groups/age",
+                          params={"period": "2025-03", "entity": "g:Group 000"})
+    assert response.status_code == 409
+    assert response.json()["detail"]["code"] == "ANALYTICS_SCOPE_CHANGED"

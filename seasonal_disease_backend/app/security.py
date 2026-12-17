@@ -3,6 +3,7 @@ from jose import jwt, JWTError
 from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from .config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
@@ -19,6 +20,23 @@ def hash_password(password: str) -> str:
 
 def verify_password(password: str, password_hash: str) -> bool:
     return pwd_context.verify(password, password_hash)
+
+
+def lock_account(db: Session, user_id: int) -> User | None:
+    """Lock the user row before changing credentials or creating/revoking sessions."""
+    statement = select(User).where(User.id == user_id).with_hint(
+        User, "WITH (UPDLOCK, ROWLOCK)", dialect_name="mssql",
+    ).execution_options(populate_existing=True)
+    return db.scalar(statement)
+
+
+def revoke_sessions(db: Session, user_id: int, keep_session_id: int | None = None) -> int:
+    statement = update(LoginSession).where(
+        LoginSession.user_id == user_id, LoginSession.revoked_at.is_(None),
+    )
+    if keep_session_id is not None:
+        statement = statement.where(LoginSession.id != keep_session_id)
+    return db.execute(statement.values(revoked_at=datetime.utcnow())).rowcount
 
 
 def create_access_token(

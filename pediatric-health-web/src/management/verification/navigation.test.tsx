@@ -65,8 +65,10 @@ it.each(destinations.filter((page) => page[3] !== ""))(
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "chưa được cấp quyền",
     );
-    expect(requests.mock.calls.map(([url]) => new URL(String(url), "http://localhost").pathname).sort())
-      .toEqual(["/api/auth/me", "/api/notifications/unread-count"]);
+    await waitFor(() => {
+      expect(requests.mock.calls.map(([url]) => new URL(String(url), "http://localhost").pathname).sort())
+        .toEqual(["/api/auth/me", "/api/notifications/unread-count"]);
+    });
   },
 );
 it("sidebar retains both Analytics groups, adds the disease library and keeps header utilities", async () => {

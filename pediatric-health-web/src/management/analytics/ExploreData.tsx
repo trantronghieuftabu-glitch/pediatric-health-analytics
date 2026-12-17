@@ -4,6 +4,7 @@ import { gateway, type Query, type Row } from "../network/client";
 import { splitDiseaseLabel } from "../../lib/disease";
 import { useWords } from "../state/locale";
 import { useRead, useTask } from "../state/resources";
+import { useDatasetRevision } from "../state/AnalyticsReadScope";
 import { useSavedState, stateRules as rules } from "../state/screenState";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { ChartDisplay, annualViews, rankedViews } from "../interface/ChartDisplay";
@@ -77,7 +78,8 @@ function ExplorePanel({ kind = "groups", view, filters = {}, codes = [], selecte
   const data = useRead([scope, offset], signal => load(dataUrl, { ...ordering, offset, limit: size }, signal),
     allowed && search === settled, resource);
   const waiting = data.loading || search !== settled;
-  const csv = useTask(scope);
+  const datasetRevision = useDatasetRevision();
+  const csv = useTask([scope, datasetRevision]);
   const [focus, setFocus] = useState<{ entity: string; name: string; scope: string }>();
   const [detailExport, setDetailExport] = useState<(() => void)>();
   const onDetailExportReady = useCallback((action: (() => void) | undefined) => setDetailExport(() => action), []);

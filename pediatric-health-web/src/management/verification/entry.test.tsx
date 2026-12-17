@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import App from "../../app/App";
 import { I18nProvider } from "../../lib/i18n";
 import { backend, operator, prepareDom, response } from "./backendScenario";
@@ -62,6 +62,8 @@ it("official entry keeps Staff out of the existing accounts deep link", async ()
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "chưa được cấp quyền",
   );
-  expect(requests.mock.calls.map(([url]) => new URL(String(url), "http://localhost").pathname).sort())
-    .toEqual(["/api/auth/me", "/api/notifications/unread-count"]);
+  await waitFor(() => {
+    expect(requests.mock.calls.map(([url]) => new URL(String(url), "http://localhost").pathname).sort())
+      .toEqual(["/api/auth/me", "/api/notifications/unread-count"]);
+  });
 });
