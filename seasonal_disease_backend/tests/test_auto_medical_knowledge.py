@@ -41,7 +41,7 @@ from app.medical_knowledge_models import (
     MedicalKnowledgeTopicSource,
     MedicalRevisionSource,
 )
-from app.models import User
+from app.models import User, UserPermission
 from app.published_medical_knowledge_schemas import PublishedMedicalKnowledgeBatchRequest
 from app.repositories.auto_medical_knowledge_repository import AutoMedicalKnowledgeRepository
 from app.routers.auto_medical_knowledge import router as auto_router
@@ -2546,36 +2546,52 @@ def test_specific_technical_failure_codes_are_stable_and_safe():
     assert classify_auto_failure(RuntimeError("internal path")) == "UNKNOWN_INTERNAL_ERROR"
 
 
-@pytest.mark.parametrize(("role", "expected"), [("admin", 200), ("staff", 403)])
-def test_runtime_toggle_api_authorization(db, role, expected):
+def _medical_api_actor(db, role, granted):
+    actor = _visibility_actor(db, username=f"api-{role}", role=role)
+    if granted:
+        db.add(UserPermission(user_id=actor.id, permission_code="feature.medical_references"))
+        db.commit()
+    return actor
+
+
+@pytest.mark.parametrize(
+    ("role", "granted", "expected"),
+    [("admin", False, 200), ("staff", False, 403), ("staff", True, 200)],
+)
+def test_runtime_toggle_api_authorization(db, role, granted, expected):
     app = FastAPI()
     app.include_router(auto_router)
     app.dependency_overrides[get_db] = lambda: db
-    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(role=role)
+    actor = _medical_api_actor(db, role, granted)
+    app.dependency_overrides[get_current_user] = lambda: actor
     with TestClient(app) as client:
         response = client.patch(
             "/api/medical-knowledge/auto/settings", json={"enabled": True}
         )
     assert response.status_code == expected
-    assert AutoMedicalKnowledgeRepository(db).get_settings().enabled is (role == "admin")
+    assert AutoMedicalKnowledgeRepository(db).get_settings().enabled is (expected == 200)
 
 
-@pytest.mark.parametrize(("role", "expected"), [("admin", 200), ("staff", 403)])
-def test_regenerate_api_requires_admin_and_returns_typed_created_state(
-    db, role, expected
+@pytest.mark.parametrize(
+    ("role", "granted", "expected"),
+    [("admin", False, 200), ("staff", False, 403), ("staff", True, 200)],
+)
+def test_regenerate_api_requires_medical_permission_and_returns_typed_created_state(
+    db, role, granted, expected
 ):
     queue(db)
     app = FastAPI()
     app.include_router(auto_router)
     app.dependency_overrides[get_db] = lambda: db
-    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(role=role)
+    actor = _medical_api_actor(db, role, granted)
+    app.dependency_overrides[get_current_user] = lambda: actor
     with TestClient(app) as client:
         response = client.post(
             "/api/medical-knowledge/auto/regenerate",
             json={"disease_group_id": "5", "weather_factor": "precipitation"},
         )
     assert response.status_code == expected
-    if role == "admin":
+    if expected == 200:
         assert response.json() == {
             "ok": True,
             "job_id": 1,
@@ -2587,7 +2603,7 @@ def test_regenerate_api_requires_admin_and_returns_typed_created_state(
             "message": "Đã tạo yêu cầu mới.",
         }
     assert db.scalar(select(func.count()).select_from(AutoMedicalKnowledgeJob)) == (
-        1 if role == "admin" else 0
+        1 if expected == 200 else 0
     )
 
 
@@ -2604,14 +2620,14 @@ def test_public_caller_cannot_toggle_runtime(db):
 
 
 @pytest.mark.parametrize(
-    ("role", "expected"),
-    [("admin", 200), ("staff", 200), ("parent", 403)],
+    ("role", "granted", "expected"),
+    [("admin", False, 200), ("staff", True, 200), ("staff", False, 403), ("parent", False, 403)],
 )
 def test_topic_visibility_api_authorization_and_strict_selector(
-    db, disease_files, role, expected
+    db, disease_files, role, granted, expected
 ):
     q, _discovery, _generator = generate_ready_auto(db, disease_files)
-    actor = _visibility_actor(db, username=f"api-{role}", role=role)
+    actor = _medical_api_actor(db, role, granted)
     app = FastAPI()
     app.include_router(auto_router)
     app.dependency_overrides[get_db] = lambda: db

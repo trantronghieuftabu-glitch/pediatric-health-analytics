@@ -19,7 +19,7 @@ from app.medical_knowledge_models import (
     MedicalKnowledgeTopic,
     MedicalRevisionSource,
 )
-from app.models import User
+from app.models import User, UserPermission
 from app.published_medical_knowledge_schemas import PublishedMedicalKnowledgeBatchRequest
 from app.medical_knowledge_draft_schemas import DraftRevisionPatch
 from app.repositories.medical_knowledge_repository import MedicalKnowledgeRepository
@@ -403,6 +403,7 @@ def endpoint_setup(db):
         role: add_user(db, f"unpublish-{role}", role)
         for role in ("admin", "staff", "viewer")
     }
+    db.add(UserPermission(user_id=users["staff"].id, permission_code="feature.medical_references"))
     topic = add_topic(db, "5", "precipitation")
     revision = add_draft(db, topic, 1)
     approve(db, revision, users["staff"])

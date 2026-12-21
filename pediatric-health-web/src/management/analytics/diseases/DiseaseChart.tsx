@@ -10,6 +10,7 @@ import { ChartToolbar, ChartTypeChoice } from "../../interface/ChartToolbar";
 import { SearchableCombobox } from "../../interface/SearchableCombobox";
 import { Plot } from "../../interface/Plot";
 import { RecordGrid } from "../../interface/RecordGrid";
+import { PdfChartExport } from "../../reporting/PdfChartExport";
 import type { Row } from "../../network/client";
 import type { DiseaseAnalysis, DiseaseView } from "./diseaseApi";
 import { DiseaseHeatmaps, DiseasePartitions } from "./DiseaseMatrixCharts";
@@ -146,12 +147,26 @@ function ChartContent({ data, title, expanded, primary, choose, view }: DiseaseV
           genderMode={view === "donut" || view === "columns" || view === "stacked" ? view : "share"} />
         : facets || view === "horizontal" ? <Plot categoryKind={facets ? "period" : "fixed"} scopeIsFinal title={title}
           mode={facets ? "small-multiples" : "grouped"} dimensions={counts} records={records}
-          toolbar={() => null} interactiveRange={expanded && records.length > 12} />
+          toolbar={() => null} pdfExport={false} interactiveRange={expanded && records.length > 12} />
         : <CartesianDiseaseChart data={data} title={title} records={records} series={series} primary={primary} expanded={expanded} mode={view} />}
       {legend && <Legend series={series} view={data.view} primary={primary} select={choose} />}
     </div>
     {composition && <DiseaseComposition data={data} />}
   </div>;
+}
+
+function ExportableDiseaseChart(props: DiseaseViewState & { data: DiseaseAnalysis; title: string; expanded: boolean }) {
+  const root = useRef<HTMLDivElement>(null);
+  const { say } = useWords();
+  const { data, title, view, primary } = props;
+  const description = [say("Lượt bệnh viện", "Hospital encounters"), data.diseases.map(row => row.icd_code).join(", "),
+    data.observed_periods?.at(0), data.observed_periods?.at(-1),
+    ...(view === "share" || view === "donut" || view === "bubble-matrix" ? [say("Tỷ trọng theo phạm vi biểu đồ", "Share within chart scope")] : []),
+  ].filter(Boolean).join(" · ");
+  return <>
+    <PdfChartExport root={root} title={title} description={description} identity={[data, view, primary]} />
+    <div ref={root}><ChartContent {...props} /></div>
+  </>;
 }
 
 function ExpandedDiseaseChart({ data, title, close, choice, ...state }: DiseaseViewState & {
@@ -169,7 +184,7 @@ function ExpandedDiseaseChart({ data, title, close, choice, ...state }: DiseaseV
     <header><h2 id={id}>{title}</h2><button type="button" aria-label={say("Đóng biểu đồ", "Close chart")} onClick={close}><X size={20} /></button></header>
     <div className="mc-modal-body mc-focus-content">
       <ChartToolbar title={title}>{choice}</ChartToolbar>
-      <ChartContent data={data} title={title} {...state} expanded />
+      <ExportableDiseaseChart data={data} title={title} {...state} expanded />
       <ChartDataDetails title={say("Dữ liệu biểu đồ", "Chart data")} stateKey="icd-visual-v3:table">
         <RecordGrid<Row> title={say("Dữ liệu biểu đồ", "Chart data")} stateKey="icd-visual-v3:rows"
           records={data.rows.map(row => ({ ...row, category: row.category || say("Chưa xác định", "Unspecified") }))}
@@ -205,7 +220,7 @@ export function DiseaseChart({ data, title }: { data: DiseaseAnalysis; title: st
   </>;
   return <div className="mc-disease-visual-system">
     <ChartToolbar title={title} actions={{ canExpand: true, expand: () => expand(true) }}>{controls}</ChartToolbar>
-    <ChartContent data={data} title={title} {...state} expanded={false} />
+    <ExportableDiseaseChart data={data} title={title} {...state} expanded={false} />
     {expanded && <ExpandedDiseaseChart data={data} title={title} {...state} choice={controls} close={() => expand(false)} />}
   </div>;
 }

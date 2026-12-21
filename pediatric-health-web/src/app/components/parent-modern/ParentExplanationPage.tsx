@@ -18,7 +18,7 @@ function Explanation({snapshot,result}:{snapshot:ExplanationSnapshot;result:Pare
  <section className="modern-explanation-context" aria-label="Ngữ cảnh kết quả đã lưu"><h3>Thông tin của lần xem kết quả</h3><dl><div><dt>Độ tuổi</dt><dd>{context.ageGroup}</dd></div><div><dt>Giới tính</dt><dd>{context.gender}</dd></div><div><dt>Vị trí lấy thời tiết</dt><dd>{context.location}</dd></div><div><dt>Ngày bối cảnh</dt><dd>{context.anchorDate}</dd></div></dl></section>
  <section className="modern-explanation-summary"><h3>Vì sao nhóm bệnh được xếp hạng?</h3><p>Kết quả dựa trên thông tin của nhóm trẻ và bối cảnh thời tiết. Thứ hạng không phải xác suất trẻ mắc bệnh hay chẩn đoán.</p></section>
  <section className="modern-explanation-warning"><h3><TriangleAlert size={19} aria-hidden/>Dấu hiệu cần đi khám</h3><p>{knowledge.warning}</p></section>
- {result.limited_training_data&&<p role="note">Dữ liệu huấn luyện cho nhóm bệnh này còn hạn chế.</p>}<div className="modern-explanation-details"><ModernShapDetails prediction={result}/></div>
+ {result.limited_training_data&&<p role="note">Dữ liệu huấn luyện cho nhóm bệnh này còn hạn chế.</p>}<div className="modern-explanation-details"><ModernShapDetails prediction={result} anchor={context.anchorDate}/></div>
  <ParentReferences result={result}/><ParentGeneralReferences key={result.disease_group_id} groupId={result.disease_group_id}/>
  <p className="modern-muted">Nguồn hướng dẫn: {knowledge.source}</p></article>;
 }

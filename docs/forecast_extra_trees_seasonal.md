@@ -1,7 +1,5 @@
 # Forecast Extra Trees và Phân tích bệnh theo mùa
 
-> Tài liệu lưu kết quả triển khai Extra Trees ban đầu. Bản 10/12/2026 dùng v028 và Forecast Worker dự đoán tự động đúng một tháng. Xem [quy trình hiện hành](sqlserver_migration/V028_DATA_LIFECYCLE.md).
-
 Ngày hoàn thành source và kiểm thử: **21/11/2026**.
 
 ## Forecast AI
@@ -35,7 +33,9 @@ Loader kiểm tra checksum artifact, estimator ExtraTrees, thứ tự 15 feature
   thiếu, âm, không hữu hạn hoặc không nguyên là “Không rõ”; không fallback ngày.
 - Với Excel train đi kèm, dùng trường `month` thô còn được bảo toàn trong kết quả
   đọc file, không dùng tuổi năm hoặc quy tắc phân nhóm của Import/Analytics.
-- Tổng hợp theo tháng, nhóm bệnh và nhóm tuổi đã được đối chiếu bằng truy vấn đọc.
+- Đã đối chiếu **chỉ đọc** tổng hợp SQL theo tháng/nhóm bệnh/nhóm tuổi với toàn bộ
+  `monthly_new.csv.gz` của benchmark: **17.840 dòng tổng hợp, 257.771 lượt khớp**;
+  7 giá trị tuổi không rõ. Không xuất dữ liệu từng bệnh nhi hoặc chạy dự báo thật.
 - Quy tắc eligibility vẫn là các tổ hợp đã xuất hiện trong dữ liệu huấn luyện.
   Cohort nay lấy đúng đến cutoff 2024-04 của Extra Trees, thay vì đưa cả tổ hợp chỉ
   xuất hiện trong các tháng test vào tập được coi là đã huấn luyện. Test đối chiếu
@@ -97,4 +97,54 @@ Không tự suy diễn lại tuổi, mùa hoặc thay dữ liệu. Dữ liệu m
 - Loading, empty, error/retry và loại bỏ kết quả cũ khi đổi filter dùng cơ chế
   hiện có. Bố cục responsive và màu/tooltip/chú giải dùng component/token hiện có.
 
-Xem [kết quả kiểm tra phiên bản hiện tại](../GRADUATION_FINAL_SYSTEM_AUDIT.md).
+Kiểm tra chỉ đọc trên SQL Server chính: tất cả **257.771 lượt**, mùa khô
+**103.580**, mùa mưa **154.191**, ba tập tháng/mùa/tuổi đối chiếu tổng chính xác.
+Database vẫn 45 bảng; v024/v025 và toàn bộ Notifications giữ nguyên.
+
+## Kiểm thử và giới hạn
+
+- **373 Backend tests PASS** trong Conda 1.5.2: Forecast age/model/persistence/API,
+  seasonal-profile, Analytics boundaries, Notifications, Import, quản lý tài khoản
+  và disease Analytics. Sau tối ưu cùng một truy vấn: **13 seasonal tests PASS**
+  và kiểm tra SQL thực tế cả ba phạm vi PASS, mỗi phạm vi đúng một SELECT.
+- Nạp artifact thật, kiểm tra identity/feature order/feature importance và dự báo
+  thật 1/2/3 tháng trên lịch sử **tổng hợp**, lưu duy nhất SQLite memory, PASS.
+- **676/676 Frontend tests PASS**, gồm các biểu đồ mới, bộ lọc/chuyển view,
+  thiếu dữ liệu/zero, error/retry và các màn khác. Kiểm tra cuối riêng phần mới
+  5/5 PASS; **typecheck và production build PASS**. Mechanical design detector `[]`.
+- Không chạy Forecast/Import trên dữ liệu bệnh viện thật, không ghi kết quả test
+  vào Database nghiệp vụ. Đối chiếu training/SQL chỉ tổng hợp, không dự đoán.
+- **Browser live chưa kiểm chứng**: công cụ trả `browser access host unavailable`.
+  Không coi jsdom/tests/build là chứng nhận hình thức hiển thị trên trình duyệt.
+- Không thay Notifications, v024/v025, Count V2, Parent, Eureka, Bibliography,
+  authentication/permissions, Dashboard UI hoặc sáu màn Analytics khác; không
+  thêm bảng/migration, không sửa `.env` hoặc thao tác Git ghi thay đổi.
+
+## File mới và file sửa
+
+Các đường dẫn Backend dưới đây thuộc `seasonal_disease_backend/`; các đường dẫn
+Frontend thuộc `pediatric-health-web/src/management/`.
+
+| Loại | File | Trách nhiệm |
+|---|---|---|
+| Mới | Backend `app/ml/seasonal_disease_extra_trees.joblib` | Artifact được sao nguyên byte, không train lại |
+| Mới | Backend `app/ml/seasonal_disease_extra_trees.metadata.json` | Nguồn gốc/checksum/features/tuổi/cutoff/môi trường |
+| Sửa | Backend `app/services/forecast_service.py` | Nạp Extra Trees, tháng tuổi trực tiếp và đúng cohort train |
+| Mới | Backend `app/services/seasonal_analytics_service.py` | Một truy vấn, dữ liệu nhất quán cho màn mùa |
+| Sửa | Backend `app/routers/dashboard.py` | Thêm duy nhất route seasonal-profile, không sửa route cũ |
+| Sửa | Backend `tests/test_forecast_age_contract.py` | Contract tuổi mới, model thật và forecast tổng hợp 1–3 tháng |
+| Sửa | Backend `tests/test_sqlserver_integration.py` | Bỏ số tổ hợp RF hard-code, kiểm tra theo cohort thật |
+| Mới | Backend `tests/test_seasonal_profile.py` | Đối chiếu biểu đồ/filter/empty/zero/read-only/quyền API |
+| Mới | Frontend `analytics/SeasonOverview.tsx` | DTO/validation và ba biểu đồ mới |
+| Sửa | Frontend `analytics/SeasonStudy.tsx` | Nối một nguồn dữ liệu/filter thống nhất, giữ các view cũ |
+| Sửa | Frontend `analytics/SeasonHeatmap.tsx` | Hỗ trợ tất cả mùa, giữ missing/zero và các view cũ |
+| Mới | Frontend `verification/seasonOverview.test.tsx` | Kiểm thử màn mùa mới và request/filter/state |
+| Sửa | Frontend `verification/backendScenario.tsx` | Fixture tổng hợp cho API mới |
+| Sửa | Frontend `verification/analysisCharts.test.tsx` | Heatmap dùng profile, không nạp lại 12 API |
+| Sửa | Frontend `verification/analyticsLayout.test.tsx` | Contract filter/nguồn dữ liệu và mặc định tất cả mùa |
+| Sửa | [README.md](../README.md), [README_RUN_FIXED.md](internal/archived_readmes/README_RUN_FIXED.md) | Model chính thức và đúng môi trường chạy |
+| Mới | `docs/forecast_extra_trees_seasonal.md` | Báo cáo và hướng dẫn của hai thay đổi |
+
+Kết luận: hai phần đã hoàn thiện ở mức source, model và kiểm thử; không cần đổi
+Database. Khi chạy ứng dụng phải dùng Conda `seasonal_backend` 1.5.2 đã có sẵn.
+Giới hạn còn lại là kiểm chứng giao diện live trên trình duyệt.

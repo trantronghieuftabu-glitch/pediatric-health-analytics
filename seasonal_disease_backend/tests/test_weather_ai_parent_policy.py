@@ -19,7 +19,8 @@ from app.routers import admin as admin_routes, auth as auth_routes, weather_ai_p
 from app.security import create_access_token, hash_password, user_has_permission
 from app.services.weather_ai_count_catalog import COUNT_POLICY_BUNDLE, load_count_policy_catalog
 from app.services.weather_ai_count_runtime import CountRuntimeError
-from app.services.weather_ai_parent_policy_service import POLICY_PERMISSION, PolicyAuthorizationError, PolicyConflictError, PolicyStorageError, PolicyValidationError, WeatherAIParentPolicyService
+from app.permissions import LEGACY_PARENT_MANAGEMENT as POLICY_PERMISSION
+from app.services.weather_ai_parent_policy_service import PolicyAuthorizationError, PolicyConflictError, PolicyStorageError, PolicyValidationError, WeatherAIParentPolicyService
 from app.weather_ai_parent_policy_models import WeatherAIParentDiseasePolicy as Policy, WeatherAIParentDiseasePolicyEvent as AuditEvent
 from app.weather_ai_parent_policy_schemas import ParentPolicyUpdate
 from migrations.v021_weather_ai_parent_policy import upgrade

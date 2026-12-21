@@ -137,7 +137,19 @@ function ExplorePanel({ kind = "groups", view, filters = {}, codes = [], selecte
           setOffset: offset => setPage({ scope, offset }), total: data.value?.total ?? 0, scopeCount: data.value?.scope_count,
           waiting, status: waiting || data.error ? <ReadStatus data={{ ...data, loading: waiting }}>{null}</ReadStatus> :
             !allowed ? <Empty>{say("Chọn ít nhất một nhóm hoặc đổi phạm vi bảng.", "Choose at least one group or change the table scope.")}</Empty> : undefined,
-          exporting: csv.busy, exportRows: async () => (await csv.perform(() => load(dataUrl, { ...ordering, export_all: true })))?.value.items }} />
+          exporting: csv.busy, exportRows: async () => (await csv.perform(() => load(dataUrl, { ...ordering, export_all: true })))?.value.items,
+          pdfScope: scope + ":" + datasetRevision,
+          pdfRows: async (maximum, signal) => {
+            const rows: Row[] = [];
+            while (rows.length < maximum) {
+              const remaining = maximum - rows.length;
+              const limit = remaining <= 20 ? 20 : remaining <= 50 ? 50 : 100;
+              const result = await load(dataUrl, { ...ordering, offset: rows.length, limit }, signal);
+              if (result.total !== data.value?.total || result.offset !== rows.length || !result.items.length) break;
+              rows.push(...result.items.slice(0, remaining));
+            }
+            return rows;
+          } }} />
       <Failure error={csv.error} />
     </div>
     {activeFocus && <dialog ref={dialog} className="mc-modal mc-explore-focus" aria-label={say("Phân tích chi tiết", "Detailed analysis")}

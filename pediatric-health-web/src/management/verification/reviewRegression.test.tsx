@@ -118,11 +118,11 @@ it("removing the current operators own grants refreshes menu and action authoriz
   expect(
     await screen.findByRole("link", { name: "Nhóm bệnh cho phụ huynh" }),
   ).toBeVisible();
-  const table = await screen.findByRole("table", { name: "Account directory" });
+  const table = await screen.findByRole("table", { name: "Danh sách tài khoản" });
   fireEvent.click(within(table).getByRole("button", { name: "Phân quyền" }));
   const dialog = screen.getByRole("dialog");
-  fireEvent.click(await within(dialog).findByLabelText(/Assign grant/));
-  fireEvent.click(within(dialog).getByLabelText(/Eligibility grant/));
+  fireEvent.click(await within(dialog).findByLabelText(/Đổi vai trò và phân quyền/));
+  fireEvent.click(within(dialog).getByLabelText(/Quản lý nhóm bệnh và tài liệu cho phụ huynh/));
   fireEvent.click(within(dialog).getByRole("button", { name: "Xác nhận" }));
   await waitFor(() =>
     expect(
@@ -130,7 +130,7 @@ it("removing the current operators own grants refreshes menu and action authoriz
     ).toBeNull(),
   );
   const refreshed = await screen.findByRole("table", {
-    name: "Account directory",
+    name: "Danh sách tài khoản",
   });
   expect(
     within(refreshed).queryByRole("button", { name: "Phân quyền" }),

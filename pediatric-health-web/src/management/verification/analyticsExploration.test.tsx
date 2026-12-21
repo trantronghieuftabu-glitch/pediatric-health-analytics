@@ -69,7 +69,7 @@ it("labels a manually selected ICD scope and waits for an explicit switch before
   await waitFor(() => expect(exploration().at(-1)?.searchParams.getAll("codes")).toEqual(["G01*"]));
   fireEvent.change(scope, { target: { value: "all" } });
   await waitFor(() => expect(exploration().at(-1)?.searchParams.has("codes")).toBe(false));
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Phân tích ICD đã chọn");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeDisabled();
 });
 
 it("exports formula-like text safely while preserving numeric negative differences", () => {

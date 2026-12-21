@@ -120,6 +120,10 @@ def require_sqlserver_schema(engine, *, require_v028=False):
                 raise RuntimeError("SQL Server v028 column exists without its marker")
         elif lifecycle is not None:
             raise RuntimeError("SQL Server v028 marker is present without its v027 prerequisite")
-        if connection.scalar(text("SELECT count(*) FROM sys.tables WHERE is_ms_shipped=0")) != expected_tables:
+        if connection.scalar(text(
+    "SELECT COUNT(*) FROM sys.tables "
+    "WHERE is_ms_shipped=0 "
+    "AND NOT (schema_id=SCHEMA_ID(N'dbo') AND name=N'sysdiagrams')"
+)) != expected_tables:
             raise RuntimeError("SQL Server table inventory does not match the baseline")
         return connection.scalar(text("SELECT DB_NAME()"))

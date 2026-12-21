@@ -147,13 +147,13 @@ it("saves the global Parent display limit with the current version",async()=>{
   expect(JSON.parse(String(request.body))).toEqual({max_groups:8,expected_version:3});
 });
 
-it("granted Staff can manage references but cannot see the global pause action",async()=>{
+it("granted Staff can manage topic visibility without access to the disease group library",async()=>{
   backend(url=>url.pathname==="/api/auth/me" ? response({...operator,role:"staff",permissions:["feature.medical_references"]}):undefined);
   mount("medical-knowledge");await openTopic();
   expect(screen.queryByRole("button",{name:"Thêm nguồn bằng URL"})).toBeNull();
   expect(screen.queryByRole("link",{name:"Tài liệu tham khảo theo nhóm bệnh"})).toBeNull();
-  expect(screen.queryByRole("button",{name:"Tạm ẩn với phụ huynh"})).toBeNull();
-  expect(screen.queryByRole("button",{name:"Nhật ký hiển thị"})).toBeNull();
+  expect(await screen.findByRole("button",{name:"Tạm ẩn với phụ huynh"})).toBeVisible();
+  expect(screen.getByRole("button",{name:"Nhật ký hiển thị"})).toBeVisible();
 });
 
 it("English uses the same controls and does not expose a fake migration success",async()=>{

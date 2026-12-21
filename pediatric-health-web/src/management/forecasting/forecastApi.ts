@@ -9,6 +9,22 @@ export interface ForecastRecord extends Row {
   risk_level: string;
   age_group?: string;
 }
+export type ForecastAccuracy = {
+  forecast_period: string;
+  overall: {
+    total_predicted: number;
+    total_actual: number;
+    total_error: number;
+    overall_accuracy_percent: number | null;
+  };
+  details: {
+    disease_group: string;
+    predicted_cases: number;
+    actual_cases: number;
+    error: number;
+    accuracy_percent: number | null;
+  }[];
+};
 export async function forecastRecords(
   kind: "group-summary" | "results",
   period: string,

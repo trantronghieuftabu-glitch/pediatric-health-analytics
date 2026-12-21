@@ -1,4 +1,4 @@
-import { can, type Operator } from "../security/authority";
+import { can, PARENT_DISEASE_ELIGIBILITY, PARENT_DISEASE_REFERENCES, type Operator } from "../security/authority";
 export const destinations = [
   ["dashboard", "Tổng quan", "Overview", "feature.dashboard", 0],
   [
@@ -49,11 +49,11 @@ export const destinations = [
     "parent-disease-eligibility",
     "Nhóm bệnh cho phụ huynh",
     "Parent disease groups",
-    "admin.weather_ai_parent_eligibility",
+    PARENT_DISEASE_ELIGIBILITY,
     3,
   ],
   ["medical-knowledge", "Tài liệu y khoa", "Medical documents", "feature.medical_references", 3],
-  ["parent-disease-references", "Tài liệu tham khảo theo nhóm bệnh", "Disease group references", "admin.weather_ai_parent_eligibility", 3],
+  ["parent-disease-references", "Tài liệu tham khảo theo nhóm bệnh", "Disease group references", PARENT_DISEASE_REFERENCES, 3],
   ["data-import", "Nhập dữ liệu", "Data import", "feature.data_import", 4],
   ["reports", "Báo cáo", "Reports", "feature.reports", 4],
   ["users", "Phân quyền", "Accounts and permissions", "ADMIN", 4],

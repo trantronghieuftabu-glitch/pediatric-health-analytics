@@ -20,7 +20,7 @@ from app.config import (
     OPENAI_MODEL,
 )
 from app.models import User
-from app.security import require_staff_or_admin
+from app.services.bibliography_permissions import require_reference_manager
 from app.services.medical_knowledge_draft_generator import (
     DraftGeneratorConfigurationError,
     DraftGeneratorError,
@@ -110,7 +110,7 @@ def get_status_llm_generator() -> Generator[MedicalKnowledgeDraftGenerator, None
 
 
 @router.get("", response_model=MedicalKnowledgeServiceStatus)
-def get_service_status(_current_user: User = Depends(require_staff_or_admin)):
+def get_service_status(_current_user: User = Depends(require_reference_manager)):
     llm = get_medical_knowledge_llm_configuration(
         provider=MEDICAL_KNOWLEDGE_LLM_PROVIDER,
         openai_api_key=OPENAI_API_KEY,
@@ -139,7 +139,7 @@ def get_service_status(_current_user: User = Depends(require_staff_or_admin)):
 
 @router.post("/pubmed/test", response_model=ConnectionTestResult)
 def test_pubmed_connection(
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     client: MedicalEvidenceProvider = Depends(get_status_pubmed_client),
 ):
     try:
@@ -161,7 +161,7 @@ def test_pubmed_connection(
 
 @router.post("/llm/test", response_model=ConnectionTestResult)
 def test_llm_connection(
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     generator: MedicalKnowledgeDraftGenerator = Depends(get_status_llm_generator),
 ):
     try:

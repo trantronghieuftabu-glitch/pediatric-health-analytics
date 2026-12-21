@@ -12,7 +12,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.medical_knowledge_models import MedicalEvidenceSource
-from app.models import User
+from app.models import User, UserPermission
 from app.pubmed_schemas import (
     MedicalKnowledgeTopicSourceLibraryResponse,
     PubMedImportRequest,
@@ -287,12 +287,15 @@ class EndpointService:
 
 @pytest.fixture
 def api_client(db):
+    staff = User(username="staff", password_hash="x", role="staff", is_active=True)
     users = [
         User(username="admin", password_hash="x", role="admin", is_active=True),
-        User(username="staff", password_hash="x", role="staff", is_active=True),
+        staff,
         User(username="viewer", password_hash="x", role="viewer", is_active=True),
     ]
     db.add_all(users)
+    db.flush()
+    db.add(UserPermission(user_id=staff.id, permission_code="feature.medical_references"))
     db.commit()
     app = FastAPI()
     app.include_router(router)

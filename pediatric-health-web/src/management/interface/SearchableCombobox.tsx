@@ -194,7 +194,8 @@ export function SearchableCombobox(props: Props) {
       </footer>}
     </div>, host,
   );
-  return <div className={`mc-field${props.multiple ? " mc-multi-select" : ""}`}>
+  return <div className={`mc-field${props.multiple ? " mc-multi-select" : ""}`} data-pdf-field={label}
+    data-pdf-value={selected.map(option => option.label).join(", ") || (props.multiple ? "" : summary)}>
     <span id={`${id}-label`}>{label}</span>
     <button ref={trigger} type="button" className="mc-multi-trigger" aria-expanded={open}
       aria-haspopup="dialog" aria-controls={open ? `${id}-menu` : undefined} disabled={disabled}

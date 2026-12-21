@@ -84,7 +84,25 @@ def counts(factory):
         return tuple(db.query(model).count() for model in (User, UserPermission, UserProfile))
 
 
-@pytest.mark.parametrize("actor,expected", [(None, 401), ("staff", 403), ("restricted", 403), ("admin", 200), ("explicit", 200)])
+def test_create_permission_does_not_authorize_initial_grants_or_admin_role(sandbox):
+    client, factory = sandbox
+    path = "/api/admin/users"
+    staff = {"username": "new-staff", "password": PASSWORD, "role": "staff", "permissions": []}
+    before = counts(factory)
+    for overrides in (
+        {"permissions": ["feature.parent_disease_references"]},
+        {"role": "admin", "permissions": ["admin.assign_permissions"]},
+    ):
+        response = client.post(path, headers=headers("explicit"), json={**staff, **overrides})
+        assert response.status_code == 403
+        assert counts(factory) == before
+
+    response = client.post(path, headers=headers("explicit"), json=staff)
+    assert response.status_code == 200
+    assert response.json()["permissions"] == []
+
+
+@pytest.mark.parametrize("actor,expected", [(None, 401), ("staff", 403), ("restricted", 403), ("admin", 200), ("explicit", 403)])
 def test_bulk_authority_and_persisted_accounts(sandbox, actor, expected):
     client, factory = sandbox
     before = counts(factory)

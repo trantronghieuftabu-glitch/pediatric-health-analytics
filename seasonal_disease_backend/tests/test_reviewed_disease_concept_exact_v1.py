@@ -42,10 +42,7 @@ AGRICULTURE_ABSTRACT = (
 
 
 def test_archived_actual_agriculture_efetch_is_rejected_guided_but_exact_stays_visible():
-    fixture = Path(__file__).with_name('fixtures').joinpath('pubmed_38257588_efetch.xml')
-    if not fixture.is_file():
-        pytest.skip("Original PubMed XML is distributed separately")
-    xml = fixture.read_bytes()
+    xml = Path(__file__).with_name('fixtures').joinpath('pubmed_38257588_efetch.xml').read_bytes()
     calls = []
 
     def handler(request):

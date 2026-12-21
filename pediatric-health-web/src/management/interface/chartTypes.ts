@@ -31,4 +31,9 @@ export type PlotProps = {
   toolbar?: (actions: ChartActions) => ReactNode;
   focusFollowsView?: boolean;
   renderCanvas?: (expanded: boolean) => ReactNode;
+  pdfExport?: false;
+  pdfTitle?: string;
+  pdfPermission?: string;
+  pdfExactValues?: boolean;
+  pdfSource?: string;
 };

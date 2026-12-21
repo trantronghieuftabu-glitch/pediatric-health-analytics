@@ -8,6 +8,8 @@ import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { Plot } from "../interface/Plot";
 import { weatherFailure } from "./weatherFailure";
+import { shapDirection, shapFeatureName, shapFeatureValue } from "./shapPresentation";
+import { exactDecimal } from "../reporting/pdfLabels";
 import {
   checkCountResponse,
   type CountRequest,
@@ -49,7 +51,7 @@ export function dailyDates(anchor: string) {
   );
 }
 export default function WeatherStudio() {
-  const { say } = useWords();
+  const { say, language } = useWords();
   const options = useRead("count-options", async (signal) => {
     const value = await gateway.send<{
       model_family: string;
@@ -448,7 +450,7 @@ export default function WeatherStudio() {
       {result && (
         <>
           <Card title={`${say("Kết quả", "Results")} · ${result.anchor_date}`}>
-            {current && <dl className="mc-count-metrics">
+            {current && <dl className="mc-count-metrics" data-pdf-metrics>
               <div>
                 <dt>{say("Số lượt bệnh viện dự kiến trong 14 ngày", "Estimated hospital encounters over 14 days")}</dt>
                 <dd>{current.estimated_count_h14.toLocaleString("vi-VN", { maximumFractionDigits: 3 })}</dd>
@@ -463,6 +465,8 @@ export default function WeatherStudio() {
             <div className="mc-count-table">
             <RecordGrid stateKey="WeatherStudio-RecordGrid-0"
               title={say("Xếp hạng nhóm bệnh", "Disease ranking")}
+              pdf={{ filters: [{ label: say("Ngày dự đoán", "Forecast date"), value: result.anchor_date },
+                { label: say("Chỉ tiêu", "Measure"), value: say("Lượt bệnh viện dự kiến trong 14 ngày", "Estimated hospital encounters over 14 days") }] }}
               records={result.results}
               columns={[
                 { key: "rank", label: "#", render: (row) => <span className="mc-rank-number">{row.rank}</span> },
@@ -478,10 +482,15 @@ export default function WeatherStudio() {
                 {
                   key: "support_group",
                   label: say("Hỗ trợ dữ liệu", "Data support"),
+                  pdf: { value: row => ({
+                    very_high_support: say("Rất cao", "Very high"), high_support: say("Cao", "High"),
+                    medium_support: say("Trung bình", "Medium"), low_support: say("Thấp", "Low"), very_low_support: say("Rất thấp", "Very low"),
+                  }[row.support_group] ?? say("Chưa xác định", "Unspecified")) },
                 },
                 {
                   key: "low_support_warning",
                   label: say("Ít dữ liệu", "Low support"),
+                  pdf: { value: row => row.low_support_warning ? say("Có", "Yes") : say("Không", "No") },
                 },
               ]}
               actions={(row) => (
@@ -528,7 +537,10 @@ export default function WeatherStudio() {
                 </p>
               </details>
               <Plot stateKey="WeatherStudio-Plot-0"
+                pdfExactValues
                 title={say("Các yếu tố ảnh hưởng đến dự đoán", "Factors contributing to the prediction")}
+                scopeLabel={`${current.disease_name} · ${result.anchor_date} · ${say("SHAP trên thang log số lượt khám kỳ vọng; đóng góp của mô hình không chỉ ra nguyên nhân gây bệnh.",
+                  "SHAP on the log expected encounter scale; model contributions do not establish disease causation.")}`}
                 mode="bar"
                 diverging
                 records={[...current.explanation.factors]
@@ -538,7 +550,7 @@ export default function WeatherStudio() {
                       Math.abs(a.contribution_raw_log_count),
                   )
                   .slice(0, 12)
-                  .map((row) => ({ ...row, label: row.feature_name }))}
+                  .map((row) => ({ ...row, label: shapFeatureName(row.feature_name, language) }))}
                 dimensions={[
                   {
                     key: "contribution_raw_log_count",
@@ -549,15 +561,20 @@ export default function WeatherStudio() {
               <ChartDataDetails stateKey="WeatherStudio-ChartDataDetails-0" title={say("Yếu tố ảnh hưởng", "Contributing factors")}>
                 <RecordGrid stateKey="WeatherStudio-RecordGrid-1"
                   title={say("Toàn bộ 45 yếu tố", "All 45 factors")}
+                  pdf={{ filters: [{ label: say("Nhóm bệnh", "Disease group"), value: current.disease_name },
+                    { label: say("Ngày dự đoán", "Forecast date"), value: result.anchor_date }],
+                    notes: [say("Dấu dương và dấu âm lần lượt làm tăng và giảm giá trị dự đoán trên thang log số lượt khám kỳ vọng. SHAP không xác lập quan hệ nhân quả.", "Positive and negative values increase and decrease the estimate on the log expected encounter scale. SHAP does not establish causation.")] }}
                   records={current.explanation.factors}
                   columns={[
-                    { key: "feature_name", label: say("Đặc trưng", "Feature") },
-                    { key: "feature_value", label: say("Giá trị", "Value") },
+                    { key: "feature_name", label: say("Đặc trưng", "Feature"), pdf: { value: row => shapFeatureName(row.feature_name, language) } },
+                    { key: "feature_value", label: say("Giá trị", "Value"), pdf: { value: row => shapFeatureValue(row.feature_name, row.feature_value, language) } },
                     {
                       key: "contribution_raw_log_count",
                       label: "SHAP log-count",
+                      pdf: { label: say("SHAP (log số lượt khám kỳ vọng)", "SHAP (log expected encounters)"),
+                        value: row => exactDecimal(row.contribution_raw_log_count, language) },
                     },
-                    { key: "direction", label: say("Hướng", "Direction") },
+                    { key: "direction", label: say("Hướng", "Direction"), pdf: { value: row => shapDirection(row.direction, language) } },
                   ]}
                 />
               </ChartDataDetails>

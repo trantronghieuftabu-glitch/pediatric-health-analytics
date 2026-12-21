@@ -1,6 +1,10 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { ParentCountFactor, ParentCountResult } from '@/lib/parentCountApi';
+import { PdfExportButton } from '../../../management/reporting/PdfExport';
+import { svgPng } from '../../../management/reporting/chartExport';
+import { exactDecimal, pdfSource } from '../../../management/reporting/pdfLabels';
+import { splitDiseaseLabel } from '@/lib/disease';
 import './parent-shap.css';
 
 const TABS = [
@@ -23,6 +27,30 @@ type QuantifiedFactor = ParentCountFactor & { contribution_log_expected_count: n
 function isQuantified(factor: ParentCountFactor): factor is QuantifiedFactor {
   return factor.direction !== 'MIXED' && typeof factor.contribution_log_expected_count === 'number'
     && Number.isFinite(factor.contribution_log_expected_count);
+}
+function contributionRows(factors: ParentCountFactor[]) {
+  return factors.filter(isQuantified)
+    .sort((left, right) => Math.abs(right.contribution_log_expected_count) - Math.abs(left.contribution_log_expected_count));
+}
+
+function chartImage(rows: QuantifiedFactor[]) {
+  const max = Math.max(0, ...rows.map(row => Math.abs(row.contribution_log_expected_count))) || 1;
+  const zero = 500, half = 210, width = 795, height = 66 + rows.length * 37;
+  const escape = (text: string) => text.replace(/[&<>]/g, value => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[value]!);
+  const bars = rows.map((row, index) => {
+    const value = row.contribution_log_expected_count, end = zero + value / max * half, y = 38 + index * 37;
+    const color = value > 0 ? '#319B83' : value < 0 ? '#E89B67' : '#94A8A1';
+    const label = row.display_name.length > 35 ? row.display_name.slice(0, 34) + '…' : row.display_name;
+    return `<text x="15" y="${y + 17}">${escape(label)}</text>
+      <rect x="${Math.min(end, zero)}" y="${y + 2}" width="${Math.abs(end - zero) || 2}" height="19" rx="4" fill="${color}"/>
+      <text x="${end + (value < 0 ? -7 : 7)}" y="${y + 17}" text-anchor="${value < 0 ? 'end' : 'start'}">${signedFormat.format(value)}</text>`;
+  }).join('');
+  return svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+    <rect width="100%" height="100%" fill="#fff"/>
+    <g font-family="Arial,sans-serif" font-size="14" fill="#254b3c">
+    <text x="15" y="24">SHAP · ${unit}</text><text x="${zero}" y="24" text-anchor="middle">0</text>
+    <line x1="${zero}" x2="${zero}" y1="31" y2="${height - 17}" stroke="#b7cbc2"/>
+    ${bars}</g></svg>`);
 }
 
 function FactorList({ factors }: { factors: ParentCountFactor[] }) {
@@ -85,8 +113,7 @@ function FactorCards({ factors }: { factors: ParentCountFactor[] }) {
 function ContributionChart({ factors }: { factors: ParentCountFactor[] }) {
   const id = useId();
   const [active, setActive] = useState<ParentCountFactor['factor_id'] | null>(null);
-  const rows = factors.filter(isQuantified)
-    .sort((left, right) => Math.abs(right.contribution_log_expected_count) - Math.abs(left.contribution_log_expected_count));
+  const rows = contributionRows(factors);
   const mixed = factors.filter(factor => factor.direction === 'MIXED');
   const absoluteMax = Math.max(0, ...rows.map(factor => Math.abs(factor.contribution_log_expected_count)));
   const axisMax = absoluteMax || 1;
@@ -151,12 +178,20 @@ function ContributionChart({ factors }: { factors: ParentCountFactor[] }) {
   </div>;
 }
 
-export function ModernShapDetails({ prediction }: { prediction: ParentCountResult }) {
+export function ModernShapDetails({ prediction, anchor }: { prediction: ParentCountResult; anchor?: string }) {
   const { factors } = prediction.explanation;
   const needsNewResult = factors.some(factor => factor.contribution_log_expected_count === undefined);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<'chart' | 'cards'>(() => factors.some(isQuantified) ? 'chart' : 'cards');
   const id = useId();
+  const quantified = contributionRows(factors);
+  const title = 'Mức đóng góp của các yếu tố';
+  const image = () => chartImage(quantified);
+  const fullRows = [...quantified, ...factors.filter(factor => !isQuantified(factor))].map(factor => [
+    factor.display_name, factor.display_value,
+    isQuantified(factor) ? exactDecimal(factor.contribution_log_expected_count, 'vi') : '—',
+    directionLabels[factor.direction],
+  ]);
 
   return <details className="modern-shap-disclosure" open={open}>
     <summary aria-expanded={open} aria-controls={id} onClick={event => { event.preventDefault(); setOpen(!open); }}>
@@ -167,6 +202,19 @@ export function ModernShapDetails({ prediction }: { prediction: ParentCountResul
         <div className="modern-shap-view-picker" role="group" aria-label="Cách hiển thị yếu tố">
           <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}>Dạng thẻ</button>
           <button type="button" aria-pressed={view === 'chart'} onClick={() => setView('chart')}>Biểu đồ</button>
+          {open && factors.length > 0 && <PdfExportButton label="Xuất giải thích" filename="graduation-shap" language="vi" includeValues
+            capture={() => ({
+              identity: [prediction, anchor],
+              report: { title, language: 'vi', kind: quantified.length ? 'chart' : 'table', source: pdfSource('vi', 'parent'), filters: [
+                { label: 'Nhóm bệnh', value: splitDiseaseLabel(prediction.disease_name).vi },
+                ...(anchor ? [{ label: 'Ngày bối cảnh', value: anchor }] : []),
+              ], notes: [
+                'Kết quả chỉ mang tính tham khảo, không phải chẩn đoán cá nhân. Đóng góp của mô hình không biểu thị quan hệ nhân quả hay xác suất mắc bệnh.',
+                'Dấu dương làm tăng và dấu âm làm giảm số lượt khám kỳ vọng trên thang log. Dấu gạch ngang là yếu tố chưa có giá trị đóng góp riêng.',
+              ], tables: [{ title: 'Các yếu tố trong kết quả đã lưu', columns: ['Yếu tố', 'Giá trị đầu vào', `SHAP (${unit})`, 'Chiều tác động'], page: fullRows, numeric: [2] }],
+              figures: quantified.length ? [{ title: 'Đóng góp tăng và giảm', description: unit, images: async () => [await image()] }] : undefined,
+              },
+            })} png={quantified.length ? image : undefined} />}
         </div>
         {needsNewResult && <div className="modern-shap-refresh">
           <p>Kết quả đã lưu thiếu giá trị SHAP. Tạo kết quả mới để xem đầy đủ biểu đồ.</p>

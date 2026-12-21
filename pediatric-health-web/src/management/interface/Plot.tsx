@@ -16,6 +16,9 @@ import { Empty } from "./Elements";
 import { SmallMultiples } from "./SmallMultiples";
 import { PackedBubble } from "./PackedBubble";
 import { calendarRecords, chartCategory, chartLimit, timeCategory } from "./chartPolicy";
+import { PdfChartExport } from "../reporting/PdfChartExport";
+import { displayCell } from "./RecordGrid";
+import { exactDecimal, pdfTitle } from "../reporting/pdfLabels";
 
 export const palette = [
   "var(--mc-chart-series-1, var(--mc-chart-green))", "var(--mc-chart-series-2, var(--mc-chart-blue))", "var(--mc-chart-series-3, var(--mc-chart-teal))",
@@ -162,8 +165,37 @@ export function Plot(props: PlotProps) {
       {(preview.length < props.records.length || dimensions.length < props.dimensions.length) && <small>{say("Bản xem gọn · mở chi tiết để xem đủ dữ liệu", "Compact view · open details for all observations")}</small>}
       <button type="button" aria-label={`${say("Phóng to", "Expand chart")} · ${props.title}`} onClick={() => setFocused(true)}><Maximize2 size={16} />{say("Xem chi tiết", "View details")}</button>
     </div>}
-    {props.renderCanvas?.(false) ?? <PlotCanvas {...full} records={preview} dimensions={dimensions} />}
-    {focused && <ChartFocusDialog plot={full} close={() => setFocused(false)} renderChart={(options) => props.renderCanvas?.(true) ?? <PlotCanvas {...options} />} />}
+    <PlotExportCanvas plot={{ ...full, records: preview, dimensions }} />
+    {focused && <ChartFocusDialog plot={full} close={() => setFocused(false)}
+      renderChart={options => <PlotExportCanvas plot={options} expanded />} />}
+  </div>;
+}
+function PlotExportCanvas({ plot, expanded = false }: {
+  plot: PlotProps; expanded?: boolean;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const { say, language } = useWords();
+  const measures = plot.dimensions.map(item => item.label + (item.unit ? ` (${item.unit.trim()})` : "")).join(" · ");
+  const description = [plot.scopeLabel, measures, say(`${plot.records.length} mục hiển thị`, `${plot.records.length} displayed items`)].filter(Boolean).join(" · ");
+  const title = plot.pdfTitle ?? pdfTitle(plot.title, language);
+  return <div className="graduation-chart-content">
+    {plot.pdfExport !== false && <PdfChartExport root={root} title={title} description={description} permission={plot.pdfPermission}
+      includeValues={plot.pdfExactValues} dataSource={plot.pdfSource}
+      identity={[plot.mode, JSON.stringify(plot.records.map(row => [row.label, ...plot.dimensions.map(dimension => row[dimension.key])])), measures]}
+      table={() => {
+        if (plot.renderCanvas) return undefined;
+        const formatRows = (rows: Row[]) => rows.map(row => [chartLabel(row.label, language), ...plot.dimensions.map(dimension => {
+          const value = row[dimension.key];
+          return plot.pdfExactValues && typeof value === "number" && Number.isFinite(value) ? exactDecimal(value, language) : displayCell(value, dimension.key, language);
+        })]);
+        return { title: `${say("Số liệu biểu đồ", "Chart values")} · ${title}`,
+          columns: [plot.pdfExactValues ? say("Yếu tố", "Factor") : say("Nhóm / kỳ", "Category / period"), ...plot.dimensions.map(item => item.label)],
+          numeric: plot.dimensions.map((_, index) => index + 1),
+          page: formatRows(plot.records), total: plot.records.length,
+          rows: async limit => formatRows(plot.records.slice(0, limit)) };
+      }}
+      enabled={plot.records.length > 0 && plot.dimensions.length > 0} />}
+    <div ref={root} className="graduation-chart-target">{plot.renderCanvas?.(expanded) ?? <PlotCanvas {...plot} />}</div>
   </div>;
 }
 function PlotCanvas({

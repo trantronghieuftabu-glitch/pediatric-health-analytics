@@ -1,10 +1,9 @@
 {
-  "release": "source-only",
-  "date": "2026-12-17",
-  "validated_on": "2026-12-17",
-  "base_commit": "5c3a237f5ea8e5d3d45a636763ff61decdc339df",
+  "release": "checkpoint/pdf-export",
+  "date": "2026-12-21",
+  "base_commit": "e866377f71d6ee9b166499da2c74d61d0713cd6c",
   "original_repository_history_included": false,
-  "file_count_including_manifest": 583,
+  "file_count_including_manifest": 607,
   "files": [
     {
       "path": ".gitattributes",
@@ -13,28 +12,28 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 289,
-      "sha256": "472e2866820408d868d840c83e35f30671f5284312e17c18083b1ec22fd2b85b"
+      "bytes": 584,
+      "sha256": "24868f3ec3f7d43f4752e732e44eb0313fb03cdfe61e7d6adde618c214037078"
     },
     {
       "path": "ARTIFACTS_NOT_INCLUDED.txt",
-      "bytes": 398,
-      "sha256": "3203c0126787aa96972fa5dbd363d5204e8f129eb4c7b23a32d149c6e31198fa"
+      "bytes": 374,
+      "sha256": "91ff31193e1638fd901eab4e156bc14ac5b98dcb1b9b9c23518fe89df4623bdb"
     },
     {
       "path": "README.md",
-      "bytes": 8883,
-      "sha256": "d1b10b960218ccf88de1dc682a8bece011b7c0969a72cbe3226d58d8b90748a2"
-    },
-    {
-      "path": "README_RUN_FIXED.md",
-      "bytes": 966,
-      "sha256": "74c95ae821beada03b3443c08408325d55f021d3726b3535dcf5457fa38e3d5c"
+      "bytes": 10406,
+      "sha256": "38d4699f1418f8e85396d64b1595b16f2be109686c09191e2bce48d0896ba6f1"
     },
     {
       "path": "docs/forecast_extra_trees_seasonal.md",
-      "bytes": 7401,
-      "sha256": "7d89748adb5d640b5359c17533106b2025049f9580003508e21e7859f5b57f96"
+      "bytes": 11774,
+      "sha256": "0984b71b9707689c08308659dfdc0d4afa72e5f55313f2764fda6b97059fc097"
+    },
+    {
+      "path": "docs/internal/PDF_REPORTING.md",
+      "bytes": 10158,
+      "sha256": "46522de16c25e7ec6a92dfba49adee5267334103c37d17f51bfc8ab06e9a01a6"
     },
     {
       "path": "docs/notifications/IMPLEMENTATION.md",
@@ -43,13 +42,58 @@
     },
     {
       "path": "docs/sqlserver_migration/OPERATIONS.md",
-      "bytes": 7660,
-      "sha256": "6e06b50267da89c6e345566adcb0f6bab9f5a7bcede665e393e063e4203fc712"
+      "bytes": 7195,
+      "sha256": "6d1a13c142105ed7a7ab1276a9e414223e7aea2567bd8decb07dbfcfd99cbfce"
     },
     {
       "path": "docs/sqlserver_migration/V028_DATA_LIFECYCLE.md",
-      "bytes": 7923,
-      "sha256": "9cd659c7802c90e06fd6555f4d4e511a8dd4ff04b35aa8b5c7eff58f36c5336a"
+      "bytes": 10396,
+      "sha256": "3e8e501ac6fedd0f4f8655477724fdf2268f034ae8e36b0cd204c1dacefedbc0"
+    },
+    {
+      "path": "graduation_launcher/.gitignore",
+      "bytes": 34,
+      "sha256": "5baaab05e30c111c4b4320e20179a7e9bc3f73fcf88102c42128f132a4c9ff73"
+    },
+    {
+      "path": "graduation_launcher/README.md",
+      "bytes": 3959,
+      "sha256": "c07213e48f1ce295d8f512c3142d45f1546d7d94901f1191a6a58449c18489a8"
+    },
+    {
+      "path": "graduation_launcher/assets/graduation.ico",
+      "bytes": 127649,
+      "sha256": "fe6932a172df6170d5be7edf8b7c58f4eb4ae78d3bfa203dd886f9c5b3655d26"
+    },
+    {
+      "path": "graduation_launcher/launcher.example.json",
+      "bytes": 203,
+      "sha256": "f5b4743f1f039a034c202570534e5ef7a4b9b91f4983f8a36ba725accc89ccf1"
+    },
+    {
+      "path": "graduation_launcher/launcher.py",
+      "bytes": 9844,
+      "sha256": "8b188fd7b6e7abd00c5f6d40395a148c85cfb5abb232371cca44778094aa70fd"
+    },
+    {
+      "path": "graduation_launcher/lifecycle.py",
+      "bytes": 14305,
+      "sha256": "4f16eaa0866b163c7d10051f39a526ff0526149376591c77f6ceaa0a3c74cef7"
+    },
+    {
+      "path": "graduation_launcher/requirements-build.txt",
+      "bytes": 49,
+      "sha256": "d4579592646488b177fbc9e317fe0e5fa0013204edb2386da10ef71d97fcdc29"
+    },
+    {
+      "path": "graduation_launcher/runtime.py",
+      "bytes": 11202,
+      "sha256": "781e2794ba7e6aa0966c69ace73cd4118c5b1fbc7e8edfd39b8ad7b3bf8a40ea"
+    },
+    {
+      "path": "graduation_launcher/test_runtime.py",
+      "bytes": 3144,
+      "sha256": "e980dc86922b42aeefe499a2463a709e4cd9ef6ca43dfb49e041ed5b28ded906"
     },
     {
       "path": "pediatric-health-web/.gitignore",
@@ -58,8 +102,8 @@
     },
     {
       "path": "pediatric-health-web/README.md",
-      "bytes": 4149,
-      "sha256": "50b624f9466c83fb7a7cc0095a67d53c2cca50414936f5882530f05807544088"
+      "bytes": 4358,
+      "sha256": "645fafa22e3f04c367fc050dd499bc0e44e110994ca1e3487231647f89ed1a79"
     },
     {
       "path": "pediatric-health-web/index.html",
@@ -68,13 +112,13 @@
     },
     {
       "path": "pediatric-health-web/package-lock.json",
-      "bytes": 139761,
-      "sha256": "81a1f706dccad7bde6c7804827705683848006327f7dbd882dce9ef7be04f41c"
+      "bytes": 149180,
+      "sha256": "0b5dd383dbbe849d051191bd6e948fd130c6690f9eb5a4b2025ef66738578e31"
     },
     {
       "path": "pediatric-health-web/package.json",
-      "bytes": 835,
-      "sha256": "6580c72002c638ced3a8bc877cb4243cb09a7535a4af96185d720730fce757ef"
+      "bytes": 891,
+      "sha256": "ad12b251cd888d4250de83e36077d360a205bfbf24796c80adf6a04514b4b7d1"
     },
     {
       "path": "pediatric-health-web/public/assets/fonts/be-vietnam-pro/BeVietnamPro-Bold.ttf",
@@ -263,13 +307,13 @@
     },
     {
       "path": "pediatric-health-web/src/app/components/parent-modern/ModernShapDetails.tsx",
-      "bytes": 9430,
-      "sha256": "e17f320548146609503ffe2fd30125da0d2ba7e943967f994bad544b70cb47e8"
+      "bytes": 13128,
+      "sha256": "199e4ff907cd50ba5126757260a39323502917b724c8109fc24ac6f5a67a4467"
     },
     {
       "path": "pediatric-health-web/src/app/components/parent-modern/ParentExplanationPage.tsx",
-      "bytes": 4693,
-      "sha256": "25cdfdb67ad0e490e88851dae8f9d4b8e6d482e583874780775530232a1a87da"
+      "bytes": 4721,
+      "sha256": "8cfb75655de9190a9c7909649b09b09fb528ceb148bf2c7248d9ba2fa88ee506"
     },
     {
       "path": "pediatric-health-web/src/app/components/parent-modern/ParentFooter.tsx",
@@ -428,8 +472,8 @@
     },
     {
       "path": "pediatric-health-web/src/app/navigation.ts",
-      "bytes": 4937,
-      "sha256": "8b207344ac174c71381f4f6a932e4d2ae2846109b8a3c44cb800b269e0a0788f"
+      "bytes": 5023,
+      "sha256": "30013c4047a1e1a296af72411cd8bdbf2276e638d68ff0bb953ebb03bb51399a"
     },
     {
       "path": "pediatric-health-web/src/app/useAdminSectionNavigation.ts",
@@ -608,8 +652,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/AnalysisSummary.tsx",
-      "bytes": 1765,
-      "sha256": "c04b14c5ba85a5b34901e2a62a1cff0ef2800a4bbce23bcaba2649c7688a3957"
+      "bytes": 1781,
+      "sha256": "bef7ed85cd38f6673ad4fdee395ad2df469e706118b851d5c9989c8e3186e944"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/AnalysisTabs.tsx",
@@ -623,8 +667,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/AreaDiseasePie.tsx",
-      "bytes": 3210,
-      "sha256": "c22a400c06e34b680b588d28dc476c5641bb6915048134cd640d8fb657a08f9f"
+      "bytes": 3619,
+      "sha256": "ffab1bc0c9514ca0d959a89fd5d690c9f01123e820a5380590a8285ca16af2b5"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/AreaStudy.tsx",
@@ -638,8 +682,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/ExploreData.tsx",
-      "bytes": 15754,
-      "sha256": "5bcb0d0b7220357b664e2a76870a28ebea7b1779c8bda89a0994c4ecaa31d147"
+      "bytes": 16414,
+      "sha256": "98bbebebd357f10356af608ae739e367c97930d0a950ed38d78a1427fd44d46b"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/GenderStudy.tsx",
@@ -658,8 +702,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/SeasonHeatmap.tsx",
-      "bytes": 7828,
-      "sha256": "8fd36f2fd3d06ac5bf62d77cf5b7799bae656573ee540733260c0267316b2796"
+      "bytes": 8454,
+      "sha256": "3d6997e6152bafd5a1d27079924fd5b301136adac3839ffd70cb09cfa50aab51"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/SeasonOverview.tsx",
@@ -688,13 +732,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/analytics-layout.css",
-      "bytes": 12924,
-      "sha256": "01cd22f06c6da6a53b4c6e7b34cc31724642eaafbffe2dea816b40cf01a40cf9"
+      "bytes": 12462,
+      "sha256": "cfeb36418bd568af30f082244f28546ae5dc0cda4c155ae87110b69c77b56046"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/DiseaseChart.tsx",
-      "bytes": 17580,
-      "sha256": "882934be321e8178e201b9a592883284a56fd8f56e653235de8967f97487a12a"
+      "bytes": 18516,
+      "sha256": "d3be945a83a889b58d815902c464c7edfb3e84f2eb7d5ab7d6af7d8046c4529b"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/DiseaseComposition.tsx",
@@ -708,8 +752,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/DiseasePicker.tsx",
-      "bytes": 3528,
-      "sha256": "ad74732c78ae50609d9e5cfeee69c0139b0aec779e5b0de996aaa610b5c9f1ed"
+      "bytes": 3607,
+      "sha256": "2708d70ccb63297d10da9ca1385c19d011238f65613a22705b24b750723c89f8"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/DiseaseProvinceMatrix.tsx",
@@ -728,13 +772,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/DiseaseStudy.tsx",
-      "bytes": 14912,
-      "sha256": "3ed894d9532e23c689195ebb2023167863263bf9ba506be4eaa8b061929f565b"
+      "bytes": 14277,
+      "sha256": "69c9e652b42eab5b2ffb84842f451e68dc6e98cb1c51010a1eb9b72d59e42c60"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/disease-study.css",
-      "bytes": 21888,
-      "sha256": "879b25cb0a73d05675374fce18980d30647ddf029d37de2ef3a53d8d17e1546d"
+      "bytes": 21605,
+      "sha256": "3597887796e952f83ecfbe14440a28252e9ad8ab30b749de7548bbe20f6b7863"
     },
     {
       "path": "pediatric-health-web/src/management/analytics/diseases/diseaseApi.ts",
@@ -763,13 +807,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/analytics/season-pilot.css",
-      "bytes": 2751,
-      "sha256": "c11f6f94f7cae23de6f241f1946f84db5e3642455013ec55886fec37c630717e"
+      "bytes": 2748,
+      "sha256": "c2bb2e4f114edb1f9f9dfa1bdfbab2d0c142b0de27f8fc22b0fcd3dd8f71b3f7"
     },
     {
       "path": "pediatric-health-web/src/management/application/ManagementApplication.tsx",
-      "bytes": 8131,
-      "sha256": "cd1bdec84e840a71f8c2685e696867b32317b9e20f4b46dd8075c1bd3daed226"
+      "bytes": 8939,
+      "sha256": "18d5857f31771c8348fd05d7ac0d599cd8062d30527a04a728efff9cfb3a3a16"
     },
     {
       "path": "pediatric-health-web/src/management/application/WorkspaceFrame.tsx",
@@ -788,8 +832,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/application/destinations.ts",
-      "bytes": 4017,
-      "sha256": "513421af8534a3b0b4d53f1f23fb98a4f4a985e6385aefad6a03db4898a05b97"
+      "bytes": 4049,
+      "sha256": "b421aabc3a238176c164072166fcfe467152b228933cd79e659f6812d919f3f4"
     },
     {
       "path": "pediatric-health-web/src/management/application/management.css",
@@ -803,8 +847,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/dashboard/Dashboard.tsx",
-      "bytes": 12695,
-      "sha256": "3811bd77a113ddff40fef138fc4bebc655031965431c56893d94eab2120e9e04"
+      "bytes": 13180,
+      "sha256": "7f849becae63e5a19dd3dcf1cd6a863ea29f9db6661f5e4099ef463995cd87de"
     },
     {
       "path": "pediatric-health-web/src/management/forecasting/ForecastJob.tsx",
@@ -813,23 +857,28 @@
     },
     {
       "path": "pediatric-health-web/src/management/forecasting/ForecastStudio.tsx",
-      "bytes": 8417,
-      "sha256": "07186049ab2bebf56635d69a9c6999faa2416936a2c7710d8d88742746a29ef3"
+      "bytes": 13385,
+      "sha256": "efb3478bed306938b25984b265341b0c30fc9d12c93c378de881e6ce6675b1af"
     },
     {
       "path": "pediatric-health-web/src/management/forecasting/forecastApi.ts",
-      "bytes": 1925,
-      "sha256": "ade0c85adda59490c7e87ec9a9cc9e7f380f1d6297618d4e8bd5a700efd5ad4d"
+      "bytes": 2289,
+      "sha256": "8d45b9979f70aa392ec887cf01e6e2dc824c0a79297c8b6b5a1a07c409b0ca11"
+    },
+    {
+      "path": "pediatric-health-web/src/management/forecasting/forecastPresentation.ts",
+      "bytes": 2144,
+      "sha256": "33f3b9013d2009339235c583e78e2225dc831521fa99cc9706804b4127dacc16"
     },
     {
       "path": "pediatric-health-web/src/management/governance/AccountDirectory.tsx",
-      "bytes": 15910,
-      "sha256": "25164b7ef03062727e682560905c8d9d1c44e911b88ba4ba3f86ff476dbb4b1c"
+      "bytes": 18291,
+      "sha256": "722fb6ac220f40098fcabc6c8230bf06513a9da83af71e80315942bb063ae2f9"
     },
     {
       "path": "pediatric-health-web/src/management/governance/DiseaseVisibility.tsx",
-      "bytes": 8758,
-      "sha256": "4059fd1eaa5af40eeae74ffb64ac4ac43ddf2df3c91775f6c6e3f44bb79ce238"
+      "bytes": 8915,
+      "sha256": "5fa26f16208bf9f0c49caa1fedda3eae170e645b8e1f4e8f4f88249cc8e2f93c"
     },
     {
       "path": "pediatric-health-web/src/management/governance/ParentDisplayLimit.tsx",
@@ -868,8 +917,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/interface/ChartFocusDialog.tsx",
-      "bytes": 9567,
-      "sha256": "5037414253d58082b95a5903c5e6678ffe90baa55a6562bd829361f59b9f97a7"
+      "bytes": 10013,
+      "sha256": "e92f243e4b4391acc4649f1cb260529f75857cea18657f61b21d93c4ee84942d"
     },
     {
       "path": "pediatric-health-web/src/management/interface/ChartToolbar.tsx",
@@ -898,23 +947,23 @@
     },
     {
       "path": "pediatric-health-web/src/management/interface/PeriodPicker.tsx",
-      "bytes": 9487,
-      "sha256": "a72b4942a5aeaeee446d2342611175e0c681e521cb63567846c5124ad36be063"
+      "bytes": 9594,
+      "sha256": "b85ae2507bf71492d66969e295692633914520318f895dcebff064eade0ae086"
     },
     {
       "path": "pediatric-health-web/src/management/interface/Plot.tsx",
-      "bytes": 24580,
-      "sha256": "bfab09b6891e977c1e37bd3f494e908ca3d4ea13584741237aff440ee7e18caa"
+      "bytes": 26765,
+      "sha256": "f202d105ea69b748494198160411d0248e16bff8d68f2f21ff9a7b9fcd097c2d"
     },
     {
       "path": "pediatric-health-web/src/management/interface/RecordGrid.tsx",
-      "bytes": 12111,
-      "sha256": "b1d5a53df882345600046e3ca240a29f34f6830967a57b8e87c1c36305533787"
+      "bytes": 16660,
+      "sha256": "6eb3156734fc7a4e90c9f82354b5e3915b7af220f0bf329bfa3eb7e7f17acc97"
     },
     {
       "path": "pediatric-health-web/src/management/interface/SearchableCombobox.tsx",
-      "bytes": 10558,
-      "sha256": "c005c06a8403037c0d71ca65fd30ff3063c8eb81009752280f71bfe11af78c03"
+      "bytes": 10685,
+      "sha256": "4b7bd06681b49b22d052011cc86f6f20d0821bd70a55ab27affa99b978eb5ff2"
     },
     {
       "path": "pediatric-health-web/src/management/interface/SearchableMultiSelect.tsx",
@@ -958,8 +1007,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/interface/chartTypes.ts",
-      "bytes": 1440,
-      "sha256": "8381a27f4c8916deb187cadae436ea533e0c89478c6138b7971257ac950b638e"
+      "bytes": 1563,
+      "sha256": "dc185fdc6c21fa6dabfd772632555903926363d09619d9888aaa70fabb3c7d7a"
     },
     {
       "path": "pediatric-health-web/src/management/interface/circlePacking.ts",
@@ -993,18 +1042,18 @@
     },
     {
       "path": "pediatric-health-web/src/management/knowledge/BibliographyControls.tsx",
-      "bytes": 6538,
-      "sha256": "994ec10c276129f8a83bc7366dee0528292b96af0030d18c48049b88c0ea067b"
+      "bytes": 6650,
+      "sha256": "f452a5e76b8dfcb609573b1efb47720eeebf027c22724a2c9eea4ef355175781"
     },
     {
       "path": "pediatric-health-web/src/management/knowledge/DiseaseReferenceLibrary.tsx",
-      "bytes": 6897,
-      "sha256": "ed035f26560d7e20d86b901522a706af3a2478554f0471984db283b79a1e77d6"
+      "bytes": 7152,
+      "sha256": "bc21db8827b9ebc6ab025d377a49a11cfe834678aa01491d1d1b5b82a97362fb"
     },
     {
       "path": "pediatric-health-web/src/management/knowledge/ReferenceDesk.tsx",
-      "bytes": 31791,
-      "sha256": "c00c51813f7b3ac1c5c832c8d7ade18520880ccb618406fbb7477c635c45a64f"
+      "bytes": 33383,
+      "sha256": "88f6258e99f04b73c85571aa74edf55472dd5672e6f7f7902878d11895fc9f56"
     },
     {
       "path": "pediatric-health-web/src/management/knowledge/bibliography.css",
@@ -1038,13 +1087,23 @@
     },
     {
       "path": "pediatric-health-web/src/management/personal/notificationApi.ts",
-      "bytes": 5735,
-      "sha256": "e2f747fced19fdabd8d73e9365592b750839a95bdeb57c526d553679fea6c77a"
+      "bytes": 6073,
+      "sha256": "3fae06cb52a49cca8de6e232ba3bd8b97c459d55ba94b1625356fb67d3f89b37"
+    },
+    {
+      "path": "pediatric-health-web/src/management/reporting/PdfChartExport.tsx",
+      "bytes": 7924,
+      "sha256": "de16931ab7392b828d631230929a08da84a0fc226e3e5c0d98fa0650553aee5c"
+    },
+    {
+      "path": "pediatric-health-web/src/management/reporting/PdfExport.tsx",
+      "bytes": 16200,
+      "sha256": "7f1e7d82c3f1d8ae628d2707909164e4e9f92ab15fc9435d25234f6a7c999b11"
     },
     {
       "path": "pediatric-health-web/src/management/reporting/ReportBuilder.tsx",
-      "bytes": 18309,
-      "sha256": "7af2b7f7f33bd292e89e87fb6a90b3d7f9a66ea332c84aa9cca7aad22453548f"
+      "bytes": 21171,
+      "sha256": "ed25b329e023615014b55081fc96c81cab1ddc62720e25413403731834ba8259"
     },
     {
       "path": "pediatric-health-web/src/management/reporting/ReportChartDownload.tsx",
@@ -1058,8 +1117,28 @@
     },
     {
       "path": "pediatric-health-web/src/management/reporting/chartExport.ts",
-      "bytes": 9345,
-      "sha256": "68aa2ed693ab9f8ec99397f7459b3d4a97d64107693f60876030987d37319d1a"
+      "bytes": 10609,
+      "sha256": "f12dfc61ab169da4c7deef47ba63354803bc076d278316ef9e5fafc18a247105"
+    },
+    {
+      "path": "pediatric-health-web/src/management/reporting/pdf-export.css",
+      "bytes": 3024,
+      "sha256": "744235f160d13afa11faa8eef3c97631d05eff45f89223283fe69df059bbd85d"
+    },
+    {
+      "path": "pediatric-health-web/src/management/reporting/pdfDocument.ts",
+      "bytes": 11964,
+      "sha256": "2b0067b226c073a1a7402e42bf3c7723949a0022ff1532cc20f9453133092c6e"
+    },
+    {
+      "path": "pediatric-health-web/src/management/reporting/pdfLabels.ts",
+      "bytes": 3711,
+      "sha256": "d0ff164cc8c050311fce33afd540f8b0152567e608e4f75b0360a46735f9065a"
+    },
+    {
+      "path": "pediatric-health-web/src/management/reporting/pdfTypes.ts",
+      "bytes": 1345,
+      "sha256": "c5fa8e3fbf47a64a75771ae0948dd0fdaf2b3cb597014ad563bcd851533a218f"
     },
     {
       "path": "pediatric-health-web/src/management/reporting/report-studio.css",
@@ -1073,8 +1152,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/reporting/reportPresentation.ts",
-      "bytes": 2486,
-      "sha256": "03f7be121aa7ec2a230c6a487d3d15ac40cb28732a22b8bd108f63bda375f401"
+      "bytes": 2602,
+      "sha256": "d2774c635276a0c80440895f5a412afbecefb00d247eb2ddf23f9511454ba27a"
     },
     {
       "path": "pediatric-health-web/src/management/security/Identity.tsx",
@@ -1093,8 +1172,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/security/authority.ts",
-      "bytes": 1219,
-      "sha256": "1ef71f77489c1f25c603b8dc41f60337d688a066e182ad8176b5f6a6f93f4ea6"
+      "bytes": 1699,
+      "sha256": "5e3c3d959ce459074b92010a265e881b828c522b336a3ef848c536cd39c3211e"
     },
     {
       "path": "pediatric-health-web/src/management/security/sign-in.css",
@@ -1128,8 +1207,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/state/workspaceChanges.ts",
-      "bytes": 1556,
-      "sha256": "b5ce04e5c725970eaada192108304752d33e6b89991a92c8eb8daf083c6b7397"
+      "bytes": 1601,
+      "sha256": "e665587574a1e33195e68a089ea7759afa4e8754df1eb7b0e35507be90694faa"
     },
     {
       "path": "pediatric-health-web/src/management/theme/AdminTheme.tsx",
@@ -1153,8 +1232,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/administration.test.tsx",
-      "bytes": 8902,
-      "sha256": "38cc70785bfa3a891e329db914aec481e1eedf53a639dbef971ce7803136b4fe"
+      "bytes": 8941,
+      "sha256": "9b70f25b5954dedf8477fa6c778ff08fb71d31c910a36239cedd848523554ba0"
     },
     {
       "path": "pediatric-health-web/src/management/verification/analysisCharts.test.tsx",
@@ -1163,18 +1242,18 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/analyticsExploration.test.tsx",
-      "bytes": 8010,
-      "sha256": "f9fa75ffd8844ad961a35725421aea9a5e7f4f7afb3e07bae223a24a2c123e44"
+      "bytes": 7995,
+      "sha256": "08a6d7c270253dc22e695f6129e27c7d4fb2d32518283b497ba7a0ba655d6036"
     },
     {
       "path": "pediatric-health-web/src/management/verification/analyticsFilterMemory.test.tsx",
-      "bytes": 7611,
-      "sha256": "ca59432462d03b47f3e95a8f4dc4cbfc16608996d4fa16fbb60de4aab79c3c99"
+      "bytes": 7755,
+      "sha256": "4d56bb40a480a3f4cc3a7794ae7c108e973e7cc799779f403c9ad38de671dde5"
     },
     {
       "path": "pediatric-health-web/src/management/verification/analyticsLayout.test.tsx",
-      "bytes": 13784,
-      "sha256": "7122d0f39e00cc992192b2180edaaee10ae9b6bbf1a2a54a1453b4dd4d7cb571"
+      "bytes": 14023,
+      "sha256": "733514747c1013958d8b79efc77a5ef0b90c2666cd8a64eb7b7d5d146092cc52"
     },
     {
       "path": "pediatric-health-web/src/management/verification/analyticsRequests.test.tsx",
@@ -1198,13 +1277,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/backendScenario.tsx",
-      "bytes": 16113,
-      "sha256": "6bf815952f7432c29df1763f04fcbda0f67663ebc56b617b32be891bbf25a948"
+      "bytes": 16389,
+      "sha256": "89783990aaf71963bc85f92e59e89726c19c2797784512d52f14f05eca8ac0ae"
     },
     {
       "path": "pediatric-health-web/src/management/verification/bibliography.test.tsx",
-      "bytes": 15172,
-      "sha256": "1dc148322aea04c799af348c4f4f1c7b186359421a010b11a8fe55c2d29aabc2"
+      "bytes": 15192,
+      "sha256": "d7ef2224b8623249994368143440760f39f1fe5a03bb589b193c4165bb5e2f0b"
     },
     {
       "path": "pediatric-health-web/src/management/verification/bubbleCharts.test.tsx",
@@ -1213,8 +1292,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/chartDataDetails.test.tsx",
-      "bytes": 10667,
-      "sha256": "b9e7f7c169510e8e6205f6a0797e17bb254ad606beb641aa227b01991c9b6821"
+      "bytes": 13440,
+      "sha256": "eccc860adbaf2ccd2dc59fffb865ef1abe45c3c7470c965227c434139fd94428"
     },
     {
       "path": "pediatric-health-web/src/management/verification/chartDetailsScenario.ts",
@@ -1223,8 +1302,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/chartPolicy.test.tsx",
-      "bytes": 13881,
-      "sha256": "e226899ed6de37e2ee4d0c086aa25e10feedae18a9e18886a63053d84c5ebbd9"
+      "bytes": 13919,
+      "sha256": "ab43a20665ec6f7060cf3f6c28be3ac9bb649cacc4a73d03c2e294c0d46a6b73"
     },
     {
       "path": "pediatric-health-web/src/management/verification/contracts.test.ts",
@@ -1238,13 +1317,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/diseaseOverview.test.tsx",
-      "bytes": 14048,
-      "sha256": "474679c85f5977d7e4c52dcd3015bc25972bf7ac2acf51ed2b4e7463ae939945"
+      "bytes": 14176,
+      "sha256": "f6263bbae8fd46ac08683ead363b6c93db34af477e73337cb25ce0a7de0a8674"
     },
     {
       "path": "pediatric-health-web/src/management/verification/diseasePicker.test.tsx",
-      "bytes": 6538,
-      "sha256": "6878335b9437c9fb11eb97e92b5a88e3826dd144cf73fc20aaba231e1b095852"
+      "bytes": 6608,
+      "sha256": "75b1778ee07786f0fd624701cbb32db2bbec6c7b11e6ec7e038bda43c903038d"
     },
     {
       "path": "pediatric-health-web/src/management/verification/diseaseScenario.ts",
@@ -1258,13 +1337,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/icdPeriodPicker.test.tsx",
-      "bytes": 9190,
-      "sha256": "23bb5a0f3563b9e03ca6f4321eb138b89866635a0c5ae1fb24e329e486381807"
+      "bytes": 9259,
+      "sha256": "fab2086a0beed10cb5af0c23b71835cb015fd95977169a1f145360ede41254ce"
     },
     {
       "path": "pediatric-health-web/src/management/verification/importReports.test.tsx",
-      "bytes": 24333,
-      "sha256": "b77ad3ab44244388cd1c2fcffbe14127279fce5a55d97222a53cb85a27a6aff1"
+      "bytes": 24417,
+      "sha256": "64cebd1270ce45f8ae7b28b627b28ded004785292497a8637bb39571eaa619e6"
     },
     {
       "path": "pediatric-health-web/src/management/verification/lazyAnalyticsReadiness.test.tsx",
@@ -1287,9 +1366,19 @@
       "sha256": "5be41ad2de833871c352729467187508db1bcaed348810756ac2c14afe87f131"
     },
     {
+      "path": "pediatric-health-web/src/management/verification/pdfExport.test.tsx",
+      "bytes": 6865,
+      "sha256": "47857b7d3d57ab25c9bcff9fb6be733f574b7c973148605080c17995c7ed6413"
+    },
+    {
       "path": "pediatric-health-web/src/management/verification/periodPicker.test.tsx",
       "bytes": 12832,
       "sha256": "31437091513acbbec1c45403735078bd1d635a3fae86e67a64a430d646eaf358"
+    },
+    {
+      "path": "pediatric-health-web/src/management/verification/permissions.test.tsx",
+      "bytes": 2841,
+      "sha256": "de5111ccd0fa14c639f0926eed4bd2f236b84b40d24c7d3f5086b09c3f3c175b"
     },
     {
       "path": "pediatric-health-web/src/management/verification/presentation.test.tsx",
@@ -1303,13 +1392,13 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/reviewRegression.test.tsx",
-      "bytes": 6807,
-      "sha256": "6887cd323ec10db14c48c94f34ff64feb1e538aa4ed75de35a922943095184d4"
+      "bytes": 6878,
+      "sha256": "b1784476c155d1d691200d5eb670e2f8d42dc5d2da7ba9a51f0742fe8fd0e4fd"
     },
     {
       "path": "pediatric-health-web/src/management/verification/screenState.test.tsx",
-      "bytes": 13293,
-      "sha256": "9295282054fde2655b21ef525e303eeb64fa279c60d08cd2d0bf5e6edf74ad4f"
+      "bytes": 13519,
+      "sha256": "17f28ce59e8b5d0f7bfc55d8bb70994412d53e1849d2d27e6e6ace5e998625b4"
     },
     {
       "path": "pediatric-health-web/src/management/verification/searchableFilters.test.tsx",
@@ -1333,8 +1422,8 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/temporaryIcdSelection.test.tsx",
-      "bytes": 9552,
-      "sha256": "35202ca4f141e473187d848705351c4386f0fceadd4d32965486883b4cd12216"
+      "bytes": 9790,
+      "sha256": "fce29cb2c761ab879e66651828c3c017900b1b71f1e122a50606a21de828cfb6"
     },
     {
       "path": "pediatric-health-web/src/management/verification/themeFocusReports.test.tsx",
@@ -1343,18 +1432,23 @@
     },
     {
       "path": "pediatric-health-web/src/management/verification/workflows.test.tsx",
-      "bytes": 23622,
-      "sha256": "ecfec34c4bd882138c3d649c764567fd76d92aa0a0dafc181df4476a7560482e"
+      "bytes": 23634,
+      "sha256": "6a31c270102306a1e441a3f6c5fad7727ec6a6426287dcf605c9a6f5b6772947"
     },
     {
       "path": "pediatric-health-web/src/management/weather/WeatherStudio.tsx",
-      "bytes": 21837,
-      "sha256": "42a647f8454e29919c486c6caefc0b7d3023bb207011f1edb818a92aa26fff12"
+      "bytes": 24185,
+      "sha256": "65f161fd6633badf0e5d371e3e0919a0b837ab0b36f886d7fc50172d99827976"
     },
     {
       "path": "pediatric-health-web/src/management/weather/countContract.ts",
       "bytes": 4738,
       "sha256": "0ad9256c63aea821269c48915592b8ab35a9e518d8d1f6e508d1e5b4afb6badd"
+    },
+    {
+      "path": "pediatric-health-web/src/management/weather/shapPresentation.ts",
+      "bytes": 3049,
+      "sha256": "91b36f951b1083cad6f7c04a93eba171ed3e18f10a5d2b89946e0338c6826b9d"
     },
     {
       "path": "pediatric-health-web/src/management/weather/weatherFailure.ts",
@@ -1548,8 +1642,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/permissions.py",
-      "bytes": 2583,
-      "sha256": "dd12a6e168055fe3d86188f158f0e1cea39921d3d6134f2adde627556e6edc53"
+      "bytes": 3203,
+      "sha256": "eca91573149e635e246d6cf3dab0c8c8258426fd0d4c5c6040551f9666125407"
     },
     {
       "path": "seasonal_disease_backend/app/published_medical_knowledge_schemas.py",
@@ -1623,8 +1717,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/admin.py",
-      "bytes": 15995,
-      "sha256": "936aa8c295c52e40080ce8854a7f6943d179a7376366ac882295a94eaa8d6cb5"
+      "bytes": 16334,
+      "sha256": "b5ba9389f87f94724d5a407ecb80ae20addbd440cc7e5418fe0ec2d6ae331a2f"
     },
     {
       "path": "seasonal_disease_backend/app/routers/analytics_exploration.py",
@@ -1643,8 +1737,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/auto_medical_knowledge.py",
-      "bytes": 5467,
-      "sha256": "e4ef4dcd180f593856635adc6b3c4ac9ff81e1474f97252e39af25f155b3d674"
+      "bytes": 5522,
+      "sha256": "9a9453fd431840ea83743aff45841626fa9e6115b6122c89b5f00d0b17269e40"
     },
     {
       "path": "seasonal_disease_backend/app/routers/dashboard.py",
@@ -1658,8 +1752,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/forecast.py",
-      "bytes": 11998,
-      "sha256": "c0cecc2c0e5cdcc9d80d1df8712adcf5d6a2c60b6701054df1dea1415696ee7f"
+      "bytes": 11925,
+      "sha256": "4252fad5ba9e740e1e49c21d71723d6708f0ebfff8a8f40d8b980ac995410843"
     },
     {
       "path": "seasonal_disease_backend/app/routers/import_data.py",
@@ -1668,28 +1762,28 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/medical_evidence_provider_settings.py",
-      "bytes": 2073,
-      "sha256": "c65aa2056e1f0fc6b6950e30dee9d4633f4f13854e81df173f2342f881115da9"
+      "bytes": 2101,
+      "sha256": "e9beb1a6b05c96d095904abd2b8508898414f6977035f608e83b8fc2ad7c756e"
     },
     {
       "path": "seasonal_disease_backend/app/routers/medical_evidence_reviewed.py",
-      "bytes": 2992,
-      "sha256": "d0d21b3ad043a0426653cf709b0b31b9f8802f73e46ffe7ad2e7fc297ebfcf91"
+      "bytes": 3029,
+      "sha256": "cd0af5845b8667a1cfd7e254a283986f903abe7f62892ab1cc0a9ada576e0791"
     },
     {
       "path": "seasonal_disease_backend/app/routers/medical_knowledge_drafts.py",
-      "bytes": 10703,
-      "sha256": "996ddc07a1d847acd895f42b43cf0b225efd6027acf97e539b15e6f8bb075ecb"
+      "bytes": 10752,
+      "sha256": "f524c48da1da9f3cfc715bf5d2e078682542c793bfe107efeb311e619acef646"
     },
     {
       "path": "seasonal_disease_backend/app/routers/medical_knowledge_pubmed.py",
-      "bytes": 6187,
-      "sha256": "33237120c932f671f8a0921172855b37d46d2e1efc368ab0b9cfd9f349e7201a"
+      "bytes": 6230,
+      "sha256": "7922467c5961f622eef2ef2d797c2c1e2ab67dbd0bc2db131cd0e4485d69a92b"
     },
     {
       "path": "seasonal_disease_backend/app/routers/medical_knowledge_service_status.py",
-      "bytes": 9096,
-      "sha256": "c94ed478962ecd1c862bbb705990e88106ab1ccc79c08e9e4962a56002da6124"
+      "bytes": 9133,
+      "sha256": "95e825410611ac5533e4935d1b09f3127f11a75a2ebcf241d75e94267e8cc4e7"
     },
     {
       "path": "seasonal_disease_backend/app/routers/notifications.py",
@@ -1698,8 +1792,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/parent_disease_references.py",
-      "bytes": 5678,
-      "sha256": "3b4d2159712f4282f82b0526d1ce749f553b4138f5672e8b4060df73cdb10390"
+      "bytes": 5730,
+      "sha256": "43233895481126f18e6a6a6edc9893557d43899e52e291aea9406383fb21f1f3"
     },
     {
       "path": "seasonal_disease_backend/app/routers/parent_trusted_references.py",
@@ -1713,8 +1807,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/reference_discovery.py",
-      "bytes": 8049,
-      "sha256": "b663a62c707cb892c23d686bda4df5e19dd8be409c7f560fe43969f3ff42e2da"
+      "bytes": 7912,
+      "sha256": "55c873a75eeb8bec4a328ffd51ae5bd095cf00acac7354e787e6206a5e2adf3d"
     },
     {
       "path": "seasonal_disease_backend/app/routers/reports.py",
@@ -1738,13 +1832,13 @@
     },
     {
       "path": "seasonal_disease_backend/app/routers/weather_ai_parent_policies.py",
-      "bytes": 4502,
-      "sha256": "76264f2fa61435ae11c5abb9cb723aa3e73ddc428248cf079982e37448857810"
+      "bytes": 4229,
+      "sha256": "f683641557641a09b6ecaa16cc2d3cc21d48dbae3f623a5ebc9fc765810b8eac"
     },
     {
       "path": "seasonal_disease_backend/app/schema_readiness.py",
-      "bytes": 9028,
-      "sha256": "c31024b87611cb158c4bc4e376edfdfa329d0e0602fddba5f7bd7538a146b654"
+      "bytes": 9110,
+      "sha256": "d08d0739fc5d6410578e457b208ff4921b8ccb6544d4bf7686e5caf790d2f63e"
     },
     {
       "path": "seasonal_disease_backend/app/schema_registry.py",
@@ -1758,8 +1852,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/security.py",
-      "bytes": 7497,
-      "sha256": "f46681b7215be27fdf224f1918e3ae460f865913824106515d91687b5c2ef1c7"
+      "bytes": 8171,
+      "sha256": "f8b81ea8fb0ce656926dc3aa6af8fe4c024fe187f82fd8107ab1eceffe44e5d2"
     },
     {
       "path": "seasonal_disease_backend/app/services/__init__.py",
@@ -1888,8 +1982,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/services/forecast_service.py",
-      "bytes": 25238,
-      "sha256": "8c67dabb8f42ce40b614f74dbebff495df9732f5525942eab2b06713951025c9"
+      "bytes": 25591,
+      "sha256": "72c8879cf308cbfef570503ae8544ae47445b16747db884b096a048f2e02602c"
     },
     {
       "path": "seasonal_disease_backend/app/services/import_job_state.py",
@@ -2148,8 +2242,8 @@
     },
     {
       "path": "seasonal_disease_backend/app/services/weather_ai_parent_policy_service.py",
-      "bytes": 9060,
-      "sha256": "537b80e22609705367a0c16b510beaee219bdcdf1f8e2da40ede40038044cccb"
+      "bytes": 9094,
+      "sha256": "f690b5ec02f06e9b68cd220137234a8cfaa97584da7db37f9b5a048a00d91489"
     },
     {
       "path": "seasonal_disease_backend/app/services/weather_ai_runtime.py",
@@ -2387,9 +2481,19 @@
       "sha256": "30c44d63595205330762cf4d7c321a83f72633b297c4a97272e0588fc97e6cc0"
     },
     {
+      "path": "seasonal_disease_backend/scripts/build_weather_ai_dataset.py",
+      "bytes": 20645,
+      "sha256": "60d2678003c4af13bbfa20c88eadf325a0dd0739561c9a36b6245b8eae80dd9f"
+    },
+    {
       "path": "seasonal_disease_backend/scripts/create_admin.py",
       "bytes": 1233,
       "sha256": "ff0207856bbcca524675dde83783cda612dddee01ec96fd4ac3ec03fddea6324"
+    },
+    {
+      "path": "seasonal_disease_backend/scripts/inspect_data.py",
+      "bytes": 776,
+      "sha256": "ddb132531086d615d54b6a7e1bead175d23f66f74bf630ad54eecf80f61c3710"
     },
     {
       "path": "seasonal_disease_backend/scripts/inspect_sqlserver.py",
@@ -2417,6 +2521,11 @@
       "sha256": "acc20421163fd5e638c5344cf6fd46c2b38688c3166ec8a0df2ea9b9772bb883"
     },
     {
+      "path": "seasonal_disease_backend/scripts/train_weather_ai_model.py",
+      "bytes": 12414,
+      "sha256": "566ee31041b89755ef40d7dea2dec48e1c0d8a40d8e07249849ea32e4d82348d"
+    },
+    {
       "path": "seasonal_disease_backend/tests/conftest.py",
       "bytes": 1296,
       "sha256": "36c77c2f5822449547a8cd09e563665fe307f296f0a4968e6f456cd5b0268500"
@@ -2428,8 +2537,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_admin_account_high_risk.py",
-      "bytes": 15987,
-      "sha256": "b1da6bcbdbb21e3855dbf75635f991099ce8d52783ac332ad638ccbc1692b885"
+      "bytes": 17109,
+      "sha256": "d30c099e6afde633e24f1ab057605c9914cee416b1c0ddcfb8a0086c7ff3be04"
     },
     {
       "path": "seasonal_disease_backend/tests/test_analytics_exploration.py",
@@ -2448,13 +2557,13 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_auto_medical_knowledge.py",
-      "bytes": 151068,
-      "sha256": "82443ffa30d9969c13790e2d9b8c6c9019c322a6e83fefa7936f3a52eca3f578"
+      "bytes": 151611,
+      "sha256": "e8c2e9f2f187492aa50ff14c8cbf18929cd3358e9a4fc2ffb8ccdc2b5d5b5e35"
     },
     {
       "path": "seasonal_disease_backend/tests/test_bibliography_r02.py",
-      "bytes": 16009,
-      "sha256": "f03c47d991f8225e00f095faf7e20340084670eac0d27acb6ee9a61fbc61d802"
+      "bytes": 16225,
+      "sha256": "ce2f49fb1edbb89b13fe4fb4a60208bb114760853922502f691507adaa6eb74f"
     },
     {
       "path": "seasonal_disease_backend/tests/test_dataset_versions.py",
@@ -2468,13 +2577,13 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_disease_code_import_safety.py",
-      "bytes": 17132,
-      "sha256": "93877b5da3c50dc827f3868878b11c7d9feecf2ee1eafba9960de3b2a6e17384"
+      "bytes": 17029,
+      "sha256": "bc40bd5453f3bd5fa7372f5f28600f9002ec8be3013e642a4fad6e13662a12b5"
     },
     {
       "path": "seasonal_disease_backend/tests/test_disease_factor_relation_matcher_v1.py",
-      "bytes": 8880,
-      "sha256": "1ff84e78c4229de8d3d53320963dc36f83042a5c55748d2d1812ed33ce354c3e"
+      "bytes": 8756,
+      "sha256": "3b92eb2ce893227a6dda3223fa8e2523680fb2c349742eea2c4f1349276b5234"
     },
     {
       "path": "seasonal_disease_backend/tests/test_forecast_age_contract.py",
@@ -2508,8 +2617,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_medical_knowledge_drafts.py",
-      "bytes": 70116,
-      "sha256": "5a9d17a6649d5c30672e351c6ca1ddb7e5295cda38d8d8e1a91d9efd1aa39d2a"
+      "bytes": 70386,
+      "sha256": "e6a60ee93178881203c3ea6967aa3c02cf4392ac2478fec7506f74f3f4e30c9d"
     },
     {
       "path": "seasonal_disease_backend/tests/test_medical_knowledge_foundation.py",
@@ -2533,13 +2642,13 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_medical_knowledge_unpublish.py",
-      "bytes": 19485,
-      "sha256": "93354aa8787bcb5f7df978247c1e7d7ce89043f3fc003a576f233464155e2387"
+      "bytes": 19602,
+      "sha256": "26f67d441c52ebe84a3663dd1b254d362e7fb1356ac15ed379c35e9f685988d2"
     },
     {
       "path": "seasonal_disease_backend/tests/test_notifications.py",
-      "bytes": 38687,
-      "sha256": "0309c0b95caf0952311d44c166978b6fc0b3a3661244d32fce1f5735b17a986a"
+      "bytes": 39445,
+      "sha256": "9a2f32a566e684ac8851d425d6476a9764af999d153f53d283142bd9c6dda514"
     },
     {
       "path": "seasonal_disease_backend/tests/test_ollama_medical_knowledge_provider.py",
@@ -2598,8 +2707,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_pubmed_api_service.py",
-      "bytes": 19572,
-      "sha256": "97a9667e47e98e49d791d0b114cae62b23ce66f5fd4b8cf241dcda88e53f8a02"
+      "bytes": 19715,
+      "sha256": "b219c8fa8cc1eb45e939fcffdea4c74d113656eb8194cc92cfc081490bcde6bf"
     },
     {
       "path": "seasonal_disease_backend/tests/test_pubmed_client.py",
@@ -2648,8 +2757,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_reviewed_disease_concept_exact_v1.py",
-      "bytes": 18360,
-      "sha256": "943ad74ac046a1ef8eadc9e38ea1734a9e15a0e853fad6cbf935df0af5bc1ed5"
+      "bytes": 18236,
+      "sha256": "7d4d0de9196b0df7acc35843f3e2cff990726f7794fa5fd5145b568d90b4a98c"
     },
     {
       "path": "seasonal_disease_backend/tests/test_reviewed_per_provider_search_results_v1.py",
@@ -2678,8 +2787,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_service_configuration.py",
-      "bytes": 19470,
-      "sha256": "6aba724d2bbb2c068821ee408672a0794f43610588ede0089a1836503e436b87"
+      "bytes": 20009,
+      "sha256": "0808259ca4631f3e4dbbe1b1cb7bbff0a98b68ffeb18fac48f7676fa7feaf4a4"
     },
     {
       "path": "seasonal_disease_backend/tests/test_shared_reviewed_relevance_integration_v1.py",
@@ -2693,8 +2802,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_sqlserver_integration.py",
-      "bytes": 23336,
-      "sha256": "d81f8449c5c7ce6c8556a77494b1a101499a0ddd59c0d7d83b84db306959787d"
+      "bytes": 31969,
+      "sha256": "36f7fbdaf7c18b4fc08bcfb722845d96a9ce0cb96c0b34aff6ed43fbfd902e69"
     },
     {
       "path": "seasonal_disease_backend/tests/test_stabilization_rankings.py",
@@ -2748,8 +2857,8 @@
     },
     {
       "path": "seasonal_disease_backend/tests/test_weather_ai_parent_policy.py",
-      "bytes": 34481,
-      "sha256": "8a266afdb0cf729ffd3b92411cdc07a5538ad2ce040df4c0675b85d316b55431"
+      "bytes": 34537,
+      "sha256": "125366e8383220e53e87e16e9df0f3280f3b04524d77f49f5220dd664f9544f3"
     },
     {
       "path": "seasonal_disease_backend/tests/test_weather_ai_release_readiness.py",
@@ -2775,6 +2884,16 @@
       "path": "weather_disease_ai_count_v2/README.md",
       "bytes": 10155,
       "sha256": "2029f67f45c8c919b212a8fdbd0e744b031476f95b2339e0157e684402efab91"
+    },
+    {
+      "path": "weather_disease_ai_count_v2/README_PHASE2.md",
+      "bytes": 2800,
+      "sha256": "0bda361f487f77e7fdeb8c04584b029d22f94df4c7a396045c0704ac0acbb664"
+    },
+    {
+      "path": "weather_disease_ai_count_v2/README_PHASE3.md",
+      "bytes": 2802,
+      "sha256": "8dc394cd62d47e5882611ef42480b4e6c10b6e45436d6b36b1d7da0c8f88f481"
     },
     {
       "path": "weather_disease_ai_count_v2/configs/dataset_config.json",

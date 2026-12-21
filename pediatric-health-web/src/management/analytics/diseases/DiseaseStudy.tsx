@@ -53,6 +53,7 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
   const temporal = view === "trend" || view === "monthly";
   const unknown = say("Chưa xác định", "Unspecified");
   const chartRows = results.value ? diseaseChart(results.value, unknown) : [];
+  const missingIcd = overview ? results.value?.scope_summary?.missing_icd_encounters ?? 0 : 0;
   const undated = temporal ? results.value?.rows.filter(row => !/^\d{4}-(0[1-9]|1[0-2])$/.test(row.category || "")).reduce((total, row) => total + row.encounters, 0) || 0 : 0;
   const titles = { seasonal: ["Số lượt theo mùa và năm", "Encounters by season and year"], age: ["Số lượt theo nhóm tuổi", "Encounters by age group"],
     monthly: ["Số lượt theo tháng", "Monthly encounters"], gender: ["Số lượt theo giới tính", "Encounters by gender"],
@@ -73,8 +74,7 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
         {!valid && <p role="alert">{say("Kiểm tra khoảng thời gian, tháng tuổi và giới hạn tối đa 5 mã bệnh.", "Check the period, age interval and limit of five ICD codes.")}</p>}
       </> : undefined}
     >
-      <div className="mc-analysis-field-wide"><div className="mc-analysis-field-heading"><span className="mc-analysis-field-label">{say("Mã bệnh (ICD)", "Disease codes (ICD)")}</span>
-        <span className="mc-icd-mode" data-testid="icd-mode">{say(overview ? `Tổng quan · Top ${top}` : "Phân tích ICD đã chọn", overview ? `Overview · Top ${top}` : "Selected ICD analysis")}</span></div>
+      <div className="mc-analysis-field-wide">
         <DiseasePicker codes={selection.codes} change={codes => update({ codes })} />
       </div>
           <TopChoice value={top} change={setTop} disabled={!overview} label={say("Số bệnh hiển thị", "Displayed diseases")} />
@@ -102,15 +102,13 @@ export default function DiseaseStudy({ view }: { view: DiseaseView }) {
             { label: say("Mã ICD hiển thị", "Displayed ICD codes"), valueKind: "number", value: <>{results.value.diseases.length}{overview && results.value.scope_summary && <small> / {format(results.value.scope_summary.disease_count)}</small>}</> },
             { label: say(overview ? "Tổng lượt trong phạm vi" : "Kỳ nguồn", overview ? "All encounters in scope" : "Source periods"), value: overview ? results.value.scope_summary ? format(results.value.scope_summary.total_encounters) : "—" : results.value.observed_periods.length, testId: "icd-scope-total" },
           ]} />
-        {overview && <p className="mc-icd-overview-note">{say(`Top ${top} theo số lượt trong bộ lọc; cùng số lượt xếp theo mã ICD.`, `Top ${top} by encounters in the current filters; ties are ordered by ICD code.`)}
-          {!!results.value.scope_summary?.missing_icd_encounters && <span>{say(` ${format(results.value.scope_summary.missing_icd_encounters)} lượt thiếu mã ICD.`, ` ${format(results.value.scope_summary.missing_icd_encounters)} encounters lack an ICD code.`)}</span>}</p>}
         <Card title={title} className="mc-icd-chart-card" icon={<ChartColumn size={19} />}>
-          {results.value.total_encounters && chartRows.length ? <DiseaseChart data={results.value} title={title} /> : <Empty>{overview && results.value.scope_summary?.missing_icd_encounters
+          {results.value.total_encounters && chartRows.length ? <DiseaseChart data={results.value} title={title} /> : <Empty>{missingIcd > 0
             ? say("Chưa có mã ICD hợp lệ để hiển thị; tổng phạm vi vẫn gồm các lượt thiếu mã.", "No valid ICD to display; scope totals still include encounters missing codes.")
             : say(results.value.total_encounters ? "Chưa có kỳ hợp lệ để vẽ biểu đồ thời gian. Xem các lượt chưa xác định kỳ trong bảng." : "Không có lượt ghi nhận trong bộ lọc đã chọn.", results.value.total_encounters ? "No valid periods to plot. Undated encounters remain in the table." : "No recorded encounters in the selected scope.")}</Empty>}
           {undated > 0 && <p role="status" className="mc-icd-data-note" title={say(`Tổng = ${format(results.value.total_encounters - undated)} lượt có kỳ + ${format(undated)} lượt chưa xác định kỳ.`, `Total = ${format(results.value.total_encounters - undated)} dated + ${format(undated)} undated.`)}>{say(`Chưa rõ kỳ: ${format(undated)} lượt`, `Undated: ${format(undated)} encounters`)}</p>}
           {results.value.diseases.some(d => d.encounters > 0 && d.period_count < 2) && <p className="mc-icd-data-note" role="status">{say("Dưới 2 kỳ quan sát", "Fewer than 2 observed periods")}</p>}
-
+          {missingIcd > 0 && <p className="mc-icd-data-note" role="status">{say(`${format(missingIcd)} lượt thiếu mã ICD.`, `${format(missingIcd)} encounters lack an ICD code.`)}</p>}
         </Card>
         <AnalyticsDataPanel title={say("Bảng chi tiết bệnh cụ thể", "Specific disease details")}>
           <ChartDataDetails stateKey="DiseaseStudy-ChartDataDetails-0" title={say("Bảng chi tiết bệnh cụ thể", "Specific disease details")}>

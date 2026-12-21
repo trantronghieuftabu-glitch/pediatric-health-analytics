@@ -13,7 +13,7 @@ from app.medical_evidence_reviewed_schemas import (
     ReviewedProviderSearchResponse,
 )
 from app.models import User
-from app.security import require_staff_or_admin
+from app.services.bibliography_permissions import require_reference_manager
 from app.services.medical_evidence_provider import MedicalEvidenceProviderError
 from app.services.medical_evidence_provider_factory import create_medical_evidence_provider_registry
 from app.services.medical_evidence_reviewed_service import (
@@ -48,7 +48,7 @@ def _error(exc: Exception) -> HTTPException:
 @router.post("/search", response_model=ReviewedProviderSearchResponse)
 def search_providers(
     payload: ReviewedProviderSearchRequest,
-    _actor: User = Depends(require_staff_or_admin),
+    _actor: User = Depends(require_reference_manager),
     service: MedicalEvidenceReviewedService = Depends(_service),
 ):
     try:
@@ -60,7 +60,7 @@ def search_providers(
 @router.post("/lookup", response_model=ReviewedProviderExactLookupResponse)
 def lookup_exact_provider(
     payload: ReviewedProviderExactLookupRequest,
-    _actor: User = Depends(require_staff_or_admin),
+    _actor: User = Depends(require_reference_manager),
     service: MedicalEvidenceReviewedService = Depends(_service),
 ):
     try:
@@ -72,7 +72,7 @@ def lookup_exact_provider(
 @router.post("/import", response_model=ReviewedProviderImportResponse)
 def import_provider_sources(
     payload: ReviewedProviderImportRequest,
-    actor: User = Depends(require_staff_or_admin),
+    actor: User = Depends(require_reference_manager),
     service: MedicalEvidenceReviewedService = Depends(_service),
 ):
     try:

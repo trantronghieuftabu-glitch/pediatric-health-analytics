@@ -35,7 +35,7 @@ export function DiseasePicker({ codes, change }: { codes: string[]; change: (cod
     disabled: !codes.includes(d.icd_code) && codes.length >= 5,
   }));
 
-  return <div className="mc-icd-picker">
+  return <div className="mc-icd-picker" data-pdf-field={say("Mã ICD", "ICD codes")} data-pdf-value={codes.join(", ")}>
     <SearchableMultiSelect label={say("Mã ICD", "ICD codes")}
       summary={say(`Chọn mã bệnh (${codes.length}/5)`, `Choose ICD codes (${codes.length}/5)`)}
       placeholder={say("Chọn mã bệnh", "Choose ICD codes")}

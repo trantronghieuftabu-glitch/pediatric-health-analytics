@@ -114,14 +114,18 @@ def test_retired_manual_endpoint_does_not_create_sources(db,monkeypatch):
 
 
 @pytest.mark.parametrize('role,granted,expected',[('staff',False,403),('staff',True,200),('parent',True,403)])
-def test_manager_permission_is_required_and_pause_is_admin_only(db,monkeypatch,role,granted,expected):
+def test_manager_permission_covers_visibility_and_history(db,monkeypatch,role,granted,expected):
     client,_,_,topic_id,_=harness(db,monkeypatch)
     user=User(username='manager-test',password_hash='unused',is_active=True,role=role);db.add(user);db.flush()
     if granted:db.add(UserPermission(user_id=user.id,permission_code='feature.medical_references'))
     db.commit();headers={'Authorization':'Bearer '+create_access_token({'sub':user.username})}
     with client:
         assert client.get(BASE,headers=headers).status_code==expected
-        assert client.patch(BASE+'/settings',headers=headers,json={'paused':True,'expected_version':0}).status_code==403
+        assert client.patch(BASE+'/settings',headers=headers,json={'paused':True,'expected_version':0}).status_code==expected
+        history = client.get(BASE+'/settings/history', headers=headers)
+        assert history.status_code == expected
+        if expected == 200:
+            assert history.json()['events'][0]['actor_id'] == user.id
         response=client.post(f'{BASE}/{topic_id}/documents/manual',headers=headers,json=manual_request())
         assert response.status_code==(410 if expected==200 else 403)
 

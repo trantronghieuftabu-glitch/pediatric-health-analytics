@@ -8,12 +8,13 @@ import { normalized } from "../network/client";
 import { useWords } from "../state/locale";
 import { useSavedState, useScreenMemory, stateRules as rules } from "../state/screenState";
 import { calendarRecords, chartCategory, chartLimit, chartLimits, timeCategory } from "./chartPolicy";
+import { exactDecimal } from "../reporting/pdfLabels";
 import "./chart-focus.css";
 
 export function ChartFocusDialog({ plot, renderChart, close }: {
   plot: PlotProps; renderChart: (props: PlotProps) => ReactNode; close: () => void;
 }) {
-  const { say } = useWords();
+  const { say, language } = useWords();
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const memory = useScreenMemory(), key = `focus:${plot.stateKey || plot.title}`;
@@ -78,7 +79,14 @@ export function ChartFocusDialog({ plot, renderChart, close }: {
       {zoom && <p className="mc-muted">{say("Kéo thanh dưới biểu đồ để thu/phóng khoảng thời gian.", "Drag the lower range control to zoom or pan through time.")}</p>}
       <ChartDataDetails stateKey={`${plot.stateKey || plot.title}:ChartFocusDialog-ChartDataDetails-0`} title={say("Dữ liệu biểu đồ", "Chart data")}>
         <RecordGrid stateKey={`${plot.stateKey || plot.title}:ChartFocusDialog-RecordGrid-0`} title={say("Dữ liệu biểu đồ", "Chart data")} records={matching}
-          columns={[{ key: "label", label: temporal ? say("Kỳ", "Period") : say("Nhóm", "Group") }, ...(plot.scopeIsFinal && dimensions.length ? dimensions : plot.dimensions).map((item) => ({ key: item.key, label: item.label }))]} exportLabels />
+          pdf={{ source: plot.pdfSource, permission: plot.pdfPermission }}
+          columns={[{ key: "label", label: temporal ? say("Kỳ", "Period") : say("Nhóm", "Group") }, ...(plot.scopeIsFinal && dimensions.length ? dimensions : plot.dimensions).map((item) => ({
+            key: item.key, label: item.label,
+            pdf: plot.pdfExactValues ? { value: (row: PlotProps["records"][number]) => {
+              const value = row[item.key];
+              return typeof value === "number" && Number.isFinite(value) ? exactDecimal(value, language) : "—";
+            } } : undefined,
+          }))]} exportLabels />
       </ChartDataDetails>
       </>}
     </div>

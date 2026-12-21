@@ -1,6 +1,6 @@
 # Graduation — Vòng đời dữ liệu v028
 
-Bản phát hành yêu cầu schema v028 khi khởi động ứng dụng với SQL Server. Các bước dưới đây dành cho quản trị viên có quyền sử dụng database và bản sao QA.
+Ngày 26/11/2026. Migration đã được kiểm thử trên SQL Server QA. SQL Server chính được kiểm tra bằng truy vấn đọc và vẫn ở v027.
 
 ## Kiến trúc
 
@@ -21,13 +21,11 @@ Bản phát hành yêu cầu schema v028 khi khởi động ứng dụng với S
 - Kết quả hiện hành chỉ đến từ lần chạy đã xác minh mới nhất và phải tham chiếu đúng thế hệ hiện hành. Dashboard, API Forecast và nguy cơ khu vực dùng quy tắc này. Import không chạy dự báo tự động.
 - Trạng thái **chưa xác minh nguồn** dành cho dữ liệu cũ chưa liên kết. Trạng thái **cần cập nhật** dành cho lần chạy đã xác minh nhưng thuộc thế hệ trước. Giữ nguyên toàn bộ dòng lịch sử trước v028. Giữ chi tiết của hai lần chạy đã xác minh gần nhất và metadata của các lần chạy thành công. Sau lần chạy thứ ba, chỉ chi tiết của lần đã xác minh xa nhất được dọn trong cùng giao dịch.
 
-Dashboard và màn Dự báo số ca bệnh chạy nền cho đúng một tháng sau kỳ nguồn mới nhất. Sau tính toán, ứng dụng xác minh thế hệ dữ liệu trước khi commit kết quả.
-
 ### Phân miền
 
-- Khi v028 có hiệu lực, SQL Server là nguồn chính. API danh mục, lựa chọn địa phương, chuẩn hóa alias khi nhập và Analytics khu vực đều đọc SQL. JSON cũ được giữ cho backup và đối chiếu. Việc thay đổi hoặc mất tệp cũ không làm đổi danh mục v028. Migration giữ tên hiển thị và alias đã xác minh.
+- Khi v028 có hiệu lực, SQL Server là nguồn chính. API danh mục, lựa chọn địa phương, chuẩn hóa alias khi nhập và Analytics khu vực đều đọc SQL. JSON cũ được giữ cho backup và đối chiếu. Việc thay đổi hoặc mất tệp cũ không làm đổi danh mục v028. Đối chiếu chính có ba tên hiển thị khác cách viết với bảng tỉnh nhưng cùng mã và cùng tên sau chuẩn hóa. Migration giữ cả cách hiển thị hiện hành và các tên đang lưu ở bảng tỉnh.
 - Workbook cần có đúng 63 mã hiện hành. Backend kiểm tra tên khớp định danh sau chuẩn hóa và chặn tên/alias xung đột hoặc thiếu mã. Cập nhật phân miền, `ImportLog` và thông báo commit cùng nhau. Luồng đồng bộ mặc định cũ bị chặn trên v028 để tránh ghi đè danh mục SQL.
-- v028 giữ quan hệ địa lý hiện có và mã tỉnh trong lượt khám.
+- Quan hệ huyện–tỉnh–xã hiện có được kiểm tra bằng truy vấn đọc. Không thấy huyện thiếu tỉnh cha hoặc xã lệch cặp huyện–tỉnh trên database chính. v028 giữ các FK hiện có, không thêm FK ghép. Không đổi mã tỉnh trong lượt khám hoặc điền dữ liệu thiếu.
 
 ### Notifications
 
@@ -41,20 +39,24 @@ Trên v028, bốn luồng Excel, Forecast, đổi vai trò/quyền và các lu�
 | `uq_forecast_results_snapshot` | Giữ các khóa `(forecast_period, disease_group, age_group)` và giới hạn cho các dòng có `forecast_run_id IS NULL`. |
 | `uq_forecast_results_run_snapshot` | Unique trên `(forecast_run_id, forecast_period, disease_group, age_group)` cho các dòng đã xác minh, để nhiều lần chạy hoặc dòng lịch sử có thể chứa cùng kỳ/nhóm/tuổi. |
 
-File migration là `seasonal_disease_backend/migrations/v028_data_lifecycle.sql`. Marker `graduation_data_lifecycle_v028` dùng SHA-256 `38ba6e4bb203145897ad3424c7be31dfb69ec7b3a72346e959ad86bdd9999a7d` của script DDL chuẩn hóa LF. Trình chạy `scripts/migrate_v028.py` kiểm tra checksum, readiness v027, database đích, danh mục địa phương và index trước khi thay đổi. DDL, dữ liệu khởi tạo, kiểm tra sau khi ghi và marker cùng một transaction. Nếu chạy lại với marker hợp lệ, lệnh chỉ xác minh. Trình kiểm tra độc lập tiếp tục hỗ trợ database v027 để chuẩn bị migration.
+File migration là `seasonal_disease_backend/migrations/v028_data_lifecycle.sql`. Marker `graduation_data_lifecycle_v028` dùng SHA-256 `38ba6e4bb203145897ad3424c7be31dfb69ec7b3a72346e959ad86bdd9999a7d` của script DDL chuẩn hóa LF. Trình chạy `scripts/migrate_v028.py` kiểm tra checksum, readiness v027, database đích, danh mục địa phương và index trước khi thay đổi. DDL, dữ liệu khởi tạo, kiểm tra sau khi ghi và marker cùng một transaction. Nếu chạy lại với marker hợp lệ, lệnh chỉ xác minh. Readiness tiếp tục hỗ trợ database v027.
 
-## Triển khai có kiểm soát
+## Nghiệm thu QA
 
-1. Xác nhận database đích, readiness v027, checksum và danh mục địa phương. Tạm dừng thao tác ghi sau khi tác vụ đang chạy kết thúc.
-2. Tạo backup mới bằng `COPY_ONLY` và `CHECKSUM`, kiểm tra bằng `RESTORE VERIFYONLY WITH CHECKSUM` rồi phục hồi thử sang database QA riêng. Giữ JSON phân miền đã phê duyệt và bản ứng dụng tương thích v027.
-3. Từ thư mục Backend, chạy lệnh sau trên database QA đã phục hồi. Tham số `--database` phải khớp tên đã được quản trị viên xác nhận và đúng quy tắc tên của trình chạy.
+- SQL Server Express QA `Graduation_PediatricHealth_Verification_V028_23369320` chuyển từ 47 lên 50 bảng. Dùng dữ liệu lượt khám tổng hợp và model Extra Trees hiện có. Giữ nguyên chính xác 120 dòng Forecast QA tạo trước migration.
+- Kiểm thử từ chối seed thiếu tỉnh, checksum/marker và readiness trước/sau. Gây lỗi SQL sau DDL và ghi seed xác nhận rollback bảng, cột, index, dữ liệu khởi tạo và marker.
+- Kiểm thử cả bốn loại workbook, Import trùng, cùng số lượt nhưng nội dung khác, A → B → A, lưu 2 bộ kết quả chi tiết đã xác minh, giữ lịch sử cũ, trạng thái cần cập nhật, truy vấn Dashboard và khu vực, khóa đồng thời, quyền và chống trùng Notifications.
+- Kiểm thử 63 tỉnh giữ đúng tên hiển thị, alias từ SQL vẫn dùng được khi JSON cũ hỏng, và cả ImportLog lẫn danh mục rollback khi ghi thông báo lỗi.
+- Dừng tiến trình QA sau khi đã ghi phân miền, ImportLog và Notifications nhưng trước commit. SQL hoàn tác tất cả và giải phóng khóa. Khi khởi động lại Backend QA, kết quả hiện hành, lịch sử, danh mục và hộp thư vẫn đọc được.
+- SQL Server chặn hai phép xóa cha đang được tham chiếu và hai phép ghi kết quả trùng theo index mới. Đối chiếu lần cuối trên database chính xác nhận v027, 47 bảng, 257.771 lượt khám và 933 kết quả Forecast.
+- **347 Backend PASS, 73 Frontend PASS, typecheck PASS, production build PASS**. Chỉ chạy các bộ kiểm thử liên quan. Build còn cảnh báo kích thước chunk biểu đồ.
 
-```powershell
-python scripts/migrate_v028.py --database Graduation_PediatricHealth_Verification_Release --province-json <tep-phan-mien-da-duyet>
-python scripts/migrate_v028.py --database Graduation_PediatricHealth_Verification_Release --verify-only
-```
+## Kế hoạch áp dụng trên database chính sau phê duyệt
 
-4. So sánh dữ liệu trước và sau, xác minh 50 bảng, marker v028, đầy đủ 63 mã tỉnh và alias, FK/CHECK được tin cậy. Kết quả Forecast trước v028 vẫn có `forecast_run_id IS NULL`. Xác minh ứng dụng bằng thao tác đọc.
-5. Chỉ triển khai lên database chính khi toàn bộ QA đạt và có phê duyệt cụ thể. Trình chạy kiểm tra cả database đích lẫn cửa sổ bảo trì. Nếu kiểm tra sau commit thất bại, giữ bảo trì và đánh giá trước khi phục hồi.
+1. Xác minh đúng `.\SQLEXPRESS` và `Graduation_PediatricHealth`. Ghi nhận 47 bảng, 257.771 lượt, 19.314 dòng tổng hợp, 933 kết quả Forecast, 3 lượt có ICD ngoài danh mục, marker v027 và danh sách 63 mã tỉnh. Chọn cửa sổ bảo trì, chặn các thao tác ghi Graduation và xác minh tác vụ đang chạy đã kết thúc.
+2. Tạo backup mới ở đường dẫn riêng bằng `BACKUP DATABASE … WITH COPY_ONLY, CHECKSUM`. Dùng `RESTORE VERIFYONLY … WITH CHECKSUM` để kiểm tra, rồi phục hồi vào database QA riêng và xác nhận cấu trúc, số dòng và marker. Sao lưu tệp phân miền hiện hành riêng để khôi phục ứng dụng v027. [COPY_ONLY](https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/copy-only-backups-sql-server) · [RESTORE VERIFYONLY](https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-verifyonly-transact-sql)
+3. Chạy quy trình v028 trên bản phục hồi QA và kiểm tra dữ liệu. Lệnh cung cấp trong lượt này có khóa chặn database chính. Sau khi có phê duyệt riêng, mở đúng đích cho quy trình đã thử và vẫn dùng kiểm tra backup cùng các điều kiện trước khi ghi.
+4. Trên database chính sau migration, xác nhận 50 bảng, checksum/marker, constraint tin cậy, một phiên bản khởi tạo, đủ 63 tỉnh và 933 kết quả cũ với `forecast_run_id IS NULL`. Đối chiếu số liệu cũ và chạy readiness. Nạp bản Backend/Frontend tương thích, kiểm tra API đọc trước khi mở thao tác ghi.
+5. Nếu migration lỗi trong transaction, kiểm tra rollback và trạng thái v027. Nếu phát hiện vấn đề sau commit, giữ cửa sổ bảo trì và đánh giá dữ liệu phát sinh trước khi phục hồi backup vào đúng đích theo phê duyệt. Phục hồi tệp phân miền và bản ứng dụng tương thích với schema đã phục hồi.
 
-Bản source cung cấp SQL và trình chạy. Bản sao database, JSON phân miền dùng để migration và model artifacts được cấp riêng.
+Database chính chưa được áp dụng v028. Bản sao lưu mới dùng để triển khai cần được tạo trong cửa sổ bảo trì đã phê duyệt.

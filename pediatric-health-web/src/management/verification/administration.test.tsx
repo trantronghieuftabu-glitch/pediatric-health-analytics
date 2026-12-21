@@ -25,15 +25,15 @@ const confirm = () =>
     }),
   );
 it.each([
-  ["Vai trò", "/role", "PATCH", { role: "admin" }],
-  ["Khóa", "/active", "PATCH", { is_active: false }],
+  ["Đổi vai trò", "/role", "PATCH", { role: "admin" }],
+  ["Khóa tài khoản", "/active", "PATCH", { is_active: false }],
   [
     "Đặt lại mật khẩu",
     "/reset-password",
     "POST",
     { password: "test-reset-secret" },
   ],
-  ["Xóa", "", "DELETE", undefined],
+  ["Xóa tài khoản", "", "DELETE", undefined],
 ] as const)(
   "directory action %s keeps the exact Backend contract",
   async (label, suffix, method, body) => {
@@ -55,7 +55,7 @@ it.each([
     });
     mount("users");
     const table = await screen.findByRole("table", {
-      name: "Account directory",
+      name: "Danh sách tài khoản",
     });
     fireEvent.click(within(within(table).getByText("test-target").closest("tr")!).getByRole("button", { name: label }));
     if (suffix === "/role") {

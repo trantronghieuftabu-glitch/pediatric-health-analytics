@@ -237,8 +237,6 @@ def test_patient_import_keeps_unknown_icd_fallback_and_reimport_contract(db, tmp
 
 def test_original_workbook_schema_still_loads():
     path = Path(__file__).resolve().parents[2] / "Train_5" / "train_history.xlsx"
-    if not path.is_file():
-        pytest.skip("Original training workbook is distributed separately")
     frame = load_disease_codes(str(path))
     assert len(frame) == 12230
     assert frame[["MAICD", "TENICD", "TENNHOMICD"]].notna().all().all()

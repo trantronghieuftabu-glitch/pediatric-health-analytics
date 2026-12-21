@@ -1,6 +1,6 @@
 import { useSavedState, stateRules as rules } from "../state/screenState";
 import { useState } from "react";
-import { gateway, periodIsValid, type Row } from "../network/client";
+import { gateway, periodIsValid } from "../network/client";
 import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
 import { Card, Field, ReadStatus } from "../interface/Elements";
@@ -8,14 +8,19 @@ import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid } from "../interface/RecordGrid";
 import { ChartDisplay, annualViews, seasonalViews } from "../interface/ChartDisplay";
 import { ChartToolbar } from "../interface/ChartToolbar";
+import { AnalysisSummary } from "../analytics/AnalysisSummary";
+import { pdfSource } from "../reporting/pdfLabels";
+import { PdfWorkspaceButton } from "../reporting/PdfExport";
+import { forecastEvaluationPresentation } from "./forecastPresentation";
 import {
   forecastRecords,
   exactForecastDetails,
+  type ForecastAccuracy,
   type ForecastRecord,
 } from "./forecastApi";
 import { ForecastToolbar, ForecastRunConfirmation, useForecastDataStatus, useForecastJob } from "./ForecastJob";
 export default function ForecastStudio() {
-  const { say } = useWords();
+  const { say, language } = useWords();
   const forecastJob = useForecastJob();
   const [focused, setFocused] = useState<ForecastRecord>(),
     [confirm, setConfirm] = useState(false),
@@ -35,12 +40,17 @@ export default function ForecastStudio() {
   const accuracy = useRead(
     ["accuracy", requestedAccuracy, forecastJob.completedId],
     () =>
-      gateway.send<Row>("/api/forecast/accuracy", {
+      gateway.send<ForecastAccuracy>("/api/forecast/accuracy", {
         query: { forecast_period: requestedAccuracy },
       }),
     Boolean(requestedAccuracy),
   );
   const comparison = [...(results.value?.groups || [])];
+  const evaluation = accuracy.value ? forecastEvaluationPresentation(accuracy.value, language) : undefined;
+  const evaluationPdf = {
+    source: pdfSource(language, "evaluation"),
+    filters: [{ label: say("Kỳ đánh giá", "Evaluation period"), value: requestedAccuracy }],
+  };
   if (chartOrder === "forecast") comparison.sort((a, b) => b.predicted_cases - a.predicted_cases);
   return (
     <div className="mc-stack mc-forecast-studio">
@@ -60,6 +70,8 @@ export default function ForecastStudio() {
             >
               <ChartDisplay stateKey="ForecastStudio-Plot-0"
                 title={say("So sánh dự đoán", "Forecast comparison")}
+                scopeLabel={say(`Dữ liệu thực tế đến ${dataStatus.value?.latest_source_period ?? "—"} · Kỳ dự đoán ${forecastPeriod} · Đơn vị: lượt bệnh viện`,
+                  `Actual data through ${dataStatus.value?.latest_source_period ?? "—"} · Forecast period ${forecastPeriod} · Unit: hospital encounters`)}
                 views={[seasonalViews[0], { ...annualViews[0], vi: "Cột nhóm", en: "Grouped columns" }]}
                 renderToolbar={(choice, actions) => <ChartToolbar title={say("So sánh dự đoán", "Forecast comparison")} actions={actions}>
                   <label className="mc-chart-choice"><span className="mc-sr">{say("Thứ tự biểu đồ", "Chart ordering")}</span>
@@ -110,7 +122,14 @@ export default function ForecastStudio() {
               >
                 <RecordGrid stateKey="ForecastStudio-RecordGrid-1"
                 title={say("Chi tiết dự đoán theo tuổi", "Exact Forecast age detail")}
-                  records={exactForecastDetails(results.value.details, focused)}
+                  pdf={{ filters: [{ label: say("Nhóm bệnh", "Disease group"), value: focused.disease_group },
+                    { label: say("Kỳ dự đoán", "Forecast period"), value: forecastPeriod }] }}
+                  records={exactForecastDetails(results.value.details, focused).map(row => ({
+                    ...row,
+                    predicted_cases: row.trend === "Không thể dự đoán"
+                      ? say("Không thể dự đoán", "No forecast")
+                      : row.predicted_cases,
+                  }))}
                   columns={[
                     { key: "age_group", label: say("Nhóm tuổi", "Age group") },
                     {
@@ -129,6 +148,7 @@ export default function ForecastStudio() {
         )}
       </ReadStatus>
       <Card
+        className="mc-forecast-evaluation"
         title={say(
           "Đánh giá theo số liệu thực tế",
           "Evaluation against actuals",
@@ -151,18 +171,59 @@ export default function ForecastStudio() {
         </div>
         {requestedAccuracy && (
           <ReadStatus data={accuracy}>
-            {accuracy.value && (
+            {accuracy.value && evaluation && <>
+              <PdfWorkspaceButton section=".mc-forecast-evaluation"
+                title={say("Báo biểu đánh giá dự báo", "Forecast evaluation report")} filters={evaluationPdf.filters} />
+              <p className="mc-muted">{say(
+                "Chỉ đối chiếu các nhóm bệnh và độ tuổi có kết quả dự đoán.",
+                "Only disease and age combinations with a forecast are evaluated.",
+              )}</p>
+              <AnalysisSummary items={[
+                { label: say("Sai số tuyệt đối có trọng số (WAPE)", "Weighted absolute percentage error (WAPE)"), value: evaluation.wape },
+                { label: say("Độ chính xác theo quy ước", "Accuracy score"), value: evaluation.accuracy },
+              ]} />
+              {accuracy.value.details.length > 0 && <ChartDisplay
+                stateKey="ForecastStudio-Accuracy-Comparison"
+                title={say("So sánh dự đoán và số liệu thực tế", "Predictions versus actual observations")}
+                scopeLabel={say(`Kỳ đánh giá ${requestedAccuracy} · Đơn vị: lượt bệnh viện`, `Evaluation period ${requestedAccuracy} · Unit: hospital encounters`)}
+                pdfSource={evaluationPdf.source}
+                categoryKind="disease" views={[seasonalViews[0]]}
+                records={accuracy.value.details.map(row => ({ ...row, label: row.disease_group }))}
+                dimensions={[
+                  { key: "predicted_cases", label: say("Lượt dự đoán", "Predicted encounters") },
+                  { key: "actual_cases", label: say("Lượt thực tế được đánh giá", "Evaluated actual encounters") },
+                ]}
+              />}
               <RecordGrid stateKey="ForecastStudio-RecordGrid-2"
                 title={say("Độ chính xác dự đoán", "Forecast accuracy")}
-                records={Object.entries(accuracy.value).map(
-                  ([metric, value]) => ({ metric, value }),
-                )}
+                pdf={{ ...evaluationPdf, notes: [
+                  say(`WAPE trên toàn bộ nhóm được đánh giá: ${evaluation.wape}.`, `WAPE across all evaluated groups: ${evaluation.wape}.`),
+                  ...evaluation.notes,
+                ] }}
+                records={[{ forecast_period: accuracy.value.forecast_period, ...accuracy.value.overall }]}
                 columns={[
-                  { key: "metric", label: say("Chỉ tiêu", "Metric") },
-                  { key: "value", label: say("Kết quả", "Result") },
+                  { key: "forecast_period", label: say("Kỳ đánh giá", "Evaluation period") },
+                  { key: "total_predicted", label: say("Lượt dự đoán", "Predicted encounters") },
+                  { key: "total_actual", label: say("Lượt thực tế được đánh giá", "Evaluated actual encounters") },
+                  { key: "total_error", label: say("Tổng sai số tuyệt đối", "Total absolute error") },
+                  { key: "overall_accuracy_percent", label: say("Độ chính xác (%)", "Accuracy (%)"),
+                    pdf: { value: row => evaluation.accuracyText(row.overall_accuracy_percent) } },
                 ]}
               />
-            )}
+              <RecordGrid stateKey="ForecastStudio-RecordGrid-3"
+                title={say("Đánh giá theo nhóm bệnh", "Evaluation by disease group")}
+                pdf={{ ...evaluationPdf, notes: [evaluation.notes[1]] }}
+                records={accuracy.value.details}
+                columns={[
+                  { key: "disease_group", label: say("Nhóm bệnh", "Disease group") },
+                  { key: "predicted_cases", label: say("Lượt dự đoán", "Predicted encounters") },
+                  { key: "actual_cases", label: say("Lượt thực tế được đánh giá", "Evaluated actual encounters") },
+                  { key: "error", label: say("Sai số tuyệt đối", "Absolute error") },
+                  { key: "accuracy_percent", label: say("Độ chính xác (%)", "Accuracy (%)"),
+                    pdf: { value: row => row.accuracy_percent === null ? "—" : evaluation.accuracyText(row.accuracy_percent) } },
+                ]}
+              />
+            </>}
           </ReadStatus>
         )}
       </Card>

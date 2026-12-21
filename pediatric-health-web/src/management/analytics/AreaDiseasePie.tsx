@@ -1,4 +1,5 @@
 import type { Row } from "../network/client";
+import { useRef } from "react";
 import { useWords } from "../state/locale";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { Donut } from "../interface/Donut";
@@ -6,6 +7,7 @@ import { ChartDisplay, compositionViews, distributionViews, donutView } from "..
 import { Empty, Failure } from "../interface/Elements";
 import { chartLabel } from "../interface/Plot";
 import { RecordGrid } from "../interface/RecordGrid";
+import { PdfChartExport } from "../reporting/PdfChartExport";
 
 export function areaDiseaseComposition(records: Row[]) {
   if (records.some(row => typeof row.case_count !== "number" || !Number.isSafeInteger(row.case_count) || row.case_count < 0))
@@ -21,6 +23,7 @@ export function areaDiseaseComposition(records: Row[]) {
 
 export function AreaDiseasePie({ records, switchable = false }: { records: Row[]; switchable?: boolean }) {
   const { say, language } = useWords();
+  const donut = useRef<HTMLDivElement>(null);
   const model = areaDiseaseComposition(records);
   if (!model) return <Failure error={new Error(say("Số lượt nhóm bệnh chưa hợp lệ để tính tỷ trọng.", "Disease counts are invalid for a composition."))} />;
   const title = say("Nhóm bệnh nổi bật theo địa phương", "Regional disease distribution");
@@ -29,8 +32,10 @@ export function AreaDiseasePie({ records, switchable = false }: { records: Row[]
     {model.total > 0 ? switchable ? <ChartDisplay stateKey="area-disease-presentation" title={title} categoryKind="disease" scopeIsFinal
       views={[donutView, compositionViews[0], distributionViews[1], distributionViews[0]]} records={model.details} colorByCategory
       dimensions={[{ key: "case_count", label: say("Lượt", "Encounters"), unit: say(" lượt", " encounters") }]} />
-      : <Donut records={model.details} valueKey="case_count" title={title}
-        formatLabel={label => chartLabel(label, language)} unit={say(" lượt", " encounters")} paddingAngle={3} />
+      : <><PdfChartExport root={donut} title={title} identity={[records]}
+        description={say("Tỷ trọng trong tổng lượt của các nhóm bệnh được liệt kê.", "Share of encounters among the listed disease groups.")} />
+        <div ref={donut}><Donut records={model.details} valueKey="case_count" title={title}
+          formatLabel={label => chartLabel(label, language)} unit={say(" lượt", " encounters")} paddingAngle={3} /></div></>
       : <Empty>{say("Chưa có lượt bệnh để tính tỷ trọng.", "No encounters are available for a composition.")}</Empty>}
     {model.details.length > 0 && <ChartDataDetails stateKey="area-disease-pie-details" title={title}>
       <RecordGrid stateKey="area-disease-pie-records" title={title}

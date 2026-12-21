@@ -9,18 +9,19 @@ from app.database import get_db
 from app.models import User
 from app.parent_display_models import ParentDiseaseReference as Link, utc_now
 from app.parent_display_schemas import DiseaseReference, DiseaseReferenceInput, DiseaseReferenceUpdate, PublicDiseaseReference
+from app.permissions import PARENT_DISEASE_REFERENCES
 from app.routers.weather_ai_count_parent import require_parent_count_enabled
-from app.routers.weather_ai_parent_policies import get_policy_service, require_policy_read
-from app.security import require_admin_permission
+from app.routers.weather_ai_parent_policies import get_policy_service
+from app.security import require_permission
 from app.services.reference_document_identity import manual_external_id
-from app.services.weather_ai_parent_policy_service import POLICY_PERMISSION, PolicyStorageError, WeatherAIParentPolicyService
+from app.services.weather_ai_parent_policy_service import PolicyStorageError, WeatherAIParentPolicyService
 
 router = APIRouter(tags=["Parent disease references"])
 ADMIN = "/api/admin/parent-disease-references"
 PUBLIC = "/api/public/parent-disease-references"
 DB = Annotated[Session, Depends(get_db)]
-Reader = Annotated[User, Depends(require_policy_read)]
-Writer = Annotated[User, Depends(require_admin_permission(POLICY_PERMISSION))]
+Reader = Annotated[User, Depends(require_permission(PARENT_DISEASE_REFERENCES, read_only=True))]
+Writer = Annotated[User, Depends(require_permission(PARENT_DISEASE_REFERENCES))]
 Policy = Annotated[WeatherAIParentPolicyService, Depends(get_policy_service)]
 
 

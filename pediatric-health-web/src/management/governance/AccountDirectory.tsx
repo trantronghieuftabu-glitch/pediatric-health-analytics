@@ -4,7 +4,8 @@ import { gateway, type Row } from "../network/client";
 import { publishWorkspaceChange } from "../state/workspaceChanges";
 import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
-import { can, type Operator } from "../security/authority";
+import { can, LEGACY_PARENT_MANAGEMENT, type Operator } from "../security/authority";
+import { destinations, groups } from "../application/destinations";
 import { useOperator } from "../security/Identity";
 import {
   Card,
@@ -33,9 +34,34 @@ const grants = {
   reset: "admin.reset_password",
   delete: "admin.delete_user",
 };
+const permissionEntries = [...new Map(
+  destinations.filter((page) => page[3].startsWith("feature."))
+    .map(([, vi, en, code, group]) => [code, {
+      code,
+      vi: code === "feature.disease_analytics" ? "Phân tích bệnh cụ thể" : vi,
+      en: code === "feature.disease_analytics" ? "Specific disease analysis" : en,
+      group,
+    }] as const),
+).values(),
+  { code: LEGACY_PARENT_MANAGEMENT, vi: "Quản lý nhóm bệnh và tài liệu cho phụ huynh", en: "Manage parent disease groups and references", group: 3 },
+  { code: grants.create, vi: "Thêm tài khoản", en: "Create accounts", group: 4 },
+  { code: grants.delete, vi: "Xóa tài khoản", en: "Delete accounts", group: 4 },
+  { code: grants.active, vi: "Khóa hoặc mở khóa tài khoản", en: "Lock or unlock accounts", group: 4 },
+  { code: grants.reset, vi: "Đặt lại mật khẩu", en: "Reset passwords", group: 4 },
+  { code: grants.permissions, vi: "Đổi vai trò và phân quyền", en: "Change roles and permissions", group: 4 },
+];
+const belongsToRole = (code: string, role: string) => code.startsWith(role === "admin" ? "admin." : "feature.");
 export default function AccountDirectory() {
   const { say } = useWords(),
     { operator, revalidate } = useOperator();
+  const mayAssign = !!operator && can(operator, grants.permissions);
+  const roleLabel = (value: string) => value === "admin" ? say("Quản trị viên", "Administrator") : say("Nhân viên", "Staff");
+  const operationLabel = (type: Operation["type"], user?: Operator) => ({
+    create: say("Tạo tài khoản", "Create account"), bulk: say("Tạo tài khoản hàng loạt", "Bulk account creation"),
+    permissions: say("Phân quyền", "Permissions"), role: say("Đổi vai trò", "Change role"),
+    active: user?.is_active ? say("Khóa tài khoản", "Lock account") : say("Mở khóa tài khoản", "Unlock account"),
+    reset: say("Đặt lại mật khẩu", "Reset password"), delete: say("Xóa tài khoản", "Delete account"),
+  })[type];
   const [operation, setOperation] = useState<Operation>(),
     [username, setUsername] = useState(""),
     [password, setPassword] = useState(""),
@@ -102,17 +128,20 @@ export default function AccountDirectory() {
     setCount(1);
     setChosen(
       user
-        ? [...user.permissions]
-        : [...(definitions.value?.default_staff_permissions || [])],
+        ? user.permissions.filter((code) => belongsToRole(code, user.role))
+        : mayAssign ? [...(definitions.value?.default_staff_permissions || [])] : [],
     );
     setSuccess("");
   }
   const needsCatalog =
     operation &&
-    ["create", "bulk", "permissions", "role"].includes(operation.type);
+    mayAssign && ["create", "bulk", "permissions", "role"].includes(operation.type);
+  const pickPermissions = operation && mayAssign && ["create", "bulk", "permissions"].includes(operation.type);
+  const visibleGrants = permissionEntries.filter((grant) => belongsToRole(grant.code, role) &&
+    definitions.value?.permissions.some((entry) => entry.code === grant.code));
   async function execute() {
     if (!operation || !can(operator!, grants[operation.type]))
-      throw new Error("Forbidden");
+      throw new Error(say("Bạn chưa có quyền thực hiện thao tác này.", "You do not have permission for this action."));
     if (needsCatalog && !definitions.value)
       throw new Error(
         say(
@@ -217,13 +246,13 @@ export default function AccountDirectory() {
         {can(operator!, grants.create) && (
           <button
             className="mc-primary"
-            disabled={!definitions.value}
+            disabled={mayAssign && !definitions.value}
             onClick={() => open("create")}
           >
             {say("Tạo tài khoản", "Create account")}
           </button>
         )}
-        {can(operator!, grants.bulk) && (
+        {mayAssign && can(operator!, grants.bulk) && (
           <button disabled={!definitions.value} onClick={() => open("bulk")}>
             {say("Tạo hàng loạt", "Bulk creation")}
           </button>
@@ -243,34 +272,24 @@ export default function AccountDirectory() {
         description={say("Quản lý tài khoản, quyền truy cập và phiên đăng nhập.", "Manage accounts, access permissions and sign-in sessions.")}>
         <ReadStatus data={users}>
           <RecordGrid stateKey="AccountDirectory-RecordGrid-0"
-            title="Account directory"
+            title={say("Danh sách tài khoản", "Account directory")}
             records={users.value || []}
             exportable={false}
             columns={[
               { key: "username", label: say("Tên đăng nhập", "Username") },
               { key: "full_name", label: say("Họ tên", "Full name") },
-              { key: "role", label: say("Vai trò", "Role") },
-              { key: "is_active", label: say("Hoạt động", "Active") },
+              { key: "role", label: say("Vai trò", "Role"), render: (row) => roleLabel(row.role) },
+              { key: "is_active", label: say("Trạng thái", "Status"), render: (row) => row.is_active ? say("Đang hoạt động", "Active") : say("Đã khóa", "Locked") },
             ]}
             actions={(user) => (
               <>
                 {(
                   ["permissions", "role", "active", "reset", "delete"] as const
                 ).map(
-                  (type, i) =>
+                  (type) =>
                     can(operator!, grants[type]) && (
                       <button key={type} onClick={() => open(type, user)}>
-                        {
-                          [
-                            say("Phân quyền", "Permissions"),
-                            say("Vai trò", "Role"),
-                            user.is_active
-                              ? say("Khóa", "Deactivate")
-                              : say("Mở khóa", "Activate"),
-                            say("Đặt lại mật khẩu", "Reset password"),
-                            say("Xóa", "Delete"),
-                          ][i]
-                        }
+                        {operationLabel(type, user)}
                       </button>
                     ),
                 )}
@@ -294,7 +313,7 @@ export default function AccountDirectory() {
           <ReadStatus data={sessions}>
             <RecordGrid stateKey="AccountDirectory-RecordGrid-1"
               exportable={false}
-              title="Account sessions"
+              title={say("Phiên đăng nhập", "Account sessions")}
               records={sessions.value || []}
               columns={[
                 { key: "id", label: "ID" },
@@ -313,10 +332,8 @@ export default function AccountDirectory() {
         <ConfirmAction
           title={
             operation.user
-              ? `${operation.user.username} · ${operation.type}`
-              : operation.type === "bulk"
-                ? say("Tạo tài khoản hàng loạt", "Bulk account creation")
-                : say("Tạo tài khoản", "Create account")
+              ? `${operationLabel(operation.type, operation.user)} – ${operation.user.username}`
+              : operationLabel(operation.type)
           }
           blocked={Boolean(needsCatalog && !definitions.value)}
           dismiss={() => {
@@ -383,23 +400,28 @@ export default function AccountDirectory() {
                 />
               </Field>
             )}
-            {["create", "bulk", "role"].includes(operation.type) && (
+            {mayAssign && ["create", "bulk", "role"].includes(operation.type) && (
               <Field label={say("Vai trò tài khoản", "Account role")}>
                 <select
                   value={role}
-                  onChange={(e) => setRole(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setRole(next);
+                    setChosen((codes) => codes.filter((code) => belongsToRole(code, next)));
+                  }}
                   disabled={!definitions.value}
                 >
                   {definitions.value?.roles.map((value) => (
-                    <option key={value}>{value}</option>
+                    <option key={value} value={value}>{roleLabel(value)}</option>
                   ))}
                 </select>
               </Field>
             )}
-            {["create", "bulk", "permissions"].includes(operation.type) && (
-              <fieldset disabled={!definitions.value}>
-                <legend>{say("Quyền truy cập", "Access grants")}</legend>
-                {definitions.value?.permissions.map((grant) => (
+            {pickPermissions && groups.map(([vi, en], group) => {
+              const entries = visibleGrants.filter((grant) => grant.group === group);
+              return entries.length > 0 && <fieldset key={vi} disabled={!definitions.value}>
+                <legend>{say(vi, en)}</legend>
+                {entries.map((grant) => (
                   <label key={grant.code} className="mc-checkbox">
                     <input
                       type="checkbox"
@@ -412,11 +434,11 @@ export default function AccountDirectory() {
                         )
                       }
                     />
-                    {grant.label} <small>{grant.code}</small>
+                    {say(grant.vi, grant.en)}
                   </label>
                 ))}
-              </fieldset>
-            )}
+              </fieldset>;
+            })}
             {["active", "delete", "reset"].includes(operation.type) && (
               <p>
                 {say(

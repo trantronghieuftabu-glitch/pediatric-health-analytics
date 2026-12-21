@@ -30,7 +30,7 @@ from app.medical_knowledge_models import (
     MedicalKnowledgeTopicSource,
     MedicalRevisionSource,
 )
-from app.models import User
+from app.models import User, UserPermission
 from app.routers.medical_knowledge_drafts import (
     get_approval_service,
     get_draft_service,
@@ -1153,13 +1153,16 @@ class EndpointApprovalService:
 
 @pytest.fixture
 def api_client(db):
+    staff = User(username="staff", password_hash="x", role="staff", is_active=True)
     db.add_all(
         [
             User(username="admin", password_hash="x", role="admin", is_active=True),
-            User(username="staff", password_hash="x", role="staff", is_active=True),
+            staff,
             User(username="viewer", password_hash="x", role="viewer", is_active=True),
         ]
     )
+    db.flush()
+    db.add(UserPermission(user_id=staff.id, permission_code="feature.medical_references"))
     db.commit()
     app = FastAPI()
     app.include_router(router)
@@ -1572,13 +1575,16 @@ class EndpointPublicationService:
 
 @pytest.fixture
 def publish_api_client(db):
+    staff = User(username="publish-staff", password_hash="x", role="staff", is_active=True)
     db.add_all(
         [
             User(username="publish-admin", password_hash="x", role="admin", is_active=True),
-            User(username="publish-staff", password_hash="x", role="staff", is_active=True),
+            staff,
             User(username="publish-viewer", password_hash="x", role="viewer", is_active=True),
         ]
     )
+    db.flush()
+    db.add(UserPermission(user_id=staff.id, permission_code="feature.medical_references"))
     db.commit()
     app = FastAPI()
     app.include_router(router)

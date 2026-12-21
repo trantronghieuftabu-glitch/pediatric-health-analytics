@@ -141,6 +141,11 @@ def _validate_permissions(permissions: list[str]) -> list[str]:
     return clean
 
 
+def _authorize_initial_grants(db: Session, admin: User, role: str, permissions: list[str]) -> None:
+    if role == "admin" or permissions:
+        _check_admin_permission(db, admin, ASSIGN_PERMISSIONS)
+
+
 def _set_user_permissions(db: Session, user: User, permissions: list[str]) -> list[str]:
     clean = _validate_permissions(permissions)
     admin_permissions = [p for p in clean if p in ADMIN_PERMISSION_CODES]
@@ -181,6 +186,7 @@ def create_user(
     admin: User = Depends(require_admin_permission("admin.create_user")),
 ):
     role = _validate_role(payload.role)
+    _authorize_initial_grants(db, admin, role, payload.permissions)
 
     username = _username(payload.username)
     if len(payload.password) < 6:
@@ -363,6 +369,7 @@ def bulk_create_users(
 
     role = _validate_role(payload.role)
     permissions = _validate_permissions(payload.permissions)
+    _authorize_initial_grants(db, admin, role, permissions)
     created = []
     for i in range(1, payload.count + 1):
         username = f"{prefix}{i:03d}"

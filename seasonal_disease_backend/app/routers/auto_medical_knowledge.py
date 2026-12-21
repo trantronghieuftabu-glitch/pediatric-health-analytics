@@ -18,7 +18,7 @@ from app.config import (
 )
 from app.database import get_db
 from app.models import User
-from app.security import require_admin, require_staff_or_admin
+from app.services.bibliography_permissions import require_reference_manager
 from app.services.auto_medical_knowledge_service import (
     AutoMedicalKnowledgeAdminService,
     AutoMedicalKnowledgeConflictError,
@@ -61,7 +61,7 @@ def _map_error(exc: Exception) -> HTTPException:
 
 @router.get("", response_model=AutoMedicalKnowledgeOverviewResponse)
 def get_auto_overview(
-    _user: User = Depends(require_staff_or_admin),
+    _user: User = Depends(require_reference_manager),
     service: AutoMedicalKnowledgeAdminService = Depends(get_auto_admin_service),
 ):
     return service.overview()
@@ -70,7 +70,7 @@ def get_auto_overview(
 @router.patch("/settings", response_model=AutoMedicalKnowledgeSettingsResponse)
 def update_auto_settings(
     payload: AutoMedicalKnowledgeSettingsPatch,
-    _admin: User = Depends(require_admin),
+    _admin: User = Depends(require_reference_manager),
     service: AutoMedicalKnowledgeAdminService = Depends(get_auto_admin_service),
 ):
     return service.update_settings(**payload.model_dump(exclude_unset=True))
@@ -79,7 +79,7 @@ def update_auto_settings(
 @router.post("/topics/visibility", response_model=AutoActionResponse)
 def set_auto_topic_visibility(
     payload: AutoTopicVisibilityRequest,
-    actor: User = Depends(require_staff_or_admin),
+    actor: User = Depends(require_reference_manager),
     service: AutoMedicalKnowledgeAdminService = Depends(get_auto_admin_service),
 ):
     try:
@@ -108,7 +108,7 @@ def set_auto_topic_visibility(
 @router.post("/jobs/{job_id}/retry", response_model=AutoActionResponse)
 def retry_auto_job(
     job_id: int,
-    _admin: User = Depends(require_admin),
+    _admin: User = Depends(require_reference_manager),
     service: AutoMedicalKnowledgeAdminService = Depends(get_auto_admin_service),
 ):
     try:
@@ -121,7 +121,7 @@ def retry_auto_job(
 @router.post("/regenerate", response_model=AutoActionResponse)
 def regenerate_auto_topic(
     payload: AutoEnqueueRequest,
-    _admin: User = Depends(require_admin),
+    _admin: User = Depends(require_reference_manager),
     queue: AutoMedicalKnowledgeQueueService = Depends(get_auto_queue_service),
 ):
     try:

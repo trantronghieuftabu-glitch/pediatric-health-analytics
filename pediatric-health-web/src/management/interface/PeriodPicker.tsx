@@ -112,7 +112,7 @@ export function PeriodPicker({ label, value, change, periods, loading = false, r
       <button type="button" className="mc-period-manual-command" onClick={() => { setDraft(value); setManual(true); }}>{say("Chọn tháng thủ công…", "Choose month manually…")}</button>
     </>}
   </div>;
-  return <div className="mc-field mc-period-picker">
+  return <div className="mc-field mc-period-picker" data-pdf-field={label} data-pdf-value={value ? periodLabel(value) : say("Tất cả kỳ", "All periods")}>
     <span id={`${id}-label`}>{label}</span>
     <button ref={trigger} type="button" className="mc-period-trigger" disabled={disabled} aria-busy={loading || undefined}
       aria-labelledby={`${id}-label`} aria-describedby={`${id}-value${warning ? ` ${id}-warning` : ""}`}

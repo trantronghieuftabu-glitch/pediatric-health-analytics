@@ -92,7 +92,7 @@ it("a large detail table keeps sort, page size and current page across collapse,
 });
 
 it.each([
-  ["users", "Account directory"],
+  ["users", "Danh sách tài khoản"],
   ["parent-disease-eligibility", "Count disease policies"],
   ["areas", "Backend local risks"],
 ])("standalone %s table stays visible and bounded", async (page, title) => {
@@ -119,6 +119,54 @@ it("Forecast age-detail actions remain available after revealing the chart data"
   fireEvent.click(screen.getByRole("button", { name: "Theo độ tuổi" }));
   expect(screen.getByRole("table", { name: "Chi tiết dự đoán theo tuổi" })).toBeVisible();
   expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
+});
+
+it("Forecast age detail distinguishes a real zero from an unsupported prediction in the table and CSV", async () => {
+  const group = {
+    forecast_period: "2025-05", disease_group: "Nhóm kiểm thử A", previous_cases: 5,
+    predicted_cases: 0, change_percent: null, trend: "Ổn định", risk_level: "Thấp",
+  };
+  backend(url => url.pathname === "/api/forecast/results" ? response([
+    { ...group, age_group: "1-5 tuổi" },
+    { ...group, age_group: "Dưới 1 tuổi", trend: "Không thể dự đoán" },
+  ]) : undefined);
+  let exported: Blob | undefined;
+  vi.spyOn(URL, "createObjectURL").mockImplementation(blob => {
+    exported = blob as Blob;
+    return "blob:forecast-detail";
+  });
+  vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+  mount("forecast");
+  await openChartData("Lượt bệnh viện trước và sau dự báo");
+  fireEvent.click(screen.getByRole("button", { name: "Theo độ tuổi" }));
+  const table = screen.getByRole("table", { name: "Chi tiết dự đoán theo tuổi" });
+  expect(within(table).getAllByRole("row").slice(1).map(row => within(row).getAllByRole("cell").at(-1)?.textContent))
+    .toEqual(["0", "Không thể dự đoán"]);
+  fireEvent.click(within(table.closest(".mc-records") as HTMLElement).getByRole("button", { name: "CSV" }));
+  const csv = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = reject;
+    reader.readAsText(exported!);
+  });
+  expect(csv).toContain('"1-5 tuổi","5","0"');
+  expect(csv).toContain('"Dưới 1 tuổi","5","Không thể dự đoán"');
+});
+
+it("Forecast renders localized numeric evaluation for a historical period while current results are stale", async () => {
+  const requests = backend(url => {
+    if (url.pathname === "/api/forecast/data-status")
+      return response({ status: "stale", latest_source_period: "2025-05", next_forecast_period: "2025-06" });
+    if (url.pathname === "/api/forecast/results" || url.pathname === "/api/forecast/group-summary") return response([]);
+  });
+  mount("forecast");
+  fireEvent.change(await screen.findByLabelText("Kỳ đánh giá"), { target: { value: "2025-05" } });
+  fireEvent.click(screen.getByRole("button", { name: "Xem đánh giá" }));
+  const summary = await screen.findByRole("table", { name: "Độ chính xác dự đoán" });
+  expect(within(summary).getByText("90%")).toBeVisible();
+  const details = screen.getByRole("table", { name: "Đánh giá theo nhóm bệnh" });
+  expect(within(details).getByText("Nhóm kiểm thử A")).toBeVisible();
+  expect(requests.mock.calls.some(([url]) => String(url) === "/api/forecast/accuracy?forecast_period=2025-05")).toBe(true);
 });
 
 it("Age period-detail actions preserve the selected group without another request", async () => {

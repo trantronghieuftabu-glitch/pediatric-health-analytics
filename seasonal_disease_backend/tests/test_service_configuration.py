@@ -22,7 +22,7 @@ from app.medical_knowledge_models import (
     MedicalKnowledgeTopic,
     MedicalRevisionSource,
 )
-from app.models import User
+from app.models import User, UserPermission
 from app.routers import medical_knowledge_service_status as status_module
 from app.routers.medical_knowledge_service_status import (
     get_status_llm_generator,
@@ -90,13 +90,17 @@ def db():
 
 @pytest.fixture
 def api_client(db):
+    staff = User(username="staff", password_hash="x", role="staff", is_active=True)
     db.add_all(
         [
             User(username="admin", password_hash="x", role="admin", is_active=True),
-            User(username="staff", password_hash="x", role="staff", is_active=True),
+            staff,
+            User(username="staff-without-grant", password_hash="x", role="staff", is_active=True),
             User(username="viewer", password_hash="x", role="viewer", is_active=True),
         ]
     )
+    db.flush()
+    db.add(UserPermission(user_id=staff.id, permission_code="feature.medical_references"))
     db.commit()
     app = FastAPI()
     app.include_router(router)
@@ -171,6 +175,12 @@ def test_service_status_anonymous_and_unauthorized_roles_are_blocked(api_client)
     assert client.get("/api/medical-knowledge/service-status").status_code == 401
     assert client.get(
         "/api/medical-knowledge/service-status", headers=auth_header("viewer")
+    ).status_code == 403
+    assert client.get(
+        "/api/medical-knowledge/service-status", headers=auth_header("staff-without-grant")
+    ).status_code == 403
+    assert client.post(
+        "/api/medical-knowledge/service-status/llm/test", headers=auth_header("staff-without-grant")
     ).status_code == 403
 
 

@@ -137,7 +137,7 @@ it("role catalog failure blocks unsafe save; retry preserves existing permission
       return response(staff);
   });
   mount("users");
-  const table = await screen.findByRole("table", { name: "Account directory" });
+  const table = await screen.findByRole("table", { name: "Danh sách tài khoản" });
   fireEvent.click(within(table).getByRole("button", { name: "Phân quyền" }));
   const dialog = screen.getByRole("dialog");
   expect(
@@ -200,7 +200,7 @@ it("password reset failure keeps secret input without a false success", async ()
       : undefined,
   );
   mount("users");
-  const table = await screen.findByRole("table", { name: "Account directory" });
+  const table = await screen.findByRole("table", { name: "Danh sách tài khoản" });
   fireEvent.click(
     within(table).getByRole("button", { name: "Đặt lại mật khẩu" }),
   );

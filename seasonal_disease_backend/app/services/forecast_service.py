@@ -166,7 +166,7 @@ def get_train_monthly_stats_df(training_path=None) -> pd.DataFrame:
     ).copy()
 
 
-def get_monthly_stats_df(db: Session, data_type: str) -> pd.DataFrame:
+def get_monthly_stats_df(db: Session, data_type: str, *, period: str | None = None) -> pd.DataFrame:
     """
     Lấy thống kê tháng riêng cho Forecast, không thay monthly_statistics trong DB.
 
@@ -179,10 +179,17 @@ def get_monthly_stats_df(db: Session, data_type: str) -> pd.DataFrame:
         return get_train_monthly_stats_df()
 
     with db.no_autoflush:
-        rows = db.query(
+        query = db.query(
             PatientRecord.check_in_date, PatientRecord.month_age,
             PatientRecord.disease_group,
-        ).filter(PatientRecord.data_type == data_type).all()
+        ).filter(PatientRecord.data_type == data_type)
+        if period is not None:
+            month = pd.Period(period, freq="M")
+            query = query.filter(
+                PatientRecord.check_in_date >= month.start_time.to_pydatetime(),
+                PatientRecord.check_in_date < (month + 1).start_time.to_pydatetime(),
+            )
+        rows = query.all()
     patients = pd.DataFrame(rows, columns=["check_in_date", "month_age", "disease_group"])
     return _forecast_monthly_from_patients(patients)
 

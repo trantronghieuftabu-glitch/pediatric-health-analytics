@@ -1,0 +1,8 @@
+{
+  "project_root": "..",
+  "python": null,
+  "runtime_script": "runtime.py",
+  "frontend_build": "runtime/frontend",
+  "sql_instance": "SQLEXPRESS",
+  "database": "Graduation_PediatricHealth"
+}

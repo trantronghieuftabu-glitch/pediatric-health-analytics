@@ -19,7 +19,7 @@ from app.pubmed_schemas import (
     PubMedSearchRequest,
     PubMedSearchResponse,
 )
-from app.security import require_staff_or_admin
+from app.services.bibliography_permissions import require_reference_manager
 from app.services.medical_knowledge_pubmed_service import (
     DiseaseGroupNotFoundError,
     DiseaseUniverseConfigurationError,
@@ -77,7 +77,7 @@ def _map_service_error(exc: Exception) -> HTTPException:
 
 
 @options_router.get("/options", response_model=MedicalKnowledgeOptionsResponse)
-def medical_knowledge_options(_current_user: User = Depends(require_staff_or_admin)):
+def medical_knowledge_options(_current_user: User = Depends(require_reference_manager)):
     try:
         return get_medical_knowledge_options()
     except DiseaseUniverseConfigurationError as exc:
@@ -93,7 +93,7 @@ def get_topic_source_library(
     factor_key: str | None = Query(default=None, max_length=32),
     factor_value: str | None = Query(default=None, max_length=100),
     weather_factor: str | None = Query(default=None, max_length=32),
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgePubMedService = Depends(get_pubmed_service),
 ):
     try:
@@ -124,7 +124,7 @@ def get_topic_source_library(
 @router.post("/search", response_model=PubMedSearchResponse)
 def search_pubmed(
     payload: PubMedSearchRequest,
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgePubMedService = Depends(get_pubmed_service),
 ):
     try:
@@ -136,7 +136,7 @@ def search_pubmed(
 @router.post("/lookup", response_model=PubMedLookupResponse)
 def lookup_pubmed_article(
     payload: PubMedLookupRequest,
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgePubMedService = Depends(get_pubmed_service),
 ):
     try:
@@ -148,7 +148,7 @@ def lookup_pubmed_article(
 @router.post("/import", response_model=PubMedImportResponse)
 def import_pubmed_sources(
     payload: PubMedImportRequest,
-    current_user: User = Depends(require_staff_or_admin),
+    current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgePubMedService = Depends(get_pubmed_service),
 ):
     try:

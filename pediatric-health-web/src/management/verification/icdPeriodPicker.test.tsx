@@ -39,7 +39,8 @@ it.each(views)("%s reuses the picker, exact source periods and original filter c
   const calls = api(); mount("icd-" + view);
   expect(await screen.findByTestId("icd-total")).toHaveTextContent("10");
   expect(screen.getByTestId("icd-scope-total")).toHaveTextContent("12");
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
   for (const label of ["Từ kỳ", "Đến kỳ"]) expect(screen.getByRole("button", { name: label })).toHaveTextContent("Tất cả kỳ");
   await waitFor(() => expect(screen.getByRole("button", { name: "Từ kỳ" })).not.toHaveAttribute("aria-busy", "true"));
   const popup = menu("Từ kỳ");

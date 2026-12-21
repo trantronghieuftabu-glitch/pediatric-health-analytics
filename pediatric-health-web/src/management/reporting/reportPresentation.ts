@@ -11,6 +11,9 @@ const labels: Record<string, [string, string]> = {
 export function reportColumnLabel(key: string, language: "vi" | "en") {
   return labels[key]?.[language === "vi" ? 0 : 1] || key.replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase());
 }
+export function printableReportColumns(keys: string[]) {
+  return keys.filter(key => Object.hasOwn(labels, key));
+}
 export function reportSummary(rows: Row[]) {
   const observed = rows.filter((row) => typeof row.case_count === "number" && Number.isFinite(row.case_count));
   const total = observed.length ? observed.reduce((sum, row) => sum + Number(row.case_count), 0) : undefined;

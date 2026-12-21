@@ -9,6 +9,9 @@ export interface Operator {
   gender?: string | null;
   position?: string | null;
 }
+export const PARENT_DISEASE_ELIGIBILITY = "feature.parent_disease_eligibility";
+export const PARENT_DISEASE_REFERENCES = "feature.parent_disease_references";
+export const LEGACY_PARENT_MANAGEMENT = "admin.weather_ai_parent_eligibility";
 export function verifiedOperator(response: unknown): Operator {
   const user = response as Operator;
   if (
@@ -30,6 +33,10 @@ export function can(operator: Operator, requirement: string) {
   if (requirement === "ADMIN") return operator.role === "admin";
   if (requirement.startsWith("admin.") && operator.role !== "admin")
     return false;
+  if (operator.role === "admin" &&
+      (requirement === PARENT_DISEASE_ELIGIBILITY || requirement === PARENT_DISEASE_REFERENCES)) {
+    return operator.permissions.length === 0 || operator.permissions.includes(LEGACY_PARENT_MANAGEMENT);
+  }
   if (
     operator.role === "admin" &&
     (requirement.startsWith("feature.") || operator.permissions.length === 0)

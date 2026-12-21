@@ -35,27 +35,38 @@ function lines(text: string, length: number) {
   if (line) output.push(line);
   return output;
 }
-/** Snapshot only Recharts' SVG, never UI controls or hidden full-data tables. */
-export async function chartSvg(root: HTMLElement, metadata: ChartSnapshot) {
+export async function waitForChart(root: HTMLElement) {
   await document.fonts?.ready;
-  if (root.closest(".mc-workspace")?.getAttribute("data-admin-motion") === "normal")
-    await new Promise((resolve) => setTimeout(resolve, 420));
-  const original = root.querySelector<SVGSVGElement>("svg.recharts-surface");
+  if (root.closest(".mc-workspace")?.getAttribute("data-admin-motion") === "normal") {
+    // Recharts Pie starts 400 ms later, then uses the workspace's 380 ms transition.
+    await new Promise((resolve) => setTimeout(resolve, root.querySelector(".recharts-pie") ? 850 : 420));
+  }
+}
+/** Snapshot only Recharts' SVG, never UI controls or hidden full-data tables. */
+export async function chartSvg(root: HTMLElement, metadata: ChartSnapshot, source?: SVGSVGElement, crop?: { x: number; y: number; width: number; height: number }, paper = false, settle = true) {
+  if (settle) await waitForChart(root);
+  const original = source ?? root.querySelector<SVGSVGElement>("svg.recharts-surface");
   if (!original) throw new Error("Chưa có biểu đồ để xuất.");
   const bounds = original.getBoundingClientRect();
-  const width = bounds.width || Number(original.getAttribute("width"));
-  const height = bounds.height || Number(original.getAttribute("height"));
+  const fullChartWidth = bounds.width || Number(original.getAttribute("width"));
+  const fullChartHeight = bounds.height || Number(original.getAttribute("height"));
+  const width = crop?.width ?? fullChartWidth;
+  const height = crop?.height ?? fullChartHeight;
   if (!(width > 0 && height > 0)) throw new Error("Kích thước biểu đồ chưa sẵn sàng.");
   const context = getComputedStyle(root.closest(".mc-workspace") || root);
   const cloned = original.cloneNode(true) as SVGSVGElement;
   const sources: Element[] = [original, ...original.querySelectorAll("*")];
   const copies: Element[] = [cloned, ...cloned.querySelectorAll("*")];
   const properties = ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "fill-opacity", "stroke-opacity", "font-size", "font-weight", "text-anchor", "dominant-baseline", "visibility"];
+  const themeInk = context.getPropertyValue("--mc-ink").trim();
+  const themeMuted = context.getPropertyValue("--mc-muted").trim();
   for (let index = 0; index < sources.length; index++) {
     const style = getComputedStyle(sources[index]); const target = copies[index];
     for (const property of properties) {
       const value = resolved(style.getPropertyValue(property) || sources[index].getAttribute(property) || "", context);
-      if (value) (target as SVGElement).style.setProperty(property, value);
+      const isText = ["text", "tspan"].includes(target.localName);
+      const printValue = paper && (isText && property === "fill" || (property === "stroke" && [themeInk, themeMuted].includes(value))) ? "#264239" : value;
+      if (printValue) (target as SVGElement).style.setProperty(property, printValue);
     }
     for (const attribute of [...target.attributes]) {
       if (/^on/i.test(attribute.name) || ["tabindex", "aria-describedby"].includes(attribute.name) || (attribute.localName === "href" && !attribute.value.startsWith("#"))) target.removeAttribute(attribute.name);
@@ -63,17 +74,17 @@ export async function chartSvg(root: HTMLElement, metadata: ChartSnapshot) {
     }
     (target as SVGElement).style.setProperty("font-family", "Be Vietnam Export, sans-serif");
   }
-  cloned.querySelectorAll("script,foreignObject,.recharts-tooltip-cursor,.recharts-active-dot,.recharts-brush").forEach((node) => node.remove());
+  cloned.querySelectorAll("script,foreignObject,image,.recharts-tooltip-cursor,.recharts-active-dot,.recharts-brush").forEach((node) => node.remove());
   const svg = document.createElementNS(namespace, "svg");
   const fullWidth = Math.ceil(width + 48);
-  const titleLines = lines(metadata.title, Math.max(20, Math.floor(width / 10)));
-  const captionLines = lines(metadata.caption, Math.max(24, Math.floor(width / 7)));
-  const annotations = (metadata.annotations || []).flatMap((text) => lines(text, Math.max(24, Math.floor(width / 7))));
-  const chartTop = 26 + titleLines.length * 26 + captionLines.length * 20 + 16;
+  const titleLines = paper ? [] : lines(metadata.title, Math.max(20, Math.floor(width / 10)));
+  const captionLines = paper ? [] : lines(metadata.caption, Math.max(24, Math.floor(width / 7)));
+  const annotations = paper ? [] : (metadata.annotations || []).flatMap((text) => lines(text, Math.max(24, Math.floor(width / 7))));
+  const chartTop = paper ? 12 : 26 + titleLines.length * 26 + captionLines.length * 20 + 16;
   const fullHeight = Math.ceil(chartTop + height + (annotations.length ? 28 + annotations.length * 20 : 0) + 24);
   svg.setAttribute("width", String(fullWidth)); svg.setAttribute("height", String(fullHeight)); svg.setAttribute("viewBox", `0 0 ${fullWidth} ${fullHeight}`);
   const background = document.createElementNS(namespace, "rect"); background.setAttribute("width", "100%"); background.setAttribute("height", "100%");
-  background.setAttribute("fill", context.getPropertyValue("--mc-surface").trim() || "#ffffff"); svg.append(background);
+  background.setAttribute("fill", paper ? "#ffffff" : context.getPropertyValue("--mc-surface").trim() || "#ffffff"); svg.append(background);
   const ink = context.getPropertyValue("--mc-ink").trim() || "#213a30";
   const muted = context.getPropertyValue("--mc-muted").trim() || "#61756a";
   function text(value: string, y: number, size: number, weight: string, color: string) {
@@ -83,6 +94,12 @@ export async function chartSvg(root: HTMLElement, metadata: ChartSnapshot) {
   titleLines.forEach((value, index) => text(value, 32 + index * 26, 20, "600", ink));
   captionLines.forEach((value, index) => text(value, 32 + titleLines.length * 26 + index * 20, 13, "400", muted));
   cloned.setAttribute("x", "24"); cloned.setAttribute("y", String(chartTop)); cloned.setAttribute("width", String(width)); cloned.setAttribute("height", String(height));
+  if (crop) {
+    const view = original.viewBox.baseVal;
+    const scaleX = view.width > 0 ? view.width / fullChartWidth : 1;
+    const scaleY = view.height > 0 ? view.height / fullChartHeight : 1;
+    cloned.setAttribute("viewBox", `${view.x + crop.x * scaleX} ${view.y + crop.y * scaleY} ${crop.width * scaleX} ${crop.height * scaleY}`);
+  }
   svg.append(cloned);
   annotations.forEach((value, index) => text(value, chartTop + height + 28 + index * 20, 13, "400", ink));
   // Embed local, licensed fonts so the SVG is portable and PNG preserves Vietnamese.

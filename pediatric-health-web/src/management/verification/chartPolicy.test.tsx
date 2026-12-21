@@ -175,9 +175,10 @@ it.each(["seasonal", "age", "monthly", "gender", "trend", "areas"])("ICD %s send
   });
   fireEvent.change(selector, { target: { value: "10" } });
   await waitFor(() => expect(queried(params => params.get("limit") === "10" && !params.has("codes"))).toBe(true));
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 10");
+  expect(selector).toHaveValue("10");
   await selectIcdCodes(["G01*"]);
   await waitFor(() => expect(queried(params => params.get("codes") === "G01*" && !params.has("limit"))).toBe(true));
+  expect(screen.queryByText("Phân tích ICD đã chọn")).not.toBeInTheDocument();
   expect(selector).toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Bỏ chọn G01*" }));
   expect(selector).toBeEnabled();

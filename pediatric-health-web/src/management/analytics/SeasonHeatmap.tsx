@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { useSavedState, stateRules as rules } from "../state/screenState";
 import type { Row } from "../network/client";
 import { useWords } from "../state/locale";
@@ -6,6 +6,7 @@ import { observations } from "./observations";
 import { Empty } from "../interface/Elements";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { RecordGrid, Pager } from "../interface/RecordGrid";
+import { PdfChartExport } from "../reporting/PdfChartExport";
 import "../interface/analysis-charts.css";
 
 // Same calendar-month rule as Backend month_to_season_vn; never infer seasons from counts.
@@ -51,6 +52,7 @@ export function seasonCalendar(records: Row[], season: string) {
 }
 export function SeasonHeatmap({ records, season, statePrefix = "season-heatmap" }: { records: Row[]; season: string; statePrefix?: string }) {
   const { say, language } = useWords();
+  const root = useRef<HTMLDivElement>(null);
   const tooltipId = useId();
   const [active, setActive] = useState<{ year: number; month: number }>();
   const [offset, setOffset] = useSavedState(statePrefix + "-offset", 0, rules.integer(0,1000000));
@@ -63,7 +65,11 @@ export function SeasonHeatmap({ records, season, statePrefix = "season-heatmap" 
   const status = (cell: typeof calendar[number]["cells"][number]) => cell.state === "excluded" ? say("Ngoài mùa đang chọn", "Outside selected season") : cell.state === "missing" ? say("Thiếu dữ liệu", "Not observed") : say("Có dữ liệu", "Observed");
   if (!calendar.length) return <Empty>{say("Chưa có số liệu tháng/năm để tạo heatmap.", "No calendar observations are available for the heatmap.")}</Empty>;
   return <div className="mc-season-heatmap">
-    <div className="mc-heatmap-scroll">
+    <PdfChartExport root={root} title={say("Lượt bệnh viện theo tháng và năm", "Hospital encounters by month and year")}
+      description={[`${calendar[start]?.year}–${calendar[Math.min(start + 7, calendar.length - 1)]?.year}`, season,
+        say("Đơn vị lượt. Ô trống là thiếu dữ liệu, dấu chấm là ngoài mùa.", "Unit: encounters. A dash is missing data; a dot is outside the season.")].filter(Boolean).join(" · ")}
+      identity={[records, season, start]} />
+    <div className="mc-heatmap-scroll" ref={root}>
       <table className="mc-heatmap" aria-label={say("Heatmap lượt bệnh viện theo tháng và năm", "Hospital encounters by month and year heatmap")}>
         <thead><tr><th scope="col">{say("Năm / tháng", "Year / month")}</th>{Array.from({ length: 12 }, (_, i) => <th scope="col" key={i}>{i + 1}</th>)}</tr></thead>
         <tbody>{calendar.slice(start, start + 8).map((row) => <tr key={row.year}><th scope="row">{row.year}</th>{row.cells.map((cell) => {

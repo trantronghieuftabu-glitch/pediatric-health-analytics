@@ -4,7 +4,7 @@ import { gateway, type Row } from "../network/client";
 import { useRead } from "../state/resources";
 import { useWords } from "../state/locale";
 import { useOperator } from "../security/Identity";
-import { can } from "../security/authority";
+import { can, PARENT_DISEASE_ELIGIBILITY } from "../security/authority";
 import { Card, ReadStatus, Field, ConfirmAction } from "../interface/Elements";
 import { RecordGrid } from "../interface/RecordGrid";
 import { ParentDisplayLimit } from "./ParentDisplayLimit";
@@ -101,6 +101,7 @@ export default function DiseaseVisibility() {
         <ReadStatus data={data}>
           <RecordGrid stateKey="DiseaseVisibility-RecordGrid-0"
             title="Count disease policies"
+            pdf={{ title: say("Nhóm bệnh cho phụ huynh", "Parent disease group visibility") }}
             records={rows}
             columns={[
               { key: "disease_group_id", label: "ID" },
@@ -113,14 +114,14 @@ export default function DiseaseVisibility() {
                     ? say("Hiển thị", "Visible")
                     : say("Đã ẩn", "Hidden"),
               },
-              { key: "reason", label: say("Lý do", "Reason") },
+              { key: "reason", label: say("Lý do", "Reason"), pdf: false },
             ]}
             actions={(row) => (
               <>
                 <button onClick={() => setHistoryId(row.disease_group_id)}>
                   {say("Lịch sử", "History")}
                 </button>
-                {can(operator!, "admin.weather_ai_parent_eligibility") && (
+                {can(operator!, PARENT_DISEASE_ELIGIBILITY) && (
                   <button
                     onClick={() => {
                       setReason("");
@@ -150,6 +151,7 @@ export default function DiseaseVisibility() {
           <ReadStatus data={history}>
             <RecordGrid stateKey="DiseaseVisibility-RecordGrid-1"
               title="Policy history"
+              pdf={false}
               records={history.value?.events || []}
               columns={[
                 { key: "created_at", label: say("Thời điểm", "Time") },

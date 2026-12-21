@@ -250,7 +250,8 @@ it("report UI uses observed coverage, preserves missing rows in detail and never
   expect(screen.getByRole("table", { name: "Bảng báo cáo" })).toHaveTextContent("—");
   fireEvent.change(screen.getByLabelText("Định dạng báo cáo"), { target: { value: "html" } });
   expect(screen.getByRole("button", { name: "Xuất bản in HTML" })).toBeVisible(); expect(screen.queryByRole("button", { name: /PDF/ })).toBeNull();
-  expect(screen.getByText(/PDF và lịch sử tải lại chưa được hỗ trợ/)).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Định dạng báo cáo"), { target: { value: "pdf" } });
+  expect(screen.getByRole("button", { name: "Xuất báo cáo PDF" })).toBeVisible();
   expect(requests.mock.calls.every(([, request]) => request.method === "GET")).toBe(true);
 });
 

@@ -6,18 +6,15 @@ Hai hệ thống AI hiện hành:
 - Forecast mùa vụ: **Extra Trees**, 15 đặc trưng, scikit-learn **1.5.2**. Dashboard và màn Dự báo số ca bệnh chạy nền cho đúng một tháng sau kỳ dữ liệu thực tế mới nhất.
 - Weather AI: **Count V2**, 221 models Poisson, 45 đặc trưng, số lượt H14; SHAP giải thích trên log-count. Parent không fallback sang Binary V3; endpoint V3 cũ trả 410.
 
-## Tính năng bản nghiệm thu 16–17/12/2026
+## Cây dự án và gói source-only
 
-- Dashboard và Dự báo số ca bệnh tự xác định tháng kế tiếp. Forecast Worker xử lý nền, giữ lịch sử theo phiên bản nguồn và thông báo cho người chạy khi giao dịch lưu kết quả hoàn tất.
-- Analytics theo nhóm bệnh và bệnh cụ thể hỗ trợ bộ lọc, màn **Toàn bộ số liệu**, drill-down và xuất dữ liệu. Import có bước xem trước và kiểm soát xung đột với Forecast.
-- Admin/Staff quản lý tài liệu theo chủ đề và thư viện tham khảo chung theo nhóm bệnh. Cổng phụ huynh có Home, Dự báo, tra cứu triệu chứng, định vị GPS hoặc chọn địa phương và biểu đồ đóng góp SHAP.
-- GPS, thời tiết và tìm kiếm tài liệu y khoa trực tuyến phụ thuộc quyền trình duyệt, kết nối và dịch vụ bên ngoài. Kiểm thử source không xác nhận các dịch vụ đó đang khả dụng.
-
-Bản phát hành yêu cầu SQL Server v028. Lưu lại cùng vai trò giữ nguyên quyền tùy chỉnh. Thay đổi quyền bảo vệ quản trị viên cuối cùng còn quyền phân quyền. Đặt lại mật khẩu và khóa tài khoản thu hồi phiên. Các tab làm mới dữ liệu khi Import hoặc Forecast hoàn tất. Analytics giữ mẫu số của bộ lọc khi mở chi tiết và hủy dữ liệu xuất nếu phạm vi đã đổi. So sánh tháng hiển thị nhóm giảm về 0 nếu kỳ mới đã có quan sát.
-
-Excel nhập tối đa 64 MiB. Máy chủ cũng kiểm tra kích thước sau giải nén và số thành phần trước khi đọc workbook. Sau khi mất phản hồi Import, kiểm tra trạng thái tác vụ và nhật ký trước khi gửi lại.
-
-## Phạm vi mã nguồn
+| Đường dẫn | Mục đích |
+|---|---|
+| `pediatric-health-web/` | Frontend Admin, Staff và Phụ huynh đang dùng |
+| `seasonal_disease_backend/` | FastAPI, migration, script vận hành và kiểm thử Backend |
+| `weather_disease_ai_count_v2/` | Mã và tài nguyên Weather AI Count V2 |
+| `graduation_launcher/` | Mã nguồn launcher Windows và cấu hình mẫu |
+| `docs/` | Hướng dẫn vận hành và tài liệu kỹ thuật đã rà soát |
 
 Gói source sạch không kèm dữ liệu bệnh viện, workbook train/predict, Database/SQL backup, notebooks có output, logs, `.env`, model binaries hoặc Count V2 bundle. Việc có model trong project local **không chứng minh có quyền phân phối công khai**. Metadata Extra Trees chỉ mô tả contract, không thay thế trọng số model.
 
@@ -47,19 +44,23 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 Tự ghi kết quả lệnh cuối vào `SECRET_KEY` trong `.env`; không chia sẻ hay commit giá trị đó. Điền `DATABASE_URL` trỏ tới database đã được phê duyệt/khởi tạo đúng schema. Backend từ chối phục vụ khi khóa không hợp lệ hoặc schema SQL Server chưa sẵn sàng.
 
+Trên máy đã có môi trường Conda `seasonal_backend`, dùng `conda activate seasonal_backend` rồi chuyển vào `seasonal_disease_backend`. Giữ cấu hình `.env` hiện có. Môi trường mới cho Extra Trees cần Python 3.11 và scikit-learn 1.5.2.
+
 Chỉ chạy ứng dụng sau khi đã có database hợp lệ:
 
 ```powershell
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-`.env.example` tắt Parent Count vì bản phát hành mã nguồn không chứa bundle. Khi đã có bundle **được phép dùng**, đặt `WEATHER_AI_COUNT_V2_PARENT_ENABLED=true` có chủ đích. Bật cờ khi chưa có bundle sẽ làm preload thất bại; không có model thay thế ngầm. Không thay đổi `.env` của một hệ thống đang dùng chỉ để thử source.
+`.env.example` tắt Parent Count vì source kiểm soát truy cập không chứa bundle. Khi đã có bundle **được phép dùng**, đặt `WEATHER_AI_COUNT_V2_PARENT_ENABLED=true` có chủ đích. Bật cờ khi chưa có bundle sẽ làm preload thất bại; không có model thay thế ngầm. Không thay đổi `.env` của một hệ thống đang dùng chỉ để thử source.
+
+Đăng nhập bằng tài khoản được cấp. Khi cần cấp Admin đầu tiên cho một môi trường QA mới, xác minh `DATABASE_URL` trỏ đúng QA v028 rồi chạy `python scripts/create_admin.py` từ thư mục Backend. Script hỏi mật khẩu nếu chưa được cấp qua biến môi trường.
 
 ## SQL Server
 
 Xem [hướng dẫn vận hành](docs/sqlserver_migration/OPERATIONS.md). SQL Server/ODBC phải được cài riêng. Ví dụ trong `.env.example` dùng instance local `.\SQLEXPRESS`, Windows Authentication và tên database `Graduation_PediatricHealth`; sửa theo máy triển khai của mình.
 
-Startup SQL Server yêu cầu v028 và kiểm tra marker, checksum, 50 bảng cùng các ràng buộc. Schema v028 gồm phiên bản dữ liệu, lịch sử Forecast và danh mục 63 tỉnh. Xem [vòng đời dữ liệu v028](docs/sqlserver_migration/V028_DATA_LIFECYCLE.md). Bản phát hành mã nguồn có script schema và migration, còn database và snapshot phải được cấp riêng theo quy trình của người quản trị.
+Startup MSSQL yêu cầu migration v028, kiểm tra marker/checksum, 50 bảng và các ràng buộc. Schema v028 gồm phiên bản dữ liệu, lịch sử Forecast và danh mục 63 tỉnh. Xem [vòng đời dữ liệu v028](docs/sqlserver_migration/V028_DATA_LIFECYCLE.md). Gói source kiểm soát truy cập có script schema và migration, còn database và snapshot phải được cấp riêng theo quy trình của người quản trị.
 
 ## Artifacts riêng
 
@@ -69,10 +70,18 @@ Chỉ cấp khi đã xác minh quyền sử dụng/phân phối:
 |---|---|
 | Extra Trees | `seasonal_disease_backend/app/ml/seasonal_disease_extra_trees.joblib` |
 | Contract Extra Trees | `seasonal_disease_backend/app/ml/seasonal_disease_extra_trees.metadata.json` |
-| Tham chiếu lịch sử train | `seasonal_disease_backend/app/ml/seasonal_forecast_data/train_history.xlsx` — cấp riêng cho môi trường được phép sử dụng |
+| Tham chiếu lịch sử train | `seasonal_disease_backend/app/ml/seasonal_forecast_data/train_history.xlsx`, cấp riêng cùng artifact |
 | Count V2 | `weather_disease_ai_count_v2/runtime_bundle/count_v2/` — toàn bộ manifest/schema/catalog và models theo pin |
 
-Hash Extra Trees và phiên bản nằm trong metadata. Pin manifest Count nằm trong `app/services/weather_ai_count_catalog.py`; runtime kiểm tra từng artifact. Không dùng archive model cũ, retrain hay sửa hash để thay thế bundle thiếu. Dữ liệu lịch sử cần được giải quyết bằng nguồn đã được phép và phù hợp contract; không tự thay workbook thật bằng workbook giả rồi coi kết quả là tương đương mô hình đã huấn luyện.
+Runtime kiểm tra phiên bản và checksum Extra Trees theo metadata, cũng như pin manifest và các artifact Count V2. Workbook `train_history.xlsx` gồm hai sheet `DS-BenhNhan` và `DS-MaBenh`. Forecast đọc workbook này trực tiếp, tổng hợp trong bộ nhớ. Đây là dữ liệu tham chiếu đi cùng artifact. [Tài liệu Extra Trees](docs/forecast_extra_trees_seasonal.md)
+
+## Nhập dữ liệu và sử dụng AI
+
+- Màn **Nhập dữ liệu** hỗ trợ bốn loại workbook `.xlsx` gồm lượt khám, danh mục mã bệnh, hướng dẫn phụ huynh và phân miền địa phương. Nạp danh mục mã bệnh trước lượt khám nếu database chưa có danh mục. Chọn tệp, xem trước thay đổi rồi xác nhận thay thế. Lượt khám dùng `month_age` cho thống kê.
+- Lượt khám đã nhập phục vụ Dashboard, Analytics, báo cáo và Forecast. Quy trình Forecast giữ các kết quả đã xác minh theo chính sách v028. Khi nguồn thay đổi, dự đoán cũ chuyển sang trạng thái cần cập nhật cho màn kết quả hiện hành. [Vòng đời Import và Forecast](docs/sqlserver_migration/V028_DATA_LIFECYCLE.md)
+- **AI thời tiết** dành cho Admin/Staff có quyền dùng `GET /api/weather-ai/count/options` và `POST /api/weather-ai/count/preview`. Trang Phụ huynh dùng `GET /api/public/weather-options` và `POST /api/public/parent-count-v2`. Khi dự đoán theo vị trí trực tuyến, cần kết nối tới dịch vụ thời tiết. Kết quả dùng để tham khảo và không thay thế chẩn đoán y tế.
+
+Tệp XML phản hồi nhà cung cấp và dữ liệu kiểm thử parity của mô hình cũng được cấp riêng nếu bộ kiểm thử cần tới. Các kiểm thử này phụ thuộc artifact QA tương ứng; chúng khác với tập kiểm thử tổng hợp có thể chạy trực tiếp từ source.
 
 ## Frontend
 
@@ -84,17 +93,15 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Admin/Login: `http://127.0.0.1:5173/`; Parent: `/parents` hoặc `/phu-huynh`. Vite proxy `/api` tới `127.0.0.1:8000`, dùng strict port 5173. Khi Backend chưa sẵn sàng, giao diện báo lỗi kết nối; đó không phải đầy đủ chức năng offline.
+Admin/Staff đăng nhập tại `http://127.0.0.1:5173/`. Trang Phụ huynh dùng `/phu-huynh`, `/phu-huynh/du-bao` và `/phu-huynh/trieu-chung`. Vite proxy `/api` tới `127.0.0.1:8000`, dùng cổng cố định 5173.
 
-Reports hiện xuất CSV/HTML và ảnh PNG/SVG; không hứa xuất PDF native. Dừng đúng terminal do mình mở bằng Ctrl+C; không kill hàng loạt Python/Node hoặc dịch vụ SQL Server.
+Báo cáo hỗ trợ PDF, CSV và HTML. Các biểu đồ có thể xuất PNG/SVG ở các màn đã hỗ trợ. [Bộ xuất PDF và cách chỉnh mẫu](docs/internal/PDF_REPORTING.md). Để dừng phiên phát triển, dùng Ctrl+C trong đúng terminal đã mở. Để cấu hình launcher local từ mã nguồn, xem [hướng dẫn Graduation Launcher](graduation_launcher/README.md).
 
 ## Kiểm thử
 
-Hai kiểm thử dùng phản hồi XML PubMed gốc và một kiểm thử dùng workbook lịch sử tự bỏ qua khi thiếu tài nguyên riêng. Các kiểm thử dùng dữ liệu tổng hợp vẫn chạy được.
-
 ```powershell
 # Frontend, trong pediatric-health-web
-npm.cmd test -- --maxWorkers=1
+npm.cmd test -- --maxWorkers=2
 npm.cmd run typecheck
 npm.cmd run build
 
@@ -106,4 +113,9 @@ python -m pytest tests/test_notifications.py tests/test_admin_account_high_risk.
 
 Tests dùng tài khoản/dữ liệu giả lập. Không để biến môi trường kiểm thử dùng cho triển khai. Không đặt `GRADUATION_SQLSERVER_TEST_DATABASE` thành database thật. Full Backend suite còn có kiểm tra model thật và parity lịch sử cần các tài nguyên private đã được cấp; gói source-only không giả vờ đã có các tài nguyên này.
 
-Các tài liệu nghiên cứu, curation/benchmark hoặc mô hình cũ là bằng chứng lịch sử, không thay thế hướng dẫn cài đặt này. Chưa nghiệm thu browser thực tế hoặc triển khai Internet chỉ từ kết quả unit tests/build.
+## Tiếp tục phát triển từ checkpoint
+
+- Mẫu và trình kết xuất A4 dùng chung nằm trong `pediatric-health-web/src/management/reporting/`. Khi sửa bố cục hoặc chỉ tiêu, dùng [tài liệu PDF](docs/internal/PDF_REPORTING.md) và kiểm thử `src/management/verification/pdfExport.test.tsx`.
+- Phân quyền chức năng được áp dụng ở API và giao diện. Quyền cấu hình nhóm bệnh cho phụ huynh và quyền thư viện tài liệu tham khảo theo nhóm bệnh được cấp riêng cho Staff. Xác minh trên tài khoản và SQL Server QA nếu cần kiểm thử thao tác ghi.
+- Báo biểu đánh giá Forecast dùng kết quả đã lưu và dữ liệu cùng kỳ. Báo biểu SHAP dùng giá trị đóng góp của mô hình trên thang log số lượt khám kỳ vọng.
+- Tệp minh chứng PDF, báo cáo kiểm toán nội bộ và dữ liệu bảo vệ đồ án được lưu ngoài bản phát hành source-only. Có thể tạo PDF trên hệ thống QA sau khi thiết lập các tài nguyên cục bộ.

@@ -34,7 +34,8 @@ it("closed picker does not reload catalogue; reload clears both ICD and other An
   await screen.findByTestId("icd-total");
   expect(screen.getByLabelText("Từ kỳ")).toHaveTextContent("Tất cả kỳ");
   expect(screen.queryByRole("list", { name: "Mã bệnh đã chọn" })).toBeNull();
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
   expect(calls.mock.calls.filter(([url]) => isCatalogue(url))).toHaveLength(0);
   expect(calls.mock.calls.filter(([url]) => String(url).includes("/diseases/seasonal?"))).toHaveLength(1);
 });

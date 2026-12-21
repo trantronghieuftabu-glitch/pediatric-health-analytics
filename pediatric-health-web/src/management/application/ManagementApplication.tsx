@@ -17,6 +17,7 @@ import { AnalyticsFilterScope, ScreenStateScope, mayLeaveScreen } from "../state
 import { AnalyticsReadScope } from "../state/AnalyticsReadScope";
 import { TemporaryIcdSelectionScope } from "../state/temporaryIcdSelection";
 import { ForecastJobScope } from "../forecasting/ForecastJob";
+import { PdfWorkspace, PdfWorkspaceButton } from "../reporting/PdfExport";
 import {
   destinations,
   fromLocation,
@@ -45,6 +46,10 @@ const DiseaseReferences = lazy(() => import("../knowledge/DiseaseReferenceLibrar
 const Data = lazy(() => import("../importing/DataWorkbench"));
 const Reports = lazy(() => import("../reporting/ReportBuilder"));
 const Personal = lazy(() => import("../personal/PersonalWorkspace"));
+const summaryPdf = new Set<DestinationId>(["dashboard", "seasonal", "age-analysis", "monthly-disease-analysis", "gender-analysis",
+  "disease-trend-analysis", "areas", "icd-seasonal", "icd-age", "icd-monthly", "icd-gender", "icd-trend", "icd-areas", "forecast", "weather-risk"]);
+const pdfScreens = new Set<DestinationId>([...summaryPdf, "parent-disease-eligibility", "medical-knowledge",
+  "parent-disease-references", "reports"]);
 class RenderFailure extends Component<
   { children: ReactNode },
   { failed: boolean }
@@ -188,7 +193,10 @@ function Workspace() {
               >
                 <AnalyticsReadScope user={operator} screen={page[0]}>
                   <ScreenStateScope key={`${operator.id}:${page[0]}`} userId={operator.id} screen={page[0]}>
-                    <Screen id={page[0]} />
+                    {pdfScreens.has(page[0]) ? <PdfWorkspace operator={operator} title={say(page[1], page[2])} language={language} permission={page[3]}>
+                      {summaryPdf.has(page[0]) && <PdfWorkspaceButton />}
+                      <Screen id={page[0]} />
+                    </PdfWorkspace> : <Screen id={page[0]} />}
                   </ScreenStateScope>
                 </AnalyticsReadScope>
               </Suspense>

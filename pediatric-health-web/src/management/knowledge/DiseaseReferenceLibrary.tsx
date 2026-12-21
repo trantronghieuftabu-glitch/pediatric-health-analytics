@@ -77,6 +77,8 @@ export default function DiseaseReferenceLibrary() {
         {links.value && <div className="mc-stack">
           <div><button type="button" className="mc-primary" onClick={() => setEditor({})}>{say("Thêm liên kết", "Add link")}</button></div>
           <RecordGrid key={groupId} stateKey="DiseaseReferenceLibrary-Links" title={say("Liên kết", "Links")} records={links.value}
+            pdf={{ title: say("Tài liệu tham khảo theo nhóm bệnh", "Disease group references"),
+              filters: [{ label: say("Nhóm bệnh", "Disease group"), value: choices.find(choice => choice.value === groupId)?.label ?? groupId }] }}
             columns={[
               { key: "title", label: say("Tiêu đề", "Title"), render: (row) => {
                 const url = httpsArticle(row.url);

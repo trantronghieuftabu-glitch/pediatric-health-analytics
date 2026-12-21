@@ -93,7 +93,7 @@ export default function Dashboard() {
       }}>
         <TopChoice value={limit} change={setLimit} label={say("Top nhóm bệnh", "Top disease groups")} />
       </ForecastToolbar>
-      <dl className="mc-kpi-strip" aria-label={say("Tóm tắt dữ liệu bệnh viện", "Hospital data summary")}>
+      <dl className="mc-kpi-strip" data-pdf-metrics aria-label={say("Tóm tắt dữ liệu bệnh viện", "Hospital data summary")}>
         {metrics.map(({ title, value, Icon }, index) => (
           <div key={title}>
             <dt>{title}</dt>
@@ -166,6 +166,8 @@ export default function Dashboard() {
                     options={[{ id: "bars", vi: "Thanh ngang", en: "Bars" }, { id: "donut", vi: "Biểu đồ tròn", en: "Donut" }]} />
                 </ChartToolbar>}
                 title="Top groups"
+                pdfTitle={say("Top nhóm bệnh", "Leading disease groups")}
+                scopeLabel={say(`Top ${limit} · Đơn vị: lượt bệnh viện`, `Top ${limit} · Unit: hospital encounters`)}
                 mode={presentation === "donut" ? "donut" : "bar"}
                 colorByCategory
                 showLegend={presentation === "donut"}
@@ -214,7 +216,9 @@ export default function Dashboard() {
         <Card title={say("Kết quả dự đoán đã lưu", "Saved Forecast results")}>
           <ReadStatus data={forecastData.loading || forecastData.error ? forecastData : saved}>
             {!!saved.value?.length && <Plot stateKey="Dashboard-Plot-1"
+              pdfPermission="feature.forecast"
               title={say("Kỳ trước và dự báo theo nhóm bệnh", "Previous period and forecasts by disease group")}
+              scopeLabel={say("Kết quả dự báo đã lưu · Đơn vị: lượt bệnh viện", "Stored forecast · Unit: hospital encounters")}
               mode="combo"
               records={saved.value.slice(0, 8).map((row) => ({ ...row, label: `${row.disease_group} · ${row.forecast_period}` }))}
               dimensions={[
@@ -224,6 +228,7 @@ export default function Dashboard() {
             />}
             <ChartDataDetails stateKey="Dashboard-ChartDataDetails-2" title={say("Kết quả dự đoán đã lưu", "Saved Forecast results")}>
               <RecordGrid stateKey="Dashboard-RecordGrid-2"
+                pdf={{ permission: "feature.forecast" }}
                 title={say("Kết quả dự đoán đã lưu", "Saved forecasts")}
                 records={saved.value || []}
                 columns={[

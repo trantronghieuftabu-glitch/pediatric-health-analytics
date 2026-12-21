@@ -242,7 +242,11 @@ export function routeScenario(path: string, query?: URLSearchParams): unknown {
       },
     ];
   if (path === "/api/forecast/accuracy")
-    return { message: "No actuals available" };
+    return {
+      forecast_period: query?.get("forecast_period") ?? "2025-05",
+      overall: { total_predicted: 9, total_actual: 10, total_error: 1, overall_accuracy_percent: 90 },
+      details: [{ disease_group: "Nhóm kiểm thử A", predicted_cases: 9, actual_cases: 10, error: 1, accuracy_percent: 90 }],
+    };
   if (path === "/api/forecast/job-status") return { status: "idle" };
   if (path === "/api/forecast/data-status")
     return { status: "current", latest_source_period: "2025-04", next_forecast_period: "2025-05" };

@@ -1,14 +1,18 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Download, Search, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import { display, normalized, type Row } from "../network/client";
 import { useWords } from "../state/locale";
 import { Empty, Failure } from "./Elements";
 import { useSavedState, useScreenMemory, stateRules as rules } from "../state/screenState";
+import { PdfExportButton, usePdfSource, usePdfWorkspace } from "../reporting/PdfExport";
+import { PDF_MAX_ROWS, type PdfTable, type ReportLabel } from "../reporting/pdfTypes";
+import { pdfDiseaseName, pdfTitle, workspacePdfSource } from "../reporting/pdfLabels";
 import "./record-grid.css";
 export interface Column<T> {
   key: keyof T & string;
   label: string;
   render?: (row: T) => ReactNode;
+  pdf?: false | { label?: string; value?: (row: T) => string };
 }
 export type GridSort = { key: string; ascending: boolean };
 export type ServerGrid = {
@@ -18,6 +22,8 @@ export type ServerGrid = {
   offset: number; setOffset: (value: number) => void;
   total: number; scopeCount?: number; status?: ReactNode; waiting: boolean;
   exportRows: () => Promise<Row[] | undefined>; exporting: boolean;
+  pdfRows?: (limit: number, signal: AbortSignal) => Promise<Row[]>;
+  pdfScope?: string;
 };
 export function displayCell(value: unknown, key: string, language: "vi" | "en") {
   const identifier = /(^|_)(id|code|version|rank|year|month)$/.test(key) || key.endsWith("month_age");
@@ -29,6 +35,11 @@ export function displayCell(value: unknown, key: string, language: "vi" | "en") 
   }
   const isCount = /(?:^|_)(count|cases|encounters|total)$/.test(key) || key === "case_count" || key === "total_cases";
   return value.toLocaleString(locale, { maximumFractionDigits: isCount ? 0 : 2 });
+}
+export function pdfDisplayCell(value: unknown, key: string, language: "vi" | "en") {
+  if (typeof value === "string" && ["disease_group", "disease_name", "label"].includes(key))
+    return pdfDiseaseName(value, language);
+  return displayCell(value, key, language);
 }
 const formulaLike = (value: string) => {
   const mojibakePrefix = value.charCodeAt(0) === 0xef && value.charCodeAt(1) === 0xbc && [0x009d, 0x2039, 0x00a0, 0x008d].includes(value.charCodeAt(2));
@@ -96,6 +107,18 @@ export function Pager({
     </div>
   );
 }
+function renderedText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(renderedText).filter(Boolean).join(" · ");
+  if (isValidElement<{ children?: ReactNode }>(node)) return renderedText(node.props.children);
+  return "";
+}
+function compareRows(a: Row, b: Row, sort: GridSort) {
+  const x = a[sort.key], y = b[sort.key];
+  return (typeof x === "number" && typeof y === "number"
+    ? x - y : display(x).localeCompare(display(y), "vi", { numeric: true })) * (sort.ascending ? 1 : -1);
+}
+
 export function RecordGrid<T extends Row>({
   records,
   columns,
@@ -107,9 +130,11 @@ export function RecordGrid<T extends Row>({
   exportLabels = false,
   exportFilename = "graduation-records.csv",
   onRowsChange,
+  onPageChange,
   stateKey,
   server,
   fixedPage = false,
+  pdf,
 }: {
   records: T[];
   columns: Column<T>[];
@@ -122,10 +147,12 @@ export function RecordGrid<T extends Row>({
   exportLabels?: boolean;
   exportFilename?: string;
   onRowsChange?: (rows: T[]) => void;
+  onPageChange?: (rows: T[], offset: number) => void;
   stateKey?: string;
   server?: ServerGrid;
   /** The caller owns search and pagination. Sort and export apply to the loaded page. */
   fixedPage?: boolean;
+  pdf?: false | { title?: string; filters?: ReportLabel[]; notes?: string[]; source?: string; total?: number; offset?: number; permission?: string; load?: (limit: number, signal: AbortSignal) => Promise<T[]> };
 }) {
   const { say, language } = useWords();
   const memory = useScreenMemory();
@@ -148,17 +175,7 @@ export function RecordGrid<T extends Row>({
         columns.map((column) => display(record[column.key])).join(" "),
       ).includes(normalized(filter)),
     );
-    if (sort)
-      rows.sort((a, b) => {
-        const x = a[sort.key],
-          y = b[sort.key];
-        return (
-          (typeof x === "number" && typeof y === "number"
-            ? x - y
-            : display(x).localeCompare(display(y), "vi", { numeric: true })) *
-          (sort.ascending ? 1 : -1)
-        );
-      });
+    if (sort) rows.sort((a, b) => compareRows(a, b, sort));
     return rows;
   }, [records, columns, filter, sort, remote]);
   useEffect(() => { onRowsChange?.(filtered); }, [filtered, onRowsChange]);
@@ -166,10 +183,50 @@ export function RecordGrid<T extends Row>({
     offset,
     Math.max(0, Math.floor((filtered.length - 1) / size) * size),
   );
-  const page = server ? records : fixedPage ? filtered : filtered.slice(pageStart, pageStart + size);
+  const page = useMemo(() => server || fixedPage ? filtered : filtered.slice(pageStart, pageStart + size),
+    [remote, fixedPage, filtered, pageStart, size]);
+  useEffect(() => { onPageChange?.(page, pageStart); }, [onPageChange, page, pageStart]);
   const numericColumns = new Set(columns.filter(column => records.some(row => typeof row[column.key] === "number")).map(column => column.key));
+  const workspace = usePdfWorkspace();
+  const element = useRef<HTMLDivElement>(null);
+  const pdfEnabled = !!workspace && pdf !== false && (exportable || !!pdf) && !server?.waiting;
+  const pdfSettings = pdf || undefined;
+  const makePdf = () => {
+    const printable = columns.filter(column => column.pdf !== false);
+    const format = (rows: T[]) => rows.map(row => printable.map(column => (column.pdf || undefined)?.value?.(row) ?? (column.render
+      ? renderedText(column.render(row)) || pdfDisplayCell(row[column.key], column.key, language)
+      : pdfDisplayCell(row[column.key], column.key, language))));
+    const labels = printable.map(column => (column.pdf || undefined)?.label ?? column.label);
+    const ordering = labels[printable.findIndex(column => column.key === sort?.key)];
+    const filters = [
+      ...pdfSettings?.filters ?? [],
+      ...(filter ? [{ label: say("Tìm kiếm", "Search"), value: filter }] : []),
+      ...(sort && ordering ? [{ label: say("Sắp xếp", "Sort"), value: ordering + (sort.ascending ? say(" tăng dần", " ascending") : say(" giảm dần", " descending")) }] : []),
+    ];
+    const table: PdfTable = {
+      title: pdfSettings?.title ?? pdfTitle(title, language), columns: labels, filters, notes: pdfSettings?.notes,
+      source: pdfSettings?.source ?? workspacePdfSource(language, pdfSettings?.permission ?? workspace?.requirements[0]),
+      numeric: printable.flatMap((column, index) => numericColumns.has(column.key) ? [index] : []),
+      total: pdfSettings?.total ?? server?.total ?? filtered.length,
+      offset: pdfSettings?.offset ?? (fixedPage ? undefined : pageStart), page: format(page),
+      rows: pdfSettings?.load ? async (limit, signal) => {
+        const count = sort ? pdfSettings.total ?? limit : limit;
+        if (count > PDF_MAX_ROWS) throw new Error(say("Bảng quá lớn để sắp xếp toàn bộ. Hãy xuất trang hiện tại.", "The table is too large to sort in full. Export the current page."));
+        const loaded = await pdfSettings.load!(count, signal);
+        if (loaded.length !== count) return [];
+        if (sort) loaded.sort((a, b) => compareRows(a, b, sort));
+        return format(loaded.slice(0, limit));
+      }
+        : server?.pdfRows ? async (limit, signal) => format(await server.pdfRows!(limit, signal) as T[])
+        : !server && !fixedPage ? async limit => format(filtered.slice(0, limit)) : undefined,
+    };
+    return { report: { title: table.title, language, kind: "table" as const, source: table.source, tables: [table] }, requirements: pdfSettings?.permission ? [pdfSettings.permission] : undefined,
+      identity: [JSON.stringify(records.map(row => printable.map(column => row[column.key]))),
+        filter, sort?.key, sort?.ascending, pageStart, size, table.total, server?.pdfScope, JSON.stringify(filters), language] };
+  };
+  usePdfSource(element, makePdf, pdfEnabled);
   return (
-    <div className="mc-records">
+    <div className="mc-records" ref={element}>
       <div className="mc-record-tools">
         {!fixedPage && <label>
           <Search size={16} />
@@ -211,6 +268,7 @@ export function RecordGrid<T extends Row>({
             {server?.exporting ? say("Đang xuất…", "Exporting…") : "CSV"}
           </button>
         )}
+        {pdfEnabled && <PdfExportButton capture={makePdf} filename={exportFilename.replace(/\.csv$/i, "")} />}
         {toolbarEnd}
       </div>
       <Failure error={error} />

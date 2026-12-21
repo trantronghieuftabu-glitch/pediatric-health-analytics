@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { CurrentUser } from '@/lib/api';
+import { LEGACY_PARENT_MANAGEMENT, PARENT_DISEASE_ELIGIBILITY } from '../management/security/authority';
 
 export type TabType =
   | 'dashboard'
@@ -70,7 +71,8 @@ export const TAB_PERMISSIONS: Partial<Record<TabType, string>> = {
   'disease-trend-analysis': 'feature.disease_trend',
   forecast: 'feature.forecast',
   'weather-risk': 'feature.weather_risk',
-  'parent-disease-visibility': 'admin.weather_ai_parent_eligibility',
+  'parent-disease-visibility': PARENT_DISEASE_ELIGIBILITY,
+  'medical-knowledge': 'feature.medical_references',
   'weather-count-preview': 'feature.weather_risk',
   areas: 'feature.areas',
   reports: 'feature.reports',
@@ -78,15 +80,18 @@ export const TAB_PERMISSIONS: Partial<Record<TabType, string>> = {
 
 export const TAB_ROLES: Partial<Record<TabType, readonly string[]>> = {
   permissions: ['admin'],
-  'medical-knowledge': ['admin'],
-  'parent-disease-visibility': ['admin'],
   'weather-count-preview': ['admin', 'staff'],
 };
 
 export function canUse(user: CurrentUser | null | undefined, permission?: string): boolean {
   if (!permission) return true;
   if (!user) return false;
-  if (user.role === 'admin') return true;
+  if (user.role === 'admin') {
+    if (permission === PARENT_DISEASE_ELIGIBILITY) {
+      return user.permissions.length === 0 || user.permissions.includes(LEGACY_PARENT_MANAGEMENT);
+    }
+    return true;
+  }
   return user.permissions.includes(permission);
 }
 
@@ -94,7 +99,6 @@ export function canAccessTab(user: CurrentUser | null | undefined, tab: TabType)
   if (!user) return false;
   const roles = TAB_ROLES[tab];
   if (roles && !roles.includes(user.role)) return false;
-  if (tab === 'parent-disease-visibility' && user.permissions.length > 0 && !user.permissions.includes('admin.weather_ai_parent_eligibility')) return false;
   return canUse(user, TAB_PERMISSIONS[tab]);
 }
 

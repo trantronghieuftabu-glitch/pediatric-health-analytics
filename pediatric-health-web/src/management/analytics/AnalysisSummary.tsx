@@ -25,7 +25,7 @@ export function AnalysisSummary({ items, label }: { items: SummaryItem[]; label?
   const icons = [ChartColumn, Layers, CalendarDays];
   return <dl className="mc-analysis-summary" aria-label={label}>{items.map((item, index) => {
     const Icon = icons[index % icons.length];
-    return <div key={item.label}><span className="mc-summary-icon" aria-hidden="true"><Icon size={20} /></span><dt>{item.label}</dt><dd data-value-kind={item.valueKind ?? valueKind(item.value)} data-testid={item.testId}>{item.value}</dd></div>;
+    return <div key={item.label} data-pdf-metric><span className="mc-summary-icon" aria-hidden="true"><Icon size={20} /></span><dt>{item.label}</dt><dd data-value-kind={item.valueKind ?? valueKind(item.value)} data-testid={item.testId}>{item.value}</dd></div>;
   })}</dl>;
 }
 export function RefreshAnalysis({ refresh, disabled = false }: { refresh: () => void; disabled?: boolean }) {

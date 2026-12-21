@@ -55,7 +55,8 @@ it("Clear filters removes the whole page store and URL; reload never resurrects 
   setup();mount("icd-seasonal");await choose("J18.9");
   await pickManualPeriod("Từ kỳ", "2025-01");
   fireEvent.click(screen.getByRole("button",{name:"Đặt lại mặc định"}));
-  expect(await screen.findByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  await waitFor(() => expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled());
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
   expect(localStorage.getItem(key("icd-seasonal"))).toBeNull();
   expect(new URLSearchParams(location.search).getAll("icd")).toEqual([]);
   cleanup();render(<ManagementApplication/>);
@@ -67,13 +68,15 @@ it("two accounts never share page state or inherit each other's ICD URL",async()
   let id=7;setup(url=>url.pathname==="/api/auth/me"?response({...operator,id}):undefined);
   mount("icd-seasonal");await choose("J18.9");
   id=8;act(()=>{localStorage.setItem("sd_token","second-user");window.dispatchEvent(new StorageEvent("storage",{key:"sd_token"}));});
-  await waitFor(()=>expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5"));
+  await waitFor(() => expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled());
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
   expect(new URLSearchParams(location.search).getAll("icd")).toEqual([]);
   await choose("G01*");
   expect(localStorage.getItem(key("icd-seasonal",8)) || "").not.toContain('"codes"');
   id=7;act(()=>{localStorage.setItem("sd_token","first-user");window.dispatchEvent(new StorageEvent("storage",{key:"sd_token"}));});
   await screen.findByTestId("icd-total");expect(screen.queryByRole("list",{name:"Mã bệnh đã chọn"})).toBeNull();
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
 });
 
 it.each(["{not json",JSON.stringify({version:99,values:{selection:{codes:["G01"]}}}),JSON.stringify({version:1,values:{selection:{codes:"G01",min:-1}}})])(

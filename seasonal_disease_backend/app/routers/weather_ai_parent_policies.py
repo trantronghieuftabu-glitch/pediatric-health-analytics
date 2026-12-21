@@ -1,15 +1,16 @@
-"""Admin-only governance API. No predictions, weather, SHAP or Parent wiring."""
+"""Parent disease group governance API."""
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
 from app.parent_display_schemas import DisplaySettings, DisplaySettingsUpdate
-from app.security import require_admin_permission, require_admin_read_only, user_has_permission
+from app.permissions import PARENT_DISEASE_ELIGIBILITY
+from app.security import require_permission
 from app.services.parent_display_settings import read_display_settings, save_display_settings
 from app.services.weather_ai_count_catalog import load_count_policy_catalog
 from app.services.weather_ai_count_runtime import CountRuntimeError
-from app.services.weather_ai_parent_policy_service import POLICY_PERMISSION, PolicyAuthorizationError, PolicyConflictError, PolicySchemaUpgradeRequired, PolicyStorageError, PolicyValidationError, WeatherAIParentPolicyService
+from app.services.weather_ai_parent_policy_service import PolicyAuthorizationError, PolicyConflictError, PolicySchemaUpgradeRequired, PolicyStorageError, PolicyValidationError, WeatherAIParentPolicyService
 from app.weather_ai_parent_policy_schemas import CountFamily, ParentPolicyHistory, ParentPolicyList, ParentPolicyState, ParentPolicyUpdate
 
 
@@ -18,11 +19,8 @@ from app.weather_ai_parent_policy_schemas import CountFamily, ParentPolicyHistor
 router = APIRouter(prefix="/api/admin/weather-ai/parent-eligibility", tags=["Admin Count eligibility"])
 
 
-def require_policy_read(db: Session = Depends(get_db), admin: User = Depends(require_admin_read_only)) -> User:
-    with db.no_autoflush:
-        if not user_has_permission(db, admin, POLICY_PERMISSION):
-            raise HTTPException(403, "Admin chưa được phân quyền quản trị chức năng này.")
-    return admin
+require_policy_read = require_permission(PARENT_DISEASE_ELIGIBILITY, read_only=True)
+require_policy_write = require_permission(PARENT_DISEASE_ELIGIBILITY)
 
 
 def get_policy_service(db: Session = Depends(get_db)) -> WeatherAIParentPolicyService:
@@ -59,7 +57,7 @@ def get_display_settings(admin: User = Depends(require_policy_read), db: Session
 
 
 @router.patch("/display-settings", response_model=DisplaySettings)
-def update_display_settings(payload: DisplaySettingsUpdate, admin: User = Depends(require_admin_permission(POLICY_PERMISSION)),
+def update_display_settings(payload: DisplaySettingsUpdate, admin: User = Depends(require_policy_write),
                             db: Session = Depends(get_db)):
     return _call(save_display_settings, db, payload, admin.id)
 
@@ -75,5 +73,5 @@ def get_history(disease_id: str, model_family: CountFamily = "count_v2", admin: 
 
 
 @router.patch("/{disease_id}", response_model=ParentPolicyState)
-def update_policy(disease_id: str, payload: ParentPolicyUpdate, model_family: CountFamily = "count_v2", admin: User = Depends(require_admin_permission(POLICY_PERMISSION)), service: WeatherAIParentPolicyService = Depends(get_policy_service)):
+def update_policy(disease_id: str, payload: ParentPolicyUpdate, model_family: CountFamily = "count_v2", admin: User = Depends(require_policy_write), service: WeatherAIParentPolicyService = Depends(get_policy_service)):
     return _call(service.set_policy, disease_id, payload, actor_id=admin.id, model_family=model_family)

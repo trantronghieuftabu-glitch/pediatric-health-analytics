@@ -8,14 +8,12 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models import User
+from app.permissions import PARENT_DISEASE_ELIGIBILITY
 from app.repositories.weather_ai_parent_policy_repository import WeatherAIParentPolicyRepository
 from app.security import user_has_permission
 from app.services.weather_ai_count_catalog import CountPolicyCatalog
 from app.weather_ai_parent_policy_schemas import ParentEligibilitySnapshot, ParentPolicyHistory, ParentPolicyList, ParentPolicyState, ParentPolicyUpdate
 from app.weather_ai_parent_policy_models import WeatherAIParentDiseasePolicy, WeatherAIParentDiseasePolicyEvent
-
-
-POLICY_PERMISSION = "admin.weather_ai_parent_eligibility"
 
 
 class PolicyValidationError(ValueError):
@@ -133,8 +131,8 @@ class WeatherAIParentPolicyService:
         try:
             with self.db.no_autoflush:
                 actor = self.db.scalar(select(User).where(User.id == actor_id)) if type(actor_id) is int else None
-                if actor is None or not actor.is_active or actor.role != "admin" or not user_has_permission(self.db, actor, POLICY_PERMISSION):
-                    raise PolicyAuthorizationError("Admin permission required")
+                if actor is None or not actor.is_active or not user_has_permission(self.db, actor, PARENT_DISEASE_ELIGIBILITY):
+                    raise PolicyAuthorizationError("Tài khoản chưa được phân quyền để thực hiện chức năng này.")
                 old = self.repository.get_state(model_family, disease_id)
                 if (old["version"] if old else 0) != payload.expected_version:
                     raise PolicyConflictError("Policy changed; reload current version")

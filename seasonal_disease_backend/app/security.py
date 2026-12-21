@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from .config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 from .database import get_db
 from .models import LoginSession, User, UserPermission
+from .permissions import FEATURE_PERMISSION_CODES, LEGACY_PARENT_MANAGEMENT, PARENT_MANAGEMENT_PERMISSIONS
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
@@ -174,7 +175,14 @@ def get_user_permissions(db: Session, user: User) -> list[str]:
 
 
 def user_has_permission(db: Session, user: User, code: str) -> bool:
-    if user.role == "admin" and code.startswith("feature."):
+    if user.role == "staff" and code not in FEATURE_PERMISSION_CODES:
+        return False
+    if user.role not in {"admin", "staff"}:
+        return False
+    if user.role == "admin" and code in PARENT_MANAGEMENT_PERMISSIONS:
+        # Keep existing Admin access without copying the legacy grant to Staff.
+        code = LEGACY_PARENT_MANAGEMENT
+    if user.role == "admin" and code in FEATURE_PERMISSION_CODES:
         return True
     # Admin cũ chưa có bảng quyền explicit vẫn có toàn quyền để tránh tự khóa hệ thống.
     permissions = get_user_permissions(db, user)
@@ -183,12 +191,16 @@ def user_has_permission(db: Session, user: User, code: str) -> bool:
     return code in permissions
 
 
-def require_permission(code: str):
+def require_permission(code: str, *, read_only: bool = False):
+    authenticate = get_current_user_read_only if read_only else get_current_user
+
     def checker(
         db: Session = Depends(get_db),
-        current_user: User = Depends(get_current_user),
+        current_user: User = Depends(authenticate),
     ) -> User:
-        if not user_has_permission(db, current_user, code):
+        with db.no_autoflush:
+            allowed = user_has_permission(db, current_user, code)
+        if not allowed:
             raise HTTPException(
                 status_code=403,
                 detail="Tài khoản chưa được phân quyền để thực hiện chức năng này.",

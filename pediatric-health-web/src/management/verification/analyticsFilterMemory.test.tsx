@@ -98,7 +98,8 @@ it.each(pages)("%s ignores legacy November 2026 filters before making its initia
   await waitFor(() => { expect(document.querySelector(".mc-workspace")).not.toBeNull(); expect(screen.queryByText("Đang mở trang…")).toBeNull(); });
   if (page.startsWith("icd-")) {
     await screen.findByTestId("icd-total");
-    expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+    expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+    expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
     expect(screen.getByLabelText("Từ kỳ")).toHaveTextContent("Tất cả kỳ");
     expect(screen.getByLabelText("Đến kỳ")).toHaveTextContent("Tất cả kỳ");
   } else await waitFor(() => expect(calls.mock.calls.some(([url]) => /\/api\/(dashboard|areas)\//.test(String(url)))).toBe(true));
@@ -112,7 +113,8 @@ it.each(pages)("%s ignores legacy November 2026 filters before making its initia
   if (page.startsWith("icd-")) {
     app.unmount(); calls.mockClear(); render(<ManagementApplication />);
     await screen.findByTestId("icd-total");
-    expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+    expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+    expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
     expect(calls.mock.calls.some(([url]) => String(url).includes("2026-11"))).toBe(false);
   }
 });

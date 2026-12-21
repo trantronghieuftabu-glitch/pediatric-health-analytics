@@ -4,7 +4,6 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
-from app.security import require_admin, require_admin_read_only
 from app.services.bibliography_permissions import require_reference_manager, require_reference_reader
 from app.services.bibliography_controls import global_state, change_global, change_topic, BibliographySchemaRequired, BibliographyConflict
 from app.bibliography_schemas import BibliographyPauseUpdate, TopicVisibilityUpdate
@@ -49,12 +48,12 @@ def read_settings(_actor: ReadActor, db: DB):
 
 
 @router.patch('/settings')
-def update_settings(request: BibliographyPauseUpdate, actor: Annotated[User,Depends(require_admin)], db: DB):
+def update_settings(request: BibliographyPauseUpdate, actor: Actor, db: DB):
     return perform(db,lambda:change_global(db,request,actor.id))
 
 
 @router.get('/settings/history')
-def settings_history(_actor: Annotated[User,Depends(require_admin_read_only)], db: DB):
+def settings_history(_actor: ReadActor, db: DB):
     def history():
         global_state(db)
         rows=db.scalars(select(BibliographyEvent).where(BibliographyEvent.action=='GLOBAL_PAUSE').order_by(BibliographyEvent.id.desc()).limit(100)).all()

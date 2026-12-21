@@ -1,5 +1,3 @@
-SOURCE ONLY — VALIDATED 16–17/12/2026
+GRADUATION SOURCE-ONLY CHECKPOINT
 
-Excluded: hospital workbooks and patient records, databases and backups, real environment files and credentials, PubMed provider-response XML, notebooks, private research data and output, model weights, Count V2 runtime bundle and unverified assets.
-
-See README for dependency locks, model contracts, private resource prerequisites and source-only tests.
+Hospital data, patient workbooks, databases and backups, live environment files, credentials, PubMed response XML, experiment outputs, notebooks, internal reports, QA PDFs, compiled EXE, model weights and the Count V2 runtime bundle are supplied separately when authorized. See README.md for configuration and development instructions.

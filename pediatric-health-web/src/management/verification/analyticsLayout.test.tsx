@@ -77,7 +77,10 @@ it.each(pages.filter(page => page !== "seasonal"))("%s uses the approved filter/
   for (const kpi of summaries) expect(kpi.compareDocumentPosition(charts[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(charts[0].compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   if (page.startsWith("icd-")) {
-    expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+    expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+    expect(summaries[0].nextElementSibling).toBe(charts[0]);
+    expect(screen.queryByText(/^Tổng quan · Top \d+$/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/cùng số lượt xếp theo mã ICD/)).not.toBeInTheDocument();
     expect(screen.getByLabelText("Từ kỳ")).toHaveTextContent("Tất cả kỳ");
   }
   const before = calls.mock.calls.length; fireEvent.click(refresh);

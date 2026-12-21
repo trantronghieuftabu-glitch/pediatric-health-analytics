@@ -9,7 +9,7 @@ from app.medical_evidence_provider_settings_schemas import (
     MedicalEvidenceProviderSettingsResponse,
 )
 from app.models import User
-from app.security import require_admin, require_staff_or_admin
+from app.services.bibliography_permissions import require_reference_manager
 from app.services.medical_evidence_provider_factory import (
     create_medical_evidence_provider_registry,
 )
@@ -32,7 +32,7 @@ def _service(db: Session = Depends(get_db)):
 
 @router.get("/settings", response_model=MedicalEvidenceProviderSettingsResponse)
 def read_provider_settings(
-    _actor: User = Depends(require_staff_or_admin),
+    _actor: User = Depends(require_reference_manager),
     db: Session = Depends(get_db),
     service: MedicalEvidenceProviderSettingsService = Depends(_service),
 ):
@@ -44,7 +44,7 @@ def read_provider_settings(
 @router.patch("/settings", response_model=MedicalEvidenceProviderSettingsResponse)
 def update_provider_setting(
     payload: MedicalEvidenceProviderSettingPatch,
-    actor: User = Depends(require_admin),
+    actor: User = Depends(require_reference_manager),
     service: MedicalEvidenceProviderSettingsService = Depends(_service),
 ):
     try:

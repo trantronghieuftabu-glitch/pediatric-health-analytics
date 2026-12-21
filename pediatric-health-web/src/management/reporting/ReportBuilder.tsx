@@ -8,13 +8,16 @@ import { useForecastJob } from "../forecasting/ForecastJob";
 import { can } from "../security/authority";
 import { useOperator } from "../security/Identity";
 import { Field, ReadStatus, Failure, Empty } from "../interface/Elements";
-import { RecordGrid, csvContent, saveDownload } from "../interface/RecordGrid";
+import { RecordGrid, csvContent, pdfDisplayCell, saveDownload } from "../interface/RecordGrid";
 import { ChartDataDetails } from "../interface/ChartDataDetails";
 import { ChartDisplay, rankedViews, timelineViews, annualViews } from "../interface/ChartDisplay";
-import { reportColumnLabel, reportSummary } from "./reportPresentation";
+import { printableReportColumns, reportColumnLabel, reportSummary } from "./reportPresentation";
 import { loadReport, reportHtml, type ReportKind } from "./reportData";
 import { ReportChartDownload } from "./ReportChartDownload";
 import { ReportChartToolbar } from "./ReportChartToolbar";
+import { PdfExportButton } from "./PdfExport";
+import { figureImages } from "./PdfChartExport";
+import { pdfSource } from "./pdfLabels";
 import "./report-studio.css";
 
 const reportTypes = [
@@ -34,9 +37,10 @@ export default function ReportBuilder() {
   const [kind, setKind] = useSavedState<ReportKind>('report-kind', 'calendar', rules.oneOf(reportTypes.filter(item => can(operator!, item.permission)).map(item => item.id))), [from, setFrom] = useSavedState('from', '', rules.period), [to, setTo] = useSavedState('to', '', rules.period);
   const [forecastPeriod, setForecastPeriod] = useSavedState('forecast-period', '', rules.period), [disease, setDisease] = useSavedState('disease', '', rules.text(512));
   const [top, setTop] = useSavedState('top', 10, rules.oneOf([5,8,10])), [chartOrder, setChartOrder] = useSavedState('chart-order', 'value', rules.oneOf(['value','source']));
-  const [format, setFormat] = useSavedState('format', 'csv', rules.oneOf(['csv','html'])), [printSummary, setPrintSummary] = useSavedState('print-summary', true, rules.boolean), [printTable, setPrintTable] = useSavedState('print-table', true, rules.boolean);
+  const [format, setFormat] = useSavedState('format', 'csv', rules.oneOf(['csv','html','pdf'])), [printSummary, setPrintSummary] = useSavedState('print-summary', true, rules.boolean), [printTable, setPrintTable] = useSavedState('print-table', true, rules.boolean);
   const [exportFailure, setExportFailure] = useState<unknown>();
   const [gridView, setGridView] = useState<{ source: Row[]; rows: Row[] }>();
+  const [gridPage, setGridPage] = useState<{ source: Row[]; rows: Row[]; offset: number }>();
   const selected = reportTypes.find((item) => item.id === kind)!;
   const supportedPeriod = !["leading", "seasonal", "forecast"].includes(kind);
   const diseaseFilterAvailable = kind !== "calendar" && kind !== "annual";
@@ -56,6 +60,7 @@ export default function ReportBuilder() {
   const headers = useMemo(() => Object.fromEntries(keys.map((key) => [key, reportColumnLabel(key, language)])), [keys, language]);
   const columns = useMemo(() => keys.map((key) => ({ key, label: headers[key] })), [keys, headers]);
   const captureGrid = useCallback((rows: Row[]) => setGridView({ source: records, rows }), [records]);
+  const capturePage = useCallback((rows: Row[], offset: number) => setGridPage({ source: records, rows, offset }), [records]);
   const csvRows = gridView?.source === records ? gridView.rows : records;
   const summary = reportSummary(records);
   const temporal = kind === "calendar" || kind === "annual";
@@ -76,6 +81,7 @@ export default function ReportBuilder() {
   const scopeCaption = summary.range || say("Theo điều kiện đã chọn", "Selected filters");
   const caption = `${scopeCaption}${summary.missing ? say(` · ${summary.missing} tháng chưa có dữ liệu quan sát; ô trống không phải 0 lượt.`, ` · ${summary.missing} unobserved months; empty cells are not zero encounters.`) : ""}`;
   const chartRoot = useRef<HTMLDivElement>(null), sourceRevision = useRef({ source: data.value, revision: 0 });
+  const pdfNotes = kind === "forecast" ? [say("Kết quả dự báo đã lưu. Số lượt dự báo và số liệu thực tế là hai chỉ tiêu riêng.", "Stored forecast. Predicted encounters and actual observations are distinct measures.")] : [];
   if (sourceRevision.current.source !== data.value) sourceRevision.current = { source: data.value, revision: sourceRevision.current.revision + 1 };
   function exportReport() {
     try {
@@ -90,7 +96,31 @@ export default function ReportBuilder() {
       {observedPeriods.map((period) => <option key={period} value={period}>{monthName(period, language)}</option>)}
     </select> : <input type="month" value={value} onChange={(event) => change(event.target.value)} />}</Field>;
   }
-  const table = <RecordGrid stateKey={`ReportBuilder-RecordGrid-0:${kind}`} title={say("Bảng báo cáo", "Report data")} records={records} columns={columns} exportable={false} onRowsChange={captureGrid} />;
+  const table = <RecordGrid stateKey={`ReportBuilder-RecordGrid-0:${kind}`} title={say("Bảng báo cáo", "Report data")} records={records} columns={columns} exportable={false} onRowsChange={captureGrid} onPageChange={capturePage} />;
+  const pdfExport = () => {
+    const root = chartRoot.current;
+    const printable = printableReportColumns(keys);
+    const tableCells = (rows: Row[]) => rows.map(row => printable.map(key => pdfDisplayCell(row[key], key, language)));
+    const printTitle = kind === "forecast" ? say("Kết quả dự báo số ca bệnh đã lưu", "Stored hospital encounter forecasts") : title;
+    const source = gridPage?.source === records ? gridPage : { rows: csvRows.slice(0, 20), offset: 0 };
+    const chartScope = [caption, measure && headers[measure], !temporal && `Top ${top}`].filter(Boolean).join(" · ");
+    return {
+      identity: [JSON.stringify(records), JSON.stringify(csvRows), source.offset, kind, from, to, activeForecast, disease, top, chartOrder,
+        root?.querySelector("select")?.value, root?.querySelector(".recharts-brush-texts")?.textContent],
+      report: {
+        title: printTitle, language, kind: "summary" as const, metrics, notes: pdfNotes,
+        source: pdfSource(language, kind === "forecast" ? "forecast" : "encounters"),
+        filters: [{ label: say("Dữ liệu", "Data scope"), value: caption },
+          ...(disease && diseaseFilterAvailable ? [{ label: say("Nhóm bệnh", "Disease filter"), value: disease }] : [])],
+        tables: [{ title: say("Bảng báo cáo", "Report data"), columns: printable.map(key => headers[key]),
+          numeric: printable.flatMap((key, index) => records.some(row => typeof row[key] === "number") ? [index] : []),
+          total: csvRows.length, page: tableCells(source.rows), offset: source.offset,
+          rows: async (limit: number) => tableCells(csvRows.slice(0, limit)) }],
+        figures: hasChart && root ? [{ title: say("Biểu đồ báo cáo", "Report chart"), description: chartScope,
+          images: () => figureImages(root, printTitle, chartScope, true) }] : undefined,
+      },
+    };
+  };
   return <div className="mc-report-studio">
     <div className="mc-report-introduction"><h2>{say("Lập báo cáo", "Build a report")}</h2><p>{say("Chọn mẫu và phạm vi dữ liệu, kiểm tra bản xem trước rồi tải tệp phù hợp.", "Choose a template and data scope, review the preview, then download your report.")}</p></div>
     <div className="mc-report-workbench">
@@ -115,11 +145,11 @@ export default function ReportBuilder() {
           </fieldset>
           {diseaseFilterAvailable && <fieldset><legend>{say("Lọc nhóm bệnh", "Disease filter")}</legend><Field label={say("Lọc nhóm bệnh", "Disease filter")}><input value={disease} onChange={(event) => setDisease(event.target.value)} placeholder={say("Nhập tên nhóm bệnh…", "Disease group name…")} /></Field></fieldset>}
           <fieldset><legend>{say("Nội dung xuất", "Export content")}</legend>
-            <Field label={say("Định dạng báo cáo", "Report format")}><select value={format} onChange={(event) => setFormat(event.target.value)}><option value="csv">CSV</option><option value="html">{say("HTML in được", "Printable HTML")}</option></select></Field>
+            <Field label={say("Định dạng báo cáo", "Report format")}><select value={format} onChange={(event) => setFormat(event.target.value)}><option value="csv">CSV</option><option value="html">{say("HTML in được", "Printable HTML")}</option><option value="pdf">PDF</option></select></Field>
             {format === "html" ? <div className="mc-report-content-choices">
               <label><input type="checkbox" checked={printSummary} onChange={(event) => setPrintSummary(event.target.checked)} />{say("Tóm tắt số liệu", "Summary")}</label>
               <label><input type="checkbox" checked={printTable} onChange={(event) => setPrintTable(event.target.checked)} />{say("Bảng số liệu", "Data table")}</label>
-            </div> : <p>{say("CSV gồm các dòng phù hợp trong bảng, giữ tìm kiếm và sắp xếp.", "CSV includes matching table rows, preserving search and ordering.")}</p>}
+            </div> : format === "csv" && <p>{say("CSV gồm các dòng phù hợp trong bảng, giữ tìm kiếm và sắp xếp.", "CSV includes matching table rows, preserving search and ordering.")}</p>}
           </fieldset>
           {!valid && kind !== "forecast" && <p role="alert">{say("Khoảng tháng không hợp lệ. Chọn các tháng đã có dữ liệu theo đúng thứ tự.", "Invalid month range. Choose observed months in chronological order.")}</p>}
           <button className="mc-primary mc-report-preview-action" type="submit" disabled={!valid || data.loading}><RefreshCw size={16} />{data.loading ? say("Đang lấy dữ liệu…", "Loading report…") : say("Xem trước báo cáo", "Preview report")}</button>
@@ -132,19 +162,22 @@ export default function ReportBuilder() {
             <dl className="mc-report-preview-summary" aria-label={say("Tổng quan báo cáo", "Report overview")}>{metrics.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>
             {summary.missing > 0 && <p className="mc-report-missing" role="status">{say(`${summary.missing} tháng chưa có dữ liệu quan sát. Các tháng này hiển thị khoảng trống, không được coi là 0 lượt.`, `${summary.missing} months have no observations. They appear as gaps, not zero encounters.`)}</p>}
             <div className="mc-report-downloads" aria-label={say("Xuất báo cáo", "Report downloads")}>
-              <button type="button" className="mc-primary" title={say(`Xuất ${format === "csv" ? csvRows.length : records.length} dòng dữ liệu`, `Export ${format === "csv" ? csvRows.length : records.length} data rows`)} disabled={format === "csv" ? !csvRows.length : !printSummary && !printTable} onClick={exportReport}><Download size={16} />{format === "csv" ? say("Xuất CSV", "Export CSV") : say("Xuất bản in HTML", "Export printable HTML")}</button>
+              {format === "pdf" ? <PdfExportButton capture={pdfExport} label={say("Xuất báo cáo PDF", "Export PDF report")}
+                filename={`graduation-report-${kind}`} extraPermissions={[selected.permission]} disabled={!valid || data.loading} />
+                : <button type="button" className="mc-primary" title={say(`Xuất ${format === "csv" ? csvRows.length : records.length} dòng dữ liệu`, `Export ${format === "csv" ? csvRows.length : records.length} data rows`)} disabled={format === "csv" ? !csvRows.length : !printSummary && !printTable} onClick={exportReport}><Download size={16} />{format === "csv" ? say("Xuất CSV", "Export CSV") : say("Xuất bản in HTML", "Export printable HTML")}</button>}
               {hasChart && <ReportChartDownload key={`${kind}/${from}/${to}/${activeForecast}/${disease}/${top}/${chartOrder}/${language}/${sourceRevision.current.revision}`} root={chartRoot} filename={`graduation-report-${kind}-${kind === "forecast" ? activeForecast : from || "all"}-${to || "all"}`}
                 metadata={{ title, caption: `${caption} · ${headers[measure!]}${!temporal ? ` · Top ${top}` : ""}`, annotations: !temporal ? chartRows.slice(0, top).map((row) => `${row.label}: ${row[measure!] == null ? "—" : Number(row[measure!]).toLocaleString(language === "vi" ? "vi-VN" : "en")} ${headers[measure!]}`) : undefined }} />}
             </div>
             <Failure error={exportFailure} />
             {hasChart && <div className="mc-report-chart-section" ref={chartRoot}>
               <ChartDisplay stateKey={`ReportBuilder-ChartDisplay-0:${kind}`} key={kind} categoryKind={temporal ? kind === "calendar" ? "period" : "year" : kind === "leading" ? "disease" : "item"} title={say("Biểu đồ báo cáo", "Report chart")} records={chartRows} previewLimit={top} views={kind === "calendar" ? timelineViews : kind === "annual" ? annualViews : rankedViews} colorByCategory={!temporal} dimensions={[{ key: measure!, label: headers[measure!] }]}
+                scopeLabel={caption} pdfPermission={selected.permission}
                 renderToolbar={(choice, actions) => <ReportChartToolbar choice={choice} actions={actions} temporal={temporal} top={top} changeTop={setTop} order={chartOrder} changeOrder={setChartOrder} />} />
             </div>}
             {hasChart ? <ChartDataDetails stateKey="ReportBuilder-ChartDataDetails-0" title={say("Bảng báo cáo", "Report data")}>{table}</ChartDataDetails> : table}
           </>}
         </ReadStatus>
-        <footer>{say("CSV/HTML xuất số liệu; PNG/SVG xuất biểu đồ đang xem. PDF và lịch sử tải lại chưa được hỗ trợ.", "CSV/HTML export data; PNG/SVG export the displayed chart. PDF and download history are not available.")}</footer>
+        <footer>{say("CSV/HTML xuất số liệu. PNG/SVG xuất biểu đồ đang xem.", "CSV/HTML export data. PNG/SVG export the displayed chart.")}</footer>
       </section>
     </div>
   </div>;

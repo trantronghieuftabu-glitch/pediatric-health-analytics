@@ -116,7 +116,8 @@ it("logout and a new login for the same account clear all temporary ICDs", async
   await go("Bệnh cụ thể theo mùa");
   expect(screen.getByLabelText("Từ kỳ")).toHaveTextContent("Tất cả kỳ");
   expect(screen.queryByRole("list",{name:"Mã bệnh đã chọn"})).toBeNull();
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
 });
 
 it("a replacement login session for the same user cannot retain the previous session's choices", async () => {
@@ -126,14 +127,16 @@ it("a replacement login session for the same user cannot retain the previous ses
     window.dispatchEvent(new StorageEvent("storage",{key:"sd_token"}));
   });
   await waitFor(()=>expect(screen.queryByRole("list",{name:"Mã bệnh đã chọn"})).toBeNull());
-  expect(await screen.findByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  await waitFor(() => expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled());
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
 });
 
 it("clear filters clears only the current screen's RAM list", async () => {
   backend();mount("icd-seasonal");await selectIcdCodes(["G01*"]);
   await go("Bệnh cụ thể theo độ tuổi");await selectIcdCodes(["A17.0†"]);
   fireEvent.click(screen.getByRole("button",{name:"Đặt lại mặc định"}));
-  expect(await screen.findByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  await waitFor(() => expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled());
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
   await go("Bệnh cụ thể theo mùa");
   expect(screen.getByRole("list",{name:"Mã bệnh đã chọn"})).toHaveTextContent("G01*");
   await go("Bệnh cụ thể theo độ tuổi");

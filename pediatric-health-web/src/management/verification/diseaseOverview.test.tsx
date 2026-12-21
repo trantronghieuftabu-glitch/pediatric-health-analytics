@@ -95,7 +95,8 @@ it.each(views)("%s automatically loads an overview with separated Top-5 and comp
   const calls = backend(); mount("icd-"+view);
   expect(await screen.findByTestId("icd-total")).toHaveTextContent("10");
   expect(screen.getByTestId("icd-scope-total")).toHaveTextContent("12");
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Tổng quan · Top 5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toHaveValue("5");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeEnabled();
   expect(screen.queryByText(/Chọn ít nhất một mã/)).toBeNull();
   expect(document.querySelector("[data-chart-kind]")).not.toBeNull();
   expect(screen.getByRole("table",{name:"Tổng hợp theo mã ICD"})).toHaveTextContent("G01*");
@@ -109,7 +110,7 @@ it.each([1,2,3,4,5])("%s explicitly selected ICDs retain exact identities and se
   const codes=["G01","G01*","A17.0†","A91","B02.2"].slice(0,count);
   const calls=backend(); mount("icd-age"); await selectIcdCodes(codes);
   expect(await screen.findByTestId("icd-total")).toHaveTextContent(String(count*2));
-  expect(screen.getByTestId("icd-mode")).toHaveTextContent("Phân tích ICD đã chọn");
+  expect(screen.getByLabelText("Số bệnh hiển thị")).toBeDisabled();
   const request=calls.mock.calls.filter(([url])=>String(url).includes("/diseases/age?")).at(-1)!;
   expect(new URL(String(request[0]),"http://localhost").searchParams.getAll("codes")).toEqual(codes);
 });
@@ -195,5 +196,6 @@ it("encounters without ICDs remain in scope totals without an invented disease o
   expect(await screen.findByTestId("icd-scope-total")).toHaveTextContent("3");
   expect(screen.getByTestId("icd-total")).toHaveTextContent("0");
   expect(screen.getByText(/Chưa có mã ICD hợp lệ để hiển thị/)).toBeVisible();
+  expect(screen.getByText("3 lượt thiếu mã ICD.")).toBeVisible();
   expect(document.querySelector("[data-chart-kind]")).toBeNull();
 });

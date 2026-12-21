@@ -29,7 +29,7 @@ from app.medical_knowledge_draft_schemas import (
     RevisionUnpublicationResponse,
 )
 from app.models import User
-from app.security import require_staff_or_admin
+from app.services.bibliography_permissions import require_reference_manager
 from app.services.medical_knowledge_draft_generator import (
     DraftGeneratorConfigurationError,
     DraftGeneratorOutputError,
@@ -176,7 +176,7 @@ def _map_draft_error(exc: Exception) -> HTTPException:
 @router.post("/drafts/generate", response_model=DraftRevisionResponse)
 def generate_medical_knowledge_draft(
     payload: DraftGenerationRequest,
-    current_user: User = Depends(require_staff_or_admin),
+    current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgeDraftService = Depends(get_draft_service),
 ):
     try:
@@ -192,7 +192,7 @@ def get_medical_knowledge_topic_history(
     factor_key: str | None = Query(default=None, max_length=32),
     factor_value: str | None = Query(default=None, max_length=100),
     weather_factor: str | None = Query(default=None, max_length=32),
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgeDraftService = Depends(get_draft_service),
 ):
     try:
@@ -212,7 +212,7 @@ def get_medical_knowledge_topic_history(
 @router.get("/revisions/{revision_id}", response_model=DraftRevisionResponse)
 def get_medical_knowledge_revision(
     revision_id: int,
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgeDraftService = Depends(get_draft_service),
 ):
     try:
@@ -225,7 +225,7 @@ def get_medical_knowledge_revision(
 def update_medical_knowledge_draft(
     revision_id: int,
     payload: DraftRevisionPatch,
-    _current_user: User = Depends(require_staff_or_admin),
+    _current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgeDraftService = Depends(get_draft_service),
 ):
     try:
@@ -237,7 +237,7 @@ def update_medical_knowledge_draft(
 @router.post("/revisions/{revision_id}/approve", response_model=RevisionApprovalResponse)
 def approve_medical_knowledge_revision(
     revision_id: int,
-    current_user: User = Depends(require_staff_or_admin),
+    current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgeApprovalService = Depends(get_approval_service),
 ):
     try:
@@ -249,7 +249,7 @@ def approve_medical_knowledge_revision(
 @router.post("/revisions/{revision_id}/publish", response_model=RevisionPublicationResponse)
 def publish_medical_knowledge_revision(
     revision_id: int,
-    current_user: User = Depends(require_staff_or_admin),
+    current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgePublicationService = Depends(get_publication_service),
 ):
     try:
@@ -264,7 +264,7 @@ def publish_medical_knowledge_revision(
 )
 def unpublish_medical_knowledge_revision(
     revision_id: int,
-    current_user: User = Depends(require_staff_or_admin),
+    current_user: User = Depends(require_reference_manager),
     service: MedicalKnowledgePublicationService = Depends(get_publication_service),
 ):
     try:

@@ -34,3 +34,22 @@ __pycache__/
 .vite/
 dist/
 test-results/
+
+# Private Graduation data, reports and local runtime
+/Train_5/
+/Bao_cao_bao_ve/
+/docs/internal/pdf-examples/
+/docs/internal/audits/
+/graduation_launcher/launcher.json
+/graduation_launcher/runtime/
+*.exe
+*.xlsm
+*.7z
+*.rar
+*.tar
+*.pdf
+*.pfx
+*.sqlbak
+*.db-*
+.envrc
+secrets.json

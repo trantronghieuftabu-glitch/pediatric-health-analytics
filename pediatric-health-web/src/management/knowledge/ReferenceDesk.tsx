@@ -63,6 +63,14 @@ function TopicDocumentsDialog({ close, children }: { close: () => void; children
 
 export default function ReferenceDesk() {
   const { say, language } = useWords();
+  const topicRows = (items: ReferenceTopic[]) => items.map(topic => ({
+    ...topic,
+    topic_name: topic.title?.trim() || diseaseGroupName(topic.disease_name, language),
+    factor_text: topicFactor(topic, language),
+    document_count: topicDocumentTotal(topic),
+    parent_count: topic.documents_visible_to_parent,
+    archive_label: topic.archived ? say("Đã lưu trữ", "Archived") : say("Hoạt động", "Active"),
+  }));
   const screen = useScreenMemory();
   const [search, setSearch] = useSavedState('topic-search', '', rules.text(200)),
     [includeArchived, setIncludeArchived] = useState(false),
@@ -271,14 +279,26 @@ export default function ReferenceDesk() {
           <RecordGrid stateKey="ReferenceDesk-RecordGrid-0"
             fixedPage
             title={say("Danh sách chủ đề", "Reference topics")}
-            records={(topics.value?.items ?? []).map(topic => ({
-              ...topic,
-              topic_name: topic.title?.trim() || diseaseGroupName(topic.disease_name, language),
-              factor_text: topicFactor(topic, language),
-              document_count: topicDocumentTotal(topic),
-              parent_count: topic.documents_visible_to_parent,
-              archive_label: topic.archived ? say("Đã lưu trữ", "Archived") : say("Hoạt động", "Active"),
-            }))}
+            records={topicRows(topics.value?.items ?? [])}
+            pdf={topics.value ? {
+              offset, total: topics.value.total,
+              filters: [
+                { label: say("Tìm kiếm", "Search"), value: search || say("Tất cả", "All") },
+                { label: say("Yếu tố", "Factor"), value: factorFilter ? factorName(factorFilter, language) : say("Tất cả", "All") },
+                { label: say("Tài liệu", "Documents"), value: documentFilters.find(entry => entry.value === documentFilter)!.label },
+                { label: say("Trạng thái", "Status"), value: includeArchived ? say("Gồm chủ đề đã lưu trữ", "Archived topics included") : say("Chỉ đang hoạt động", "Active only") },
+              ],
+              load: async (limit, signal) => {
+                const items: ReferenceTopic[] = [];
+                while (items.length < limit) {
+                  const page = await topicList({ search, factor_key: factorFilter, documents: documentFilter,
+                    include_archived: includeArchived, offset: items.length, limit: Math.min(100, limit - items.length) }, signal);
+                  if (page.total !== topics.value?.total || !page.items.length) break;
+                  items.push(...page.items);
+                }
+                return topicRows(items);
+              },
+            } : false}
             columns={[
               { key: "topic_name", label: say("Chủ đề / nhóm bệnh", "Topic / disease group"), render: topic =>
                 <div className="mc-reference-identity"><strong>{topic.topic_name}</strong>
@@ -403,6 +423,7 @@ export default function ReferenceDesk() {
               <Failure error={referenceError(command.error, language)} />
               {diagnostics.length > 0 && (
                 <RecordGrid stateKey="ReferenceDesk-RecordGrid-1"
+                  pdf={false}
                   title={say("Trạng thái tìm kiếm", "Search diagnostics")}
                   records={diagnostics}
                   columns={[
@@ -416,6 +437,7 @@ export default function ReferenceDesk() {
               )}
               {candidates.length > 0 && (
                 <RecordGrid stateKey="ReferenceDesk-RecordGrid-2"
+                  pdf={false}
                   title={say("Kết quả tìm tài liệu", "Document search results")}
                   records={candidates}
                   columns={[
@@ -439,6 +461,8 @@ export default function ReferenceDesk() {
                 />
               )}
               {detail.value.documents?.length ? <RecordGrid stateKey="ReferenceDesk-RecordGrid-3"
+                pdf={{ filters: [{ label: say("Chủ đề", "Topic"),
+                  value: detail.value.title?.trim() || diseaseGroupName(detail.value.disease_name, language) }] }}
                 title={say("Tài liệu đã liên kết", "Linked documents")}
                 records={detail.value.documents || []}
                 columns={[

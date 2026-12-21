@@ -1,5 +1,7 @@
 ﻿from statistics import median
 
+from collections import defaultdict
+
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.exc import OperationalError
@@ -11,10 +13,10 @@ from app.periods import MONTH_PERIOD_PATTERN, previous_period
 from app.security import get_current_user_read_only, require_permission, user_has_permission
 from app.services.dataset_lifecycle import (
     DatasetBusy, current_forecast_rows, forecast_data_status, latest_dataset_version,
-    latest_forecast_run, lifecycle_enabled, result_run_id,
+    latest_forecast_run, lifecycle_enabled, result_run_id, verified_results,
 )
 from app.services.forecast_jobs import forecast_job_status, submit_forecast
-from app.services.forecast_service import run_forecast
+from app.services.forecast_service import get_monthly_stats_df, run_forecast
 
 router = APIRouter(prefix="/api/forecast", tags=["Forecast"])
 
@@ -217,18 +219,18 @@ def get_forecast_accuracy(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_permission("feature.forecast")),
 ):
-    """
-    So sánh dự đoán cũ vs thực tế.
-    Lấy forecast_results của tháng đó, đối chiếu với monthly_statistics
-    (predict_current) nếu đã có dữ liệu thực tế import vào.
-    """
-    # Lấy kết quả dự báo cho tháng này
-    if forecast_data_status(db) == "stale":
-        raise HTTPException(409, "Dữ liệu lượt khám đã thay đổi. Cần cập nhật Forecast trước khi đánh giá.")
-    forecasts = db.query(ForecastResult).filter(
-        current_forecast_rows(db),
-        ForecastResult.forecast_period == forecast_period
-    ).all()
+    """Đối chiếu dự đoán đã lưu với lượt khám cùng kỳ, cùng nhóm bệnh và độ tuổi."""
+    verified = lifecycle_enabled(db)
+    version = db.scalar(select(latest_dataset_version())) if verified else None
+    if verified:
+        snapshots = verified_results.alias("evaluation_snapshots")
+        saved_run = select(func.max(snapshots.c.forecast_run_id)).where(
+            snapshots.c.forecast_period == forecast_period,
+        ).scalar_subquery()
+        scope = result_run_id == saved_run
+    else:
+        scope = current_forecast_rows()
+    forecasts = db.query(ForecastResult).filter(scope, ForecastResult.forecast_period == forecast_period).all()
 
     if not forecasts:
         raise HTTPException(
@@ -236,36 +238,29 @@ def get_forecast_accuracy(
             detail=f"Không có kết quả dự báo cho tháng {forecast_period}."
         )
 
-    # Lấy số ca thực tế từ predict_current cho tháng này (nếu đã import)
-    actuals = db.query(
-        MonthlyStatistic.disease_group,
-        func.sum(MonthlyStatistic.case_count).label("actual_cases")
-    ).filter(
-        MonthlyStatistic.data_type == "predict_current",
-        MonthlyStatistic.period == forecast_period
-    ).group_by(
-        MonthlyStatistic.disease_group
-    ).all()
-
-    actual_map = {r.disease_group: int(r.actual_cases) for r in actuals}
-
-    if forecast_data_status(db) == "stale":
-        raise HTTPException(409, "Dữ liệu lượt khám đã thay đổi. Cần cập nhật Forecast trước khi đánh giá.")
-    if not actual_map:
+    actuals = get_monthly_stats_df(db, "predict_current", period=forecast_period)
+    if verified and db.scalar(select(latest_dataset_version())) != version:
+        raise HTTPException(409, "Dữ liệu lượt khám vừa thay đổi. Vui lòng tải lại đánh giá.")
+    if actuals.empty:
         raise HTTPException(
             status_code=404,
             detail=f"Chưa có dữ liệu thực tế cho tháng {forecast_period}. "
                    "Hãy import predict_current chứa tháng này để so sánh."
         )
 
-    # Gom predicted_cases theo disease_group (cộng tất cả age_group)
-    predicted_map = {}
+    actual_by_pair = {
+        (row.disease_group, row.age_group): int(row.case_count)
+        for row in actuals.itertuples(index=False)
+    }
+    actual_map = defaultdict(int)
+    predicted_map = defaultdict(int)
     for f in forecasts:
         if f.trend == "Không thể dự đoán":
             continue
-        if f.disease_group not in predicted_map:
-            predicted_map[f.disease_group] = 0
         predicted_map[f.disease_group] += f.predicted_cases
+        actual_map[f.disease_group] += actual_by_pair.get((f.disease_group, f.age_group), 0)
+    if not predicted_map:
+        raise HTTPException(404, "Không có nhóm bệnh và độ tuổi đủ điều kiện để đánh giá kỳ này.")
 
     # So sánh
     output = []
@@ -273,11 +268,8 @@ def get_forecast_accuracy(
     total_actual = 0
     total_error = 0
 
-    all_groups = set(predicted_map.keys()) | set(actual_map.keys())
-
-    for dg in all_groups:
-        predicted = predicted_map.get(dg, 0)
-        actual = actual_map.get(dg, 0)
+    for dg, predicted in predicted_map.items():
+        actual = actual_map[dg]
         error = abs(predicted - actual)
         accuracy = round((1 - error / actual) * 100, 1) if actual > 0 else None
 

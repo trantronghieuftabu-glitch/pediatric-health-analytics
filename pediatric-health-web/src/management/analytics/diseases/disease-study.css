@@ -1,7 +1,5 @@
 .mc-workspace .mc-icd-filter-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
 .mc-workspace .mc-icd-controls-card > header { margin-bottom: 16px; }
-.mc-workspace .mc-icd-mode { background: var(--mc-mint); color: var(--mc-green-dark); padding: 5px 9px; border-radius: 6px; font-size: 12px; white-space: nowrap; }
-.mc-workspace .mc-icd-overview-note { font-size: 12px; color: var(--mc-muted); margin: -8px 0 0; line-height: 1.6; }
 .mc-workspace .mc-icd-summary dd small { font-size: 14px; color: var(--mc-muted); font-weight: 400; }
 .mc-workspace .mc-icd-controls-card .mc-filters { gap: 12px; }
 .mc-workspace .mc-icd-picker { min-width: 0; position: relative; }

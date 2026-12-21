@@ -9,7 +9,7 @@
 .mc-workspace .mc-analysis-filter-grid { display:grid; grid-template-columns:repeat(var(--mc-filter-columns),minmax(0,1fr)); align-items:start; gap:16px; }
 .mc-workspace .mc-analysis-filter-grid > * { min-width:0; }
 .mc-workspace .mc-analysis-filter-grid .mc-field { display:grid; align-content:start; gap:7px; min-width:0; margin:0; flex:none; }
-.mc-workspace .mc-analysis-filter-grid .mc-field > span,.mc-workspace .mc-analysis-field-label { font-size:13px; line-height:1.5; font-weight:500; color:var(--mc-ink); }
+.mc-workspace .mc-analysis-filter-grid .mc-field > span { font-size:13px; line-height:1.5; font-weight:500; color:var(--mc-ink); }
 .mc-workspace .mc-analysis-filter-grid :is(input:not([type=checkbox]),select,.mc-multi-trigger),.mc-workspace .mc-analysis-filter-actions > button,.mc-workspace .mc-analysis-filter-selection-action > button { min-height:44px; height:auto; padding:10px 12px; border-radius:9px; font-size:14px; line-height:1.5; box-sizing:border-box; }
 .mc-workspace .mc-analysis-filter-grid :is(input:not([type=checkbox]),select,.mc-multi-trigger) { width:100%; min-width:0; background:var(--mc-input); color:var(--mc-ink); border:1px solid var(--mc-line); }
 .mc-workspace .mc-analysis-filter-actions > button { display:inline-flex; justify-content:center; align-items:center; gap:8px; white-space:nowrap; }
@@ -17,9 +17,6 @@
 .mc-workspace .mc-analysis-filter-grid :is(input,select,summary,button):focus-visible { outline:2px solid var(--mc-focus); outline-offset:3px; }
 .mc-workspace .mc-analysis-filter-grid :is(.mc-analysis-field-wide,.mc-icd-check,.mc-multi-select) { grid-column:span 2; }
 .mc-workspace .mc-analysis-filter-grid > :is(.mc-loading,.mc-error) { grid-column:1/-1; }
-.mc-workspace .mc-analysis-field-wide { display:grid; gap:7px; align-content:start; }
-.mc-workspace .mc-analysis-field-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; min-height:20px; }
-.mc-workspace .mc-analysis-field-heading .mc-icd-mode { padding:1px 6px; font-size:11px; }
 .mc-workspace .mc-analysis-filter-grid .mc-icd-picker { padding:0; position:relative; }
 .mc-workspace .mc-analysis-filter-grid .mc-icd-check { align-self:end; min-height:44px; margin:0; }
 .mc-workspace .mc-analysis-filter-grid .mc-icd-menu { z-index:35; width:min(540px,100%); max-width:100%; }
@@ -63,7 +60,6 @@
 .mc-workspace .mc-area-study .mc-area-scope-content > * { min-width:0; }
 .mc-workspace .mc-area-study .mc-area-disease-pie > .mc-muted { font-size:13px; line-height:1.6; }
 @container analytics (min-width:840px) { .mc-workspace .mc-area-study .mc-area-scope-content { grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); } }
-.mc-workspace .mc-analytics-page .mc-icd-overview-note { margin:0; font-size:12px; }
 .mc-workspace .mc-analytics-page .mc-icd-period-scope { margin:0; background:transparent; border:0; padding:0; }
 .mc-workspace .mc-analytics-page .mc-icd-period-scope > button { min-height:36px; }
 .mc-workspace .mc-analytics-kpi-group { display:grid; gap:10px; }
