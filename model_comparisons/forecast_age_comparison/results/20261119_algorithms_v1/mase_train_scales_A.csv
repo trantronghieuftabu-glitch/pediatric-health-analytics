@@ -1,0 +1,237 @@
+disease_target,mase_scale,train_count,pooled_scale
+Biến dạng các chi mắc phải - Accquired deformities of limbs,0.8205128205128205,25,5.393524554541504
+Béo phì - Obesity,1.1282051282051282,37,5.393524554541504
+Bạo lực đánh nhau - Assault,0.5641025641025641,25,5.393524554541504
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,1.8974358974358974,141,5.393524554541504
+Bệnh Hodgkin - Hodgkin disease,1.4615384615384615,182,5.393524554541504
+Bệnh bạch cầu - Leukaemia,21.23076923076923,6693,5.393524554541504
+Bệnh cầu thận khác - Other glomerular diseases,5.487179487179487,908,5.393524554541504
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,7.512820512820513,1677,5.393524554541504
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,1.1538461538461537,42,5.393524554541504
+Bệnh của ruột thừa - Diseases of appendix,9.23076923076923,2065,5.393524554541504
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,6.743589743589744,921,5.393524554541504
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,2.1794871794871793,144,5.393524554541504
+Bệnh giun sán khác - Other Helminthiases,0.5128205128205128,12,5.393524554541504
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,1.8461538461538463,153,5.393524554541504
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,1.564102564102564,78,5.393524554541504
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,3.923076923076923,664,5.393524554541504
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,6.589743589743589,1156,5.393524554541504
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,3.7948717948717947,310,5.393524554541504
+Bệnh khác của cột sống - Other dorsopathies,2.641025641025641,186,5.393524554541504
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,16.58974358974359,2289,5.393524554541504
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,4.384615384615385,633,5.393524554541504
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",1.1282051282051282,47,5.393524554541504
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",11.102564102564102,1113,5.393524554541504
+Bệnh khác của khớp - Other joint disorders,2.5641025641025643,241,5.393524554541504
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,7.128205128205129,1267,5.393524554541504
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,0.8205128205128205,24,5.393524554541504
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",17.641025641025642,2890,5.393524554541504
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",0.15384615384615385,3,5.393524554541504
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",6.641025641025641,762,5.393524554541504
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,0.8205128205128205,35,5.393524554541504
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",0.05128205128205128,1,5.393524554541504
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,0.0,0,5.393524554541504
+Bệnh mạch máu não khác - Other cerebrovascular diseases,2.0,98,5.393524554541504
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,30.435897435897434,3228,5.393524554541504
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,11.179487179487179,1898,5.393524554541504
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,2.3333333333333335,194,5.393524554541504
+Bệnh thoái hoá khớp - Arthrosis,0.15384615384615385,3,5.393524554541504
+Bệnh thấp tim mãn - Chronic rheumatic disease,0.48717948717948717,19,5.393524554541504
+Bệnh tim khác - Other heart diseases,1.6923076923076923,127,5.393524554541504
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,0.10256410256410256,2,5.393524554541504
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,0.23076923076923078,5,5.393524554541504
+Bệnh tăng huyết áp khác - Other hypertensive diseases,0.358974358974359,8,5.393524554541504
+Bệnh virut khác - Other viral diseases,80.8974358974359,7164,5.393524554541504
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,1.794871794871795,75,5.393524554541504
+Bỏng và sự ăn mòn - Burnss and corrosions,3.6153846153846154,486,5.393524554541504
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,42.743589743589745,1951,5.393524554541504
+Chảy máu não - Intracerebral haemorrhage,1.2564102564102564,51,5.393524554541504
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,0.0,0,5.393524554541504
+Chậm phát triển tâm thần - Mental retardation,0.9743589743589743,47,5.393524554541504
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,0.05128205128205128,1,5.393524554541504
+Các bệnh do vi khuẩn khác - Other bacterial diseases,0.41025641025641024,8,5.393524554541504
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,2.051282051282051,147,5.393524554541504
+Các bệnh khác của gan - Other diseases of liver,7.564102564102564,1280,5.393524554541504
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,0.8717948717948718,33,5.393524554541504
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,44.64102564102564,8016,5.393524554541504
+Các bệnh viêm phổi - Pneumonia,166.43589743589743,28470,5.393524554541504
+Các chấn thương sản khoa - Birth trauma,0.05128205128205128,1,5.393524554541504
+Các dạng lao khác - Other tuberculosis,1.205128205128205,62,5.393524554541504
+Các dạng uốn ván khác - Other tetanus,0.15384615384615385,3,5.393524554541504
+Các nhiễm khuẩn do sán lá - Other fluke infections,0.05128205128205128,1,5.393524554541504
+Các thoát vị khác - Other hernia,1.7692307692307692,140,5.393524554541504
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",15.23076923076923,2903,5.393524554541504
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,0.46153846153846156,10,5.393524554541504
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",6.794871794871795,1286,5.393524554541504
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,2.5128205128205128,264,5.393524554541504
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,0.2564102564102564,6,5.393524554541504
+Cúm - Influenza,0.05128205128205128,1,5.393524554541504
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,0.2564102564102564,7,5.393524554541504
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",0.20512820512820512,4,5.393524554541504
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,0.8461538461538461,34,5.393524554541504
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,1.7692307692307692,64,5.393524554541504
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,13.615384615384615,2458,5.393524554541504
+Dị dạng bẩm sinh hông - Congenital deformities of hip,1.205128205128205,62,5.393524554541504
+Dị dạng bẩm sinh khác - Other congenital malformations,10.35897435897436,1044,5.393524554541504
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,6.0256410256410255,655,5.393524554541504
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",0.38461538461538464,13,5.393524554541504
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,56.41025641025641,8387,5.393524554541504
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,10.307692307692308,1590,5.393524554541504
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,1.7692307692307692,121,5.393524554541504
+Dịch hạch - Plague,0.05128205128205128,1,5.393524554541504
+Gai đôi cột sống - Spina bifida,0.6666666666666666,22,5.393524554541504
+Giang mai bẩm sinh - Congenital syphilis,0.6923076923076923,21,5.393524554541504
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",0.5897435897435898,27,5.393524554541504
+Glôcôm - Glaucoma,0.05128205128205128,1,5.393524554541504
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,11.512820512820513,3101,5.393524554541504
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",0.5641025641025641,13,5.393524554541504
+Gãy xương đùi - Fracture of femur,3.641025641025641,407,5.393524554541504
+Hen - Asthma,37.256410256410255,5097,5.393524554541504
+Ho gà - Whooping cough,0.23076923076923078,11,5.393524554541504
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,2.4615384615384617,207,5.393524554541504
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,3.6153846153846154,437,5.393524554541504
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,1.1538461538461537,79,5.393524554541504
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",0.20512820512820512,4,5.393524554541504
+Không rõ nhóm bệnh,0.15384615384615385,3,5.393524554541504
+Lao bộ máy hô hấp - Respiratory tuberculosis,0.9743589743589743,36,5.393524554541504
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",0.5641025641025641,21,5.393524554541504
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,2.948717948717949,271,5.393524554541504
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",1.6153846153846154,92,5.393524554541504
+Lác mắt - Strabismus,0.48717948717948717,21,5.393524554541504
+Lỵ Amip - Amoebiasis,0.5897435897435898,20,5.393524554541504
+Mất thính giác - Hearing loss,0.05128205128205128,1,5.393524554541504
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",2.3333333333333335,173,5.393524554541504
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,1.6153846153846154,172,5.393524554541504
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,0.2564102564102564,8,5.393524554541504
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,0.05128205128205128,1,5.393524554541504
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,1.1282051282051282,29,5.393524554541504
+Nhiễm HIV - Human immuno deficiency virus disease,0.358974358974359,8,5.393524554541504
+Nhiễm khuẩn huyết - Septicemia,3.230769230769231,352,5.393524554541504
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,0.05128205128205128,1,5.393524554541504
+Nhiễm khuẩn não mô cầu - Meningococcal infection,0.0,0,5.393524554541504
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,4.717948717948718,403,5.393524554541504
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,1.0769230769230769,63,5.393524554541504
+Nhiễm virut Héc-pét - Herpesviral infections,0.15384615384615385,4,5.393524554541504
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,0.9487179487179487,44,5.393524554541504
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,0.7692307692307693,34,5.393524554541504
+Nhồi máu não - Cerebral infarction,1.2820512820512822,47,5.393524554541504
+Nấm - Mycoses,0.5641025641025641,12,5.393524554541504
+Quai bị - Mumps,0.0,0,5.393524554541504
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,0.10256410256410256,2,5.393524554541504
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,2.2051282051282053,153,5.393524554541504
+Rối loạn khí sắc - Mood ( affective) disorders.,0.28205128205128205,8,5.393524554541504
+Rối loạn kinh nguyệt - Disorders of menstruation,0.3076923076923077,11,5.393524554541504
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,2.1794871794871793,144,5.393524554541504
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,0.0,0,5.393524554541504
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",0.5641025641025641,22,5.393524554541504
+Suy dinh dưỡng - Malnutrition,1.2820512820512822,65,5.393524554541504
+Suy thận - Renal failure,3.923076923076923,461,5.393524554541504
+Suy tim - Heart failure,0.7948717948717948,21,5.393524554541504
+Sán Echinococ - Echinococcosis,0.05128205128205128,1,5.393524554541504
+Sâu răng - Dental caries,0.05128205128205128,1,5.393524554541504
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,1.4102564102564104,72,5.393524554541504
+Sỏi tiết niệu - Urolithiasis,2.1794871794871793,146,5.393524554541504
+Sốt Rickettsia - Typhus fever,1.2564102564102564,60,5.393524554541504
+Sốt không rõ nguyên nhân - Fever of unknown origin,1.0769230769230769,45,5.393524554541504
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,44.23076923076923,5591,5.393524554541504
+Sởi - Measles,0.0,0,5.393524554541504
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,6.512820512820513,613,5.393524554541504
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,8.025641025641026,945,5.393524554541504
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",0.05128205128205128,1,5.393524554541504
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",0.2564102564102564,5,5.393524554541504
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,0.8205128205128205,35,5.393524554541504
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",0.0,0,5.393524554541504
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,0.0,0,5.393524554541504
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,0.6666666666666666,28,5.393524554541504
+Tai nạn giao thông - Transport accidént,0.2564102564102564,5,5.393524554541504
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,0.20512820512820512,8,5.393524554541504
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",2.7948717948717947,144,5.393524554541504
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,5.717948717948718,569,5.393524554541504
+Thiếu máu khác - Other anaemias,11.974358974358974,2460,5.393524554541504
+Thiếu vitamin khác - Other vitamin deficiencies.,0.2564102564102564,6,5.393524554541504
+Thoát vị bẹn - Inguinal hernia,18.71794871794872,2765,5.393524554541504
+Thuỷ đậu và zôna - Varicella and Zoster,1.3333333333333333,73,5.393524554541504
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",0.0,0,5.393524554541504
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,1.6153846153846154,75,5.393524554541504
+Thương tổn do chấn thương trong sọ - Intracranial injury,4.846153846153846,792,5.393524554541504
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,0.20512820512820512,4,5.393524554541504
+Thấp khớp cấp - Acute rheumatic heart disease,0.20512820512820512,4,5.393524554541504
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",13.23076923076923,1249,5.393524554541504
+Tinh hoàn lạc chỗ - Undescended testicle,12.256410256410257,1325,5.393524554541504
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",7.0,927,5.393524554541504
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,0.2564102564102564,8,5.393524554541504
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,0.8205128205128205,46,5.393524554541504
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",0.23076923076923078,7,5.393524554541504
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,1.6153846153846154,143,5.393524554541504
+Tả - Cholera,0.07692307692307693,2,5.393524554541504
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",0.07692307692307693,2,5.393524554541504
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",14.948717948717949,3208,5.393524554541504
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",11.205128205128204,3203,5.393524554541504
+Tổn thương các mô mềm - Soft tissue disorders,3.9743589743589745,504,5.393524554541504
+Tổn thương của vú - Disorders of breast,0.38461538461538464,15,5.393524554541504
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,11.692307692307692,2178,5.393524554541504
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,1.564102564102564,88,5.393524554541504
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,0.0,0,5.393524554541504
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,1.564102564102564,114,5.393524554541504
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",2.948717948717949,366,5.393524554541504
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",1.2564102564102564,81,5.393524554541504
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,0.10256410256410256,2,5.393524554541504
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,0.8205128205128205,43,5.393524554541504
+Tự tử - Intentional self-harm,0.0,0,5.393524554541504
+U buồng trứng lành - Benign neoplasm of ovary,2.6153846153846154,248,5.393524554541504
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,4.0,912,5.393524554541504
+U cơ trơn tử cung - Leiomyoma of uterus,0.05128205128205128,1,5.393524554541504
+U da lành - Benign neoplasm of skin,5.384615384615385,395,5.393524554541504
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",15.64102564102564,2651,5.393524554541504
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,0.2564102564102564,5,5.393524554541504
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,3.230769230769231,278,5.393524554541504
+U vú lành - Benign neoplasm of breast,1.358974358974359,49,5.393524554541504
+U ác bàng quang - Malignant neoplasm of bladder,0.9487179487179487,53,5.393524554541504
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",0.15384615384615385,6,5.393524554541504
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",3.4871794871794872,409,5.393524554541504
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,0.5128205128205128,14,5.393524554541504
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,2.5128205128205128,300,5.393524554541504
+U ác dạ dày - Malignant neoplasm of stomach,0.05128205128205128,1,5.393524554541504
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,2.4358974358974357,358,5.393524554541504
+U ác hắc tố da - Malignant melanoma of skin,0.2564102564102564,10,5.393524554541504
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,0.5128205128205128,32,5.393524554541504
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,1.0,68,5.393524554541504
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,4.564102564102564,773,5.393524554541504
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",0.05128205128205128,1,5.393524554541504
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",1.0512820512820513,40,5.393524554541504
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",0.8205128205128205,26,5.393524554541504
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,7.9743589743589745,1307,5.393524554541504
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,0.5128205128205128,12,5.393524554541504
+U ác não - Malignant neoplasm of brain,3.1794871794871793,432,5.393524554541504
+U ác tụy - Malignant neoplasm of pancreas,0.46153846153846156,9,5.393524554541504
+U ác vú - Malignant neoplasm of breast,0.05128205128205128,1,5.393524554541504
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,2.9743589743589745,443,5.393524554541504
+U ác đại tràng - Malignant neoplasm of colon,0.0,0,5.393524554541504
+Viêm bàng quang - Cystitis,1.1025641025641026,49,5.393524554541504
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,12.794871794871796,1855,5.393524554541504
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,13.435897435897436,1544,5.393524554541504
+Viêm gan B cấp - Acute hepatitis B,0.1794871794871795,4,5.393524554541504
+Viêm gan virut khác - Other viral hepatitis,0.6923076923076923,19,5.393524554541504
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",0.358974358974359,7,5.393524554541504
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,6.794871794871795,810,5.393524554541504
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,50.58974358974359,8724,5.393524554541504
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",7.641025641025641,679,5.393524554541504
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",1.0512820512820513,42,5.393524554541504
+Viêm mi mắt - Inflammation of eyelid,0.6153846153846154,17,5.393524554541504
+Viêm não Virut - Viral encephalitis,1.1025641025641026,40,5.393524554541504
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",0.6153846153846154,28,5.393524554541504
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,52.41025641025641,10943,5.393524554541504
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",2.2564102564102564,146,5.393524554541504
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",9.102564102564102,829,5.393524554541504
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,2.769230769230769,317,5.393524554541504
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",1.1282051282051282,38,5.393524554541504
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,0.2564102564102564,7,5.393524554541504
+Viêm xoang mạn tính - Chronic sinusitis,0.3333333333333333,10,5.393524554541504
+Viêm xương tuỷ - Osteomyelitis,2.1794871794871793,178,5.393524554541504
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,3.41025641025641,399,5.393524554541504
+Xơ cứng nhiều nơi - Multiple sclerosis,0.4358974358974359,11,5.393524554541504
+Đau bụng và khung chậu - Abdominal and pelvic pain,4.128205128205129,455,5.393524554541504
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,1.4871794871794872,102,5.393524554541504
+Đái tháo đường - Diabetes mellitus.,4.743589743589744,409,5.393524554541504
+Động kinh - Epilepsy,11.820512820512821,1931,5.393524554541504
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",29.102564102564102,4952,5.393524554541504

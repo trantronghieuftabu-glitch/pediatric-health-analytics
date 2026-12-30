@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "python_files_compiled": 13,
+  "whitespace": "PASS",
+  "git_diff_check": "PASS (pre-existing CRLF warnings only)",
+  "package_versions_identical_to_GRU": {
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.11.2"
+  },
+  "protocol_hyperparameters_identical_except_trial_names": true,
+  "pure_functions_borrowed": [
+    "M2Dataset",
+    "SequenceDataset",
+    "make_windows",
+    "TrainPreprocessor",
+    "train_epoch",
+    "tensor_data",
+    "better",
+    "validate_training_parts",
+    "seed_everything",
+    "poisson_loss",
+    "predict",
+    "load_checkpoint",
+    "evaluate"
+  ],
+  "no_old_module_global_monkeypatch": true,
+  "no_old_network_fit": true,
+  "new_ownership": [
+    "LSTM temporal encoder",
+    "stage orchestration/checkpoint storage",
+    "Test gate",
+    "reporting"
+  ]
+}

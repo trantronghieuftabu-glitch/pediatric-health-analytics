@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "M2_feature_order_45": [
+    "age_group",
+    "gender",
+    "month",
+    "season",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "weather_code_current",
+    "temperature_mean_current",
+    "temperature_max_current",
+    "temperature_min_current",
+    "humidity_mean_current",
+    "humidity_max_current",
+    "humidity_min_current",
+    "wind_speed_mean_current",
+    "wind_speed_max_current",
+    "precipitation_sum_current",
+    "rain_sum_current",
+    "wind_gust_max_current",
+    "rain_day_current",
+    "temperature_mean_3d",
+    "temperature_max_3d",
+    "temperature_min_3d",
+    "humidity_mean_3d",
+    "humidity_max_3d",
+    "humidity_min_3d",
+    "wind_speed_mean_3d",
+    "wind_speed_max_3d",
+    "precipitation_sum_3d",
+    "rain_sum_3d",
+    "rain_days_3d",
+    "rain_max_daily_3d",
+    "wind_gust_max_3d",
+    "temperature_mean_7d",
+    "temperature_max_7d",
+    "temperature_min_7d",
+    "humidity_mean_7d",
+    "humidity_max_7d",
+    "humidity_min_7d",
+    "wind_speed_mean_7d",
+    "wind_speed_max_7d",
+    "precipitation_sum_7d",
+    "rain_sum_7d",
+    "rain_days_7d",
+    "rain_max_daily_7d",
+    "wind_gust_max_7d"
+  ],
+  "M2_weather_features": 39,
+  "M2_static_features": 6,
+  "GRU_daily_features": 13,
+  "GRU_sequence": "real chronological D-6..D daily values, no reshape of45",
+  "canonical_ID_count": 221,
+  "query_identity": "QYYYYMMDD_Cxx; original IDs and original ordered splits",
+  "split_counts": {
+    "train": 12864,
+    "validation": 2748,
+    "test": 2772
+  },
+  "purge": [
+    {
+      "previous": "train",
+      "next": "validation",
+      "last_anchor": "2023-12-14",
+      "next_anchor": "2023-12-28",
+      "purge_days": 13
+    },
+    {
+      "previous": "validation",
+      "next": "test",
+      "last_anchor": "2024-08-12",
+      "next_anchor": "2024-08-26",
+      "purge_days": 13
+    }
+  ],
+  "target_contract": {
+    "columns": [
+      {
+        "dtype": "string",
+        "name": "query_id"
+      },
+      {
+        "dtype": "string",
+        "name": "disease_group_id"
+      },
+      {
+        "dtype": "int64",
+        "minimum": 0,
+        "name": "case_count_h14"
+      }
+    ],
+    "counts_are_not_independent_over_windows": "Adjacent anchors share 13 target days; an encounter can contribute to up to 14 labels",
+    "description_vi": "Số lượt encounter được ghi nhận trong dữ liệu bệnh viện trong 14 ngày; giữ nguyên 0,1,4,100, không chuyển boolean. Không phải số trẻ duy nhất, incidence cộng đồng hay xác suất trẻ mắc bệnh.",
+    "expansion_helper": "src/build_targets.py:expand_count_targets",
+    "formula": "SUM(case_count_day) for same age_group + gender + disease_group_id",
+    "missing_observations_caveat_vi": "Không có encounter ghi nhận được mã hóa là zero theo dữ liệu; không chứng minh không có bệnh trong cộng đồng.",
+    "missing_valid_pair_means": 0,
+    "primary_key": [
+      "query_id",
+      "disease_group_id"
+    ],
+    "storage": "sparse_positive_counts",
+    "unknown_identity_behavior": "ERROR, not zero",
+    "window": "D..D+13, both endpoints inclusive",
+    "zero_universe": "contexts.query_id × disease_catalog.disease_group_id"
+  },
+  "uncertain_hospital_coverage_days_retained": 40,
+  "borrowed_modules": "canonical loader and evaluator imported read-only, M2 hourly/daily formulas imported from frozen local source",
+  "preprocessor": "Train-only z score and mappings; never refitted on Val/Test or final Train+Val",
+  "model_representation_difference": "shared221-output GRU versus221 independent tree models; all7 daily codes vs M2 D code plus aggregates",
+  "historical_Test_previously_seen": true,
+  "no_new_dataset": true,
+  "files_audited": {
+    "weather_disease_ai_count_v2\\src\\prepare_weather_data.py": "376b40d79276ae26d9dee514e17bb5a69f79220ee04345623f31fbb059cab890",
+    "weather_disease_ai_count_v2\\src\\build_features.py": "f66a66999dbc00c3f7ced0a3ee5d118de1f28ef942f18d01bac5e3111ac016dd",
+    "weather_disease_ai_count_v2\\src\\build_targets.py": "f4a9e235b29286fbf5960ac419299af334047f6f15c8e053f94d0d1ccfbd3b62",
+    "weather_disease_ai_count_v2\\src\\split_data.py": "dc36daf833521ca538a2abf4972a2616bcb02b2c5d032d16f7f71ff633d2b7af",
+    "weather_disease_ai_count_v2\\src\\train_count_models.py": "f83128c0659f2d63a703468f36ff3da145710ebeb165831be871ea4c600a256a",
+    "model_comparisons\\weather_count_poisson_benchmark\\src\\poisson_bench\\dataset\\shared.py": "7fa113577c87a761ae491be1b286dfa9bd61e9d50e1a8b9ba8ddcce5d6244576",
+    "model_comparisons\\weather_count_poisson_benchmark\\src\\poisson_bench\\evaluation\\metrics.py": "60e51ef47a998f5f0647958e5a20eeb7a56972636915e9d2ee34d3ab415369bc",
+    "model_comparisons\\weather_history_audit\\REPORT.md": "9d4d11973aa9bf9d02e3a0c683938f2b4ff544086fe17d81ad46a56a6653ccfa"
+  }
+}

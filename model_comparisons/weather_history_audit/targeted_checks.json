@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "network_attempts": [],
+  "app_main_imported": false,
+  "scope": "Existing daily/hourly feature, missing/future input and provenance checks only; readonly model bundle fixture",
+  "training": false,
+  "database_opened": false,
+  "server_started": false
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "access_log": [
+    {
+      "split": "train",
+      "contexts": 12864,
+      "labels_parsed": true,
+      "current_D_parity_max_error": 0.0
+    },
+    {
+      "split": "validation",
+      "contexts": 2748,
+      "labels_parsed": true,
+      "current_D_parity_max_error": 0.0
+    }
+  ],
+  "Test_labels_parsed": false,
+  "daily_days": 1581,
+  "feature_count": 13,
+  "current_D_parity_max_error": 0.0,
+  "Train_weather_shape": [
+    12864,
+    7,
+    13
+  ],
+  "Validation_weather_shape": [
+    2748,
+    7,
+    13
+  ],
+  "static_semantic_features": 6,
+  "target_width": 221,
+  "normalization_fit_split": "train",
+  "unknown_coverage_dates_retained": 40
+}

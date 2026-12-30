@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "full_candidate_networks": 2,
+  "full_final_refit_networks": 1,
+  "full_epoch_checkpoints": 230,
+  "smoke_epoch_checkpoints": 9,
+  "final_epoch": 59,
+  "final_reload_max_error": 0.0,
+  "Test_prediction_shape": [
+    2772,
+    221
+  ],
+  "Test_actuals_IDs_match_GRU_and_M2": true,
+  "all_four_previous_metrics_parity": true,
+  "CSV_prediction_rows": 612612,
+  "CSV_roundtrip_max_error": 2.842170943040401e-14,
+  "borrowed_source_config_preprocessor_and_scientific_LSTM_code_unchanged": true,
+  "Test_evaluation_once": true,
+  "post_Test_fitting": false,
+  "figure_QA": "four PNGs inspected; readable, no clipping",
+  "h32_reached_epoch_cap": true
+}

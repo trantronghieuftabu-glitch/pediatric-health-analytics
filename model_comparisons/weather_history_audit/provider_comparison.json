@@ -1,0 +1,10 @@
+{
+  "status": "NOT_RUN_SOURCE_UNKNOWN",
+  "weather_data_requests": 0,
+  "reason": "Original URL/model/request coordinates not recoverable; no random archive-vs-forecast comparison permitted",
+  "representative_local_checks_years": [
+    2021,
+    2023,
+    2025
+  ]
+}

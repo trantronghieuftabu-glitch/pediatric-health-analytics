@@ -1,0 +1,5306 @@
+[
+  {
+    "family": "v3",
+    "disease_id": "1",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "4",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "5",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "6",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "7",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "8",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "9",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "13",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "17",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "18",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "19",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "20",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "24",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "27",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "30",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "32",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "33",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "34",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "37",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "38",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "39",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "41",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "42",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "47",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "48",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "53",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "57",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "58",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "60",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "62",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "63",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "64",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "65",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "68",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "69",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "70",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "72",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "73",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "74",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "76",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "78",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "79",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "80",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "81",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "82",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "83",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "84",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "85",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "86",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "87",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "88",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "90",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "91",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "92",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "93",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "94",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "95",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "96",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "97",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "98",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "99",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "100",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "101",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "102",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "103",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "104",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "105",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "107",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "109",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "111",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "115",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "116",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "117",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "118",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "119",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "120",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "123",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "124",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "125",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "126",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "127",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "128",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "129",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "130",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "131",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "132",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "135",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "136",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "137",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "139",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "140",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "141",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "142",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "143",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "144",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "145",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "146",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "148",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "150",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "151",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "152",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "153",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "154",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "155",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "156",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "159",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "160",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "161",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "164",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "165",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "166",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "167",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "168",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "169",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "170",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "171",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "172",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "173",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "174",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "175",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "176",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "179",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "180",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "181",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "182",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "183",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "184",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "185",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "186",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "187",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "188",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "189",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "190",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "191",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "192",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "194",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "195",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "196",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "197",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "198",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "199",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "200",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "201",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "202",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "203",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "204",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "205",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "206",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "207",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "208",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "209",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "210",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "211",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "212",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "213",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "214",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "215",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "216",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "217",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "218",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "220",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "221",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "222",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "223",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "224",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "226",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "229",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "230",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "233",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "242",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "245",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "246",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "247",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "249",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "250",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "251",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "253",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "254",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "255",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "256",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "257",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "258",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "259",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "260",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "261",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "262",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "263",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "264",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "265",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "266",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "267",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "268",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "270",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "271",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "272",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "273",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "274",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "276",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "277",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "278",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "279",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "281",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "282",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "283",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "284",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "285",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "287",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "288",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "289",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "290",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "291",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "292",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "296",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "297",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "299",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "300",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "304",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "306",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "311",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "312",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "v3",
+    "disease_id": "313",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "1",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "4",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "5",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "6",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "7",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "8",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "9",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "13",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "17",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "18",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "19",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "20",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "24",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "27",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "30",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "32",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "33",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "34",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "37",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "38",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "39",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "41",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "42",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "47",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "48",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "53",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "57",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "58",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "60",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "62",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "63",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "64",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "65",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "68",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "69",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "70",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "72",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "73",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "74",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "76",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "78",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "79",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "80",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "81",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "82",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "83",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "84",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "85",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "86",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "87",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "88",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "90",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "91",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "92",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "93",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "94",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "95",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "96",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "97",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "98",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "99",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "100",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "101",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "102",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "103",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "104",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "105",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "107",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "109",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "111",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "115",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "116",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "117",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "118",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "119",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "120",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "123",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "124",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "125",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "126",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "127",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "128",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "129",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "130",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "131",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "132",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "135",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "136",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "137",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "139",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "140",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "141",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "142",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "143",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "144",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "145",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "146",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "148",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "150",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "151",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "152",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "153",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "154",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "155",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "156",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "159",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "160",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "161",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "164",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "165",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "166",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "167",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "168",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "169",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "170",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "171",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "172",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "173",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "174",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "175",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "176",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "179",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "180",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "181",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "182",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "183",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "184",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "185",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "186",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "187",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "188",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "189",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "190",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "191",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "192",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "194",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "195",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "196",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "197",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "198",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "199",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "200",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "201",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "202",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "203",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "204",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "205",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "206",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "207",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "208",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "209",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "210",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "211",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "212",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "213",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "214",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "215",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "216",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "217",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "218",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "220",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "221",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "222",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "223",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "224",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "226",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "229",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "230",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "233",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "242",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "245",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "246",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "247",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "249",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "250",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "251",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "253",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "254",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "255",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "256",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "257",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "258",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "259",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "260",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "261",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "262",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "263",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "264",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "265",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "266",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "267",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "268",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "270",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "271",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "272",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "273",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "274",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "276",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "277",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "278",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "279",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "281",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "282",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "283",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "284",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "285",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "287",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "288",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "289",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "290",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "291",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "292",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "296",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "297",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "299",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "300",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "304",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "306",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "311",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "312",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  },
+  {
+    "family": "count",
+    "disease_id": "313",
+    "feature_count": 45,
+    "categorical_indices": [
+      0,
+      1,
+      3
+    ],
+    "weather_code_index": 6,
+    "weather_code_numerical": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "inherit": "model_comparisons/weather_count_gru_benchmark/configs/experiment.json",
+  "family": "multioutput_lstm",
+  "trials": [
+    {"name": "lstm_h32", "hidden_size": 32},
+    {"name": "lstm_h64", "hidden_size": 64}
+  ]
+}

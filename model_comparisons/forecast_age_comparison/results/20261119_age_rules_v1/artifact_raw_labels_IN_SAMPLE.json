@@ -1,0 +1,28 @@
+{
+  "model": "artifact_raw_labels_IN_SAMPLE",
+  "independent_test": false,
+  "full_in_sample": {
+    "n": 12036,
+    "actual_total": 257412.0,
+    "predicted_total": 256187.06934047333,
+    "mae": 2.7204759235418488,
+    "rmse": 11.190324779788998,
+    "r2": 0.9801353431408628,
+    "wape_pct": 12.720327030499623,
+    "bias": -0.1017722382458187,
+    "bias_pct": -0.47586385231717016
+  },
+  "overlapping_holdout": {
+    "n": 2832,
+    "actual_total": 77151.0,
+    "predicted_total": 77409.39057686835,
+    "mae": 2.9403373810063154,
+    "rmse": 9.47938016680291,
+    "r2": 0.9875831028578228,
+    "wape_pct": 10.793165951199445,
+    "bias": 0.09123961047611075,
+    "bias_pct": 0.334915395611652
+  },
+  "prediction_seconds": 1.1522512999363244,
+  "prediction_rows": 47583
+}

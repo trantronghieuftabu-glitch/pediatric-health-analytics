@@ -1,0 +1,31 @@
+{
+  "empirical_front_runner_for_user_review": "extra_trees",
+  "formal_gate_decision": "retain_random_forest_pending_acceptance",
+  "production_replacement_authorized": false,
+  "reason_for_difference": "Predeclared A WAPE gate requires 3 percent improvement; observed 2.980319286 percent. This practical gate is not a statistical significance test and does not imply RF is empirically better.",
+  "comparison_to_RF": {
+    "A": {
+      "MAE_improvement_pct": 2.980319286493396,
+      "RMSE_improvement_pct": 3.954779927360399,
+      "WAPE_improvement_pct": 2.98031928649343,
+      "months_WAPE_better_than_RF": 9,
+      "H3_RMSE_improvement_pct": 19.68621089034104,
+      "H3_WAPE_improvement_pct": 12.08916691490418
+    },
+    "B": {
+      "MAE_improvement_pct": 3.507109821922492,
+      "RMSE_improvement_pct": 6.958449267339048,
+      "WAPE_improvement_pct": 3.507109821922487,
+      "months_WAPE_better_than_RF": 11,
+      "H3_RMSE_improvement_pct": 19.53770412431505,
+      "H3_WAPE_improvement_pct": 9.282322721257886
+    }
+  },
+  "cautions": [
+    "One temporal split and one seed",
+    "Extra Trees worse for train support 1-10 disease groups",
+    "No actual in Unknown age test; only 36 encounters above age 15",
+    "1594 encounters in disease groups absent before train cutoff, including Measles, cannot be forecast under unchanged cohort policy",
+    "New-age pipeline is not a drop-in production replacement without separate preprocessing integration"
+  ]
+}

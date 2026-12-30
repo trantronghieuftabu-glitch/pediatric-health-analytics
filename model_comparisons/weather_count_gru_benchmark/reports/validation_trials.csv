@@ -1,0 +1,3 @@
+trial,best_epoch,epochs_ran,seconds,parameters,MAE,RMSE,Mean_Poisson_Deviance,NDCG@5,Precision@5,Recall@5,queries,valid_ranking_queries,zero_relevance_queries,diseases,gain,tie_break,Precision_includes_zero_queries,Recall_NDCG_exclude_zero_queries
+gru_h32,12,24,14.667347200214865,22237,0.6839073783861406,3.068971974888916,1.3633230823981106,0.6484290907296442,0.7069141193595342,0.0944812626360906,2748,2304,444,221,linear actual H14 count,stable locked M2 disease order,True,True
+gru_h64,70,82,60.37889679975342,34941,0.6983951574904117,3.382128822455739,1.8637880146550492,0.6917567086381133,0.7348617176128093,0.1016654882989983,2748,2304,444,221,linear actual H14 count,stable locked M2 disease order,True,True

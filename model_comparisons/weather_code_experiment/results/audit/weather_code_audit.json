@@ -1,0 +1,5048 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "weather_code_features": [
+    "weather_code_current"
+  ],
+  "feature_order": [
+    "age_group",
+    "gender",
+    "month",
+    "season",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "weather_code_current",
+    "temperature_mean_current",
+    "temperature_max_current",
+    "temperature_min_current",
+    "humidity_mean_current",
+    "humidity_max_current",
+    "humidity_min_current",
+    "wind_speed_mean_current",
+    "wind_speed_max_current",
+    "precipitation_sum_current",
+    "rain_sum_current",
+    "wind_gust_max_current",
+    "rain_day_current",
+    "temperature_mean_3d",
+    "temperature_max_3d",
+    "temperature_min_3d",
+    "humidity_mean_3d",
+    "humidity_max_3d",
+    "humidity_min_3d",
+    "wind_speed_mean_3d",
+    "wind_speed_max_3d",
+    "precipitation_sum_3d",
+    "rain_sum_3d",
+    "rain_days_3d",
+    "rain_max_daily_3d",
+    "wind_gust_max_3d",
+    "temperature_mean_7d",
+    "temperature_max_7d",
+    "temperature_min_7d",
+    "humidity_mean_7d",
+    "humidity_max_7d",
+    "humidity_min_7d",
+    "wind_speed_mean_7d",
+    "wind_speed_max_7d",
+    "precipitation_sum_7d",
+    "rain_sum_7d",
+    "rain_days_7d",
+    "rain_max_daily_7d",
+    "wind_gust_max_7d"
+  ],
+  "feature_count": 45,
+  "existing_models_weather_code": "NUMERICAL both families, 221 each",
+  "weather_by_split": {
+    "train": {
+      "rows": 12864,
+      "missing": 0,
+      "values": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        51.0,
+        53.0,
+        61.0
+      ],
+      "counts": {
+        "0": 1524,
+        "1": 780,
+        "2": 444,
+        "3": 8160,
+        "51": 1884,
+        "53": 24,
+        "61": 48
+      },
+      "unseen_from_train": [],
+      "anchor_from": "2021-01-07",
+      "anchor_to": "2023-12-14"
+    },
+    "validation": {
+      "rows": 2748,
+      "missing": 0,
+      "values": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        51.0
+      ],
+      "counts": {
+        "0": 600,
+        "1": 132,
+        "2": 60,
+        "3": 1764,
+        "51": 192
+      },
+      "unseen_from_train": [],
+      "anchor_from": "2023-12-28",
+      "anchor_to": "2024-08-12"
+    },
+    "test": {
+      "rows": 2772,
+      "missing": 0,
+      "values": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        51.0,
+        53.0,
+        61.0,
+        63.0
+      ],
+      "counts": {
+        "0": 300,
+        "1": 48,
+        "2": 48,
+        "3": 2052,
+        "51": 288,
+        "53": 12,
+        "61": 12,
+        "63": 12
+      },
+      "unseen_from_train": [
+        63
+      ],
+      "anchor_from": "2024-08-26",
+      "anchor_to": "2025-04-13"
+    }
+  },
+  "hourly_weather_codes": [
+    0,
+    1,
+    2,
+    3,
+    51,
+    53,
+    55,
+    61,
+    63,
+    65
+  ],
+  "hourly_missing": 0,
+  "daily_codes": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    51.0,
+    53.0,
+    61.0,
+    63.0
+  ],
+  "aggregation": "hourly nonmissing mode; ties choose smallest sorted mode; current=D; no weather-code history feature",
+  "contexts_parity_max_abs": 0.0,
+  "source_hashes": {
+    "weather_disease_ai_count_v2\\data\\splits\\train_query_ids.csv": "181a8a84be64b2fc64ceab744adefddd4877433da390c487fa4674067b8c4443",
+    "weather_disease_ai_count_v2\\data\\splits\\validation_query_ids.csv": "f09171ac42c6b68efc1cb7b2ce4069a80d4db35d29ecba1d561a3ddf2c0a8bd8",
+    "weather_disease_ai_count_v2\\data\\splits\\test_query_ids.csv": "2c536a615db278f381c1d13ad3a8cb90e8a92286a5646806d5574e763d76d986",
+    "weather_disease_ai_count_v2\\data\\processed\\contexts.csv.gz": "324eb23113bd6b3d83337de79248e114a6e292f8caff4cf74887cd022b1f24bb",
+    "weather_disease_ai_count_v2\\data\\processed\\targets_count_h14.csv.gz": "3eaa9d85f8c77728bd7af146808e70b3a2c3ca77ddf200d7427fc6d8d6b6350a",
+    "weather_disease_ai_count_v2\\data\\processed\\daily_cases.csv.gz": "93883d5c8450bcbff5af1987c6437be65ab1d2d7939e3e889b882df89c886876",
+    "weather_disease_ai_v3\\data\\processed\\contexts.csv.gz": "6559eafc8a73809d509e712ed2b5744827c37beedfab8bde4c38b6349cfc0659",
+    "weather_disease_ai_count_v2\\configs\\phase2_selected_config.json": "b17ed9b4b99ca677ff3ee0b7323f3ab4c24a951be09d36d9651f14bfbd4a40ed"
+  },
+  "originals": {
+    "v3": [
+      {
+        "disease_group_id": "1",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_1.txt",
+        "sha256": "e6560eb63faa9f87721816a19660ad0cf04a5ad890ddc0f02df8a69895927549",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "4",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_4.txt",
+        "sha256": "bd3ab17f61ddd0e00c5cacc9510937bbbaab627f51bbca15b75c0f08a973e964",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "5",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_5.txt",
+        "sha256": "dc2df5c4f952031188da235072662b7bc5c00e79faf60eff785b80f0602ce0ed",
+        "trees": 158,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "6",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_6.txt",
+        "sha256": "fe6e888806b4dac7d331fe1c26cdba3ac029d2ff66ad4d0c00306d2462b14145",
+        "trees": 121,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "7",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_7.txt",
+        "sha256": "92a806ad4ab31fa431673a7dd5de1b496b0e84f726e81cb1cfb97a2017e8fbc2",
+        "trees": 3,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "8",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_8.txt",
+        "sha256": "69b69a28d8f3c4907db101b5f2641946b07abd734c636170588a29613d445d21",
+        "trees": 90,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "9",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_9.txt",
+        "sha256": "ebab69ccbacad514ad8ef0a35a401920192f07dcad44462955c104f0da9cca4d",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "13",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_13.txt",
+        "sha256": "6a4a1648840d4884d49b4eec30b262eae51c3c6a10e3121a780ddaa8a089a687",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "17",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_17.txt",
+        "sha256": "de2984a5eea8222cbc46702e961c3005aa4ba1a6a543c4834e85b609b666edb3",
+        "trees": 67,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "18",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_18.txt",
+        "sha256": "aaa71163718aaed88ca33f97c06769dfd5f54fa475180be373ad6fcdfb07b0cd",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "19",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_19.txt",
+        "sha256": "9307f8225949183a95586d661ba59f39e25d262f9bd88ccca6b75ff15e9dd06a",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "20",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_20.txt",
+        "sha256": "9c0e873ea796b1dbb857a3e2fe9bf125d1b04137c16b9893be64927f928a5585",
+        "trees": 33,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "24",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_24.txt",
+        "sha256": "cfd713e666067518bcb03c93aa22a72093faaa6cacd6128e7fa7890144ad8a7e",
+        "trees": 20,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "27",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_27.txt",
+        "sha256": "3bc90b8fe0037c97d35615a0bd1245c8649899eef6ec11a058e604c6c12a3de8",
+        "trees": 33,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "30",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_30.txt",
+        "sha256": "4e9091ab76721fb82794b32295c00347fdd5943d857a4fc852fa34bc9e6887e7",
+        "trees": 13,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "32",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_32.txt",
+        "sha256": "6729ecd78b015d69ea177fd8579684f65d3efc9be1d2dc58746530a1a792abb9",
+        "trees": 90,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "33",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_33.txt",
+        "sha256": "0801360434b156d4dfc416cf7511d3c09b0dcffea0bb30c4ba6f47c4e25d3e0c",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "34",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_34.txt",
+        "sha256": "95dda01ee98d5a4c4334f3f307830f031c8fd2679f57d99caf10df33d62ad8ed",
+        "trees": 29,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "37",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_37.txt",
+        "sha256": "4414980f81cce3f7bbf416e79445b7915bf0b89163d427081fa976169362f0a9",
+        "trees": 39,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "38",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_38.txt",
+        "sha256": "f479e87ae00766878f653f992a9ae72b26484a66a42aa8af936e81f3deaf2ec8",
+        "trees": 5,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "39",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_39.txt",
+        "sha256": "f781c663071d69df812c6d1f7620a1532f01d4d58229da985a296789aa7a07e7",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "41",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_41.txt",
+        "sha256": "76d6c9b5aef2db08eedab53fc0ffcbc539c5926cc36646996de72d994364ea42",
+        "trees": 127,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "42",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_42.txt",
+        "sha256": "c28e9794fdc93c22ece8c0b08a2d8db2d04037c8a23ee178f175a48baecb1565",
+        "trees": 68,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "47",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_47.txt",
+        "sha256": "0e577465de93f52b516548a65eb1e76f70db74edef006512c83513f0f3e13d4c",
+        "trees": 199,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "48",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_48.txt",
+        "sha256": "7cd4a6c1dc85311baf8d5ae9846b34e4151a8c78220b5cf0c722a83d46ff77e7",
+        "trees": 199,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "53",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_53.txt",
+        "sha256": "427fa377df5eaa2b7901bf70ad601c38b80571640480ab93f34226c7fd1e236b",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "57",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_57.txt",
+        "sha256": "8e45100e44c60b2ba2d0b7873a2dfde8d0f855d0e591269541dce5fa5e409e04",
+        "trees": 54,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "58",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_58.txt",
+        "sha256": "3dbed29179832d8722dc264b5d134baa57eb9431d3b9549eb1d0f7018f01cb63",
+        "trees": 4,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "60",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_60.txt",
+        "sha256": "9cd51691ef4578b3657054d5dc929103f800ba6991fb6e9e345dac01270d762c",
+        "trees": 20,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "62",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_62.txt",
+        "sha256": "7e9748447461861284f14f2504831785f424c28b230633f9e0533bc5a8c67cbf",
+        "trees": 33,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "63",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_63.txt",
+        "sha256": "b5322b65501d339e813ef4aae6b7298e598c8dccda8b0bfa60956e26cf247067",
+        "trees": 53,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "64",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_64.txt",
+        "sha256": "516fecfacf5a8d36b5936e7d00b351da0e366946decc131e65aa28c38a8007de",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "65",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_65.txt",
+        "sha256": "3225b9b786c86ff897afb95efc5637fb66c74ceac6da2206e520ee5c00eca16b",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "68",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_68.txt",
+        "sha256": "c6be22ce1f61cdecfc5220dd62758c4a2d957e25d1bf8b6722d880f3101600c7",
+        "trees": 44,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "69",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_69.txt",
+        "sha256": "d8bf20be2ee5303b9cf12d8bc54cda20cc5abcd06be73faeaef2f7989b474dd4",
+        "trees": 101,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "70",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_70.txt",
+        "sha256": "a32de5f75bec347e247d75dc9c9ff70d200de78249ef40a69fbc81895d73b346",
+        "trees": 71,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "72",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_72.txt",
+        "sha256": "9f3c87aae82c8099ed25b9eb74ee9ee3d1697514ff6e07f2c75a322f85a0574d",
+        "trees": 78,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "73",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_73.txt",
+        "sha256": "e0b2aa283509b77b28ad576ec84c0184cb578e13cc08234335be4ba8b92085b7",
+        "trees": 198,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "74",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_74.txt",
+        "sha256": "b8bff5165ccbef9c9c3efaa47e69bada7b4411d32ab14226cb92f3fea66112e5",
+        "trees": 195,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "76",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_76.txt",
+        "sha256": "f239382f3d96f17025681f3bc58e3e66276b410970f35e9193d28e4392e5efbb",
+        "trees": 69,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "78",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_78.txt",
+        "sha256": "1b9c85c3caf91bb01cf357d7973dbd296e234e83d60b546dd7aea572aeb9808b",
+        "trees": 62,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "79",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_79.txt",
+        "sha256": "15b3b56d28744b4ec666899b0e4d4c1c8737f7d1189d03d67f5d97bf2ddccd60",
+        "trees": 95,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "80",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_80.txt",
+        "sha256": "55b1a95eded2a3ddad5f410657e44e839232ae6628edd62792dc6b0155adfd34",
+        "trees": 57,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "81",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_81.txt",
+        "sha256": "26eed73da94c39da7ba1005cf1ce7e9cd29d0d0e25174eea2bdcecfc25e42108",
+        "trees": 15,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "82",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_82.txt",
+        "sha256": "099e91a7eecba4b3024d60ae765616215219b6f7e98dc2d1a885bc3e89b2003e",
+        "trees": 77,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "83",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_83.txt",
+        "sha256": "160f6e5900457f4d25567b77eabfbc821f7c82583e0169152933868e8dd0ae2a",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "84",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_84.txt",
+        "sha256": "753ed8a5bbc4305e5691281b685aa62a68ad31ba3af04e1d587bf9b9cd096d83",
+        "trees": 70,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "85",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_85.txt",
+        "sha256": "94d236b886e40a59249f9a704d0af362a53b320f5884a823f46c2fcfc1e5b60d",
+        "trees": 107,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "86",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_86.txt",
+        "sha256": "4fdc12318b5f6d2f30b349f2cc9be4e86abbd790bb326a64948c606c92f6fbc3",
+        "trees": 100,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "87",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_87.txt",
+        "sha256": "848cf77c810d597fc3b49c98439bea4c4f62d7121c312916df340c0dc31e4cd0",
+        "trees": 101,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "88",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_88.txt",
+        "sha256": "dac6e677d49b5e69a7421f1354a73adc4c386d8103ff5effa817c5472e42c84d",
+        "trees": 36,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "90",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_90.txt",
+        "sha256": "51cae56f8c5c82be4d2f246fde55e3f0c1104023c5293640371e2444981f9eb9",
+        "trees": 57,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "91",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_91.txt",
+        "sha256": "3a55e9e3d752fc33b4c2ab5155e10d9061a0ca9ac5a39944595201649626a8f0",
+        "trees": 67,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "92",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_92.txt",
+        "sha256": "00754bbb5722adb01ae632971d5407ab57d441036ea01216a858612fabd47f4c",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "93",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_93.txt",
+        "sha256": "19b39d2f8eb63985dee60a67676abdabff73f10defe3193c2e82e3ba70b23255",
+        "trees": 117,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "94",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_94.txt",
+        "sha256": "85808d2891005a186de8a3bcfff66492079b97d16ef14e0107c359b893866a91",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "95",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_95.txt",
+        "sha256": "0885d6ad524f9395dc27b45fcfba6a351c5cc21be214c1dda3b192ed1057a3a2",
+        "trees": 47,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "96",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_96.txt",
+        "sha256": "0636a2b535fc8cf220ea5caf92b5c5ad9ccce1a789c43779697fa51cc0a97dda",
+        "trees": 119,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "97",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_97.txt",
+        "sha256": "7d8cbeb3539c9fca19f01dbda29f4ecb461dd3144ec038cef77e7146314f6b47",
+        "trees": 67,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "98",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_98.txt",
+        "sha256": "95417872d1970d2d70a4b95aa4f989c7e457f90f1897dac51d7ce362748569dd",
+        "trees": 76,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "99",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_99.txt",
+        "sha256": "5d02339d74bcb42b36ab0361c48d473afce5b17c5dc3e3546d479214b275a713",
+        "trees": 92,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "100",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_100.txt",
+        "sha256": "50d31e89edd8a48f6ed32b421cfde01b918d69cfe7b67d366249240038ffddcc",
+        "trees": 57,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "101",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_101.txt",
+        "sha256": "d849052cc6e9d7418d4c7ba09cb1094d52edc107ed154b7b4c22debf80384e10",
+        "trees": 198,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "102",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_102.txt",
+        "sha256": "a1cebc157dad1e816fb568829312c38b9839325986118174e439cc5de87db009",
+        "trees": 38,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "103",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_103.txt",
+        "sha256": "72f9f2a8b7a05704af15e6456ba65bdf833300dd1a564b35e2cb496b3f2c099e",
+        "trees": 11,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "104",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_104.txt",
+        "sha256": "1a111ac6500fa849b3395dbe7bde7458ebcf7ea1064b3324739572243ddccf79",
+        "trees": 35,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "105",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_105.txt",
+        "sha256": "60195c904aeaa3558045aa7a616ab689161ada94705caf38c7f0ee33d95b8a58",
+        "trees": 76,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "107",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_107.txt",
+        "sha256": "bde9e18f255391b05d052e48388eccd112c6346597518f4f8e55c6998b174108",
+        "trees": 128,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "109",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_109.txt",
+        "sha256": "09174368ab55838718c7f28a508a9b5bd0131c7c288cbd5447c8f15eaeec491e",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "111",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_111.txt",
+        "sha256": "b12f43338c8baf2b87f59348e05266b30271441fa35ecb017f54e2b4581a90f0",
+        "trees": 111,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "115",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_115.txt",
+        "sha256": "22126339b52baa6c12fd45e0d276a6aa35ae00343bf474fc1674a35ca0073369",
+        "trees": 4,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "116",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_116.txt",
+        "sha256": "c9f9c8e050933bb0c5bc4cc939abbd210f671b51a680c7752754a68cb5e2976c",
+        "trees": 20,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "117",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_117.txt",
+        "sha256": "18373aaf2fd8023c0a8b389b166038aaeec3ba6a1c5618ea5bdf03e5dbd82a9c",
+        "trees": 47,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "118",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_118.txt",
+        "sha256": "0c931c858681114e6dee8957f8d582bfeeaafaaa018b4da5b1ec16360ad92c96",
+        "trees": 33,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "119",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_119.txt",
+        "sha256": "84baff7cf873b63417d251d3356e057b368735295718f200e42bb542436df83d",
+        "trees": 44,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "120",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_120.txt",
+        "sha256": "44d44d4a2a2ddf82be0fb5ed6ec0e0cb6f253ddefae85893562094241a8ec255",
+        "trees": 54,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "123",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_123.txt",
+        "sha256": "95f77d1f4513f68900a1623972ab48db6c3958c8ef2dac5df4977e541db85049",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "124",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_124.txt",
+        "sha256": "d985920af1ba6058167c7bea1a2b5d92a78c43d0787f9893ebdd87a4e34f1d1f",
+        "trees": 145,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "125",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_125.txt",
+        "sha256": "e5629e3d6e25602f50c896f603a1ab54eca2a0e42f1fded32a2f5e0fe8cfa0eb",
+        "trees": 55,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "126",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_126.txt",
+        "sha256": "dfec47104634bdf7e9ca889de6dfaa698f50cb793e9c17eaa25471bda029fce1",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "127",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_127.txt",
+        "sha256": "7a689baf50f1c82809a2f41ea12a231d695bb54d031537f4fae796306d10ca53",
+        "trees": 33,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "128",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_128.txt",
+        "sha256": "9657b4d58d28cca158970d3af99554cecf49c98c0e36c02fee5ff9d90923a760",
+        "trees": 49,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "129",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_129.txt",
+        "sha256": "78741f27419df4a0c8134cbfeff485463c0da37011abf1a9cd1204b40289cbae",
+        "trees": 81,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "130",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_130.txt",
+        "sha256": "30bc40d83f56427a2d9c9f9fd867db3f29aaad77d234c8fedd1fa39c0509b40d",
+        "trees": 148,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "131",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_131.txt",
+        "sha256": "efb30c524fa627eb3e3e7f01e778142bc2aa38761e764e20b439cab0a58c37c9",
+        "trees": 25,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "132",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_132.txt",
+        "sha256": "9c0c1ab064c180ef07ac14a818b35f25b1ade4cf050b821ba7549a79b0e7f95c",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "135",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_135.txt",
+        "sha256": "1178c22c86dfac55d843e1c6de79505e09e2f776df1e20794b730a86722544cd",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "136",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_136.txt",
+        "sha256": "51b84986171ed7df8fd27c4fc2ce491eb191c5b6475ae4be75db1f2a93e5f300",
+        "trees": 5,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "137",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_137.txt",
+        "sha256": "6044b4366fc95411f20c0c069557e7f6d748ab3a3c7e54f095868c456cb5a0bc",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "139",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_139.txt",
+        "sha256": "19ec117b4c58c88bf76a7da4071582eedbb9a4c0b23a2bff36d5524d9c731d98",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "140",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_140.txt",
+        "sha256": "ba7170c002f9ac15e778eea160cffe408fb67bbe13a3bc15e8b458676fc6caec",
+        "trees": 51,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "141",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_141.txt",
+        "sha256": "3a4e4ff1228c8f6fe9cc9bb7052c278aa807afc13a77c3dc3e71056c091e53a1",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "142",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_142.txt",
+        "sha256": "6a698b6085ebc9c4dd68835cb42b146f2b463f3f65bd76433bf6edb9acb6f5e1",
+        "trees": 49,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "143",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_143.txt",
+        "sha256": "2b87c23c8db41586ed3bbdbb001663c46376596ebca0cd708ed14741ad4b119a",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "144",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_144.txt",
+        "sha256": "98a2bd58c5be8556b371008a04ce6eaf1f92c30f0d1045618fdaff8b211edd95",
+        "trees": 24,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "145",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_145.txt",
+        "sha256": "4aacfcd95fefe72a2ce158fed54d2ba56adef4bfe2b852790ba67160006b3a13",
+        "trees": 25,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "146",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_146.txt",
+        "sha256": "26b9878897560aaf379502dc03a510cf10233721e40820b20840b4da3c06397d",
+        "trees": 10,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "148",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_148.txt",
+        "sha256": "d5f9766456fc204f69295dfd92123f18a232e93cf5ddf2fdfd9c2062d3645385",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "150",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_150.txt",
+        "sha256": "0ebe7f8190f204756fabdc3a3915733f0c53a86918e76e6d4bb06c52f768e1b4",
+        "trees": 24,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "151",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_151.txt",
+        "sha256": "8707b858a9412900214982d44cbce24af9a8506acd490d9bd49e926cd4f7ed33",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "152",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_152.txt",
+        "sha256": "91befc8d21baf17ee82c0833c6a1d3544de0a1ad29b5c5937847443e5ad7f91f",
+        "trees": 39,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "153",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_153.txt",
+        "sha256": "4b44cd11535a28887d87903d299f69e8b6c921b0f12fb02497aa853d19effe48",
+        "trees": 31,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "154",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_154.txt",
+        "sha256": "d9e9f6534e8e532edf25610ae088a4d2e226bd8bd17e6d88e46687206bf8454b",
+        "trees": 30,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "155",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_155.txt",
+        "sha256": "d606e0b2bfb1181303a8fe0a9fe4aeb569e52d33d38a82f26036e8cc2075c71f",
+        "trees": 16,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "156",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_156.txt",
+        "sha256": "2b848563c126fef32011e7043f4f539e538a159a2f4555ecf1f20c4949e94dd2",
+        "trees": 86,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "159",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_159.txt",
+        "sha256": "113f33b7ddeef449dfb3b9d75758d4ac8cfcb97c68eb903918abdd068ce6d135",
+        "trees": 6,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "160",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_160.txt",
+        "sha256": "c17d231424a23f77742289db29a4b52910d3c960555bcdbd8741357b8ca12e72",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "161",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_161.txt",
+        "sha256": "2f01986f6742d3a4ee845e6251b337f904dc7680f038fd5121bed1277e58b7d2",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "164",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_164.txt",
+        "sha256": "58c9510ce71b78e88274c60a03a57a4b86159fa239a2659e2e1c290c03c950df",
+        "trees": 36,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "165",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_165.txt",
+        "sha256": "da324f504b50e79f2fe7052f509ef4847979aae596b823fa595b7013160a31c0",
+        "trees": 65,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "166",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_166.txt",
+        "sha256": "cd2af205fc31cf0ce3623ea5539ca198636f026a0a4931cdf6bcaf797bd50ba1",
+        "trees": 87,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "167",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_167.txt",
+        "sha256": "e6f9686569bb4607d02dc2ba9b72dae608cfb454fd5d9262b596287b794ce74f",
+        "trees": 194,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "168",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_168.txt",
+        "sha256": "8358034e89ca85ccf06bc01ff2b2e69505e508a0411fb6ccbfd94786b4738223",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "169",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_169.txt",
+        "sha256": "b4c7f0f6dd23b38655f823ea79ea83ac8e0f217ceba788deafba6b6a96272b7e",
+        "trees": 108,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "170",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_170.txt",
+        "sha256": "d05f19568f68d00386de92dc889c177cfc0f95d04180de81c2c8b17280985ec1",
+        "trees": 92,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "171",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_171.txt",
+        "sha256": "042002a63597f4b12a2b6bc8730686140075c2d62f8a8c58c4934224273b40ed",
+        "trees": 4,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "172",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_172.txt",
+        "sha256": "200ae64e3e55ddd4aa0b72336f99af4bcccaac0220f1ec2142238d38fdbdae54",
+        "trees": 4,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "173",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_173.txt",
+        "sha256": "af623a343e195a5838a8758e4c977d3248dbc55e85d298b87287b6dc21633a3b",
+        "trees": 127,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "174",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_174.txt",
+        "sha256": "0376d008161e339dd79087efc8ec701ffc11af1d79f407bf4a054fb92e8f4900",
+        "trees": 37,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "175",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_175.txt",
+        "sha256": "140ae1e91aa2d6717646d97f403498817313be73f4f7cead89f50a0c4995de47",
+        "trees": 9,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "176",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_176.txt",
+        "sha256": "c1862b1e72a012ae91ae4132a9d7ad0fe6509c62249970bea87b30afc56f9eaa",
+        "trees": 119,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "179",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_179.txt",
+        "sha256": "571c449ecc8468c31f7f017c35556c4273e7fe7f65b7af8f5667ab1c9fa89c7b",
+        "trees": 30,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "180",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_180.txt",
+        "sha256": "44fa60d8fd2754269dac61ff89a73f776f10ccec4e816db546dbd10452692225",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "181",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_181.txt",
+        "sha256": "bd0fcfe51c6045906a94aa44194833c4dad37d1450b19f335572cb22ab705701",
+        "trees": 51,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "182",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_182.txt",
+        "sha256": "cf193ebab5103005de19f36a1519c0d560019c0749ef57f5e3708128546d698e",
+        "trees": 53,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "183",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_183.txt",
+        "sha256": "8878bf9aea89c84319c2378cc24b0618bb29bdc1489dd76af9973473b7075d66",
+        "trees": 98,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "184",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_184.txt",
+        "sha256": "57460aa4806d6de01fa18a8b5be65e9a8652ed49ff25181571d00e04cf4d672b",
+        "trees": 67,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "185",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_185.txt",
+        "sha256": "df026231076b97f9baf4304fd4b28b78baa5cb7bf7af7f3eb605d3c518466238",
+        "trees": 105,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "186",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_186.txt",
+        "sha256": "9e4e016e407769f1bdc9cf849a66c77162e3c1788b403104f6da0a08848de803",
+        "trees": 104,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "187",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_187.txt",
+        "sha256": "a8799ce461264d6a73672fe611d7d33e9a60076cda7fd2d891577d842a448d7c",
+        "trees": 96,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "188",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_188.txt",
+        "sha256": "c7dfb692f77e603aeebf4c13cfd6c1a61566586930303a8e96beffc1a768e3fa",
+        "trees": 50,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "189",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_189.txt",
+        "sha256": "9a7d68e563b590d04f001f00b493a2ba0fc52149a8c147505a5db56137f9f8e0",
+        "trees": 70,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "190",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_190.txt",
+        "sha256": "bd254fe2a6ca26219602d23eb7d6d3d5e8bc8e7aedd4ccc7cb4a01c19059506f",
+        "trees": 115,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "191",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_191.txt",
+        "sha256": "2e96d2308aad96d90e114a7c9bd173cf65d0e41bfe99ee458715423aadf8b48c",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "192",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_192.txt",
+        "sha256": "4b7f8cc2527503e6e0985410f6b9f6f27c61fd22fc46d553a3055ba829a9f5ce",
+        "trees": 81,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "194",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_194.txt",
+        "sha256": "481484c623b146309145514df97b242ccaf8f20c3c5cf6aa205878040fd19639",
+        "trees": 123,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "195",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_195.txt",
+        "sha256": "5959fb7da6a8b5e6bba32ce84b4f20a35c163866e4eb1aca07d3aa5c84d606b9",
+        "trees": 7,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "196",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_196.txt",
+        "sha256": "0e96407bf129d10fddd4c22fd917749415facbf79a5ad4aa73bb2af06bf3dfee",
+        "trees": 54,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "197",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_197.txt",
+        "sha256": "a82c711a1cec615f1c8c0f28acdb372fb0f5485af6a5c562787430cee7f3dcf5",
+        "trees": 60,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "198",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_198.txt",
+        "sha256": "eb9ad53660050440e4690ceeec9c943bdaeda54edbc2cf2a43b246a153386a6e",
+        "trees": 98,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "199",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_199.txt",
+        "sha256": "e409ab166013fd4e3569e1fbe356bdd5c5beab538ac0c844e50c149f2a10c980",
+        "trees": 101,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "200",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_200.txt",
+        "sha256": "8c19a7c80ed640269f30c389aeddd69c2ebb56f6c286c8106325bc29c7bc380c",
+        "trees": 49,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "201",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_201.txt",
+        "sha256": "1be5b3e0b406d73562ba10ff2cf937373164f623da83da3404c074aab397c78e",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "202",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_202.txt",
+        "sha256": "32d24c344bb99cdd6b41b62bf436b803ef1f8786fb9fd6c8c31e4a1c875fdf4d",
+        "trees": 63,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "203",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_203.txt",
+        "sha256": "83931975b61e75715185e18bff4139ff72e62354d8c4929bf64650cbbdabc501",
+        "trees": 47,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "204",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_204.txt",
+        "sha256": "3984f52a5e0ed0f26e665b05f1726481a7d9a87695d60890cdc277e822743d0a",
+        "trees": 102,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "205",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_205.txt",
+        "sha256": "c341ba2670dedffdc8ed7abaad2c42eb8d8ebb3c58cf36d41727ed5b5e0bcd7d",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "206",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_206.txt",
+        "sha256": "2d852e00ac243f549f32602b508f8e7312db4ea32cca7a766fd935ff38306bef",
+        "trees": 71,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "207",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_207.txt",
+        "sha256": "6e7d4878c7933b4651b73f7ce5cb505e56174493190fe09b7e30e781e4733428",
+        "trees": 55,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "208",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_208.txt",
+        "sha256": "bf9f8264008d260a399ebfc888433c15435ef4c2d3f6855b3bd3258cd8913202",
+        "trees": 6,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "209",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_209.txt",
+        "sha256": "0a2d9f55cec2d368c6d8012cb33d23edde4a0b4c86dbf36b2c09db301395ad4a",
+        "trees": 75,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "210",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_210.txt",
+        "sha256": "ef9a467910960d1a3c93161ba75e07a7acb2ee1884d3509d8e7052196052a810",
+        "trees": 28,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "211",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_211.txt",
+        "sha256": "c12adff2e49674cbf123293b6c011da8489654eed70f0ca23d80982fcb384465",
+        "trees": 66,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "212",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_212.txt",
+        "sha256": "05054b0f2b0035979b6936b40d9454eaf528f4ba207317e990c4ede93b2ae415",
+        "trees": 92,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "213",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_213.txt",
+        "sha256": "d122b40bb45292c8beb0025d59b1f26b99a85c5bc8c61446c8b4433fa6fdc255",
+        "trees": 29,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "214",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_214.txt",
+        "sha256": "0134054bd507d5cdc00672ff86535390154260f95169659f24bf9aaee733af0e",
+        "trees": 99,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "215",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_215.txt",
+        "sha256": "ed46c0a3a62f783363fbf181521becbccec773e9bb6a6d69b697eb7092fa4e27",
+        "trees": 19,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "216",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_216.txt",
+        "sha256": "2a4b68ab91dc5fe792bf4154ee9b004bfe3e35844209503dbe837307cc1a0e65",
+        "trees": 52,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "217",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_217.txt",
+        "sha256": "e9d250a656e08eb08f001d44e772b5cbce36a9020e1b4f41fa4e366d2779b7f4",
+        "trees": 93,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "218",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_218.txt",
+        "sha256": "1517aabb4ba50a0db0e3409879bbcd8ac3728324a8c6e2a1d8ae6b477efe05a5",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "220",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_220.txt",
+        "sha256": "38edceda654a4e7b9a553950754b0301180982947beaf7007c133c26d66feaf7",
+        "trees": 95,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "221",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_221.txt",
+        "sha256": "c267982b7e54e5f40396e0b33560ccee050899e243f564bec13cfd4801bae0f6",
+        "trees": 117,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "222",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_222.txt",
+        "sha256": "e100da4ebcab67e588c4cd798581936eff30575643d3a6c8e7b64e6c013b1180",
+        "trees": 146,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "223",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_223.txt",
+        "sha256": "fcca2d5ba5527e9260cdfdebe70ba7e6c4d0ec15209c18847297973400c2fc08",
+        "trees": 18,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "224",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_224.txt",
+        "sha256": "293fd5d871b13950b4045b28b671fad98cd538e3867780a32b74bfe5664ed219",
+        "trees": 52,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "226",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_226.txt",
+        "sha256": "0e4fb49ed15a51f59ecd25e2eaef6c04233510a23432482c4d7ce4d8a2415dea",
+        "trees": 37,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "229",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_229.txt",
+        "sha256": "32ccf80dc3d83f5232f70724a581013d0686eca79b7280c8aa5b2119bd956aad",
+        "trees": 74,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "230",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_230.txt",
+        "sha256": "052d12fc69b2e89e10de9fe4fb557ef361b2f7937eda831b7268421f6c3b9733",
+        "trees": 36,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "233",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_233.txt",
+        "sha256": "05cc3c8725a1adddee26001b4d384157fa2522863e1d24de99dc56580516ec5b",
+        "trees": 75,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "242",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_242.txt",
+        "sha256": "1c78f1fab8e80860f603b53e604ce59c9bb3725ffff8dda79fa3fc8443e27934",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "245",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_245.txt",
+        "sha256": "5806ea395b55c12e9c1388b4955d048b762d86b539394b3131913668c4074b2c",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "246",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_246.txt",
+        "sha256": "d6eda0b853dd0814b6b2120b89953f141a9e3c48adf868e4ff2d86238779f6e7",
+        "trees": 65,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "247",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_247.txt",
+        "sha256": "570030b5c6f9c74d116b17bf6b28382256ee8caa3a0c1249c625a068f6944725",
+        "trees": 3,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "249",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_249.txt",
+        "sha256": "62089fdaf09077d74bf7c07e779f450e524f202fdebb1de9373c23efdb6abd31",
+        "trees": 37,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "250",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_250.txt",
+        "sha256": "b7f7716d8e716cb59c0c1375038fcc3bf9e0b5433803577e6184266dfbc3abde",
+        "trees": 199,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "251",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_251.txt",
+        "sha256": "fbf83652941bc2a6403abc05cadf3a12504c367d24555bd21080309c439b6308",
+        "trees": 78,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "253",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_253.txt",
+        "sha256": "adefe5b8cd0635240ba6cf6967edbb277544e168ab0f8067df5d5afbf88581a9",
+        "trees": 187,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "254",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_254.txt",
+        "sha256": "e2f8d3a4ee65211844de51aa83dd4b7821b9be755bfd8c37c1fadfa979fffb13",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "255",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_255.txt",
+        "sha256": "68b31921cbcf24fba972f8d0437a73872a0adddba7926cea02d1190bd736e03f",
+        "trees": 37,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "256",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_256.txt",
+        "sha256": "e8d0ad21dc00ffdab5436e76f068be7b938acd2ff8eb3dc8e89071bca21387b8",
+        "trees": 97,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "257",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_257.txt",
+        "sha256": "5defcaa53b2a8f02b979bb7ab17e0db08798bff9d7c374a5aa23fee8e58f707c",
+        "trees": 74,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "258",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_258.txt",
+        "sha256": "2d865179a8d16f81500a2f47ef799bc35d05828f8bab74a57784b8c49ee0b1af",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "259",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_259.txt",
+        "sha256": "d82eda31a2bd62f3c687b23aa4daa29a4db11bd8f5e3e90385d69049f5d251af",
+        "trees": 194,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "260",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_260.txt",
+        "sha256": "37e6e82a9426038ada5404ae7355f673ca5091aafd371fec8d1327e4fd60b180",
+        "trees": 103,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "261",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_261.txt",
+        "sha256": "4d1f3cf1c66dc6f80610fdc2bf033a835d73497b607c21fb87303cfeceeedcac",
+        "trees": 107,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "262",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_262.txt",
+        "sha256": "f317fedaf55efb7dc585d64c433c0373c45168184d45d739b03c524aa6e4cb01",
+        "trees": 55,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "263",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_263.txt",
+        "sha256": "4e91a8a4e09d0098c5c5025380273e85fe35388d222f0e9c4ce19125d7672442",
+        "trees": 39,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "264",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_264.txt",
+        "sha256": "7864d51f0b2771ff829e84b77d3cfff9105961105a4cccb6f4a71b6a9b84e0c2",
+        "trees": 67,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "265",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_265.txt",
+        "sha256": "dc42729dd7f3e29591e03936a0d4324acb31c9d3363e71878423fccf6405c4be",
+        "trees": 149,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "266",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_266.txt",
+        "sha256": "b9ac3b981b27d660062f4f0e273b7eb98214bf48a14b783dd1edaf42c9eb1fbd",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "267",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_267.txt",
+        "sha256": "1b3d92b0cd8eeabea1483b1c16dab919e7f8ce1786970120eb996e2db1c0b159",
+        "trees": 72,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "268",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_268.txt",
+        "sha256": "b9c452666227111e88c7d1f4fb8b8b6225006c952c780c9aeaed52988e931193",
+        "trees": 37,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "270",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_270.txt",
+        "sha256": "b59a3b2bf979d142e88448aeb2925cb8f01b04169e408c9555212b5c97f6f745",
+        "trees": 71,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "271",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_271.txt",
+        "sha256": "3fa78f0bf9b84d8dd0c4d52c2d0b08315c185c1dcd19d047296612dda69e331f",
+        "trees": 30,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "272",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_272.txt",
+        "sha256": "985aa2b2af12f6f81069e295fbf7108dd2ab266a882250b052c9477e45796dec",
+        "trees": 17,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "273",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_273.txt",
+        "sha256": "0facbc42489cf924c5d6d7222bf8c8c014292d25b5dbaca05eaf1e832074b5a2",
+        "trees": 81,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "274",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_274.txt",
+        "sha256": "4781baad018a158a1f61aee88551ce4eac763e8ce4a6af26a4b8efaff362fb66",
+        "trees": 200,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "276",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_276.txt",
+        "sha256": "1a80661a907dfb334af5bf915bb5d4e68bd0632bf8341db69089b0aba3e2a4f0",
+        "trees": 7,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "277",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_277.txt",
+        "sha256": "02287edd8edbae31068238837cbf32b0abd675b45c53a0da54e47ea497cf96f4",
+        "trees": 6,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "278",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_278.txt",
+        "sha256": "688ea2cec0c7a15977c9610855a8e7cae9a91a3b893c7e87884982dc13d15395",
+        "trees": 88,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "279",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_279.txt",
+        "sha256": "b710116fb85c1e55f7b84cf29c2a13af87817d01bbcedb99ec2db02e085bcfe3",
+        "trees": 18,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "281",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_281.txt",
+        "sha256": "e6aa6e82c225edb10f8ac283fa1cfd99eed8b82d54e6ba7bda6df5da0622a0e3",
+        "trees": 76,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "282",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_282.txt",
+        "sha256": "79b41880a9605d0bfd0f4942c9c61af4b9be2a93c2f8ee457d13e6fa1a6c11cc",
+        "trees": 81,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "283",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_283.txt",
+        "sha256": "e54857fc9c1806f874e1a64e7eaa234ab94f26b33ad494bd72facb66f663a6ab",
+        "trees": 67,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "284",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_284.txt",
+        "sha256": "7706dfe8f9dc865b79ed99802c4dd76b0b4417cf049ab6685cd48c2432bcb118",
+        "trees": 4,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "285",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_285.txt",
+        "sha256": "74053e6f7744378aea3dce58f6b7f8237b738a43abb8f33ccfe0720b37b5f8fa",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "287",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_287.txt",
+        "sha256": "7cc984325cf0abed3dc1698b24814a7033df5adcb76ae69386875efc59abe025",
+        "trees": 32,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "288",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_288.txt",
+        "sha256": "189a2f3ebededfc6612dac788292693af614ad0939e8f6317e7a52882fc4746b",
+        "trees": 31,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "289",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_289.txt",
+        "sha256": "68d92542be8ae87db8d4dcebed3e5480d7f09f4e0b0377ea3928e02a66e3591e",
+        "trees": 32,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "290",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_290.txt",
+        "sha256": "c41b436fde2c02195dd51b1e68cd4669ee71cb631fcac93cf7d926466ef8ba24",
+        "trees": 196,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "291",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_291.txt",
+        "sha256": "3d142db88da8b68af4af0c2262b3cb10f466a0ac27e345a48202492647b0e1cb",
+        "trees": 30,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "292",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_292.txt",
+        "sha256": "97d4969fb86edc778e66e3e0f467f213e8235ac850839876217526c14e69e7f0",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "296",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_296.txt",
+        "sha256": "a7d37e0c94dc64742ae5701bb685c58b394b59b0041a019956a4fe9862ad5940",
+        "trees": 6,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "297",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_297.txt",
+        "sha256": "0c4b98f2d4943f6d0eca7c8f669c19863fa7d69fc8935461db4eae9617389b71",
+        "trees": 197,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "299",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_299.txt",
+        "sha256": "751d30da16cdc9c50abd2027bd044d7ea75747162cbba194298ef3b091c3e942",
+        "trees": 39,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "300",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_300.txt",
+        "sha256": "2cd8c96a5ffba88a3d5933042d9b6806a4f1cd3792552b0d52dbe0d9dbf3d0e5",
+        "trees": 70,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "304",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_304.txt",
+        "sha256": "1682f8ecf3b3760bb540140c5b07c8f4bc35ad32f1060ec5878ee576e6e2bec0",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "306",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_306.txt",
+        "sha256": "8c210fe821c588823c0857b7b1d02694bcae166a37092c5adb998cb137b2664d",
+        "trees": 16,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "311",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_311.txt",
+        "sha256": "d30e0c4225c25350456590f4a6e8258e20b0f14d13981ed301c9d38e9411850a",
+        "trees": 65,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "312",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_312.txt",
+        "sha256": "b44a12f5a79e540306f2a7613146cfc49ccbf92e80a7070db57a1163f7b56ac3",
+        "trees": 50,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "313",
+        "path": "weather_disease_ai_v3\\deployment\\lightgbm_h14_weather\\models\\disease_313.txt",
+        "sha256": "d4c5128f55e3be1e28fef7e25e1eec464917f390bb07dd16ca1a8719a48f6b1a",
+        "trees": 21,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      }
+    ],
+    "count": [
+      {
+        "disease_group_id": "1",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_001.txt",
+        "sha256": "1d88340d36c697d9f23ef2eb79fd14701e526658bbf90c40a6455e8baf9de099",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "4",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_004.txt",
+        "sha256": "b3a86877ce7181d81fdc44fef51f2d2f6f017f9ecfe1c2c742dd8d9ac27d14f4",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "5",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_005.txt",
+        "sha256": "23fb5fe7b77276e8fdd1dec8b5f9d095f2d3222930f287a6171bc0fccc189efb",
+        "trees": 183,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "6",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_006.txt",
+        "sha256": "bd2614af2449a2a1d8072dd3456e04048c1e99e07c5e7b4ed6ec72a7076deea1",
+        "trees": 152,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "7",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_007.txt",
+        "sha256": "4cb8a0e1d316733d189be685ad1bf66b049d8b43cd7d4a32b5ad68738209b376",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "8",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_008.txt",
+        "sha256": "7decc27edd1bb8ea46e670f9c6a46cada2b1ab617d46658dbac1e5b2455a6c70",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "9",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_009.txt",
+        "sha256": "78f0e9acaadf5a0818e4c36854e558ff90f6698c7bcad494400cbaa052e19af9",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "13",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_013.txt",
+        "sha256": "33743a90d19fa2dec5fe25dde878b5b733c6f72462a017e32e535a8acfb3f54a",
+        "trees": 994,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "17",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_017.txt",
+        "sha256": "13b07f8c850c750b170db8cbb6e98d790b3a285fdd4c7694790669a050216fb7",
+        "trees": 614,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "18",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_018.txt",
+        "sha256": "e903c5bc74499928b15a8e2f02f60c2d155074a100cd73f13fb4fcaf245238e5",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "19",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_019.txt",
+        "sha256": "794dd2148a83a4661436155e172c2efbf48109ed89ccc04f52f7661d0118f011",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "20",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_020.txt",
+        "sha256": "70663bcd49b36c1ee4a8d17dc6e239f15573de251b08ee739fe170a8c976472b",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "24",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_024.txt",
+        "sha256": "b355779e8a832ec3bd81a32638223ff5705513b49c4188530c0fddce65047b04",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "27",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_027.txt",
+        "sha256": "072a082453cddd678640bdd25d3d3c42879554d2fcd53ffe2b2a4d03490be1d4",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "30",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_030.txt",
+        "sha256": "103df1a8a96a471b93259af3f3a3892f565b3b92483a541fd8cdf301a7295d84",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "32",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_032.txt",
+        "sha256": "d450c003e46632027b114ced8f788c186352a8c06cfbbb9a986c1bb6fed751bb",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "33",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_033.txt",
+        "sha256": "6bfdb7b499ae4986e85310565b40459d82f0d37e1c750501ea42ef221220725f",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "34",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_034.txt",
+        "sha256": "8821b4db36150d293260d90c2f561831f952bd33841bc85b3800198db492bf61",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "37",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_037.txt",
+        "sha256": "186302811de19e62ff80cc01ecb6956aaca15ffae0423238a9a4031e125682fe",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "38",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_038.txt",
+        "sha256": "9b4a5d5d0c44280856e43accb6b657ae8788e240f45955497c4227fab7f177ae",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "39",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_039.txt",
+        "sha256": "758a09e5bc1fb920d6e06b41ea1adb95693591cfe2f23ab4d7bdd72d930a255b",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "41",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_041.txt",
+        "sha256": "1d86327ee97270b6a0758bfb1042e36432ec1f52cec4187b890f5f86c39fd60a",
+        "trees": 130,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "42",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_042.txt",
+        "sha256": "d20ae163f4f7d3b5bd6116f41c5cc587e4ac08b5ce46c317145147cb4c716e2a",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "47",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_047.txt",
+        "sha256": "3bb1388ad95815e58b9b5c7033d8d1687936e9f82f3a0c377bcb855b0aa4f975",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "48",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_048.txt",
+        "sha256": "d4f82d7f6036e33a85afab1f1e25e11cf29efb7826cc4ff68387a289a8bbbd18",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "53",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_053.txt",
+        "sha256": "516cf6fc0625566c7b881d6cf30c8724410dc2a933d71e895746d858a0caee93",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "57",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_057.txt",
+        "sha256": "a1a06a967b342dfe8d2b464e37a741a4f4c7ef7d869caebb6020c07b71135bda",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "58",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_058.txt",
+        "sha256": "c67ac872da6591e5a067daf43ac4fd3e3c710b5879b402b3305b67767904eff2",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "60",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_060.txt",
+        "sha256": "017ce6cbf6d7da52133700810a75a692dd6c7bc543d6db34caf9973f130d2a1c",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "62",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_062.txt",
+        "sha256": "9d07069ed023ee15d3bdb9129d957e6c7a9188974955ce6230f2070308727700",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "63",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_063.txt",
+        "sha256": "4bb02e53e57ad8b8a2a2690c7a5aa08fce913b782ab081f108ef5cda9fe29d1e",
+        "trees": 194,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "64",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_064.txt",
+        "sha256": "f8a8ab34c4a62ea57369e3f12bc22292d041f0264064b4ac5515065fd5a75397",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "65",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_065.txt",
+        "sha256": "88d9f99198b4ff1aacc04ddfc83d512f7bf030c6c1e0c08e3176b4b79e870890",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "68",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_068.txt",
+        "sha256": "cdb280acdbaee77bf60b75c871301d0bae2ce6cca50d9b4aefdacfcf0f57d863",
+        "trees": 149,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "69",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_069.txt",
+        "sha256": "422d200435da2d39f2922175e4025cbc3506f34966f5db926fe12dd82bfe8152",
+        "trees": 224,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "70",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_070.txt",
+        "sha256": "aae304271bf57c86f7bc0db006d721e7e4b09a6d422a5fdc2c3ef020ee0c5e43",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "72",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_072.txt",
+        "sha256": "a91a69ba53bd87730211411658d0320943c274696867de6dad75c9eb810c2f85",
+        "trees": 163,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "73",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_073.txt",
+        "sha256": "d6faff327075e9f89e86476709a38e4d4fc67b777ff9bdc8b618759e0260d3f2",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "74",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_074.txt",
+        "sha256": "b5971af6fc81f5cc84eff91e4f3a7e13e4069f119bbbc765922a097f831f9404",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "76",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_076.txt",
+        "sha256": "529613f2bc16639243056496516664f4e6550c767153b3c9d7f981acbdbedb9e",
+        "trees": 246,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "78",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_078.txt",
+        "sha256": "41f0cf32f432e23b12fcbbf18ccd0b248c91ead6782385fecdff9a6bdd49432e",
+        "trees": 306,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "79",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_079.txt",
+        "sha256": "b4557fe5691f50661a311c90fdaae051344f2714cd1fdd76cc90433e12de5eab",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "80",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_080.txt",
+        "sha256": "52ed9f0ef26e44aaa141a9b1f372f6f5124096ac7a82d270408c88a58efecc7c",
+        "trees": 254,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "81",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_081.txt",
+        "sha256": "f4c1313be98161632a1085e8f9ce1a354e736603f837571b78b840f8233659d3",
+        "trees": 997,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "82",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_082.txt",
+        "sha256": "4595ee54fdb35482c8e0aa33209edcad507fce9fefba249ae455f720b3d51c4c",
+        "trees": 173,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "83",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_083.txt",
+        "sha256": "e1874c27556a7a3c9029267aee4c83e92532699bb04964122110f64a165bb2cb",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "84",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_084.txt",
+        "sha256": "8640929f1b1ff3a29a60476f2929b35f76d6552b883a352102f1551ca7f78306",
+        "trees": 284,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "85",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_085.txt",
+        "sha256": "5e55c0465d65fd4633e12b1a7d9389256634c87530beb65f04652eaaf50868ae",
+        "trees": 491,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "86",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_086.txt",
+        "sha256": "e43d21bb17a199b47c352d3e5c1015de60d9f2c77efe722a53b5f6f3bedea8af",
+        "trees": 189,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "87",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_087.txt",
+        "sha256": "82a7599c0aae97498aa61bc96c0a4359301a2f297adc16ce907c6c394cc07983",
+        "trees": 192,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "88",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_088.txt",
+        "sha256": "af58d5a080933531a54df0102f61161ad36f06d59b32dd356022036f0db8c88a",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "90",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_090.txt",
+        "sha256": "2f15ef8a1582d78f3c911e567305a505b98530e6adfc2a52c1ba12c0c377115a",
+        "trees": 173,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "91",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_091.txt",
+        "sha256": "bbd8394d8345c36efef781adca8de88b08abfa957386b58dd7c2984f2b4b0c14",
+        "trees": 387,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "92",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_092.txt",
+        "sha256": "60a0b1566d8173219bb66ee630249e08b845ad4fcfa2e61b549a7ecfe078d771",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "93",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_093.txt",
+        "sha256": "91268c910ac29894f34a9b71b850953fc7fe5754ea82162a9107ebba776ab945",
+        "trees": 228,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "94",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_094.txt",
+        "sha256": "d365ee75d0bb71bfcbd862bc6db1029c96bd5ad312518e97ec1d6a5652edc7eb",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "95",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_095.txt",
+        "sha256": "dec0c5618149f1d3738854c7a5035278f6d14d742f5b2ce126d1ab8849b16668",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "96",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_096.txt",
+        "sha256": "4bf59208fc36e267d0974f2eb297b8fa19f116518897038874db3ea29f3188c8",
+        "trees": 154,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "97",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_097.txt",
+        "sha256": "c3ba6436befc73e7579c0f53fa90be1eabc49dc96e25635ffb5c8bc0b6f90984",
+        "trees": 245,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "98",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_098.txt",
+        "sha256": "0486825fe530b7f3a61dc8d04adda02437ac23a46c1b62f19ff8b1decb784fc1",
+        "trees": 110,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "99",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_099.txt",
+        "sha256": "876eceeb825f754eba31a68d1ef0601c26cdab1969177d4dd0e2764970e45c4a",
+        "trees": 155,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "100",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_100.txt",
+        "sha256": "71638ad87a59baddd66def2bcd3c901ec0d3c6c4e18084cf84e595a54aef8586",
+        "trees": 447,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "101",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_101.txt",
+        "sha256": "174bf255c3787a5b8ea8643d136114d334fe84c106416978aeb4656a7a75b2d6",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "102",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_102.txt",
+        "sha256": "33e0b3c77baec19a1f553b2060dda13cb14eebae49195d13f03bdd62b2cad92f",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "103",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_103.txt",
+        "sha256": "342c7de032acc2834310911c7e2354c4bb5a22a1fa755b635051a042b7e184ae",
+        "trees": 996,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "104",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_104.txt",
+        "sha256": "50c9016d2ba25da9e642bcba3350b2ecdd18a3b6593a1ea14e66c688f97237dd",
+        "trees": 182,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "105",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_105.txt",
+        "sha256": "f69d70113929f3624623636a8b5a404b876fb4101affff7ccb069d15ca3192f0",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "107",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_107.txt",
+        "sha256": "3b3f14681b8e416ad581d027a1f76eea3c73f116eeda53d874c67c28c4c88d57",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "109",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_109.txt",
+        "sha256": "f9ec76edd28bab4a1688de67d778677199f046175d29768dcfb4f2df4fdec737",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "111",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_111.txt",
+        "sha256": "7867146a030b77b2c184f043c59b26ca97e62c1eaacee4fc2ccff26f1184779f",
+        "trees": 155,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "115",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_115.txt",
+        "sha256": "5eddc9f2a583cd65173dd8a6a4c2e3121b43ed88e5fc9d9ae4831ace88100dec",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "116",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_116.txt",
+        "sha256": "84c740d64b4fcbeb2b909b161fc84fef35671d2b9ca2d9399ae35a8a1005b48e",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "117",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_117.txt",
+        "sha256": "fb4ed175d2e66161f61f5d818048679d521d845990d3400a4bb0f5f0875344a3",
+        "trees": 185,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "118",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_118.txt",
+        "sha256": "10a9d4b6119fad7024ba46343da5b680cb209344ec8aaae8931566ea600c0f4e",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "119",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_119.txt",
+        "sha256": "d837ee309f15132f2ce5124f0359dd32d850b0201aed68c7d4886e4adc2a5c73",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "120",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_120.txt",
+        "sha256": "88622a44a13a38fbad26d831932a91336c9864f8a44a6edd602c5f064ece54d2",
+        "trees": 148,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "123",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_123.txt",
+        "sha256": "6c896469067f27c9340f00c96fb8e1e7e58f7e88ed59fec0f647d4f57950616b",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "124",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_124.txt",
+        "sha256": "f36d52c5e6116f952d88bac0983d6391df8b156a332f5b7f8d8e35b95cc8cf21",
+        "trees": 196,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "125",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_125.txt",
+        "sha256": "ae5adbbf14fe21d8f9015eefa5abed4d8d81f92a57cc434dc54f6b6d3c07ba6e",
+        "trees": 348,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "126",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_126.txt",
+        "sha256": "bf417a2ff752f5fd5266ba71a7ada90d73fd35594b5388d9488232726bffd8b7",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "127",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_127.txt",
+        "sha256": "ab16122899abe92813c0a2fe291c4e7e6445a2675415d1c55aae973b772d9e79",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "128",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_128.txt",
+        "sha256": "68b60bdf78758f721653a0499cf4953e86a2323b0bcc1a153c1b8073269f5460",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "129",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_129.txt",
+        "sha256": "8a0724567f982059af42bcf89b3d18a4b4297836ffa3120a024ec2efe171cfb7",
+        "trees": 189,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "130",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_130.txt",
+        "sha256": "d6ec618c92dcc016443010e7d40d7ac77bc285151fe45bd4145080d9d307589b",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "131",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_131.txt",
+        "sha256": "83f75033590c4c2ad157eef06dba2aaf523eb169eddc1b64549b9730af55ee74",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "132",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_132.txt",
+        "sha256": "9af35ce1a69b263a6c48d907adbd2c8bd0190947b13844a5a479cc590672c188",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "135",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_135.txt",
+        "sha256": "2d6746b24c1fa8be47cce1c5b046df92cd386f1c885a761636ab3300ec1e61be",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "136",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_136.txt",
+        "sha256": "8d45a55ed8212a37969649dc67bc269fdfa006f28e29cd6cfb9cf2140d09eb33",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "137",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_137.txt",
+        "sha256": "8ed2768d5416694da0a2cee20d709cee5ecd08b7cfcc4b5dc1ca2f8c54d1ee86",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "139",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_139.txt",
+        "sha256": "520fbb8413a2093094d7c9723929df6930ae7f21bf266ef7b4e44f30e9639a43",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "140",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_140.txt",
+        "sha256": "f77b0d6ba795aac527b5b08b2615460f01cb30cc1c6c5915a5fd8fdcc1bd48a5",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "141",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_141.txt",
+        "sha256": "a2b549340fd98c0c98d458f27c58d2a0702cafd528eafcf496616f0d43b873d3",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "142",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_142.txt",
+        "sha256": "08cb042706a10769141e79d69923199b89c1eb5c7d2eefc174b48b5b45a0eb3b",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "143",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_143.txt",
+        "sha256": "0f9cf83288544a27739b041528da5b97a69c74b5644c6aaefc28e28f4046ad3a",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "144",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_144.txt",
+        "sha256": "6e12f5d3979f8ef41cb6bed3afcef54808b9590296c6551c26912d64393e01ce",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "145",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_145.txt",
+        "sha256": "2adadebad819f8d59ee66141f8bbd45792bb627999c6e8f6bb29a2a1e0cc1eae",
+        "trees": 214,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "146",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_146.txt",
+        "sha256": "a0e2c2b44b23fbfc36c3a2487ef9ca3812d285455463bc3e3acde96d54a43635",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "148",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_148.txt",
+        "sha256": "dcf7186f3f6ca714ca95f55de14a81bbc644e695a4ec75320203ea3e9b5e74de",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "150",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_150.txt",
+        "sha256": "fde7accb284ca4a6e89bf9b003277210bd9e632b4a0984e3efbec9ad92375449",
+        "trees": 395,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "151",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_151.txt",
+        "sha256": "8540b0592a6b68f8da62aca7438db541e70cc47196e1b2b43b84c9af491d085e",
+        "trees": 996,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "152",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_152.txt",
+        "sha256": "0b8758da1d2b5f3f2826ecab2cd20d4a227d6f45ebbfc895837bba4dd0c88428",
+        "trees": 997,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "153",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_153.txt",
+        "sha256": "97b44b67532225107b5e81af058b7a1e0e23d6cea8b227b83217b71d0e828570",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "154",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_154.txt",
+        "sha256": "542ad89646e02843613805276f7871724544e579187c1deaa468fdd79abff1fe",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "155",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_155.txt",
+        "sha256": "3c9773d7047ba54e64c38228d2724ed66b260c88ba525757cdf2df8eddd2dc66",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "156",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_156.txt",
+        "sha256": "588b326e116a0c1598835ed956018234c965e49e9efc2f76d2e3664d4c94070e",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "159",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_159.txt",
+        "sha256": "1b8644193241d801a9e0522a48b6d4d4ef3b8ecd6bdf04f8478ef8d10a34ed6e",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "160",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_160.txt",
+        "sha256": "3c2e5ff390793163170c8e638b1549c1c9e08a34b073227b9c721c1b56982b11",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "161",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_161.txt",
+        "sha256": "f52d9f1069e931525d0c5b07b18b9b08b615665f9d2e6000172777855f43abd1",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "164",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_164.txt",
+        "sha256": "04637e6ff5de0a45d449c81b591adec4c5263c77a00ef286530358d7fbb28647",
+        "trees": 397,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "165",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_165.txt",
+        "sha256": "9b9537986b3ca443aab703f6818e27b9518006d89e3642edeab27f2966fb806f",
+        "trees": 186,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "166",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_166.txt",
+        "sha256": "3fa937f88e3d15b480ee92e51496753aab8fe9e6412c42755590ed0b57c3ea82",
+        "trees": 446,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "167",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_167.txt",
+        "sha256": "04b65194bd9bd7ab9d6812af5312273bd3e7ff1125ad88567b226558dc0f7161",
+        "trees": 142,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "168",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_168.txt",
+        "sha256": "042340fc737e4b8bc277bdf043e0e61e7f2ce63143eb5493923c973b24501f81",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "169",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_169.txt",
+        "sha256": "425dbf3721dba6dca7178f0c2cdde8fccc7122d3194002ba69db1915648beeb6",
+        "trees": 142,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "170",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_170.txt",
+        "sha256": "baa8981d5da28efc2b1b637a68651890cf14e87e9430775f57a66117deb1c4be",
+        "trees": 151,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "171",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_171.txt",
+        "sha256": "67424d4022bf8536ae00c82e4746365509478dbf9e045b6398ca23b3ea8428de",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "172",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_172.txt",
+        "sha256": "e63ab0c3680ad7a39cffd592f15094ee264d26497eafb20057ab8118ad7987ac",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "173",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_173.txt",
+        "sha256": "cab5755d7602ad6a6c2dcb2d8577e28bec0960737dcf3f265269a7c709959171",
+        "trees": 196,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "174",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_174.txt",
+        "sha256": "72b0e0131055bdf7e72ab36f7bac0012939074dec5e9d52a3757087a85c81a20",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "175",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_175.txt",
+        "sha256": "343213afc9e07188aad4c686d1b0c190db3b6752f90932e963613c00c0e6c3a9",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "176",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_176.txt",
+        "sha256": "2bbc391eb56da109d06e71866da78b7920c861e01b7ea50566ea82adfd5920bb",
+        "trees": 126,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "179",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_179.txt",
+        "sha256": "602c6b654063cd4da418bce1deaf3acd8b45214ad91748871b954de92ca2e891",
+        "trees": 121,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "180",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_180.txt",
+        "sha256": "7dad5b02baaba21c31f7b587cbb4b135c30a8248406439309327ad9681236dda",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "181",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_181.txt",
+        "sha256": "e7d2cb70227d991e59e29863c33ae20410b51a51e179b9ddc4773b8ac14e573f",
+        "trees": 658,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "182",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_182.txt",
+        "sha256": "8216cacae5ce0c15b880a978683f6bd2f4add4937fcd63d070f7f783ccd336b6",
+        "trees": 194,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "183",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_183.txt",
+        "sha256": "d9c429ea2a0f128c698bc1ca2922fae04e68599edbc647748e65f3e9022cf9d8",
+        "trees": 243,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "184",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_184.txt",
+        "sha256": "8889ce827f85fddcfab685dd95df3fe39d4917afe41f724d98b648aba1b896f3",
+        "trees": 193,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "185",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_185.txt",
+        "sha256": "2e571582675305e2d5939486aa3678d0aa743e6d8526332361ff0374e4ecdd4d",
+        "trees": 113,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "186",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_186.txt",
+        "sha256": "ebee126fe97052097aa15e56608ff7dc703fc755e361e61a4dc65c6d2c771cd5",
+        "trees": 155,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "187",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_187.txt",
+        "sha256": "9e325c8f058cfbca36d31a6cc4a25420315642f38313cc6f8183af6ce3b915a6",
+        "trees": 189,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "188",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_188.txt",
+        "sha256": "55036941adc881ab7994240682369123da3400116e90bb6e4a21504a92dc3117",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "189",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_189.txt",
+        "sha256": "a9a81037c55db52cd37f7633eef7ca64f751f2ee8abe98ee770980b4b282846d",
+        "trees": 544,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "190",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_190.txt",
+        "sha256": "1598d5e981df7808b2ede2d7da2c2289f407a4b0dae229f06d5509fcdda1ac7e",
+        "trees": 199,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "191",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_191.txt",
+        "sha256": "a1e629b05502883ed7569ddb20e9e283a0702a4738949ffd9a7177bd5646f557",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "192",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_192.txt",
+        "sha256": "dcb212560a9c04278f924d6e17b897bd5f6ffd43c04230257a7b517453977a14",
+        "trees": 194,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "194",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_194.txt",
+        "sha256": "d7cd29a403e370550a2f0c592f63723b0f44ddfb0c432cbb86d1d61c569bb7de",
+        "trees": 207,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "195",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_195.txt",
+        "sha256": "c62989861cd85ac8ed744b7239a07f730ec604616a683c902b6f46f2e01d1ba6",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "196",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_196.txt",
+        "sha256": "159797cc1bc31e5cad2038ad1cbdb32b4c5355092ca6fa67d0ee87885cce9e98",
+        "trees": 167,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "197",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_197.txt",
+        "sha256": "a4c665b4c1fcd3cb3ad939ab99bed6c4d1e69b331b6702fab2c7358ee34b6ebf",
+        "trees": 151,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "198",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_198.txt",
+        "sha256": "613489666d238b265b47cae3d959b682bc2a0a11817cb2f3f03e26dd753f7f27",
+        "trees": 179,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "199",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_199.txt",
+        "sha256": "47a12b13cf8eca80cdaec38f20e1720f04843a076d9b0d3580ffa8d35d10f3d5",
+        "trees": 161,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "200",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_200.txt",
+        "sha256": "9b2221fec3e0556a21145b5ad59f1ed179061b55611d0af5f17fb295bc22f789",
+        "trees": 183,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "201",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_201.txt",
+        "sha256": "6b1b552453af8b2bf0a9e929973c80b58f070af1a43963fcc59dbcba054fe332",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "202",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_202.txt",
+        "sha256": "d1d12017b21cc20ee994c49719301ee834b281867eca5b82870a17bad8da1b11",
+        "trees": 2,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "203",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_203.txt",
+        "sha256": "5f1e578e04fe8da7d646136102ddb45ab0df5f37a869b16973026e8fff463273",
+        "trees": 247,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "204",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_204.txt",
+        "sha256": "1182e4a9822aabab2e5f95c26142f6f64a38a378a4ec7fa000b7c02b37b1ab70",
+        "trees": 142,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "205",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_205.txt",
+        "sha256": "5182eb0b3a6612b24b153bb01e1902c68d55c35c5eeac394d679f6e78b94b02e",
+        "trees": 905,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "206",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_206.txt",
+        "sha256": "df7620f3d40f418472452bef8afb539cabf7b055641762102f6ede61415e7761",
+        "trees": 141,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "207",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_207.txt",
+        "sha256": "1609bf562bfa29d00ae5ba9e21664e20f059cd64b9069ec22f7585e15c3a097f",
+        "trees": 178,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "208",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_208.txt",
+        "sha256": "b6dddf3b339f9b133a7aea9b817ecba3db266574399e0f473871365c98cbb6a4",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "209",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_209.txt",
+        "sha256": "ade46abdac7b0823af463e242ff89990615da34f762792ec67074447b13a91b9",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "210",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_210.txt",
+        "sha256": "c2e6c6e14836ea3cb667e9333fa310fce89d6137ed56f415c4fe90ffa7f4fa0c",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "211",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_211.txt",
+        "sha256": "11d526354c0c9433fc83bd8ebdc5e3970c6fc6f45d30be1d40b916bf1b30d9ab",
+        "trees": 346,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "212",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_212.txt",
+        "sha256": "273abbfab40e2436958d07ea6d517d621f6f5cbedc1ed21c1bcf3a86652a699d",
+        "trees": 175,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "213",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_213.txt",
+        "sha256": "119c91b43f10fba51fb020e2f4d1180e3f5a5a85bcfc74550f73121c6ec50ee2",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "214",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_214.txt",
+        "sha256": "ab0078f7e389592a5b634ff64461a7e1587b90ff72a70fcbd5efd96566ca6b73",
+        "trees": 239,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "215",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_215.txt",
+        "sha256": "6128f43b5b8ca5d26886f36361d1391083792765b8f930e6e6d7bf3ae32c9620",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "216",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_216.txt",
+        "sha256": "0514731bcbb1a8db591ff83529429e49a7c3526e54ecf36385fed4572c67d0cb",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "217",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_217.txt",
+        "sha256": "3d331e751b86111b3b435f463101f250103969e1dbd8402071c1a40a19b1448c",
+        "trees": 179,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "218",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_218.txt",
+        "sha256": "3d8a22bf731c412ecd75342b2cc7cab1412462cbd49fbca70f78c6fe343a6ddb",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "220",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_220.txt",
+        "sha256": "235a5ccd91e38bbf6ef86517da5003638450a10b9700b1913026f7f289d7fc7b",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "221",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_221.txt",
+        "sha256": "ab8ad4d0e73b68ed9f396c302aec1543032b9ec0e092824ef0563a77f37d357d",
+        "trees": 311,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "222",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_222.txt",
+        "sha256": "a93debb57cff3b55fdcd0592ea6b0771420a46a2a5807f942e1f40850172ce82",
+        "trees": 262,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "223",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_223.txt",
+        "sha256": "ff6a5780e381042877867f77f6cffcb4704aa1c861d96c5d227945a8df285157",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "224",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_224.txt",
+        "sha256": "15c87edd2b95fdbc5017591a1fbb49bcb90f2de33c41e0fb1b416035aba8afd8",
+        "trees": 972,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "226",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_226.txt",
+        "sha256": "09edd000ee05fc0bbbdf9b43a47e0b396baf43d06fec041bcd1f29a65be8704b",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "229",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_229.txt",
+        "sha256": "a3ecfafeafdc870cbf66ce6c765c3dc591a343f702d604794d447b1cd8aa5580",
+        "trees": 231,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "230",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_230.txt",
+        "sha256": "33ad844215d8e7654beb3afdf7204dbe7f3acc66cb8be56cf51c57a3e9ff40d4",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "233",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_233.txt",
+        "sha256": "4c2fe2e3a1c7af801eda7ff81a64d51d73070df57a2355e55c7070563f94f966",
+        "trees": 561,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "242",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_242.txt",
+        "sha256": "4adb93db276b913b966a229383320580dfc63d28281128120b6c34946c05d634",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "245",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_245.txt",
+        "sha256": "cd6c98c8c46853008c79fe8a39aadb54f1df37c43f90b8696d4271d5906ce7ff",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "246",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_246.txt",
+        "sha256": "f43753e3b4b3d11a047c6bbb38b523bc84bf199940d98764c520eedca6bd338c",
+        "trees": 214,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "247",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_247.txt",
+        "sha256": "00794eeee6625a8700c787f043382b3aa49a525e7ff224ecce6e229b25447393",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "249",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_249.txt",
+        "sha256": "ca4db5aec369b46b289536da15db8336d9d06087558231dc65ba8fcfdb4a21bf",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "250",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_250.txt",
+        "sha256": "fab60e8d004381f74dba02ea5d2003d749e12706857ed15ce795cc687c6bf6ee",
+        "trees": 192,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "251",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_251.txt",
+        "sha256": "37e424a29008240fccac00e55ac12a52e0c0116364c7251b98f930350404e472",
+        "trees": 370,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "253",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_253.txt",
+        "sha256": "9a691207694c19d94837115e26ec5b7bf4aa384bb75928fea85685956baa1bb8",
+        "trees": 202,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "254",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_254.txt",
+        "sha256": "ef4541580960492eb44a6d4547a698708749c2f478fa2fcc18b9be05174aefba",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "255",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_255.txt",
+        "sha256": "00be4f12934ab718025d0975eb4fd42862433ba7e78ba7c0383be9dae94dbedb",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "256",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_256.txt",
+        "sha256": "97d9af2bc9cb04ea1c62be2b550cd5d020285df2be0242b62d8232dba84946e9",
+        "trees": 190,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "257",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_257.txt",
+        "sha256": "23b88699dd064e2d62c6422c9ddb2f6208bdfb3ef086bf89c9ba5ab302c8eb36",
+        "trees": 153,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "258",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_258.txt",
+        "sha256": "914a1ee6cb24562ce92d87f7efc5a57eb9c745a4050382b201b12385f0e55884",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "259",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_259.txt",
+        "sha256": "a354e7f461240a65846e9b2bdefcff6efc9f9c62066c39064aaad0d32e13bc5e",
+        "trees": 189,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "260",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_260.txt",
+        "sha256": "69402f07300007ed477ff2437555340d5fedcbe69d51a95aa9f1f5ab6d2c28ca",
+        "trees": 210,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "261",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_261.txt",
+        "sha256": "e7a957db78bd16a01666a22edcf48ce1b3de491ac68724a13546b6863697acce",
+        "trees": 193,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "262",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_262.txt",
+        "sha256": "0108123b9f033de5e848100738f3911ebce6181a43b9baf4aa393c1ea3f5ad83",
+        "trees": 505,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "263",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_263.txt",
+        "sha256": "246b9d178c0c710a38e50c334d065849d0d7e56a3b8d6aff8653cdfd5bcaa3b4",
+        "trees": 997,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "264",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_264.txt",
+        "sha256": "fd8c2129c4033b39bf4694b116577bdca234ec380440a3eb5f264c749330694f",
+        "trees": 216,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "265",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_265.txt",
+        "sha256": "bd142e5d890e7a5b22927b5be7c94d0821b59da5c9a6c3f1c3428d2a7e4a928c",
+        "trees": 189,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "266",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_266.txt",
+        "sha256": "005d9f9dde5cc235cbcfac4e5f29bf0360a9e1c825f0ed38402d20df0c12ae63",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "267",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_267.txt",
+        "sha256": "cbaf2de8c2da5f18022b5393afcbfd395cd508316ab64a4f3db7b040f000012c",
+        "trees": 127,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "268",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_268.txt",
+        "sha256": "91255767b7704cca7aef66fd990f7f17517bbbe2b643aed254c07b8332803555",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "270",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_270.txt",
+        "sha256": "8410b2aedcb3b37d37873ff1aefe5414d489575176ad759a4f27db095066985f",
+        "trees": 187,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "271",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_271.txt",
+        "sha256": "c968c9424662130f85fc79ac2b8bbe7cb4db13306daa4d133be6a668f3a9d269",
+        "trees": 184,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "272",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_272.txt",
+        "sha256": "6d5713990924d7d5ea5d846c71bee8f409da84e20d0b86da648c0c5e4342db73",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "273",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_273.txt",
+        "sha256": "4499c6e0a5d48e04197d4a0fde59b4411e7dba2591b033bcea54b73a6f7e4291",
+        "trees": 225,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "274",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_274.txt",
+        "sha256": "f7059a27b72b4e7d60bfa10ad8287d06797bbb488d0e26827fe8521309ad3232",
+        "trees": 187,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "276",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_276.txt",
+        "sha256": "f2a161c3a964e1926e30a5e0f765b3d175c25de5954b9654257297e79efbca9b",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "277",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_277.txt",
+        "sha256": "3e017a25a500e25b8e8dc5f666bad68cb6c244d549d0364c468f77dc201ec93e",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "278",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_278.txt",
+        "sha256": "a611ca2733bfdf54658e2bd355c71740e5b88576b7d42c60885a87537bf9dd8e",
+        "trees": 196,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "279",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_279.txt",
+        "sha256": "203fec80dadbd151369c388b38cf10e16d58ff06e0773dd7ead01c2f429a6c65",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "281",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_281.txt",
+        "sha256": "51680b62effd836f89433b83ae6f9c989a9176cd3a2b5f602e06b88d40c8e698",
+        "trees": 155,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "282",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_282.txt",
+        "sha256": "f6567280ee782823b84755cd33938e3409ba422e6873096f7fd6692ded7b8ef2",
+        "trees": 206,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "283",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_283.txt",
+        "sha256": "70477bcb556e12f38108cb613778dde51bcdc1c22acda15c6b942ec2b346999f",
+        "trees": 238,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "284",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_284.txt",
+        "sha256": "2f50399041317f75edb08677765e88caed7779389afa560f3557e1a2b224065a",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "285",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_285.txt",
+        "sha256": "b0511ce826c63882acbe3c4ef8b1ce42794d765b1d92b49203ad9e3d99881237",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "287",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_287.txt",
+        "sha256": "118d184ad6473144b54b8e7ee62ca809c4988b3718b409f626b40c859d7d1906",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "288",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_288.txt",
+        "sha256": "4d2291e42b46f444bc7e753f46df6070a66d97b914e1c5fb4c86b60b4c91adde",
+        "trees": 205,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "289",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_289.txt",
+        "sha256": "de83573239b2765873301c50662ab6d72861b098758f59bfb56093704855371f",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "290",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_290.txt",
+        "sha256": "f759c216600f6bc94c8245e55219515728d19949d55bea49b901224f04793211",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "291",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_291.txt",
+        "sha256": "e4b8a28f5c24f3ac9ab8f1b4f091f652e729c4a75574c651be8e77692773c6a9",
+        "trees": 957,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "292",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_292.txt",
+        "sha256": "cd23423e3ed6c3fc1a16ebb4545de934e781e4a3fc9da513ce1041aa615cb52c",
+        "trees": 1,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "296",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_296.txt",
+        "sha256": "c57db682c5f5732bc77412f668d5de2e679b21c82c604722400c4c38edca886f",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "297",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_297.txt",
+        "sha256": "138b297490aa4e93be667d678955bd622611c4e3ce90609e7136e8aa06a31bd0",
+        "trees": 1000,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "299",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_299.txt",
+        "sha256": "1f94b39ea3cce6b026e9bf8e921f6c2da6f3f101b9bcc25604b513dc6649a2c6",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "300",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_300.txt",
+        "sha256": "e301e651e4167e11b5e1d30f231e8489e749fea3d8d47ef8db1d47f550fbdd2b",
+        "trees": 143,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "304",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_304.txt",
+        "sha256": "e094e45d5c09d3cd4e7cd693a1821f05b772c94c44702b48b48a12eba0b9bf24",
+        "trees": 998,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "306",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_306.txt",
+        "sha256": "11e431df5a66a933d461d522196bef4825bb3a8eb9c691ca8d657e295ca60e5d",
+        "trees": 19,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "311",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_311.txt",
+        "sha256": "4594d4c36440de5933f9c94fb562cca9a6f551c29b786b9b638c987391c88bb7",
+        "trees": 147,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "312",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_312.txt",
+        "sha256": "158c8fdb6a5e75c277edb4f7ea4aa36aaba2d756da88d895f04b98f68c53e23e",
+        "trees": 241,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "disease_group_id": "313",
+        "path": "weather_disease_ai_count_v2\\models\\final_221\\disease_313.txt",
+        "sha256": "8db693b7e1472492de1f063531d1ff9bf1b32f08cf4d02e07e5e519cb362f4b1",
+        "trees": 999,
+        "categorical_indices": [
+          0,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "purge_h14_pass": true,
+  "trainval_target_pairs_recomputed": 3450252,
+  "v3_final_positive_support_221_match": true,
+  "V3_target_limitation": "original targets.csv.gz absent locally; binary target=(local proven count H14>0), supported by prior parity audit, full trainval daily reconstruction and all221 original positive support counts; not claiming original target-file hash verification",
+  "test_limit": "historical test previously inspected; reused, not a new untouched holdout",
+  "preprocessing": "age/gender/season mappings fit on TRAIN only, frozen for VAL/TEST/final refit; weather raw integer IDs; categorical unseen/invalid/missing => -1; numerical unchanged",
+  "selection": "same original hyperparameters; independently early-stop numerical and categorical on VAL, lock iterations, refit TRAIN+VAL; no TEST-driven changes; threshold binary .5 fixed",
+  "versions": {
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "lightgbm": "4.7.0"
+  },
+  "scientific_limit": "D-day weather includes whole day, H14 overlapping queries, one seed, no independent inferential significance",
+  "technical_reference": "https://lightgbm.readthedocs.io/en/latest/Advanced-Topics.html#categorical-feature-support"
+}

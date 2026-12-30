@@ -1,0 +1,32 @@
+{
+  "graduation": {
+    "verified_files": 65346,
+    "modified_or_missing": [],
+    "added_outside_study": [],
+    "removed": []
+  },
+  "eureka_v3": {
+    "verified_files": 492,
+    "modified_or_missing": [],
+    "added_outside_study": [],
+    "removed": []
+  },
+  "git_status_preserved": true,
+  "index_empty": true,
+  "excluded_tool_envs_and_caches": [
+    ".cache",
+    ".git",
+    ".pytest_cache",
+    ".runtime",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "runtime_deps"
+  ],
+  "scope": "All Graduation files excluding study/tool envs/caches; original Eureka weather_disease_ai_v3 tree",
+  "training_calls": 0,
+  "network_calls": 0,
+  "servers_started": 0,
+  "db_runtime_mutations": 0,
+  "status": "PASS"
+}

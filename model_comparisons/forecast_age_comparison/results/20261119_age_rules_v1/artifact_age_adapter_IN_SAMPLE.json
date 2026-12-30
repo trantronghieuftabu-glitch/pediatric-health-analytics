@@ -1,0 +1,28 @@
+{
+  "model": "artifact_age_adapter_IN_SAMPLE",
+  "independent_test": false,
+  "full_in_sample": {
+    "n": 12036,
+    "actual_total": 257412.0,
+    "predicted_total": 258001.00484342987,
+    "mae": 2.472215412563561,
+    "rmse": 10.659853859209848,
+    "r2": 0.9819740489933269,
+    "wape_pct": 11.559517312951618,
+    "bias": 0.04893692617396778,
+    "bias_pct": 0.22881794299794736
+  },
+  "overlapping_holdout": {
+    "n": 2832,
+    "actual_total": 77151.0,
+    "predicted_total": 77872.70860835997,
+    "mae": 2.637465719300083,
+    "rmse": 8.870083116235392,
+    "r2": 0.9891280216059725,
+    "wape_pct": 9.681407780920319,
+    "bias": 0.2548406102966015,
+    "bias_pct": 0.9354494541353651
+  },
+  "prediction_seconds": 1.1451916999649256,
+  "prediction_rows": 47583
+}

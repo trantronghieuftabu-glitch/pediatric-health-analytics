@@ -1,0 +1,782 @@
+[
+  {
+    "province_code": "01",
+    "display_name": "Hà Nội",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "TP Hà Nội",
+      "TP. Hà Nội",
+      "Thành phố Hà Nội",
+      "Ha Noi",
+      "Thủ đô Hà Nội"
+    ],
+    "display_order": 0
+  },
+  {
+    "province_code": "02",
+    "display_name": "Hà Giang",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Hà Giang",
+      "T. Hà Giang",
+      "Ha Giang"
+    ],
+    "display_order": 1
+  },
+  {
+    "province_code": "04",
+    "display_name": "Cao Bằng",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Cao Bằng",
+      "T. Cao Bằng",
+      "Cao Bang"
+    ],
+    "display_order": 2
+  },
+  {
+    "province_code": "06",
+    "display_name": "Bắc Kạn",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Bắc Kạn",
+      "T. Bắc Kạn",
+      "Bac Kan"
+    ],
+    "display_order": 3
+  },
+  {
+    "province_code": "08",
+    "display_name": "Tuyên Quang",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Tuyên Quang",
+      "T. Tuyên Quang",
+      "Tuyen Quang"
+    ],
+    "display_order": 4
+  },
+  {
+    "province_code": "10",
+    "display_name": "Lào Cai",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Lào Cai",
+      "T. Lào Cai",
+      "Lao Cai"
+    ],
+    "display_order": 5
+  },
+  {
+    "province_code": "11",
+    "display_name": "Điện Biên",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Điện Biên",
+      "T. Điện Biên",
+      "Dien Bien"
+    ],
+    "display_order": 6
+  },
+  {
+    "province_code": "12",
+    "display_name": "Lai Châu",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Lai Châu",
+      "T. Lai Châu",
+      "Lai Chau"
+    ],
+    "display_order": 7
+  },
+  {
+    "province_code": "14",
+    "display_name": "Sơn La",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Sơn La",
+      "T. Sơn La",
+      "Son La"
+    ],
+    "display_order": 8
+  },
+  {
+    "province_code": "15",
+    "display_name": "Yên Bái",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Yên Bái",
+      "T. Yên Bái",
+      "Yen Bai"
+    ],
+    "display_order": 9
+  },
+  {
+    "province_code": "17",
+    "display_name": "Hòa Bình",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Hòa Bình",
+      "T. Hòa Bình",
+      "Hoa Binh"
+    ],
+    "display_order": 10
+  },
+  {
+    "province_code": "19",
+    "display_name": "Thái Nguyên",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Thái Nguyên",
+      "T. Thái Nguyên",
+      "Thai Nguyen"
+    ],
+    "display_order": 11
+  },
+  {
+    "province_code": "20",
+    "display_name": "Lạng Sơn",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Lạng Sơn",
+      "T. Lạng Sơn",
+      "Lang Son"
+    ],
+    "display_order": 12
+  },
+  {
+    "province_code": "22",
+    "display_name": "Quảng Ninh",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Quảng Ninh",
+      "T. Quảng Ninh",
+      "Quang Ninh"
+    ],
+    "display_order": 13
+  },
+  {
+    "province_code": "24",
+    "display_name": "Bắc Giang",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Bắc Giang",
+      "T. Bắc Giang",
+      "Bac Giang"
+    ],
+    "display_order": 14
+  },
+  {
+    "province_code": "25",
+    "display_name": "Phú Thọ",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Phú Thọ",
+      "T. Phú Thọ",
+      "Phu Tho"
+    ],
+    "display_order": 15
+  },
+  {
+    "province_code": "26",
+    "display_name": "Vĩnh Phúc",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Vĩnh Phúc",
+      "T. Vĩnh Phúc",
+      "Vinh Phuc"
+    ],
+    "display_order": 16
+  },
+  {
+    "province_code": "27",
+    "display_name": "Bắc Ninh",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Bắc Ninh",
+      "T. Bắc Ninh",
+      "Bac Ninh"
+    ],
+    "display_order": 17
+  },
+  {
+    "province_code": "30",
+    "display_name": "Hải Dương",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Hải Dương",
+      "T. Hải Dương",
+      "Hai Duong"
+    ],
+    "display_order": 18
+  },
+  {
+    "province_code": "31",
+    "display_name": "Hải Phòng",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "TP Hải Phòng",
+      "TP. Hải Phòng",
+      "Thành phố Hải Phòng",
+      "Hai Phong"
+    ],
+    "display_order": 19
+  },
+  {
+    "province_code": "33",
+    "display_name": "Hưng Yên",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Hưng Yên",
+      "T. Hưng Yên",
+      "Hung Yen"
+    ],
+    "display_order": 20
+  },
+  {
+    "province_code": "34",
+    "display_name": "Thái Bình",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Thái Bình",
+      "T. Thái Bình",
+      "Thai Binh"
+    ],
+    "display_order": 21
+  },
+  {
+    "province_code": "35",
+    "display_name": "Hà Nam",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Hà Nam",
+      "T. Hà Nam",
+      "Ha Nam"
+    ],
+    "display_order": 22
+  },
+  {
+    "province_code": "36",
+    "display_name": "Nam Định",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Nam Định",
+      "T. Nam Định",
+      "Nam Dinh"
+    ],
+    "display_order": 23
+  },
+  {
+    "province_code": "37",
+    "display_name": "Ninh Bình",
+    "region_code": "north",
+    "region_name": "Miền Bắc",
+    "aliases": [
+      "Tỉnh Ninh Bình",
+      "T. Ninh Bình",
+      "Ninh Binh"
+    ],
+    "display_order": 24
+  },
+  {
+    "province_code": "38",
+    "display_name": "Thanh Hóa",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Thanh Hóa",
+      "T. Thanh Hóa",
+      "Thanh Hoa"
+    ],
+    "display_order": 25
+  },
+  {
+    "province_code": "40",
+    "display_name": "Nghệ An",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Nghệ An",
+      "T. Nghệ An",
+      "Nghe An"
+    ],
+    "display_order": 26
+  },
+  {
+    "province_code": "42",
+    "display_name": "Hà Tĩnh",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Hà Tĩnh",
+      "T. Hà Tĩnh",
+      "Ha Tinh"
+    ],
+    "display_order": 27
+  },
+  {
+    "province_code": "44",
+    "display_name": "Quảng Bình",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Quảng Bình",
+      "T. Quảng Bình",
+      "Quang Binh"
+    ],
+    "display_order": 28
+  },
+  {
+    "province_code": "45",
+    "display_name": "Quảng Trị",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Quảng Trị",
+      "T. Quảng Trị",
+      "Quang Tri"
+    ],
+    "display_order": 29
+  },
+  {
+    "province_code": "46",
+    "display_name": "Huế",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "TP Huế",
+      "TP. Huế",
+      "Thành phố Huế",
+      "Hue",
+      "Thừa Thiên Huế",
+      "Tỉnh Thừa Thiên Huế",
+      "T. Thừa Thiên Huế",
+      "TT-Huế",
+      "TT Hue",
+      "Thua Thien Hue"
+    ],
+    "display_order": 30
+  },
+  {
+    "province_code": "48",
+    "display_name": "Đà Nẵng",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "TP Đà Nẵng",
+      "TP. Đà Nẵng",
+      "Thành phố Đà Nẵng",
+      "Da Nang"
+    ],
+    "display_order": 31
+  },
+  {
+    "province_code": "49",
+    "display_name": "Quảng Nam",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Quảng Nam",
+      "T. Quảng Nam",
+      "Quang Nam"
+    ],
+    "display_order": 32
+  },
+  {
+    "province_code": "51",
+    "display_name": "Quảng Ngãi",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Quảng Ngãi",
+      "T. Quảng Ngãi",
+      "Quang Ngai"
+    ],
+    "display_order": 33
+  },
+  {
+    "province_code": "52",
+    "display_name": "Bình Định",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Bình Định",
+      "T. Bình Định",
+      "Binh Dinh"
+    ],
+    "display_order": 34
+  },
+  {
+    "province_code": "54",
+    "display_name": "Phú Yên",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Phú Yên",
+      "T. Phú Yên",
+      "Phu Yen"
+    ],
+    "display_order": 35
+  },
+  {
+    "province_code": "56",
+    "display_name": "Khánh Hòa",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Khánh Hòa",
+      "T. Khánh Hòa",
+      "Khanh Hoa"
+    ],
+    "display_order": 36
+  },
+  {
+    "province_code": "58",
+    "display_name": "Ninh Thuận",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Ninh Thuận",
+      "T. Ninh Thuận",
+      "Ninh Thuan"
+    ],
+    "display_order": 37
+  },
+  {
+    "province_code": "60",
+    "display_name": "Bình Thuận",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Bình Thuận",
+      "T. Bình Thuận",
+      "Binh Thuan"
+    ],
+    "display_order": 38
+  },
+  {
+    "province_code": "62",
+    "display_name": "Kon Tum",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Kon Tum",
+      "T. Kon Tum"
+    ],
+    "display_order": 39
+  },
+  {
+    "province_code": "64",
+    "display_name": "Gia Lai",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Gia Lai",
+      "T. Gia Lai"
+    ],
+    "display_order": 40
+  },
+  {
+    "province_code": "66",
+    "display_name": "Đắk Lắk",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Đắk Lắk",
+      "T. Đắk Lắk",
+      "Dak Lak",
+      "Đắc Lắc",
+      "Dac Lac"
+    ],
+    "display_order": 41
+  },
+  {
+    "province_code": "67",
+    "display_name": "Đắk Nông",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Đắk Nông",
+      "T. Đắk Nông",
+      "Dak Nong",
+      "Đắc Nông",
+      "Dac Nong"
+    ],
+    "display_order": 42
+  },
+  {
+    "province_code": "68",
+    "display_name": "Lâm Đồng",
+    "region_code": "central",
+    "region_name": "Miền Trung",
+    "aliases": [
+      "Tỉnh Lâm Đồng",
+      "T. Lâm Đồng",
+      "Lam Dong"
+    ],
+    "display_order": 43
+  },
+  {
+    "province_code": "70",
+    "display_name": "Bình Phước",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Bình Phước",
+      "T. Bình Phước",
+      "Binh Phuoc"
+    ],
+    "display_order": 44
+  },
+  {
+    "province_code": "72",
+    "display_name": "Tây Ninh",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Tây Ninh",
+      "T. Tây Ninh",
+      "Tay Ninh"
+    ],
+    "display_order": 45
+  },
+  {
+    "province_code": "74",
+    "display_name": "Bình Dương",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Bình Dương",
+      "T. Bình Dương",
+      "Binh Duong"
+    ],
+    "display_order": 46
+  },
+  {
+    "province_code": "75",
+    "display_name": "Đồng Nai",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Đồng Nai",
+      "T. Đồng Nai",
+      "Dong Nai"
+    ],
+    "display_order": 47
+  },
+  {
+    "province_code": "77",
+    "display_name": "Bà Rịa - Vũng Tàu",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Bà Rịa - Vũng Tàu",
+      "T. Bà Rịa - Vũng Tàu",
+      "Ba Ria - Vung Tau",
+      "Bà Rịa Vũng Tàu",
+      "BR-VT",
+      "BRVT",
+      "Ba Ria Vung Tau"
+    ],
+    "display_order": 48
+  },
+  {
+    "province_code": "79",
+    "display_name": "Hồ Chí Minh",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "TP Hồ Chí Minh",
+      "TP. Hồ Chí Minh",
+      "Thành phố Hồ Chí Minh",
+      "Ho Chi Minh",
+      "TP HCM",
+      "TP. HCM",
+      "TP.HCM",
+      "TPHCM",
+      "HCM",
+      "Sài Gòn",
+      "Sai Gon"
+    ],
+    "display_order": 49
+  },
+  {
+    "province_code": "80",
+    "display_name": "Long An",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Long An",
+      "T. Long An"
+    ],
+    "display_order": 50
+  },
+  {
+    "province_code": "82",
+    "display_name": "Tiền Giang",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Tiền Giang",
+      "T. Tiền Giang",
+      "Tien Giang"
+    ],
+    "display_order": 51
+  },
+  {
+    "province_code": "83",
+    "display_name": "Bến Tre",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Bến Tre",
+      "T. Bến Tre",
+      "Ben Tre"
+    ],
+    "display_order": 52
+  },
+  {
+    "province_code": "84",
+    "display_name": "Trà Vinh",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Trà Vinh",
+      "T. Trà Vinh",
+      "Tra Vinh"
+    ],
+    "display_order": 53
+  },
+  {
+    "province_code": "86",
+    "display_name": "Vĩnh Long",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Vĩnh Long",
+      "T. Vĩnh Long",
+      "Vinh Long"
+    ],
+    "display_order": 54
+  },
+  {
+    "province_code": "87",
+    "display_name": "Đồng Tháp",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Đồng Tháp",
+      "T. Đồng Tháp",
+      "Dong Thap"
+    ],
+    "display_order": 55
+  },
+  {
+    "province_code": "89",
+    "display_name": "An Giang",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh An Giang",
+      "T. An Giang"
+    ],
+    "display_order": 56
+  },
+  {
+    "province_code": "91",
+    "display_name": "Kiên Giang",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Kiên Giang",
+      "T. Kiên Giang",
+      "Kien Giang"
+    ],
+    "display_order": 57
+  },
+  {
+    "province_code": "92",
+    "display_name": "Cần Thơ",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "TP Cần Thơ",
+      "TP. Cần Thơ",
+      "Thành phố Cần Thơ",
+      "Can Tho"
+    ],
+    "display_order": 58
+  },
+  {
+    "province_code": "93",
+    "display_name": "Hậu Giang",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Hậu Giang",
+      "T. Hậu Giang",
+      "Hau Giang"
+    ],
+    "display_order": 59
+  },
+  {
+    "province_code": "94",
+    "display_name": "Sóc Trăng",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Sóc Trăng",
+      "T. Sóc Trăng",
+      "Soc Trang"
+    ],
+    "display_order": 60
+  },
+  {
+    "province_code": "95",
+    "display_name": "Bạc Liêu",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Bạc Liêu",
+      "T. Bạc Liêu",
+      "Bac Lieu"
+    ],
+    "display_order": 61
+  },
+  {
+    "province_code": "96",
+    "display_name": "Cà Mau",
+    "region_code": "south",
+    "region_name": "Miền Nam",
+    "aliases": [
+      "Tỉnh Cà Mau",
+      "T. Cà Mau",
+      "Ca Mau"
+    ],
+    "display_order": 62
+  }
+]

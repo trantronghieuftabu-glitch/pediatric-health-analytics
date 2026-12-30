@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "access_log": [
+    {
+      "split": "train",
+      "labels_parsed": true,
+      "rows": 12864,
+      "query_ids_sha256": "181a8a84be64b2fc64ceab744adefddd4877433da390c487fa4674067b8c4443"
+    },
+    {
+      "split": "validation",
+      "labels_parsed": true,
+      "rows": 2748,
+      "query_ids_sha256": "f09171ac42c6b68efc1cb7b2ce4069a80d4db35d29ecba1d561a3ddf2c0a8bd8"
+    }
+  ],
+  "split_counts": {
+    "train": 12864,
+    "validation": 2748,
+    "test": 2772
+  },
+  "weather_feature_count": 39,
+  "demographic_calendar_features": 6,
+  "no_Test_targets_parsed": true,
+  "unknown_coverage_days_preserved": 40
+}

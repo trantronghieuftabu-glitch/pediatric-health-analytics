@@ -1,0 +1,143 @@
+{
+  "base_run": "20261119_age_rules_v1",
+  "validation_train_end": "2023-10",
+  "validation_start": "2023-11",
+  "validation_end": "2024-04",
+  "train_end": "2024-04",
+  "test_start": "2024-05",
+  "test_end": "2025-04",
+  "seed": 42,
+  "threads": 2,
+  "max_horizon": 3,
+  "mase_lag": 1,
+  "selection": "mean_of_validation_RMSE_and_WAPE_ratios_to_naive_at_both_levels",
+  "candidate_parameters": {
+    "random_forest": [
+      {
+        "n_estimators": 300,
+        "min_samples_leaf": 2,
+        "random_state": 42,
+        "n_jobs": 2
+      }
+    ],
+    "extra_trees": [
+      {
+        "n_estimators": 300,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      {
+        "n_estimators": 300,
+        "min_samples_leaf": 4,
+        "max_features": 0.8,
+        "random_state": 42,
+        "n_jobs": 2
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "loss": "squared_error",
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      {
+        "loss": "poisson",
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 10.0,
+        "early_stopping": false,
+        "random_state": 42
+      }
+    ],
+    "lightgbm": [
+      {
+        "objective": "poisson",
+        "n_estimators": 400,
+        "learning_rate": 0.04,
+        "num_leaves": 15,
+        "min_child_samples": 30,
+        "reg_lambda": 1.0,
+        "verbosity": -1,
+        "random_state": 42,
+        "n_jobs": 2,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      {
+        "objective": "regression",
+        "n_estimators": 400,
+        "learning_rate": 0.04,
+        "num_leaves": 15,
+        "min_child_samples": 30,
+        "reg_lambda": 1.0,
+        "verbosity": -1,
+        "random_state": 42,
+        "n_jobs": 2,
+        "deterministic": true,
+        "force_col_wise": true
+      }
+    ],
+    "xgboost": [
+      {
+        "objective": "count:poisson",
+        "n_estimators": 400,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "reg_lambda": 5.0,
+        "tree_method": "hist",
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      {
+        "objective": "reg:squarederror",
+        "n_estimators": 400,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "reg_lambda": 5.0,
+        "tree_method": "hist",
+        "random_state": 42,
+        "n_jobs": 2
+      }
+    ],
+    "catboost": [
+      {
+        "loss_function": "Poisson",
+        "iterations": 500,
+        "learning_rate": 0.04,
+        "depth": 5,
+        "l2_leaf_reg": 5,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false,
+        "allow_writing_files": false
+      },
+      {
+        "loss_function": "RMSE",
+        "iterations": 500,
+        "learning_rate": 0.04,
+        "depth": 5,
+        "l2_leaf_reg": 5,
+        "random_seed": 42,
+        "thread_count": 2,
+        "verbose": false,
+        "allow_writing_files": false
+      }
+    ]
+  },
+  "recommendation_gates_vs_rf": {
+    "minimum_WAPE_relative_improvement_both_levels": 0.03,
+    "maximum_RMSE_ratio_both_levels": 1.02,
+    "maximum_partial_excluded_RMSE_ratio": 1.02,
+    "maximum_horizon3_WAPE_and_RMSE_ratio": 1.05,
+    "maximum_low_support_MASE_ratio": 1.1
+  }
+}

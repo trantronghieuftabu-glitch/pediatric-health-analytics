@@ -1,0 +1,307 @@
+{
+  "run_id": "20261119_algorithms_v1",
+  "status": "COMPLETE",
+  "environment": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "executable": "D:\\Users\\LENOVO\\anaconda3\\envs\\seasonal_backend\\python.exe",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "sklearn": "1.5.2",
+    "joblib": "1.4.2",
+    "threads": 2
+  },
+  "libraries": {
+    "random_forest": {
+      "status": "AVAILABLE",
+      "version": "1.5.2"
+    },
+    "extra_trees": {
+      "status": "AVAILABLE",
+      "version": "1.5.2"
+    },
+    "hist_gradient_boosting": {
+      "status": "AVAILABLE",
+      "version": "1.5.2"
+    },
+    "lightgbm": {
+      "status": "AVAILABLE",
+      "version": "4.7.0"
+    },
+    "xgboost": {
+      "status": "NOT_AVAILABLE",
+      "reason": "ModuleNotFoundError: No module named 'xgboost'"
+    },
+    "catboost": {
+      "status": "NOT_AVAILABLE",
+      "reason": "ModuleNotFoundError: No module named 'catboost'"
+    }
+  },
+  "protected_sha256": {
+    "model_comparisons\\forecast_age_comparison\\src\\reporting.py": "d528c869163199a751735f6d27238f960a88c9677680fafae5ebed54717d3650",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\artifact_diagnostic_predictions.csv.gz": "2fcbde88a7f4eb4df0cea2c58fca5083832dc522c27b4db31872385704c09a41",
+    "model_comparisons\\forecast_age_comparison\\run_experiment.py": "71c87c8becac1ad884bb9f075c76507f78a7acb15b19e527a1a7986e7a309164",
+    "model_comparisons\\forecast_age_comparison\\models\\20261119_age_rules_v1\\rf_old_rule.joblib": "c981d1b8f2554282ad1d9ee85cc5c4919cffd3b4b64a64dfedf3f9769bac938a",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\timings.json": "e85ab79ff75ba725256b469ac62cab18df9844ee7a78ee2ddebc8183727ec9e4",
+    "model_comparisons\\forecast_age_comparison\\tests\\test_experiment.py": "ef0f5ca8c32a26d13e445218332c6a59eceabddc476a4462a9f4d03aaef42e6f",
+    "model_comparisons\\forecast_age_comparison\\src\\features.py": "42f44810dc5d3135247799664e15cc5f2af0709a2de7c3aab7198b3145df0841",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\data_audit.json": "9d9e3ecc1ad05b08652ecf0bdb4e010f063dcc86232b4724f30bfaf7a1dbb84d",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\monthly_metrics.csv": "bb917e8b76c11e67d396cec44c37611b5eed7a1f01ed2499fd4c9da43d7770b1",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\artifact_age_adapter_IN_SAMPLE.json": "672f3845426b2fc0ae02c1d7f39e3fca12a16a9c828c4e3fcdfec1c14762004f",
+    "seasonal_disease_backend\\app\\services\\forecast_service.py": "a7c435e97971ffdf91de70f09fc18f4a1080e6ed601762c85feaa6cf4ac896e9",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\holdout_predictions.csv.gz": "e9b967b063b52046f07f0080e533d3617c0127fc503ffb4022763779689980a9",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\period_split.csv": "ab47c0a3c788fad404d92696dff51bea0410d913c7cd153abf38a60a7d2706f7",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\manifest.json": "9efa897d60b2edd005cf402c1e3dc3988e2cb8217587e5d641bbed196a9ad233",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\cohort_coverage.json": "362b4572c34533e22d9dc9f73e59f3ff7fc937486b982a1727219533b721753e",
+    "seasonal_disease_backend\\app\\services\\data_processing_service.py": "73aa4f28c54721147ff17f408027bcbd05718298a31ed6665d6a26fc7ecd1f19",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\artifact_raw_labels_IN_SAMPLE.json": "59bbec774037471b7086496ecf2c988fc31211272b7d4bbb3d99404c0f509d5a",
+    "seasonal_disease_backend\\app\\ml\\seasonal_disease_forecast_model.pkl": "a3ceca66c5cc6f49a454859622709837792cee20d1765745ef1be3ca8ebf98a2",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\tests.xml": "d10959f4612c564c79e49bfd5f141730c0af7fbb22964f878551248d8c92b13b",
+    "Train_5\\train_history.xlsx": "ae148fdadbcc901a3ade4bff9281bc856f34fc24906fa0c561a2cb09a3f28c78",
+    "model_comparisons\\forecast_age_comparison\\src\\__init__.py": "25d5ba50f813d4ffc288192b58149c8524f8ffa0ebda919beaf552566082b15f",
+    "model_comparisons\\forecast_age_comparison\\configs\\experiment.json": "82c15a6e3dc1156bab77d522bf37a0fbe0111419156f02742a3668807158ae5c",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\monthly_old.csv.gz": "3a64138aa3a994871ce797d0c9ad3208220646f9ca700a9ddd31e84f32754d86",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\age_transitions.csv": "ee7444318023ea79a03bcee1ae5faad36d922bfca234573807b7e80ac53dd724",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\monthly_new.csv.gz": "65c1ab5bc28154f900885e49b7242bcb5ef50c4cb5ddedbb1398e978f4ddee6f",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\config.json": "32e9630d0b29440f2b4c241b6913948452b3df016240d4bd54d21ac8d0491f24",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\age_month_differences.csv": "6e4ce1eafa65b0c4d58777c1d3b1798045e072543e90446d06f23a00c766f23a",
+    "Train_5\\seasonal_disease_forecast_notebook.ipynb": "b5e37ca4f3255ac47085b73f28a8fd6e8c3c944934bb8aa3e3f1727bed3fcebd",
+    "model_comparisons\\forecast_age_comparison\\src\\evaluation.py": "992e9d440771616a11d83d3f193d9403d76fb0e4c12a29a5aa83a1a824e9b25f",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\REPORT.md": "06585babbf9d2e461d43e88bb28d9c9045ccc4a8f6e95cd1e554bf5a852970c2",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\metrics.csv": "9aa0f82bb1b2fe2e6fe79f3f72377a5189d75d726be46a69ddb41c3826a87f6b",
+    "model_comparisons\\forecast_age_comparison\\models\\20261119_age_rules_v1\\rf_new_rule.joblib": "1ba7d692de3906da5a3bed93bd6ade2373912d7c917585bd7c256101abc9adc9",
+    "model_comparisons\\forecast_age_comparison\\README.md": "f60425c18c8babecc69d1bea7fea6136aa3f578afb515c4f8073066ab97a8286",
+    "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\verification.json": "db1f2b29b54b5c46b5c79bc7c633d9f369a52ab240e4c736b5b0596454e42521",
+    "model_comparisons\\forecast_age_comparison\\verify_results.py": "67eca9619309e213e0baebae51372dbf3d6b21338485cac390d694c2eeb65f66",
+    "model_comparisons\\forecast_age_comparison\\src\\training.py": "a7eef8916312670d6def0fdb733edf93a8489b6cd7519ef7b93ba5d091cd5e08",
+    "model_comparisons\\forecast_age_comparison\\src\\data.py": "26232a39c39077545b1b6217f90cfdbe48451382caebd06100d994a0a7383508",
+    "model_comparisons\\forecast_age_comparison\\models\\20261119_age_rules_v1\\candidate_new_full_history.joblib": "4125340b8cd6d39980774d5ca3cbbf91bc07622010483efb5414d891d2451aaf"
+  },
+  "source_sha256": {
+    "run_algorithm_benchmark.py": "c7a5207854dab70f6a249fcdc025a15eb66cec7c49f8802319bb8576220aa75f",
+    "configs\\algorithms.json": "c54c531f060ffcf5645e9d33ae3626f03024c7a7ebd07b843a7f2b52a184a601",
+    "src\\benchmark_evaluation.py": "975db7d5148f878d17238a74f3aa4c03d18312a8c42414dc2d65f7b37d837cf7",
+    "src\\benchmark_models.py": "ba838db2dc4b707dde04b88dc76921f1b0df27d2a4a487f990328aa45eca3d06",
+    "src\\benchmark_reporting.py": "bf8f36fe00ca6ce5a102f47f227128aa27f7da2741f4d5f8ffa44f015ceb1f4e"
+  },
+  "data_source": "model_comparisons\\forecast_age_comparison\\results\\20261119_age_rules_v1\\monthly_new.csv.gz",
+  "data_sha256": "65c1ab5bc28154f900885e49b7242bcb5ef50c4cb5ddedbb1398e978f4ddee6f",
+  "config": {
+    "base_run": "20261119_age_rules_v1",
+    "validation_train_end": "2023-10",
+    "validation_start": "2023-11",
+    "validation_end": "2024-04",
+    "train_end": "2024-04",
+    "test_start": "2024-05",
+    "test_end": "2025-04",
+    "seed": 42,
+    "threads": 2,
+    "max_horizon": 3,
+    "mase_lag": 1,
+    "selection": "mean_of_validation_RMSE_and_WAPE_ratios_to_naive_at_both_levels",
+    "candidate_parameters": {
+      "random_forest": [
+        {
+          "n_estimators": 300,
+          "min_samples_leaf": 2,
+          "random_state": 42,
+          "n_jobs": 2
+        }
+      ],
+      "extra_trees": [
+        {
+          "n_estimators": 300,
+          "min_samples_leaf": 2,
+          "max_features": 1.0,
+          "random_state": 42,
+          "n_jobs": 2
+        },
+        {
+          "n_estimators": 300,
+          "min_samples_leaf": 4,
+          "max_features": 0.8,
+          "random_state": 42,
+          "n_jobs": 2
+        }
+      ],
+      "hist_gradient_boosting": [
+        {
+          "loss": "squared_error",
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0,
+          "early_stopping": false,
+          "random_state": 42
+        },
+        {
+          "loss": "poisson",
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 10.0,
+          "early_stopping": false,
+          "random_state": 42
+        }
+      ],
+      "lightgbm": [
+        {
+          "objective": "poisson",
+          "n_estimators": 400,
+          "learning_rate": 0.04,
+          "num_leaves": 15,
+          "min_child_samples": 30,
+          "reg_lambda": 1.0,
+          "verbosity": -1,
+          "random_state": 42,
+          "n_jobs": 2,
+          "deterministic": true,
+          "force_col_wise": true
+        },
+        {
+          "objective": "regression",
+          "n_estimators": 400,
+          "learning_rate": 0.04,
+          "num_leaves": 15,
+          "min_child_samples": 30,
+          "reg_lambda": 1.0,
+          "verbosity": -1,
+          "random_state": 42,
+          "n_jobs": 2,
+          "deterministic": true,
+          "force_col_wise": true
+        }
+      ],
+      "xgboost": [
+        {
+          "objective": "count:poisson",
+          "n_estimators": 400,
+          "learning_rate": 0.04,
+          "max_depth": 4,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0,
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": 2
+        },
+        {
+          "objective": "reg:squarederror",
+          "n_estimators": 400,
+          "learning_rate": 0.04,
+          "max_depth": 4,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0,
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": 2
+        }
+      ],
+      "catboost": [
+        {
+          "loss_function": "Poisson",
+          "iterations": 500,
+          "learning_rate": 0.04,
+          "depth": 5,
+          "l2_leaf_reg": 5,
+          "random_seed": 42,
+          "thread_count": 2,
+          "verbose": false,
+          "allow_writing_files": false
+        },
+        {
+          "loss_function": "RMSE",
+          "iterations": 500,
+          "learning_rate": 0.04,
+          "depth": 5,
+          "l2_leaf_reg": 5,
+          "random_seed": 42,
+          "thread_count": 2,
+          "verbose": false,
+          "allow_writing_files": false
+        }
+      ]
+    },
+    "recommendation_gates_vs_rf": {
+      "minimum_WAPE_relative_improvement_both_levels": 0.03,
+      "maximum_RMSE_ratio_both_levels": 1.02,
+      "maximum_partial_excluded_RMSE_ratio": 1.02,
+      "maximum_horizon3_WAPE_and_RMSE_ratio": 1.05,
+      "maximum_low_support_MASE_ratio": 1.1
+    }
+  },
+  "database_connections": 0,
+  "packages_installed": false,
+  "cohort": {
+    "cohort_combinations": 753,
+    "cohort_known_by": "2024-04",
+    "unforecastable_future_encounters": 1649
+  },
+  "feature_count": 15,
+  "feature_columns": [
+    "disease_target",
+    "age_group",
+    "target_season",
+    "target_year",
+    "target_month_num",
+    "target_month_sin",
+    "target_month_cos",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_5",
+    "rolling_3",
+    "rolling_5",
+    "change_1"
+  ],
+  "elapsed_seconds": 588.5541062999982,
+  "input_hashes_unchanged": true,
+  "model_sha256": {
+    "models\\20261119_algorithms_v1\\extra_trees.joblib": "7bf8f5ff25a34289cb8b56f87fc554f7a5e35e7da9b2690fe9a14698d5529d08",
+    "models\\20261119_algorithms_v1\\hist_gradient_boosting.joblib": "4cbcf5188d56f544ff88d8ca9d1d4538dfde11dc39529989614f32b6b1f2d768",
+    "models\\20261119_algorithms_v1\\lightgbm.joblib": "3e5d3071e13624da9fa0e52297a059fe3cea103b0844a820f63b64980ac7092b",
+    "models\\20261119_algorithms_v1\\random_forest.joblib": "96d9401976ee14fb72a121b3777741bf95ad786ea580ccc9eb00f89efb5e474f"
+  },
+  "validation_cohort": {
+    "cohort_combinations": 734,
+    "cohort_known_by": "2023-10",
+    "unforecastable_future_encounters": 1730
+  },
+  "selected_parameters": {
+    "random_forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 2,
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "extra_trees": {
+      "n_estimators": 300,
+      "min_samples_leaf": 4,
+      "max_features": 0.8,
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "hist_gradient_boosting": {
+      "loss": "squared_error",
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "lightgbm": {
+      "objective": "poisson",
+      "n_estimators": 400,
+      "learning_rate": 0.04,
+      "num_leaves": 15,
+      "min_child_samples": 30,
+      "reg_lambda": 1.0,
+      "verbosity": -1,
+      "random_state": 42,
+      "n_jobs": 2,
+      "deterministic": true,
+      "force_col_wise": true
+    }
+  }
+}

@@ -1,0 +1,3 @@
+width,GRU_parameters,LSTM_parameters,TCN_parameters
+32,22237,23741,22109
+64,34941,39997,34685

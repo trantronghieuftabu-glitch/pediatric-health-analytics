@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "python_files_checked": 20,
+  "compile": "PASS",
+  "new_source_whitespace": "PASS",
+  "git_diff_check": "PASS",
+  "dataset_snapshot": "reference adapter, not three copied datasets",
+  "source_file_list": [
+    "src\\poisson_bench\\common.py",
+    "src\\poisson_bench\\__init__.py",
+    "src\\poisson_bench\\dataset\\shared.py",
+    "src\\poisson_bench\\dataset\\__init__.py",
+    "src\\poisson_bench\\evaluation\\metrics.py",
+    "src\\poisson_bench\\evaluation\\__init__.py",
+    "src\\poisson_bench\\models\\base.py",
+    "src\\poisson_bench\\models\\catboost.py",
+    "src\\poisson_bench\\models\\lightgbm.py",
+    "src\\poisson_bench\\models\\xgboost.py",
+    "src\\poisson_bench\\models\\__init__.py",
+    "src\\poisson_bench\\runner\\cli.py",
+    "src\\poisson_bench\\runner\\pipeline.py",
+    "src\\poisson_bench\\runner\\report.py",
+    "src\\poisson_bench\\runner\\safety.py",
+    "src\\poisson_bench\\runner\\__init__.py",
+    "tests\\conftest.py",
+    "tests\\test_data_and_metrics.py",
+    "tests\\test_model_interface.py",
+    "run.py"
+  ]
+}

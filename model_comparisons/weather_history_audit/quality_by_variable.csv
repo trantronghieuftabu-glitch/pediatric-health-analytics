@@ -1,0 +1,8 @@
+variable,missing,nonfinite,min,max,mean,zeros,broad_range_flags,range_test_is_not_station_validation
+temperature_2m,0,0,17.9,39.2,27.562921674045963,0,0,True
+relative_humidity_2m,0,0,23.0,100.0,77.68685431161713,0,0,True
+precipitation,0,0,0.0,21.4,0.254735926628716,27931,0,True
+rain,0,0,0.0,21.4,0.254735926628716,27931,0,True
+weather_code,0,0,0.0,65.0,15.764679527725068,4365,0,True
+wind_speed_10m,0,0,0.0,30.1,8.395896584440228,17,0,True
+wind_gusts_10m,0,0,1.1,56.9,17.479561986084757,0,0,True

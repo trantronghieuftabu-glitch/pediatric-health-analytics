@@ -1,0 +1,45 @@
+{
+  "design": "CPU bounded native one-hot for all low-cardinality M2 categoricals (6/2/2), selected from cardinality/resource profiling BEFORE full, never Test scores. Same45 input columns, no category information lost; pilot CTR config retained unchanged in catboost.json.",
+  "trials": [
+    {
+      "name": "depth4",
+      "params": {
+        "loss_function": "Poisson",
+        "depth": 4,
+        "learning_rate": 0.05,
+        "bootstrap_type": "Bernoulli",
+        "subsample": 0.9,
+        "rsm": 0.9,
+        "l2_leaf_reg": 1.0,
+        "random_seed": 42,
+        "thread_count": 4,
+        "task_type": "CPU",
+        "boosting_type": "Plain",
+        "has_time": true,
+        "allow_writing_files": false,
+        "verbose": false,
+        "one_hot_max_size": 10
+      }
+    },
+    {
+      "name": "depth6",
+      "params": {
+        "loss_function": "Poisson",
+        "depth": 6,
+        "learning_rate": 0.05,
+        "bootstrap_type": "Bernoulli",
+        "subsample": 0.9,
+        "rsm": 0.9,
+        "l2_leaf_reg": 1.0,
+        "random_seed": 42,
+        "thread_count": 4,
+        "task_type": "CPU",
+        "boosting_type": "Plain",
+        "has_time": true,
+        "allow_writing_files": false,
+        "verbose": false,
+        "one_hot_max_size": 10
+      }
+    }
+  ]
+}

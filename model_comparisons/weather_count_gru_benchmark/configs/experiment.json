@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "threads": 4,
+  "sequence_days": 7,
+  "batch_size": 256,
+  "max_epochs": 100,
+  "patience": 12,
+  "minimum_ndcg_improvement": 0.000001,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 1.0,
+  "static_hidden": 16,
+  "head_hidden": 64,
+  "dropout": 0.1,
+  "prediction_floor": 0.000001,
+  "bias_mean_floor": 0.001,
+  "trials": [
+    {"name": "gru_h32", "hidden_size": 32},
+    {"name": "gru_h64", "hidden_size": 64}
+  ],
+  "selection": "Validation NDCG@5, then MAE, then trial name",
+  "early_stopping": "NDCG improvement >1e-6; MAE tie-break within tolerance",
+  "normalization": "Train only, including final Train+Validation refit",
+  "refit": "Fresh seed42 network, Train+Validation, selected best_epoch; no early stopping",
+  "smoke": {"train_contexts": 384, "validation_contexts": 192, "epochs": 3},
+  "Test": "Only after selected final refit and immutable lock; no tuning after Test"
+}

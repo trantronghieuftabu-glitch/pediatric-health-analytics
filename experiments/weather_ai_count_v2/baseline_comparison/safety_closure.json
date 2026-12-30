@@ -1,0 +1,53 @@
+{
+  "real_db_changed": false,
+  "application_source_changed": false,
+  "new_experiment_files_created": true,
+  "existing_models_changed": false,
+  "lightgbm_retrained": false,
+  "baselines_trained": true,
+  "count_flags_changed": false,
+  "env_changed": false,
+  "eligibility_changed": false,
+  "existing_files_overwritten_deleted": false,
+  "git_index_changed": false,
+  "external_network_used": false,
+  "commit_created": false,
+  "push_performed": false,
+  "guard_counts": {
+    "network_calls": 0,
+    "database_connections": 0,
+    "lightgbm_training_calls": 0
+  },
+  "preexisting_files_hash_verified": 59609,
+  "real_db_sha256": "2fd08f6f808f6dc1dd05263e61bbcdd1f11b6990035df069fba27b5345e1dfe6",
+  "only_repository_output_directory": "experiments/weather_ai_count_v2/baseline_comparison",
+  "scratch_directory": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\count-v2-baseline-20261022-3sjt22hp",
+  "git_diff_check": "PASS",
+  "post_run_validation": {
+    "tests_passed": 39,
+    "test_files": [
+      "test_comparison.py",
+      "weather_disease_ai_count_v2/tests/test_dataset_contract.py",
+      "weather_disease_ai_count_v2/tests/test_phase2_final_artifacts.py"
+    ],
+    "all_20_metric_rows_replayed": true,
+    "PNG_and_SVG_verified": true,
+    "post_validation_existing_file_hashes_unchanged": true,
+    "new_file_count": 13,
+    "new_file_names": [
+      "README.md",
+      "REPORT.md",
+      "audit.json",
+      "comparison.png",
+      "comparison.svg",
+      "config.json",
+      "metrics.csv",
+      "protocol_lock.json",
+      "render_chart.mjs",
+      "run_comparison.py",
+      "safety_closure.json",
+      "summary.json",
+      "test_comparison.py"
+    ]
+  }
+}

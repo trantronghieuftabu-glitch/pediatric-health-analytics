@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "full_candidate_networks": 2,
+  "full_refit_networks": 1,
+  "full_epoch_checkpoints": 176,
+  "smoke_epoch_checkpoints": 9,
+  "final_refit_epochs": 70,
+  "final_reload_max_error": 0.0,
+  "normalized_prediction_rows": 612612,
+  "normalized_CSV_roundtrip_max_error": 5.684341886080802e-14,
+  "Test_labels_IDs_match_original_M2": true,
+  "Test_shape": [
+    2772,
+    221
+  ],
+  "Test_opened_once": true,
+  "no_post_Test_fitting_or_retuning": true,
+  "scientific_sources_config_and_preprocessor_unchanged": true,
+  "figures_visual_QA": "all four PNGs inspected; readable labels, no clipping",
+  "borrowed_loader_evaluator_and_original_models_not_modified": true
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "family": "V3",
+    "path": "weather_disease_ai_v3\\data\\raw\\weather_hcm_history.csv",
+    "sha256": "d40d4931966e89778a959598ec5b4ecb701f8f67b0ae3356d89c6c164797ae82",
+    "matches_training_lock": true
+  },
+  {
+    "family": "V3",
+    "path": "weather_disease_ai_v3\\data\\processed\\contexts.csv.gz",
+    "sha256": "6559eafc8a73809d509e712ed2b5744827c37beedfab8bde4c38b6349cfc0659",
+    "matches_training_lock": true
+  },
+  {
+    "family": "M2",
+    "path": "weather_disease_ai_count_v2\\configs\\dataset_config.json",
+    "sha256": "c3ff867de8b7469dd8b005d2d437c01ae4a3d6815cf09fe4a3fa577da34e1590",
+    "matches_training_lock": true
+  },
+  {
+    "family": "M2",
+    "path": "weather_disease_ai_count_v2\\data\\processed\\contexts.csv.gz",
+    "sha256": "324eb23113bd6b3d83337de79248e114a6e292f8caff4cf74887cd022b1f24bb",
+    "matches_training_lock": true
+  }
+]

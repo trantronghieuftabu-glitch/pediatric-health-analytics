@@ -1,0 +1,11 @@
+disease_group_id,catboost,lightgbm,xgboost,disease_group_name,train_nonzero_count,descriptive_support_group,xgboost_minus_lightgbm_MAE,catboost_minus_lightgbm_MAE
+169,15.391104981255818,12.582122882427594,12.144811895309072,Các bệnh viêm phổi - Pneumonia,7583,very_high_support,-0.4373109871185221,2.808982098828224
+5,7.636975500537569,6.737141946232446,6.709299374281726,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",5798,very_high_support,-0.027842571950720263,0.8998335543051228
+170,5.47483018334887,4.815594004141648,4.790855345046108,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,6206,very_high_support,-0.024738659095540072,0.6592361792072223
+259,5.559904926692423,4.950949273751367,4.886649615240175,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,6302,very_high_support,-0.06429965851119235,0.6089556529410558
+32,2.8583519663845403,2.272824065837705,2.255573040431103,Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,8077,very_high_support,-0.01725102540660206,0.5855279005468352
+165,5.501071205731047,4.946394862458999,4.930021332821461,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,7222,very_high_support,-0.01637352963753802,0.5546763432720478
+6,4.641368334562517,4.322439681074683,4.415680667076362,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,7398,very_high_support,0.09324098600167918,0.31892865348783417
+167,2.1330413565026807,1.8960651111621172,1.9097617366660284,Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,4997,very_high_support,0.013696625503911264,0.2369762453405635
+176,2.642644512443993,2.41301050175291,2.374339641301663,Hen - Asthma,5445,very_high_support,-0.038670860451247346,0.22963401069108258
+253,2.1790628731952144,2.032949420278637,2.0491467857028494,Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,2988,high_support,0.01619736542421224,0.1461134529165773

@@ -1,0 +1,149 @@
+{
+  "config_sha256": "c38e8c4ba0054d1039e17f76c4b65979eb1c8005cbdaef2dc2e7bf01dab0d57e",
+  "runner_sha256": "134bac776204841b3ee9fedd0e71e097c42a4c0b5457f13f540b8963ec7990b2",
+  "selected_alpha": 0.01,
+  "validation_candidates": [
+    {
+      "alpha": 0.01,
+      "macro_validation_MAE": 7.235621958275386
+    },
+    {
+      "alpha": 0.1,
+      "macro_validation_MAE": 7.3384545948563655
+    },
+    {
+      "alpha": 1.0,
+      "macro_validation_MAE": 8.597203796564449
+    }
+  ],
+  "fit_rows": 12864,
+  "preprocessing_fit_rows": 12864,
+  "all_baseline_fits_complete_before_TEST_target_read": true,
+  "test_targets_read": false,
+  "input_hashes": {
+    "weather_disease_ai_count_v2/data/processed/contexts.csv.gz": "324eb23113bd6b3d83337de79248e114a6e292f8caff4cf74887cd022b1f24bb",
+    "weather_disease_ai_count_v2/data/processed/targets_count_h14.csv.gz": "3eaa9d85f8c77728bd7af146808e70b3a2c3ca77ddf200d7427fc6d8d6b6350a",
+    "weather_disease_ai_count_v2/data/processed/daily_cases.csv.gz": "93883d5c8450bcbff5af1987c6437be65ab1d2d7939e3e889b882df89c886876",
+    "weather_disease_ai_count_v2/data/interim/daily_weather.csv.gz": "4295c30457d15df765755f73f8153aefe871cf6eb8fa08ed079cbd970b26decc",
+    "weather_disease_ai_count_v2/data/interim/weather_date_provenance.csv.gz": "d8900986de103d3a82aa61fcb77c53a39f2dfd1312fc8e43a9735051a3460d15",
+    "weather_disease_ai_count_v2/configs/dataset_config.json": "c3ff867de8b7469dd8b005d2d437c01ae4a3d6815cf09fe4a3fa577da34e1590",
+    "weather_disease_ai_count_v2/models/final_221/manifest.json": "dd1ab7dd476353efc4f65a3a4d9c5b21d9f35bf85be98c6181bc8640ba8b878e",
+    "weather_disease_ai_count_v2/models/phase2_candidates/poisson/manifest.json": "fc12c81d23de73bd9678e325a1795a13902516b47db186ad7e3347a39bfe2e27",
+    "weather_disease_ai_count_v2/runtime_bundle/count_v2/manifest.json": "dcbfa656e5adfd8fbd3d7d666a1d012ab144f1662a992f8b2e9cda7cd6cefdad",
+    "weather_disease_ai_count_v2/data/splits/train_query_ids.csv": "181a8a84be64b2fc64ceab744adefddd4877433da390c487fa4674067b8c4443",
+    "weather_disease_ai_count_v2/data/splits/validation_query_ids.csv": "f09171ac42c6b68efc1cb7b2ce4069a80d4db35d29ecba1d561a3ddf2c0a8bd8",
+    "weather_disease_ai_count_v2/data/splits/test_query_ids.csv": "2c536a615db278f381c1d13ad3a8cb90e8a92286a5646806d5574e763d76d986"
+  },
+  "ordered_query_hashes": {
+    "train": "0a96110e1f9109e35c9c953010f6e1e7a6965000c714e847c8e3c7925b9e5f72",
+    "validation": "3c4136abc46b516e745de03b8a976885457f4b75efdd44590152008358dad805",
+    "test": "9b411fc5e36b5915441223f0c06bb0cdca011f137ab2c925293b00bc877985cc"
+  },
+  "fit_details": [
+    {
+      "disease_group_id": "169",
+      "alpha": 0.01,
+      "iterations": 726,
+      "validation_MAE": 12.47357611710554,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "170",
+      "alpha": 0.01,
+      "iterations": 586,
+      "validation_MAE": 5.996983424058948,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "165",
+      "alpha": 0.01,
+      "iterations": 487,
+      "validation_MAE": 7.959641791280336,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "6",
+      "alpha": 0.01,
+      "iterations": 423,
+      "validation_MAE": 6.924679003899307,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "176",
+      "alpha": 0.01,
+      "iterations": 399,
+      "validation_MAE": 2.8232294550327968,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "169",
+      "alpha": 0.1,
+      "iterations": 313,
+      "validation_MAE": 12.53477280989894,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "170",
+      "alpha": 0.1,
+      "iterations": 223,
+      "validation_MAE": 6.194143696789234,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "165",
+      "alpha": 0.1,
+      "iterations": 215,
+      "validation_MAE": 8.11140117380251,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "6",
+      "alpha": 0.1,
+      "iterations": 176,
+      "validation_MAE": 7.0563207411933675,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "176",
+      "alpha": 0.1,
+      "iterations": 149,
+      "validation_MAE": 2.795634552597782,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "169",
+      "alpha": 1.0,
+      "iterations": 115,
+      "validation_MAE": 13.854588364381051,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "170",
+      "alpha": 1.0,
+      "iterations": 75,
+      "validation_MAE": 8.104779499184772,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "165",
+      "alpha": 1.0,
+      "iterations": 76,
+      "validation_MAE": 9.248105785086288,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "6",
+      "alpha": 1.0,
+      "iterations": 62,
+      "validation_MAE": 8.207430379765587,
+      "warnings": []
+    },
+    {
+      "disease_group_id": "176",
+      "alpha": 1.0,
+      "iterations": 42,
+      "validation_MAE": 3.5711149544045497,
+      "warnings": []
+    }
+  ]
+}

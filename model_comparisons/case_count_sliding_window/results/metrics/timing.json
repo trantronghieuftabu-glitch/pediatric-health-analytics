@@ -1,0 +1,24 @@
+{
+  "training_seconds": 497.8003640999086,
+  "inference_all_eligible_contexts": {
+    "M2_original_45": {
+      "seconds": 31.874813299975358,
+      "queries": 16956,
+      "models": 221,
+      "includes_model_load_and_frame_build": true
+    },
+    "M2_matched_45": {
+      "seconds": 24.942504000035115,
+      "queries": 16956,
+      "models": 221,
+      "includes_model_load_and_frame_build": true
+    },
+    "M3_history_46": {
+      "seconds": 24.762526100035757,
+      "queries": 16956,
+      "models": 221,
+      "includes_model_load_and_frame_build": true
+    }
+  },
+  "original_M2_training": "Not retrained; original historical timing not measured here"
+}

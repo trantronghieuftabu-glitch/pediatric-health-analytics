@@ -1,0 +1,11 @@
+disease_group_id,catboost,lightgbm,xgboost,disease_group_name,train_nonzero_count,descriptive_support_group,xgboost_minus_lightgbm_MAE,catboost_minus_lightgbm_MAE
+41,2.387244744282825,3.402210420790357,3.186072237305827,Bệnh virut khác - Other viral diseases,6744,very_high_support,-0.21613818348453018,-1.0149656765075319
+313,0.2820337633153675,0.7504184923572066,0.6654458703435844,COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,3672,high_support,-0.08497262201362221,-0.4683847290418391
+173,2.196834390079568,2.2808098762453044,2.230718810217452,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,3996,high_support,-0.05009106602785218,-0.08397548616573625
+300,0.5934726147550551,0.6589595264975655,0.6437730399688806,Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,3290,high_support,-0.015186486528684928,-0.06548691174251042
+185,1.3440296656751305,1.4068200620054605,1.4417658932130746,"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",7395,very_high_support,0.034945831207614075,-0.06279039633033001
+190,1.3097609756973048,1.3634425787548623,1.2684458743882987,"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",5352,very_high_support,-0.0949967043665636,-0.053681603057557536
+164,0.2144658122428644,0.2632251469150861,0.2476602968484954,Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,1529,high_support,-0.015564850066590696,-0.04875933467222168
+57,0.1789608979343754,0.2271049578401055,0.2264685858186819,Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,2034,high_support,-0.000636372021423609,-0.04814405990573012
+154,0.0548703041843271,0.0927883383005854,0.0691970364952581,Nhồi máu não - Cerebral infarction,511,medium_support,-0.0235913018053273,-0.037918034116258305
+220,0.4179362079805331,0.4556930991713191,0.4590446656259331,"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",1626,high_support,0.0033515664546139856,-0.03775689119078601

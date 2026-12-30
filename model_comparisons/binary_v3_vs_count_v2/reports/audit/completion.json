@@ -1,0 +1,31 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "targeted_tests": 36,
+  "targeted_test_log": "reports/audit/tests_final.log",
+  "compile": "PASS",
+  "new_source_whitespace_check": "PASS",
+  "existing_tracked_diff_check": "PASS (line-ending warnings only)",
+  "safety": "PASS",
+  "files_created_excluding_cache": 36,
+  "source_code_sha256": {
+    "check_safety.py": "d98ad48623105f572eb5e3d2451cd86ca0fdca32c45e0be7aa28898abf2a4e85",
+    "run.py": "ab1c0e630cf77d8721d01fd0aa38811c2de4eb7bdf325f496b5ea493413a5b20",
+    "tests\\conftest.py": "76c4ead1c7952d6ac1e09d081e71150bdf255b178588066bd5064b0def5a2991",
+    "tests\\test_comparison.py": "91b708f049a8422cd7d62664f9f50ddc919668528687fed76a8b9895edca5925",
+    "src\\head_to_head\\common.py": "92a56ce879396448547c58574a6ecc92f858ef8127eea9adbfd0224fb341fdc5",
+    "src\\head_to_head\\data.py": "f966a0f8cb1176f544d2427a5596605cc23353dd9e45d987c4c556e5bf893cda",
+    "src\\head_to_head\\evaluation.py": "9ba4c823dce2dca54c675d61841c2dd768ec5f7e0058fb94f14fec6400c2e44e",
+    "src\\head_to_head\\predictions.py": "b474a896aa750a956ae540c5a5e0367f2f9323ec63bca28dde8ebc9e6072fdc8",
+    "src\\head_to_head\\reporting.py": "83ec0b6e0bd20f702f8c30768fb2a4f64b202de0356176cedf94f214c425c271",
+    "src\\head_to_head\\runner.py": "7fa843400e0d7de608dda7f2b89bcfe6462f45f403b8508e3ab027264aadbddb",
+    "src\\head_to_head\\__init__.py": "b62cd4db4c3d4eb79ac8d0f22c0d4b53cc66295c373c8dfeeb40c7cf1ebf705a"
+  },
+  "findings": [
+    "Validation V3 native TRAIN-only models unavailable; archive row order reconstructed with frozen producer/split/metrics/support evidence",
+    "V3 Validation archive hash not directly in original historical lock; limitation documented",
+    "Historical weather full D, HCM,40 uncertain coverage days, reused Test; retrospective only"
+  ],
+  "commit": "NO",
+  "push": "NO",
+  "stage": "NO"
+}

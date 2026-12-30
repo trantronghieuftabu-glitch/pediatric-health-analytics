@@ -1,0 +1,25 @@
+{
+  "result": "PASS_WITH_FINDINGS",
+  "full_disease_groups_each_family": 221,
+  "original_models_referenced_not_copied": 442,
+  "experimental_final_models": 884,
+  "matched_numerical_predictions_equal_original_both_families": true,
+  "targeted_tests_passed": 8,
+  "notebooks_executed_passed": 3,
+  "figures_inspected": [
+    "v3_comparison.png",
+    "count_comparison.png"
+  ],
+  "compile": "PASS",
+  "diff_check": "PASS",
+  "source_data_model_hash_check": "57624 existing files unchanged",
+  "test_limitation": "historical test reuse, one seed, H14 overlap, reconstructed local V3 binary target",
+  "production_recommendation": "Not enough evidence to change production",
+  "database_opened": false,
+  "backend_frontend_flags_env_eligibility_changed": false,
+  "task_servers_opened": 0,
+  "notebook_kernels_shutdown": true,
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

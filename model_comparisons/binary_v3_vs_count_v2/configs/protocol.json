@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "study": "original Eureka Binary V3 versus original Graduation Poisson M2",
+  "mode": "offline archived evaluation plus final-model Test inference only",
+  "k": 5,
+  "expected_test_queries": 2772,
+  "expected_validation_queries": 2748,
+  "disease_count": 221,
+  "feature_count": 45,
+  "horizon": "D..D+13",
+  "binary_gain": "actual_count > 0",
+  "count_gain": "linear actual_count, not 2**count-1",
+  "discount": "1/log2(rank+1), rank starts at 1",
+  "tie_break": "stable descending score, shared canonical disease order",
+  "zero_relevance": "exclude NDCG/Recall/win rates; include Precision and Top5 overlap",
+  "query_win_tolerance": 1e-12,
+  "validation": "original TRAIN-only selection predictions only; no final-refit Validation inference",
+  "eligibility_filter": false,
+  "training_allowed": false,
+  "network_allowed": false,
+  "eureka_relative_to_graduation_parent_parent": "Thực tập/Fullstack_2/ThucTap-main/weather_disease_ai_v3",
+  "m2_relative_to_graduation": "weather_disease_ai_count_v2"
+}

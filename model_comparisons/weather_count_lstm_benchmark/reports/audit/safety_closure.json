@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "protected_files": 65776,
+  "changed": [],
+  "preexisting_dirty_Git_state_preserved": true,
+  "index_empty": true,
+  "branch": "feature/graduation-shap-explanation",
+  "HEAD": "1a479e073d3d8c128d56f81beeb528df5ac352e3",
+  "database_queried_or_mutated": false,
+  "patient_workbook_parsed_or_copied": false,
+  "raw_bytes_may_be_read_for_hashing": true,
+  "app_servers_started_or_stopped": false,
+  "production_flags_eligibility_models_and_previous_benchmarks_modified": false,
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

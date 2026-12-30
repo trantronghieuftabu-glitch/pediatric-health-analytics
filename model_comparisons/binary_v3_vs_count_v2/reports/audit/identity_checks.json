@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "alignment": {
+    "validation": {
+      "queries": 2748,
+      "diseases": 221,
+      "features": 45,
+      "labels_identical": true,
+      "binary_equals_count_positive": true,
+      "max_numeric_context_difference": 0.0,
+      "zero_relevance_queries": 444,
+      "date_min": "2023-12-28",
+      "date_max": "2024-08-12",
+      "archive_provenance": "TRAIN-only selection archive; row order recovered from hashlocked producer and Validation IDs; metrics/support crosschecked; native selection models unavailable"
+    },
+    "test": {
+      "queries": 2772,
+      "diseases": 221,
+      "features": 45,
+      "labels_identical": true,
+      "binary_equals_count_positive": true,
+      "max_numeric_context_difference": 0.0,
+      "zero_relevance_queries": 462,
+      "date_min": "2024-08-26",
+      "date_max": "2025-04-13"
+    }
+  },
+  "native_test_replay": {
+    "V3": {
+      "models": 221,
+      "objective": "binary",
+      "test_only": true,
+      "max_abs_native64_vs_archive": 2.980160684895594e-08,
+      "max_abs_after_archive_dtype_cast": 0.0,
+      "archive_dtype": "float32",
+      "top5_order_changed_rows": 0,
+      "training_calls": 0
+    },
+    "M2": {
+      "models": 221,
+      "objective": "poisson",
+      "test_only": true,
+      "max_abs_native64_vs_archive": 0.0,
+      "max_abs_after_archive_dtype_cast": 0.0,
+      "archive_dtype": "float64",
+      "top5_order_changed_rows": 0,
+      "training_calls": 0
+    }
+  },
+  "baseline_checks": [
+    {
+      "name": "V3 Precision",
+      "actual": 0.7630591630591631,
+      "expected": 0.7630591630591631,
+      "pass": true
+    },
+    {
+      "name": "M2 Precision",
+      "actual": 0.7434343434343434,
+      "expected": 0.7434343434343434,
+      "pass": true
+    },
+    {
+      "name": "V3 Binary NDCG",
+      "actual": 0.920724264449551,
+      "expected": 0.920724264449551,
+      "pass": true
+    },
+    {
+      "name": "M2 Count NDCG",
+      "actual": 0.7673129564458552,
+      "expected": 0.7673129564458552,
+      "pass": true
+    }
+  ],
+  "validation_native_replay": "NOT AVAILABLE: original V3 TRAIN-only selection models were not persisted; no final-refit model used on Validation"
+}

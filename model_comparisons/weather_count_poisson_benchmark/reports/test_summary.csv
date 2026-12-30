@@ -1,0 +1,4 @@
+algorithm,selected_trial,partition,MAE,RMSE,Mean_Poisson_Deviance,NDCG@5,Precision@5,Recall@5,queries,valid_ranking_queries,zero_relevance_queries,diseases,gain,tie_break,Precision_includes_zero_queries,Recall_NDCG_exclude_zero_queries
+lightgbm,m2_depth4,test,0.5497951064541445,2.518806424932143,0.760537868425837,0.7673129564458552,0.7434343434343434,0.0967085851478353,2772,2310,462,221,linear actual H14 count,stable locked M2 disease order,True,True
+xgboost,depth4,test,0.5455607296717274,2.462387680657894,0.755263057336212,0.7572183861818635,0.7281385281385282,0.09125212201597652,2772,2310,462,221,linear actual H14 count,stable locked M2 disease order,True,True
+catboost,depth6,test,0.5739401957378832,2.8010066784491907,0.944938587520935,0.7536437101143054,0.7290043290043289,0.09120711956501307,2772,2310,462,221,linear actual H14 count,stable locked M2 disease order,True,True

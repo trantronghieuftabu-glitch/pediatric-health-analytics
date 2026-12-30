@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "run_id": "20261119_age_rules_v1",
+  "metric_rows_recomputed": 10,
+  "models_have_identical_actuals": true,
+  "encounters_conserved": 257771,
+  "input_hashes_unchanged": true,
+  "source_and_model_hashes_valid": true,
+  "chronological_split_valid": true,
+  "verifier_sha256": "67eca9619309e213e0baebae51372dbf3d6b21338485cac390d694c2eeb65f66"
+}

@@ -1,0 +1,3 @@
+hidden_size,GRU_parameters,LSTM_parameters,additional_LSTM_parameters
+32,22237,23741,1504
+64,34941,39997,5056

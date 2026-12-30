@@ -1,0 +1,137 @@
+{
+  "dataset_split_verified": true,
+  "raw_source_and_split_hashes_verified": true,
+  "locked_inputs_verified": [
+    "weather_disease_ai_count_v2/configs/phase2_candidate_configs.json",
+    "weather_disease_ai_count_v2/configs/dataset_config.json",
+    "weather_disease_ai_count_v2/schemas/feature_schema.json",
+    "weather_disease_ai_count_v2/schemas/target_schema.json",
+    "weather_disease_ai_count_v2/data/processed/contexts.csv.gz",
+    "weather_disease_ai_count_v2/data/processed/targets_count_h14.csv.gz",
+    "weather_disease_ai_count_v2/data/processed/daily_cases.csv.gz",
+    "weather_disease_ai_count_v2/data/processed/disease_catalog.csv",
+    "weather_disease_ai_count_v2/validation/pre_phase2_audit/disease_count_support_221.csv",
+    "weather_disease_ai_count_v2/src/train_count_models.py",
+    "weather_disease_ai_count_v2/src/evaluate_count_models.py",
+    "weather_disease_ai_count_v2/data/splits/train_query_ids.csv",
+    "weather_disease_ai_count_v2/data/splits/validation_query_ids.csv",
+    "weather_disease_ai_count_v2/data/splits/test_query_ids.csv",
+    "weather_disease_ai_count_v2/configs/phase2_selected_config.json"
+  ],
+  "exact_feature_order": [
+    "age_group",
+    "gender",
+    "month",
+    "season",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "weather_code_current",
+    "temperature_mean_current",
+    "temperature_max_current",
+    "temperature_min_current",
+    "humidity_mean_current",
+    "humidity_max_current",
+    "humidity_min_current",
+    "wind_speed_mean_current",
+    "wind_speed_max_current",
+    "precipitation_sum_current",
+    "rain_sum_current",
+    "wind_gust_max_current",
+    "rain_day_current",
+    "temperature_mean_3d",
+    "temperature_max_3d",
+    "temperature_min_3d",
+    "humidity_mean_3d",
+    "humidity_max_3d",
+    "humidity_min_3d",
+    "wind_speed_mean_3d",
+    "wind_speed_max_3d",
+    "precipitation_sum_3d",
+    "rain_sum_3d",
+    "rain_days_3d",
+    "rain_max_daily_3d",
+    "wind_gust_max_3d",
+    "temperature_mean_7d",
+    "temperature_max_7d",
+    "temperature_min_7d",
+    "humidity_mean_7d",
+    "humidity_max_7d",
+    "humidity_min_7d",
+    "wind_speed_mean_7d",
+    "wind_speed_max_7d",
+    "precipitation_sum_7d",
+    "rain_sum_7d",
+    "rain_days_7d",
+    "rain_max_daily_7d",
+    "wind_gust_max_7d"
+  ],
+  "disease_ids": [
+    "169",
+    "170",
+    "165",
+    "6",
+    "176"
+  ],
+  "split_metadata_recomputed": {
+    "method": "chronological_unique_anchor_dates_70_15_15_with_h14_purge",
+    "purge_gap_days": 13,
+    "max_horizon_days": 14,
+    "train": {
+      "date_from": "2021-01-07",
+      "date_to": "2023-12-14",
+      "unique_anchor_dates": 1072,
+      "queries": 12864
+    },
+    "validation": {
+      "date_from": "2023-12-28",
+      "date_to": "2024-08-12",
+      "unique_anchor_dates": 229,
+      "queries": 2748
+    },
+    "test": {
+      "date_from": "2024-08-26",
+      "date_to": "2025-04-13",
+      "unique_anchor_dates": 231,
+      "queries": 2772
+    },
+    "purge_train_validation": {
+      "date_from": "2023-12-15",
+      "date_to": "2023-12-27",
+      "unique_anchor_dates": 13,
+      "queries_excluded": 156
+    },
+    "purge_validation_test": {
+      "date_from": "2024-08-13",
+      "date_to": "2024-08-25",
+      "unique_anchor_dates": 13,
+      "queries_excluded": 156
+    },
+    "checks": {
+      "no_anchor_overlap": true,
+      "train_h14_before_validation": true,
+      "validation_h14_before_test": true
+    }
+  },
+  "h14_daily_reconstruction_exact": true,
+  "weather_reconstruction_max_absolute_error": 0.0,
+  "weather_max_date_relative_to_anchor": 0,
+  "preprocessor_training_rows": 12864,
+  "encoded_glm_features": 69,
+  "saved_final_prediction_max_absolute_error": 0.0,
+  "same_test_order_for_every_model": true,
+  "test_queries": 2772,
+  "test_positive_counts_by_disease": {
+    "169": 1972,
+    "170": 1874,
+    "165": 1904,
+    "6": 1863,
+    "176": 1580
+  },
+  "guards": {
+    "network_calls": 0,
+    "database_connections": 0,
+    "lightgbm_training_calls": 0
+  },
+  "new_environment_packages_installed": false,
+  "scratch_directory": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\count-v2-baseline-20261022-3sjt22hp"
+}

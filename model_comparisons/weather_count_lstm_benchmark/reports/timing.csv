@@ -1,0 +1,4 @@
+stage,epochs,seconds
+lstm_h32 selection,100,42.284082600614056
+lstm_h64 selection,71,34.31654550053645
+final Train+Validation refit,59,25.942400700529106

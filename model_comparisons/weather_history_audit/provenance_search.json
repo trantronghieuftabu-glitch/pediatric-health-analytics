@@ -1,0 +1,38 @@
+{
+  "git_raw_sources": [
+    {
+      "path": "D:\\OS_C\\Bài học trên trường\\Thực tập\\Fullstack_2\\ThucTap-main\\seasonal_disease_backend\\Tool\\weather\\open-meteo-10.79N106.63E6m.csv",
+      "tracked": false,
+      "ignored_rule": ".gitignore:85:seasonal_disease_backend/Tool/\tseasonal_disease_backend/Tool/weather/open-meteo-10.79N106.63E6m.csv",
+      "git_history": ""
+    },
+    {
+      "path": "D:\\OS_C\\Bài học trên trường\\Thực tập\\Fullstack_2\\ThucTap-main\\weather_disease_ai_v3\\data\\raw\\weather_hcm_history.csv",
+      "tracked": false,
+      "ignored_rule": ".gitignore:16:data/\tweather_disease_ai_v3/data/raw/weather_hcm_history.csv",
+      "git_history": ""
+    },
+    {
+      "path": "D:\\OS_C\\Bài học trên trường\\DoAnTotNghiep\\Du_doan_benh_cho_tre\\weather_disease_ai_v3\\data\\raw\\weather_hcm_history.csv",
+      "tracked": false,
+      "ignored_rule": ".gitignore:16:data/\tweather_disease_ai_v3/data/raw/weather_hcm_history.csv",
+      "git_history": ""
+    },
+    {
+      "path": "D:\\OS_C\\Bài học trên trường\\DoAnTotNghiep\\Du_doan_benh_cho_tre\\weather_disease_ai_count_v2\\data\\raw\\weather\\weather_hcm_history.csv",
+      "tracked": false,
+      "ignored_rule": "weather_disease_ai_count_v2/.gitignore:1:data/\tweather_disease_ai_count_v2/data/raw/weather/weather_hcm_history.csv",
+      "git_history": ""
+    }
+  ],
+  "download_or_API_script_found": false,
+  "original_URL_models_requested_coordinates": "UNKNOWN",
+  "original_csv_alternate_data_streams": "Only :$DATA; no Zone.Identifier URL evidence",
+  "provenance_search_scope": "Graduation and Eureka project-local Python/notebooks/docs/Tool-weather, including ignored sources; did not access browser history or whole disk",
+  "wind_gust_below_speed_hours": 86,
+  "wind_gust_below_speed_max_gap_kmh": 9.2,
+  "wind_flag_classification": "UNKNOWN provider temporal/interpolation definition, not proven ETL error",
+  "weather_data_requests": 0,
+  "geocoding_attempts": 1,
+  "days_with_daily_max_gust_below_daily_max_speed": 0
+}

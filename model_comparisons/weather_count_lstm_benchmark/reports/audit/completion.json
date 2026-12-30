@@ -1,0 +1,127 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "client_date": "2026-11-07",
+  "branch": "feature/graduation-shap-explanation",
+  "HEAD": "1a479e073d3d8c128d56f81beeb528df5ac352e3",
+  "module": "model_comparisons/weather_count_lstm_benchmark",
+  "shared_data": {
+    "source": "read-only GRU SequenceDataset/M2 canonical artifacts",
+    "train": 12864,
+    "validation": 2748,
+    "test": 2772,
+    "weather_shape": [
+      "N",
+      7,
+      13
+    ],
+    "static_semantic_features": 6,
+    "output_shape": [
+      "N",
+      221
+    ],
+    "purge_days": 13,
+    "uncertain_hospital_coverage_days_retained": 40
+  },
+  "preprocessing": "exact read-only GRU Train-only scaler/mappings, no refit",
+  "reuse": {
+    "dataset_and_evaluator_imported": true,
+    "GRU_train_epoch_and_stopping_primitives_imported": true,
+    "GRU_static_head_backbone_reused": true,
+    "old_module_globals_monkeypatched": false,
+    "new_storage_and_Test_gate": true,
+    "old_networks_fitted": false
+  },
+  "full_configurations": 2,
+  "full_candidate_networks": 2,
+  "full_final_refit_networks": 1,
+  "full_epoch_checkpoints": 230,
+  "smoke_epoch_checkpoints": 9,
+  "parameters": {
+    "h32": 23741,
+    "h64": 39997
+  },
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu",
+  "selected_configuration": {
+    "name": "lstm_h64",
+    "hidden_size": 64
+  },
+  "best_epoch": 59,
+  "best_Validation_metrics": {
+    "MAE": 0.6802322162063913,
+    "RMSE": 3.2120107665114417,
+    "Mean_Poisson_Deviance": 1.8263335549366617,
+    "NDCG@5": 0.7038450336821854,
+    "Precision@5": 0.7385735080058223,
+    "Recall@5": 0.10243080037473463,
+    "queries": 2748,
+    "valid_ranking_queries": 2304,
+    "zero_relevance_queries": 444,
+    "diseases": 221,
+    "gain": "linear actual H14 count",
+    "tie_break": "stable locked M2 disease order",
+    "Precision_includes_zero_queries": true,
+    "Recall_NDCG_exclude_zero_queries": true
+  },
+  "Test_metrics": {
+    "MAE": 0.6770975345178577,
+    "RMSE": 3.595676865700176,
+    "Mean_Poisson_Deviance": 1.675098653605692,
+    "NDCG@5": 0.7319412163264734,
+    "Precision@5": 0.7319624819624819,
+    "Recall@5": 0.09719642237307799,
+    "queries": 2772,
+    "valid_ranking_queries": 2310,
+    "zero_relevance_queries": 462,
+    "diseases": 221,
+    "gain": "linear actual H14 count",
+    "tie_break": "stable locked M2 disease order",
+    "Precision_includes_zero_queries": true,
+    "Recall_NDCG_exclude_zero_queries": true
+  },
+  "Test_evaluation_count": 1,
+  "post_Test_training_or_tuning": false,
+  "final_refit": "fresh seed42, Train+Validation,59 fixed epochs; preprocessing unchanged",
+  "checkpoint_reload_max_error": 0.0,
+  "prediction_rows": 612612,
+  "CSV_roundtrip_max_error": 2.842170943040401e-14,
+  "all_four_previous_actual_ID_metrics_parity": true,
+  "targeted_tests": {
+    "passed": 25,
+    "failed": 0,
+    "log": "reports/audit/tests.log"
+  },
+  "compile": "PASS (13 Python files)",
+  "pip_check": "PASS",
+  "git_diff_check": "PASS (pre-existing CRLF warnings only)",
+  "environment_versions_identical_to_GRU": {
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.11.2"
+  },
+  "figures": "4 PNG +4 SVG; all PNGs visually inspected, no clipping",
+  "recommendation": "Keep LightGBM M2. LSTM improved over GRU in this bounded run but did not exceed the tree baselines on primary NDCG@5.",
+  "limitations": [
+    "one seed and two configurations; h32 reached the100-epoch cap, not an optimum/convergence proof",
+    "same hidden size but LSTM has more parameters than GRU",
+    "historical Test previously seen; retrospective additional evaluation, not new holdout",
+    "historical whole-day D weather differs from forecast/as-of runtime",
+    "weather source endpoint/model UNKNOWN; HCM/hospital representativeness not externally validated",
+    "H14 overlap and40 uncertain coverage dates retained"
+  ],
+  "safety": {
+    "protected_existing_files_unchanged": 65776,
+    "preexisting_dirty_Git_status_preserved": true,
+    "index_empty": true,
+    "production_DB_env_flags_eligibility_models_GRU_and_Poisson_unchanged": true,
+    "app_servers_started_or_stopped": false,
+    "task_training_processes_completed": true
+  },
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

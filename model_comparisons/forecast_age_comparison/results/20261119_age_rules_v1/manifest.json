@@ -1,0 +1,76 @@
+{
+  "run_id": "20261119_age_rules_v1",
+  "input_sha256": {
+    "Train_5\\train_history.xlsx": "ae148fdadbcc901a3ade4bff9281bc856f34fc24906fa0c561a2cb09a3f28c78",
+    "Train_5\\seasonal_disease_forecast_notebook.ipynb": "b5e37ca4f3255ac47085b73f28a8fd6e8c3c944934bb8aa3e3f1727bed3fcebd",
+    "seasonal_disease_backend\\app\\ml\\seasonal_disease_forecast_model.pkl": "a3ceca66c5cc6f49a454859622709837792cee20d1765745ef1be3ca8ebf98a2",
+    "seasonal_disease_backend\\app\\services\\forecast_service.py": "a7c435e97971ffdf91de70f09fc18f4a1080e6ed601762c85feaa6cf4ac896e9",
+    "seasonal_disease_backend\\app\\services\\data_processing_service.py": "73aa4f28c54721147ff17f408027bcbd05718298a31ed6665d6a26fc7ecd1f19"
+  },
+  "versions": {
+    "python": "3.14.5",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.4.2"
+  },
+  "status": "COMPLETE",
+  "production_modified": false,
+  "database_connections": 0,
+  "production_artifact": {
+    "estimator": "RandomForestRegressor",
+    "parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": true
+    },
+    "fit_row_count_from_bootstrap_tree": 47583.0,
+    "reconstructed_full_fit_rows": 47583,
+    "encoder_age_categories": [
+      "1-5 tu?i",
+      "11-15 tu?i",
+      "6-10 tu?i",
+      "D??i 1 tu?i",
+      "Kh?ng r?",
+      "Tr?n 15 tu?i"
+    ],
+    "independent_test": false,
+    "training_time": "Not recorded; cannot recover honestly"
+  },
+  "model_sha256": {
+    "models\\20261119_age_rules_v1\\candidate_new_full_history.joblib": "4125340b8cd6d39980774d5ca3cbbf91bc07622010483efb5414d891d2451aaf",
+    "models\\20261119_age_rules_v1\\rf_new_rule.joblib": "1ba7d692de3906da5a3bed93bd6ade2373912d7c917585bd7c256101abc9adc9",
+    "models\\20261119_age_rules_v1\\rf_old_rule.joblib": "c981d1b8f2554282ad1d9ee85cc5c4919cffd3b4b64a64dfedf3f9769bac938a"
+  },
+  "source_sha256": {
+    "run_experiment.py": "71c87c8becac1ad884bb9f075c76507f78a7acb15b19e527a1a7986e7a309164",
+    "src\\__init__.py": "25d5ba50f813d4ffc288192b58149c8524f8ffa0ebda919beaf552566082b15f",
+    "src\\data.py": "26232a39c39077545b1b6217f90cfdbe48451382caebd06100d994a0a7383508",
+    "src\\evaluation.py": "992e9d440771616a11d83d3f193d9403d76fb0e4c12a29a5aa83a1a824e9b25f",
+    "src\\features.py": "42f44810dc5d3135247799664e15cc5f2af0709a2de7c3aab7198b3145df0841",
+    "src\\reporting.py": "d528c869163199a751735f6d27238f960a88c9677680fafae5ebed54717d3650",
+    "src\\training.py": "a7eef8916312670d6def0fdb733edf93a8489b6cd7519ef7b93ba5d091cd5e08",
+    "configs\\experiment.json": "82c15a6e3dc1156bab77d522bf37a0fbe0111419156f02742a3668807158ae5c"
+  },
+  "elapsed_seconds": 666.0127652999945,
+  "input_hashes_unchanged": true,
+  "execution_notes": [
+    "All models, predictions and reports were written before a Windows cp1252 console error in the final path print. UTF-8 stdout configuration was added; results were independently verified without retraining or changing measurements.",
+    "Report regenerated from measured CSV files to explicitly compare baseline RMSE and per-month wins. Training, data and evaluation logic were unchanged."
+  ]
+}

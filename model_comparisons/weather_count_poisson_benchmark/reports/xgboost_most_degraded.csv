@@ -1,0 +1,11 @@
+disease_group_id,catboost,lightgbm,xgboost,disease_group_name,train_nonzero_count,descriptive_support_group,xgboost_minus_lightgbm_MAE
+6,4.641368334562517,4.322439681074683,4.415680667076362,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,7398,very_high_support,0.09324098600167918
+185,1.3440296656751305,1.4068200620054605,1.4417658932130746,"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",7395,very_high_support,0.034945831207614075
+263,0.0616461217364817,0.0524543766633075,0.0851033494497339,Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,605,medium_support,0.032648972786426395
+27,0.0797972462432116,0.0708763701674845,0.0920979224889932,Sốt Rickettsia - Typhus fever,690,medium_support,0.0212215523215087
+118,0.0266372210217772,0.0429224142348527,0.0627671038365048,Chậm phát triển tâm thần - Mental retardation,587,medium_support,0.019844689601652102
+215,0.209105397997492,0.2299566265349175,0.2493564705250174,Sỏi tiết niệu - Urolithiasis,1507,high_support,0.01939984399009989
+184,1.7077173568407844,1.5943525967683367,1.6127575923249255,Viêm dạ dày và tá tràng - Gastritis and duodenitis,4375,very_high_support,0.01840499555658881
+88,0.0306210216315148,0.0379822280852697,0.0563627584782949,"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",399,medium_support,0.018380530393025202
+152,0.2721893431046186,0.2612788630388767,0.2777579153359103,Bệnh tim khác - Other heart diseases,1284,high_support,0.016479052297033614
+253,2.1790628731952144,2.032949420278637,2.0491467857028494,Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,2988,high_support,0.01619736542421224

@@ -1,0 +1,20 @@
+.mc-workspace .mc-period-trigger { display:flex; align-items:center; gap:8px; width:100%; min-width:0; min-height:44px; padding:10px 12px; border:1px solid var(--mc-line); border-radius:9px; background:var(--mc-input); color:var(--mc-ink); font-family:inherit; font-size:14px; font-weight:400; line-height:1.5; text-align:left; }
+.mc-workspace .mc-period-trigger > span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.mc-workspace .mc-period-trigger > svg { flex:none; color:var(--mc-muted); }
+.mc-workspace .mc-period-trigger[aria-expanded="true"] { border-color:var(--mc-accent); }
+.mc-workspace .mc-period-trigger:focus-visible { outline:2px solid var(--mc-focus); outline-offset:3px; }
+.mc-workspace .mc-period-warning { font-size:12px; font-weight:400; line-height:1.5; color:var(--mc-muted); }
+.mc-workspace .mc-period-menu { border:1px solid var(--mc-line); }
+.mc-workspace .mc-period-options { min-height:0; flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain; padding:6px; scrollbar-width:thin; }
+.mc-workspace .mc-period-options > button { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; min-height:40px; padding:9px 12px; border:0; border-radius:7px; background:transparent; color:var(--mc-ink); font-size:14px; font-weight:400; text-align:left; font-variant-numeric:tabular-nums; }
+.mc-workspace .mc-period-options > button:hover,.mc-workspace .mc-period-options > button:focus-visible { background:var(--mc-soft); }
+.mc-workspace .mc-period-options > button[aria-selected="true"] { color:var(--mc-accent); background:var(--mc-mint); font-weight:500; }
+.mc-workspace .mc-period-options > p { margin:8px 12px; color:var(--mc-muted); font-size:13px; }
+.mc-workspace .mc-period-menu .mc-period-manual-command { flex:none; display:block; width:100%; min-height:44px; padding:11px 18px; border:0; border-top:1px solid var(--mc-line); border-radius:0; background:var(--mc-surface); color:var(--mc-accent); font-size:13px; font-weight:500; text-align:left; }
+.mc-workspace .mc-period-manual { display:grid; gap:14px; min-height:0; padding:16px; overflow-y:auto; }
+.mc-workspace .mc-period-entry-modes { display:flex; flex-wrap:wrap; gap:8px; }
+.mc-workspace .mc-period-entry-modes > button { flex:1; min-height:36px; font-size:12px; }
+.mc-workspace .mc-period-entry-modes > button[aria-pressed="true"] { color:var(--mc-accent); background:var(--mc-mint); border-color:var(--mc-accent); }
+.mc-workspace .mc-period-manual .mc-field > input { width:100%; min-height:44px; }
+.mc-workspace .mc-period-manual p[role="alert"] { margin:0; font-size:13px; color:var(--mc-error); }
+.mc-workspace .mc-period-manual-actions { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }

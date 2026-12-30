@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "metric_rows_independently_recomputed": 112,
+  "actuals_identical_across_algorithms_and_levels": true,
+  "train_only_MASE_scales_verified": true,
+  "validation_selection_verified": true,
+  "old_experiment_and_production_hashes_unchanged": true,
+  "recursive_integer_feedback_and_horizons_verified": true,
+  "saved_model_recursive_batches_replayed": 54,
+  "source_encounters": 257771,
+  "test_encounters": 77151,
+  "verifier_sha256": "13819ef30dbdfff9d12a13a3034ea403ee1d0e87a83cb68c9402e946ef5f9d1c"
+}

@@ -1,0 +1,165 @@
+ M Frontend/README.md
+ M Frontend/index.html
+ M Frontend/package.json
+ M Frontend/src/app/App.tsx
+ M Frontend/src/app/AppPages.tsx
+ M Frontend/src/app/components/Account.tsx
+ M Frontend/src/app/components/AdvancedAnalytics.tsx
+ M Frontend/src/app/components/AgeAnalysis.tsx
+ M Frontend/src/app/components/AreaInsights.tsx
+ M Frontend/src/app/components/DashboardOverview.tsx
+ M Frontend/src/app/components/DataImport.tsx
+ M Frontend/src/app/components/DiseaseCodesManager.tsx
+ M Frontend/src/app/components/Forecast.tsx
+ M Frontend/src/app/components/LoadingFallback.tsx
+ M Frontend/src/app/components/LoginPage.tsx
+ M Frontend/src/app/components/NotificationsPanel.tsx
+ M Frontend/src/app/components/ParentGuideManager.tsx
+ M Frontend/src/app/components/ParentPortal.test.tsx
+ M Frontend/src/app/components/ParentPortal.tsx
+ M Frontend/src/app/components/ParentPortalDecor.tsx
+ M Frontend/src/app/components/ProvinceRegionsManager.tsx
+ M Frontend/src/app/components/Reports.tsx
+ M Frontend/src/app/components/SeasonalAnalysis.tsx
+ M Frontend/src/app/components/Settings.tsx
+ M Frontend/src/app/components/WeatherRisk.tsx
+ M Frontend/src/app/components/common/DiseaseLabelCell.tsx
+ M Frontend/src/app/components/medical-knowledge/MedicalKnowledgeResearchPage.test.tsx
+ M Frontend/src/app/components/medical-knowledge/MedicalKnowledgeResearchPage.tsx
+ M Frontend/src/app/components/medical-knowledge/ParentReferenceCurationPanel.test.tsx
+ M Frontend/src/app/components/medical-knowledge/ParentReferenceCurationPanel.tsx
+ M Frontend/src/app/components/parent/ParentDiseaseCard.tsx
+ M Frontend/src/app/components/parent/ParentResultNavigator.tsx
+ M Frontend/src/app/components/parent/TrustedReferenceSection.test.tsx
+ M Frontend/src/app/components/parent/TrustedReferenceSection.tsx
+ M Frontend/src/app/components/weather-ai/WeatherAIResults.test.tsx
+ M Frontend/src/app/components/weather-ai/WeatherAIResults.tsx
+ M Frontend/src/app/components/weather-ai/publishedMedicalKnowledge.ts
+ M Frontend/src/app/components/weather-ai/tier1Presentation.ts
+ M Frontend/src/app/navigation.test.ts
+ M Frontend/src/app/navigation.ts
+ M Frontend/src/app/useAdminSectionNavigation.ts
+ M Frontend/src/i18n/README.md
+ M Frontend/src/i18n/locales/en.ts
+ M Frontend/src/i18n/locales/vi.ts
+ M Frontend/src/i18n/resources.ts
+ M Frontend/src/lib/i18n.ts
+ M Frontend/src/lib/reports.ts
+ M README.md
+ M seasonal_disease_backend/app/config.py
+ M seasonal_disease_backend/app/main.py
+ M seasonal_disease_backend/app/permissions.py
+ M seasonal_disease_backend/app/repositories/parent_trusted_reference_repository.py
+ M seasonal_disease_backend/app/routers/public.py
+ M seasonal_disease_backend/app/security.py
+ M seasonal_disease_backend/app/services/data_processing_service.py
+ M seasonal_disease_backend/app/services/import_service.py
+ M seasonal_disease_backend/app/services/trusted_reference_read_service.py
+ M seasonal_disease_backend/app/services/weather_ai_explanations.py
+ M seasonal_disease_backend/app/services/weather_ai_features.py
+ M seasonal_disease_backend/app/services/weather_ai_service.py
+ M seasonal_disease_backend/tests/test_parent_trusted_reference_migration.py
+ M seasonal_disease_backend/tests/test_parent_trusted_reference_read_switch.py
+ M seasonal_disease_backend/tests/test_parent_trusted_reference_staff_api.py
+ M seasonal_disease_backend/tests/test_trusted_references_public.py
+?? Frontend/public/fonts/
+?? Frontend/public/images/
+?? Frontend/scripts/
+?? Frontend/src/app/App.test.tsx
+?? Frontend/src/app/components/WeatherRisk.test.tsx
+?? Frontend/src/app/components/admin/
+?? Frontend/src/app/components/areas/
+?? Frontend/src/app/components/common/LanguageSwitch.tsx
+?? Frontend/src/app/components/common/OriginalContentNote.tsx
+?? Frontend/src/app/components/medical-knowledge/ReferenceDiscoveryPanel.test.tsx
+?? Frontend/src/app/components/medical-knowledge/ReferenceDiscoveryPanel.tsx
+?? Frontend/src/app/components/medical-knowledge/ReferenceDocumentsPage.test.tsx
+?? Frontend/src/app/components/medical-knowledge/ReferenceDocumentsPage.tsx
+?? Frontend/src/app/components/parent/count/
+?? Frontend/src/app/components/weather-ai/WeatherAINavigationGroup.test.tsx
+?? Frontend/src/app/components/weather-ai/WeatherAINavigationGroup.tsx
+?? Frontend/src/app/components/weather-ai/WeatherAIParentEligibilityPage.tsx
+?? Frontend/src/app/components/weather-ai/WeatherAIParentEligibilityPanel.test.tsx
+?? Frontend/src/app/components/weather-ai/WeatherAIParentEligibilityPanel.tsx
+?? Frontend/src/app/components/weather-ai/WeatherCountPreview.test.tsx
+?? Frontend/src/app/components/weather-ai/WeatherCountPreview.tsx
+?? Frontend/src/app/weatherCountNavigation.test.tsx
+?? Frontend/src/i18n/domains/
+?? Frontend/src/lib/parentCountApi.test.ts
+?? Frontend/src/lib/parentCountApi.ts
+?? Frontend/src/lib/parentCountCapability.test.ts
+?? Frontend/src/lib/parentCountCapability.ts
+?? Frontend/src/lib/referenceDiscoveryApi.test.ts
+?? Frontend/src/lib/referenceDiscoveryApi.ts
+?? Frontend/src/lib/topicDocumentsApi.test.ts
+?? Frontend/src/lib/topicDocumentsApi.ts
+?? Frontend/src/lib/topicDocumentsParent.test.tsx
+?? Frontend/src/lib/uiLocale.test.tsx
+?? Frontend/src/lib/uiLocale.ts
+?? Frontend/src/lib/weatherCountApi.test.ts
+?? Frontend/src/lib/weatherCountApi.ts
+?? Frontend/src/styles/admin.css
+?? Frontend/src/styles/parent.css
+?? Frontend/src/test/countPreviewFixtures.ts
+?? Frontend/src/test/parentCountFixtures.ts
+?? docs/
+?? experiments/
+?? graduation_architecture_audit_v1/
+?? graduation_final_readiness_audit_v1/
+?? graduation_reference_curation_phase_c1_review/
+?? graduation_reference_curation_phase_e_review/
+?? graduation_reference_only_curation_audit_v1/
+?? graduation_runtime_readiness_audit_v1/
+?? seasonal_disease_backend/app/reference_discovery_models.py
+?? seasonal_disease_backend/app/reference_discovery_schemas.py
+?? seasonal_disease_backend/app/reference_document_models.py
+?? seasonal_disease_backend/app/repositories/weather_ai_parent_policy_repository.py
+?? seasonal_disease_backend/app/routers/reference_discovery.py
+?? seasonal_disease_backend/app/routers/weather_ai_count_parent.py
+?? seasonal_disease_backend/app/routers/weather_ai_count_preview.py
+?? seasonal_disease_backend/app/routers/weather_ai_parent_policies.py
+?? seasonal_disease_backend/app/services/curated_reference_read_service.py
+?? seasonal_disease_backend/app/services/reference_discovery_service.py
+?? seasonal_disease_backend/app/services/reference_discovery_worker.py
+?? seasonal_disease_backend/app/services/reference_document_search_service.py
+?? seasonal_disease_backend/app/services/reference_document_service.py
+?? seasonal_disease_backend/app/services/reference_topic_service.py
+?? seasonal_disease_backend/app/services/weather_ai_count_catalog.py
+?? seasonal_disease_backend/app/services/weather_ai_count_parent_service.py
+?? seasonal_disease_backend/app/services/weather_ai_count_preview_service.py
+?? seasonal_disease_backend/app/services/weather_ai_count_runtime.py
+?? seasonal_disease_backend/app/services/weather_ai_count_service.py
+?? seasonal_disease_backend/app/services/weather_ai_count_shadow.py
+?? seasonal_disease_backend/app/services/weather_ai_parent_policy_service.py
+?? seasonal_disease_backend/app/services/weather_context_handoff.py
+?? seasonal_disease_backend/app/weather_ai_count_parent_schemas.py
+?? seasonal_disease_backend/app/weather_ai_count_preview_schemas.py
+?? seasonal_disease_backend/app/weather_ai_count_schemas.py
+?? seasonal_disease_backend/app/weather_ai_parent_policy_models.py
+?? seasonal_disease_backend/app/weather_ai_parent_policy_schemas.py
+?? seasonal_disease_backend/migrations/v019_reference_discovery.py
+?? seasonal_disease_backend/migrations/v020_reference_document_visibility.py
+?? seasonal_disease_backend/migrations/v021_weather_ai_parent_policy.py
+?? seasonal_disease_backend/migrations/v022_optional_hidden_policy_reason.py
+?? seasonal_disease_backend/scripts/package_weather_ai_count_bundle.py
+?? seasonal_disease_backend/scripts/run_local.py
+?? seasonal_disease_backend/tests/test_admin_account_high_risk.py
+?? seasonal_disease_backend/tests/test_disease_code_import_safety.py
+?? seasonal_disease_backend/tests/test_local_parent_startup.py
+?? seasonal_disease_backend/tests/test_parent_correctness.py
+?? seasonal_disease_backend/tests/test_reference_auto_visible.py
+?? seasonal_disease_backend/tests/test_reference_discovery.py
+?? seasonal_disease_backend/tests/test_reference_discovery_migration.py
+?? seasonal_disease_backend/tests/test_reference_document_migration.py
+?? seasonal_disease_backend/tests/test_reference_manual_scheduling.py
+?? seasonal_disease_backend/tests/test_reference_workflow_completion.py
+?? seasonal_disease_backend/tests/test_topic_documents.py
+?? seasonal_disease_backend/tests/test_weather_ai_count_hardening.py
+?? seasonal_disease_backend/tests/test_weather_ai_count_parent.py
+?? seasonal_disease_backend/tests/test_weather_ai_count_preview.py
+?? seasonal_disease_backend/tests/test_weather_ai_count_runtime.py
+?? seasonal_disease_backend/tests/test_weather_ai_optional_reason_migration.py
+?? seasonal_disease_backend/tests/test_weather_ai_parent_policy.py
+?? weather_code_experiment/
+?? weather_disease_ai_count_v2/
+?? weather_disease_ai_v3/weather_ai_ranking_research_audit_v1/

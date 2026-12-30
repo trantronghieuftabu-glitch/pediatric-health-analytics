@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "protected_files": 57624,
+  "changed_files": [],
+  "weather_scientific_files_unchanged": 1848,
+  "original_weather_folder_absent_after_authorized_move": true,
+  "branch": "feature/graduation-shap-explanation",
+  "HEAD": "1a479e073d3d8c128d56f81beeb528df5ac352e3",
+  "index": [],
+  "preexisting_git_changes_preserved": true,
+  "production_models_data_runtime_files_unchanged": true,
+  "env_flags_eligibility_unchanged": true,
+  "real_database_opened_by_task": false,
+  "application_servers_started_or_stopped": false,
+  "eureka_accessed": false,
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO",
+  "seconds": 69.35726880002767
+}

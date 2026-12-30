@@ -1,0 +1,9 @@
+# Preserve exact bytes for SHA-256 pinned SQL migrations and AI artifacts across OSes (no CRLF conversion)
+seasonal_disease_backend/migrations/*.sql -text
+weather_disease_ai_count_v2/runtime_bundle/count_v2/** -text
+seasonal_disease_backend/app/ml/** binary
+*.xlsx binary
+*.png binary
+*.ico binary
+*.woff2 binary
+*.ttf binary

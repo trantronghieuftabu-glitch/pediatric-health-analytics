@@ -1,0 +1,12 @@
+data/
+models/*
+!models/README.md
+evaluation/*
+!evaluation/README.md
+runtime_bundle/*
+!runtime_bundle/count_v2/
+!runtime_bundle/.gitignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tmp

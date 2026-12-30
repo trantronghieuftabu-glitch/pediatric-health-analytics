@@ -1,0 +1,144 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "client_date": "2026-11-06",
+  "experiment_only": "model_comparisons\\weather_count_poisson_benchmark",
+  "branch": "feature/graduation-shap-explanation",
+  "HEAD": "1a479e073d3d8c128d56f81beeb528df5ac352e3",
+  "shared_M2": {
+    "features": 45,
+    "diseases": 221,
+    "train": 12864,
+    "validation": 2748,
+    "test": 2772,
+    "purge_days": 13,
+    "original_40_uncertain_coverage_days_retained": true,
+    "hospital_history_feature_added": false
+  },
+  "full_completed_native_checkpoints": {
+    "selection": {
+      "lightgbm": 442,
+      "xgboost": 442,
+      "catboost": 442
+    },
+    "final": {
+      "lightgbm": 221,
+      "xgboost": 221,
+      "catboost": 221
+    }
+  },
+  "full_completed_selection_models": 1326,
+  "full_completed_final_models": 663,
+  "smoke_completed_native_checkpoints": 54,
+  "additional_real_stability_fits": 9,
+  "additional_real_resource_profile_fits": 2,
+  "synthetic_model_fits_including_native_metric_probe": 28,
+  "interruption": {
+    "root_cause": "UNKNOWN; original process no longer existed, no traceback",
+    "existing_final_checkpoints_kept": 512,
+    "missing_CatBoost_final_refits_completed": 151,
+    "selection_and_config_not_changed": true,
+    "lost_refit_timers": 512,
+    "lost_timing_representation": "NULL, not estimated",
+    "recovered_record_reload_error_zero_is_not_remeasured_pre_save_parity": true
+  },
+  "validation_selected_algorithm": "lightgbm",
+  "selection_changed_after_Test": false,
+  "Test_evaluation_count": 1,
+  "metrics": [
+    {
+      "algorithm": "lightgbm",
+      "selected_trial": "m2_depth4",
+      "partition": "test",
+      "MAE": 0.5497951064541445,
+      "RMSE": 2.518806424932143,
+      "Mean_Poisson_Deviance": 0.760537868425837,
+      "NDCG@5": 0.7673129564458552,
+      "Precision@5": 0.7434343434343434,
+      "Recall@5": 0.0967085851478353,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    },
+    {
+      "algorithm": "xgboost",
+      "selected_trial": "depth4",
+      "partition": "test",
+      "MAE": 0.5455607296717274,
+      "RMSE": 2.462387680657894,
+      "Mean_Poisson_Deviance": 0.755263057336212,
+      "NDCG@5": 0.7572183861818635,
+      "Precision@5": 0.7281385281385282,
+      "Recall@5": 0.09125212201597652,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    },
+    {
+      "algorithm": "catboost",
+      "selected_trial": "depth6",
+      "partition": "test",
+      "MAE": 0.5739401957378832,
+      "RMSE": 2.8010066784491907,
+      "Mean_Poisson_Deviance": 0.944938587520935,
+      "NDCG@5": 0.7536437101143054,
+      "Precision@5": 0.7290043290043289,
+      "Recall@5": 0.09120711956501307,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    }
+  ],
+  "M2_baseline_Test_max_error": 0.0,
+  "logical_targeted_tests": 52,
+  "test_groups": [
+    {
+      "log": "tests_final_contract.log",
+      "passed": 46
+    },
+    {
+      "log": "tests_final_models.log",
+      "passed": 3
+    },
+    {
+      "log": "tests_recovery_guards_final.log",
+      "passed": 3
+    }
+  ],
+  "real_data_same_seed_repeatability": "9 refits; max absolute prediction difference=0, before Test",
+  "compile_files": 22,
+  "pip_check": "PASS",
+  "git_diff_check": "PASS (pre-existing CRLF warnings only)",
+  "figures": "4 PNG +4 SVG, visually inspected",
+  "protected_preexisting_files_unchanged": 60484,
+  "preexisting_dirty_working_tree_preserved": true,
+  "index_empty": true,
+  "production_integration": false,
+  "real_DB_queried_or_mutated": false,
+  "app_servers_started_or_stopped": false,
+  "task_training_processes_completed": true,
+  "limitations": [
+    "one seed and two depth trials per algorithm; no significance claim",
+    "historical Test reused by previous studies",
+    "40 hospital coverage dates uncertain",
+    "whole-day D historical weather versus forecast runtime, limited source provenance and HCM representativeness",
+    "interruption lost full refit timing; declared missing, not fabricated"
+  ],
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

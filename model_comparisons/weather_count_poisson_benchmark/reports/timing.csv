@@ -1,0 +1,4 @@
+algorithm,selection_seconds,refit_seconds,recorded_refit_seconds_partial,refit_models_missing_timer,test_inference_including_model_load_seconds,selected_trial,best_iteration_median,at_iteration_cap
+lightgbm,289.1438180009136,,0.0,221,5.207955399993807,m2_depth4,395.0,74
+xgboost,385.5428304000525,,0.0,221,3.9187886000145227,depth4,242.0,64
+catboost,1197.3333622004138,,481.27610529994126,70,1.2757573999697343,depth6,512.0,90

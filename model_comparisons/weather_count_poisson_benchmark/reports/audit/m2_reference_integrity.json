@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "original_native_models_hashed": 221,
+  "prediction_archive_hashes": {
+    "weather_disease_ai_count_v2\\evaluation\\phase2\\predictions\\validation_poisson.npz": "48e3c3304bd9d8aababf35ca3e27c7be66d980dfb70a08e568e78d0a3f722077",
+    "weather_disease_ai_count_v2\\evaluation\\phase2\\predictions\\test_final_predictions.npz": "36512df4ba56844ba35fa48b0f175295fc6fb7da826762699ebe4e5fa92212af"
+  },
+  "Test_labels_parsed": false,
+  "model_weights_changed": false
+}

@@ -1,0 +1,102 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "date_local": "2026-10-22",
+  "selected_alpha": 0.01,
+  "validation_alpha_scores": [
+    {
+      "alpha": 0.01,
+      "macro_validation_MAE": 7.235621958275386
+    },
+    {
+      "alpha": 0.1,
+      "macro_validation_MAE": 7.3384545948563655
+    },
+    {
+      "alpha": 1.0,
+      "macro_validation_MAE": 8.597203796564449
+    }
+  ],
+  "disease_names": {
+    "6": "Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases",
+    "165": "Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis",
+    "169": "Các bệnh viêm phổi - Pneumonia",
+    "170": "Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis",
+    "176": "Hen - Asthma"
+  },
+  "macro_definition": "Arithmetic mean of five per-disease metrics, equal weight1/5",
+  "macro_metrics": {
+    "historical_mean": {
+      "MAE": 6.256178724882084,
+      "RMSE": 12.288602928529794,
+      "mean_poisson_deviance": 4.858016262037008
+    },
+    "poisson_regression": {
+      "MAE": 8.417772364972798,
+      "RMSE": 15.509642841542126,
+      "mean_poisson_deviance": 11.030339435179366
+    },
+    "lightgbm_train_only": {
+      "MAE": 6.556890886023635,
+      "RMSE": 12.572081041680628,
+      "mean_poisson_deviance": 5.2154125682689
+    },
+    "lightgbm_final": {
+      "MAE": 5.815912386371167,
+      "RMSE": 11.116607634325149,
+      "mean_poisson_deviance": 3.9580962388268035
+    }
+  },
+  "pooled_metrics": {
+    "historical_mean": {
+      "n_test": 13860,
+      "MAE": 6.256178724882083,
+      "RMSE": 14.28192462592114,
+      "mean_poisson_deviance": 4.858016262037007,
+      "predictions_floored_for_deviance": 2310
+    },
+    "poisson_regression": {
+      "n_test": 13860,
+      "MAE": 8.417772364972798,
+      "RMSE": 18.279048349192134,
+      "mean_poisson_deviance": 11.030339435179366,
+      "predictions_floored_for_deviance": 0
+    },
+    "lightgbm_train_only": {
+      "n_test": 13860,
+      "MAE": 6.556890886023635,
+      "RMSE": 14.546359065824689,
+      "mean_poisson_deviance": 5.2154125682689,
+      "predictions_floored_for_deviance": 0
+    },
+    "lightgbm_final": {
+      "n_test": 13860,
+      "MAE": 5.815912386371166,
+      "RMSE": 12.757400011627059,
+      "mean_poisson_deviance": 3.9580962388268035,
+      "predictions_floored_for_deviance": 0
+    }
+  },
+  "versions": {
+    "python": "3.14.5",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.8.0",
+    "lightgbm": "4.7.0"
+  },
+  "baseline_fit_partition": "train",
+  "deployed_lightgbm_fit_partition": "train+validation",
+  "no_post_test_fit_or_selection": true,
+  "historical_test_already_examined": true,
+  "baseline_fit_count": {
+    "historical_mean": 5,
+    "poisson_regression": 15
+  },
+  "existing_lightgbm_training_count": 0,
+  "scratch_predictions": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\count-v2-baseline-20261022-3sjt22hp\\predictions.npz",
+  "scratch_prediction_sha256": "f4caf688b45938ff165e4c0639d5e59cac59a036b3fed2b32a35965126e58c93",
+  "input_query_hashes": {
+    "train": "0a96110e1f9109e35c9c953010f6e1e7a6965000c714e847c8e3c7925b9e5f72",
+    "validation": "3c4136abc46b516e745de03b8a976885457f4b75efdd44590152008358dad805",
+    "test": "9b411fc5e36b5915441223f0c06bb0cdca011f137ab2c925293b00bc877985cc"
+  }
+}

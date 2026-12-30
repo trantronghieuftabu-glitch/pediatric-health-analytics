@@ -1,0 +1,25 @@
+{
+  "training_rows": 29367,
+  "test_rows": 9036,
+  "status": "PASS",
+  "comparison": "Original Python 3.14 / numpy 2.3 / sklearn 1.8 feature function versus Conda 3.11 saved features",
+  "numeric_tolerance": 1e-12,
+  "categorical_and_target_exact": true,
+  "features": [
+    "disease_target",
+    "age_group",
+    "target_season",
+    "target_year",
+    "target_month_num",
+    "target_month_sin",
+    "target_month_cos",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "lag_5",
+    "rolling_3",
+    "rolling_5",
+    "change_1"
+  ]
+}

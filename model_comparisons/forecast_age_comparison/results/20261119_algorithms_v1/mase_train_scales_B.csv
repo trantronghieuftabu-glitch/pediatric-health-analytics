@@ -1,0 +1,1417 @@
+disease_target,age_group,mase_scale,train_count,pooled_scale
+Biến dạng các chi mắc phải - Accquired deformities of limbs,1-5 tuổi,0.358974358974359,11,1.1547153411560191
+Biến dạng các chi mắc phải - Accquired deformities of limbs,11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+Biến dạng các chi mắc phải - Accquired deformities of limbs,6-10 tuổi,0.358974358974359,7,1.1547153411560191
+Biến dạng các chi mắc phải - Accquired deformities of limbs,Dưới 1 tuổi,0.2564102564102564,5,1.1547153411560191
+Biến dạng các chi mắc phải - Accquired deformities of limbs,Không rõ,0.0,0,1.1547153411560191
+Biến dạng các chi mắc phải - Accquired deformities of limbs,Trên 15 tuổi,0.0,0,1.1547153411560191
+Béo phì - Obesity,1-5 tuổi,0.20512820512820512,5,1.1547153411560191
+Béo phì - Obesity,11-15 tuổi,0.46153846153846156,12,1.1547153411560191
+Béo phì - Obesity,6-10 tuổi,0.717948717948718,18,1.1547153411560191
+Béo phì - Obesity,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Béo phì - Obesity,Không rõ,0.0,0,1.1547153411560191
+Béo phì - Obesity,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bạo lực đánh nhau - Assault,1-5 tuổi,0.46153846153846156,17,1.1547153411560191
+Bạo lực đánh nhau - Assault,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Bạo lực đánh nhau - Assault,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Bạo lực đánh nhau - Assault,Dưới 1 tuổi,0.2564102564102564,5,1.1547153411560191
+Bạo lực đánh nhau - Assault,Không rõ,0.0,0,1.1547153411560191
+Bạo lực đánh nhau - Assault,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,1-5 tuổi,0.6666666666666666,33,1.1547153411560191
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,11-15 tuổi,0.6923076923076923,39,1.1547153411560191
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,6-10 tuổi,1.0512820512820513,64,1.1547153411560191
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,Dưới 1 tuổi,0.20512820512820512,5,1.1547153411560191
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,Không rõ,0.0,0,1.1547153411560191
+Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh Hodgkin - Hodgkin disease,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh Hodgkin - Hodgkin disease,11-15 tuổi,0.7435897435897436,66,1.1547153411560191
+Bệnh Hodgkin - Hodgkin disease,6-10 tuổi,1.0769230769230769,115,1.1547153411560191
+Bệnh Hodgkin - Hodgkin disease,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh Hodgkin - Hodgkin disease,Không rõ,0.0,0,1.1547153411560191
+Bệnh Hodgkin - Hodgkin disease,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh bạch cầu - Leukaemia,1-5 tuổi,13.692307692307692,3668,1.1547153411560191
+Bệnh bạch cầu - Leukaemia,11-15 tuổi,4.538461538461538,1013,1.1547153411560191
+Bệnh bạch cầu - Leukaemia,6-10 tuổi,8.0,1986,1.1547153411560191
+Bệnh bạch cầu - Leukaemia,Dưới 1 tuổi,0.6410256410256411,25,1.1547153411560191
+Bệnh bạch cầu - Leukaemia,Không rõ,0.0,0,1.1547153411560191
+Bệnh bạch cầu - Leukaemia,Trên 15 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh cầu thận khác - Other glomerular diseases,1-5 tuổi,2.128205128205128,305,1.1547153411560191
+Bệnh cầu thận khác - Other glomerular diseases,11-15 tuổi,2.2051282051282053,294,1.1547153411560191
+Bệnh cầu thận khác - Other glomerular diseases,6-10 tuổi,2.8461538461538463,300,1.1547153411560191
+Bệnh cầu thận khác - Other glomerular diseases,Dưới 1 tuổi,0.3076923076923077,8,1.1547153411560191
+Bệnh cầu thận khác - Other glomerular diseases,Không rõ,0.05128205128205128,1,1.1547153411560191
+Bệnh cầu thận khác - Other glomerular diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,1-5 tuổi,3.7948717948717947,428,1.1547153411560191
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,11-15 tuổi,3.282051282051282,713,1.1547153411560191
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,6-10 tuổi,3.2051282051282053,385,1.1547153411560191
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,Dưới 1 tuổi,2.2051282051282053,150,1.1547153411560191
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,Không rõ,0.0,0,1.1547153411560191
+Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders,Trên 15 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,1-5 tuổi,0.48717948717948717,17,1.1547153411560191
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,11-15 tuổi,0.358974358974359,8,1.1547153411560191
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,6-10 tuổi,0.5897435897435898,15,1.1547153411560191
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,Dưới 1 tuổi,0.07692307692307693,2,1.1547153411560191
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,Không rõ,0.0,0,1.1547153411560191
+Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh của ruột thừa - Diseases of appendix,1-5 tuổi,3.1538461538461537,367,1.1547153411560191
+Bệnh của ruột thừa - Diseases of appendix,11-15 tuổi,4.794871794871795,588,1.1547153411560191
+Bệnh của ruột thừa - Diseases of appendix,6-10 tuổi,7.0256410256410255,1101,1.1547153411560191
+Bệnh của ruột thừa - Diseases of appendix,Dưới 1 tuổi,0.46153846153846156,9,1.1547153411560191
+Bệnh của ruột thừa - Diseases of appendix,Không rõ,0.0,0,1.1547153411560191
+Bệnh của ruột thừa - Diseases of appendix,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,1-5 tuổi,2.923076923076923,325,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,11-15 tuổi,1.9487179487179487,138,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,6-10 tuổi,3.1794871794871793,253,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,Dưới 1 tuổi,2.3846153846153846,173,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,Không rõ,0.0,0,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care,Trên 15 tuổi,1.0769230769230769,32,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,1-5 tuổi,1.2564102564102564,75,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,11-15 tuổi,0.5384615384615384,27,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,6-10 tuổi,0.5384615384615384,24,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,Dưới 1 tuổi,0.5641025641025641,15,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,Không rõ,0.0,0,1.1547153411560191
+Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons,Trên 15 tuổi,0.15384615384615385,3,1.1547153411560191
+Bệnh giun sán khác - Other Helminthiases,1-5 tuổi,0.10256410256410256,2,1.1547153411560191
+Bệnh giun sán khác - Other Helminthiases,11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+Bệnh giun sán khác - Other Helminthiases,6-10 tuổi,0.358974358974359,8,1.1547153411560191
+Bệnh giun sán khác - Other Helminthiases,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh giun sán khác - Other Helminthiases,Không rõ,0.0,0,1.1547153411560191
+Bệnh giun sán khác - Other Helminthiases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,1-5 tuổi,1.435897435897436,74,1.1547153411560191
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,11-15 tuổi,0.7692307692307693,24,1.1547153411560191
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,6-10 tuổi,0.7435897435897436,29,1.1547153411560191
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,Dưới 1 tuổi,0.6410256410256411,26,1.1547153411560191
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,1-5 tuổi,0.5641025641025641,21,1.1547153411560191
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,11-15 tuổi,1.1025641025641026,39,1.1547153411560191
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,6-10 tuổi,0.46153846153846156,17,1.1547153411560191
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,1-5 tuổi,2.5641025641025643,238,1.1547153411560191
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,11-15 tuổi,2.4358974358974357,150,1.1547153411560191
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,6-10 tuổi,2.3846153846153846,135,1.1547153411560191
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,Dưới 1 tuổi,1.9743589743589745,141,1.1547153411560191
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,1-5 tuổi,4.076923076923077,528,1.1547153411560191
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,11-15 tuổi,1.4871794871794872,87,1.1547153411560191
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,6-10 tuổi,2.641025641025641,238,1.1547153411560191
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,Dưới 1 tuổi,3.5128205128205128,303,1.1547153411560191
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,1-5 tuổi,1.6666666666666667,108,1.1547153411560191
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,11-15 tuổi,1.0256410256410255,86,1.1547153411560191
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,6-10 tuổi,1.641025641025641,99,1.1547153411560191
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,Dưới 1 tuổi,0.4358974358974359,17,1.1547153411560191
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của cột sống - Other dorsopathies,1-5 tuổi,1.0256410256410255,37,1.1547153411560191
+Bệnh khác của cột sống - Other dorsopathies,11-15 tuổi,1.6923076923076923,89,1.1547153411560191
+Bệnh khác của cột sống - Other dorsopathies,6-10 tuổi,1.1538461538461537,54,1.1547153411560191
+Bệnh khác của cột sống - Other dorsopathies,Dưới 1 tuổi,0.3076923076923077,6,1.1547153411560191
+Bệnh khác của cột sống - Other dorsopathies,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của cột sống - Other dorsopathies,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,1-5 tuổi,6.641025641025641,1030,1.1547153411560191
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,11-15 tuổi,3.8205128205128207,301,1.1547153411560191
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,6-10 tuổi,8.128205128205128,710,1.1547153411560191
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,Dưới 1 tuổi,2.8205128205128207,248,1.1547153411560191
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,1-5 tuổi,2.7948717948717947,221,1.1547153411560191
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,11-15 tuổi,1.3846153846153846,93,1.1547153411560191
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,6-10 tuổi,1.9743589743589745,121,1.1547153411560191
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,Dưới 1 tuổi,2.5384615384615383,198,1.1547153411560191
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của hệ thần kinh - Other diseases of the nervous system,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",1-5 tuổi,0.2564102564102564,5,1.1547153411560191
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",11-15 tuổi,0.48717948717948717,15,1.1547153411560191
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",6-10 tuổi,0.6923076923076923,26,1.1547153411560191
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",Không rõ,0.0,0,1.1547153411560191
+"Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",1-5 tuổi,8.307692307692308,785,1.1547153411560191
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",11-15 tuổi,1.358974358974359,36,1.1547153411560191
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",6-10 tuổi,1.6666666666666667,133,1.1547153411560191
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",Dưới 1 tuổi,2.7948717948717947,158,1.1547153411560191
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",Không rõ,0.05128205128205128,1,1.1547153411560191
+"Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của khớp - Other joint disorders,1-5 tuổi,1.6153846153846154,83,1.1547153411560191
+Bệnh khác của khớp - Other joint disorders,11-15 tuổi,1.1794871794871795,54,1.1547153411560191
+Bệnh khác của khớp - Other joint disorders,6-10 tuổi,1.1538461538461537,101,1.1547153411560191
+Bệnh khác của khớp - Other joint disorders,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Bệnh khác của khớp - Other joint disorders,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của khớp - Other joint disorders,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,1-5 tuổi,3.6666666666666665,579,1.1547153411560191
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,11-15 tuổi,2.051282051282051,131,1.1547153411560191
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,6-10 tuổi,3.0,297,1.1547153411560191
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,Dưới 1 tuổi,2.769230769230769,260,1.1547153411560191
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,1-5 tuổi,0.1794871794871795,4,1.1547153411560191
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,11-15 tuổi,0.3076923076923077,7,1.1547153411560191
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,6-10 tuổi,0.38461538461538464,10,1.1547153411560191
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",1-5 tuổi,11.461538461538462,1251,1.1547153411560191
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",11-15 tuổi,2.4871794871794872,350,1.1547153411560191
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",6-10 tuổi,5.948717948717949,801,1.1547153411560191
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",Dưới 1 tuổi,3.8461538461538463,488,1.1547153411560191
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",Không rõ,0.0,0,1.1547153411560191
+"Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",11-15 tuổi,0.0,0,1.1547153411560191
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",Không rõ,0.0,0,1.1547153411560191
+"Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",1-5 tuổi,1.8205128205128205,165,1.1547153411560191
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",11-15 tuổi,1.205128205128205,63,1.1547153411560191
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",6-10 tuổi,4.846153846153846,415,1.1547153411560191
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",Dưới 1 tuổi,1.5897435897435896,119,1.1547153411560191
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",Không rõ,0.0,0,1.1547153411560191
+"Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,1-5 tuổi,0.48717948717948717,11,1.1547153411560191
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,11-15 tuổi,0.15384615384615385,4,1.1547153411560191
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,6-10 tuổi,0.1794871794871795,5,1.1547153411560191
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,Dưới 1 tuổi,0.6666666666666666,15,1.1547153411560191
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,Không rõ,0.0,0,1.1547153411560191
+Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",1-5 tuổi,0.0,0,1.1547153411560191
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",11-15 tuổi,0.0,0,1.1547153411560191
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",6-10 tuổi,0.0,0,1.1547153411560191
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",Không rõ,0.0,0,1.1547153411560191
+"Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,1-5 tuổi,0.0,0,1.1547153411560191
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,11-15 tuổi,0.0,0,1.1547153411560191
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,6-10 tuổi,0.0,0,1.1547153411560191
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,Không rõ,0.0,0,1.1547153411560191
+Bệnh mạch máu ngoại vi khác - Other peripheral vascular disease,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh mạch máu não khác - Other cerebrovascular diseases,1-5 tuổi,0.9230769230769231,29,1.1547153411560191
+Bệnh mạch máu não khác - Other cerebrovascular diseases,11-15 tuổi,0.717948717948718,26,1.1547153411560191
+Bệnh mạch máu não khác - Other cerebrovascular diseases,6-10 tuổi,1.2307692307692308,38,1.1547153411560191
+Bệnh mạch máu não khác - Other cerebrovascular diseases,Dưới 1 tuổi,0.20512820512820512,5,1.1547153411560191
+Bệnh mạch máu não khác - Other cerebrovascular diseases,Không rõ,0.0,0,1.1547153411560191
+Bệnh mạch máu não khác - Other cerebrovascular diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,1-5 tuổi,17.025641025641026,1862,1.1547153411560191
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,11-15 tuổi,2.8205128205128207,156,1.1547153411560191
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,6-10 tuổi,14.743589743589743,1210,1.1547153411560191
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,Không rõ,0.0,0,1.1547153411560191
+Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,1-5 tuổi,6.333333333333333,838,1.1547153411560191
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,11-15 tuổi,2.0256410256410255,235,1.1547153411560191
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,6-10 tuổi,3.58974358974359,316,1.1547153411560191
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,Dưới 1 tuổi,4.615384615384615,509,1.1547153411560191
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,Không rõ,0.0,0,1.1547153411560191
+Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,1-5 tuổi,1.3333333333333333,78,1.1547153411560191
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,11-15 tuổi,0.5897435897435898,20,1.1547153411560191
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,6-10 tuổi,0.9487179487179487,34,1.1547153411560191
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,Dưới 1 tuổi,1.564102564102564,61,1.1547153411560191
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,Không rõ,0.05128205128205128,1,1.1547153411560191
+Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh thoái hoá khớp - Arthrosis,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh thoái hoá khớp - Arthrosis,11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+Bệnh thoái hoá khớp - Arthrosis,6-10 tuổi,0.0,0,1.1547153411560191
+Bệnh thoái hoá khớp - Arthrosis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh thoái hoá khớp - Arthrosis,Không rõ,0.0,0,1.1547153411560191
+Bệnh thoái hoá khớp - Arthrosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh thấp tim mãn - Chronic rheumatic disease,1-5 tuổi,0.3333333333333333,8,1.1547153411560191
+Bệnh thấp tim mãn - Chronic rheumatic disease,11-15 tuổi,0.1282051282051282,3,1.1547153411560191
+Bệnh thấp tim mãn - Chronic rheumatic disease,6-10 tuổi,0.0,0,1.1547153411560191
+Bệnh thấp tim mãn - Chronic rheumatic disease,Dưới 1 tuổi,0.1794871794871795,8,1.1547153411560191
+Bệnh thấp tim mãn - Chronic rheumatic disease,Không rõ,0.0,0,1.1547153411560191
+Bệnh thấp tim mãn - Chronic rheumatic disease,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh tim khác - Other heart diseases,1-5 tuổi,0.9743589743589743,41,1.1547153411560191
+Bệnh tim khác - Other heart diseases,11-15 tuổi,0.6666666666666666,25,1.1547153411560191
+Bệnh tim khác - Other heart diseases,6-10 tuổi,1.0769230769230769,34,1.1547153411560191
+Bệnh tim khác - Other heart diseases,Dưới 1 tuổi,1.1282051282051282,27,1.1547153411560191
+Bệnh tim khác - Other heart diseases,Không rõ,0.0,0,1.1547153411560191
+Bệnh tim khác - Other heart diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,1-5 tuổi,0.0,0,1.1547153411560191
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,11-15 tuổi,0.0,0,1.1547153411560191
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,Không rõ,0.0,0,1.1547153411560191
+Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,11-15 tuổi,0.07692307692307693,2,1.1547153411560191
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,Không rõ,0.0,0,1.1547153411560191
+Bệnh túi thừa của ruột non - Diverticular disease of intestine,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh tăng huyết áp khác - Other hypertensive diseases,1-5 tuổi,0.10256410256410256,2,1.1547153411560191
+Bệnh tăng huyết áp khác - Other hypertensive diseases,11-15 tuổi,0.20512820512820512,5,1.1547153411560191
+Bệnh tăng huyết áp khác - Other hypertensive diseases,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Bệnh tăng huyết áp khác - Other hypertensive diseases,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Bệnh tăng huyết áp khác - Other hypertensive diseases,Không rõ,0.0,0,1.1547153411560191
+Bệnh tăng huyết áp khác - Other hypertensive diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh virut khác - Other viral diseases,1-5 tuổi,64.35897435897436,4866,1.1547153411560191
+Bệnh virut khác - Other viral diseases,11-15 tuổi,1.9487179487179487,108,1.1547153411560191
+Bệnh virut khác - Other viral diseases,6-10 tuổi,4.6923076923076925,440,1.1547153411560191
+Bệnh virut khác - Other viral diseases,Dưới 1 tuổi,14.974358974358974,1750,1.1547153411560191
+Bệnh virut khác - Other viral diseases,Không rõ,0.0,0,1.1547153411560191
+Bệnh virut khác - Other viral diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,1-5 tuổi,0.9230769230769231,30,1.1547153411560191
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,11-15 tuổi,0.4358974358974359,15,1.1547153411560191
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,6-10 tuổi,0.717948717948718,17,1.1547153411560191
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,Dưới 1 tuổi,0.48717948717948717,13,1.1547153411560191
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,Không rõ,0.0,0,1.1547153411560191
+Bệnh ống thận kẽ - Renal tubulo-interstitial diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Bỏng và sự ăn mòn - Burnss and corrosions,1-5 tuổi,2.8461538461538463,311,1.1547153411560191
+Bỏng và sự ăn mòn - Burnss and corrosions,11-15 tuổi,0.8974358974358975,34,1.1547153411560191
+Bỏng và sự ăn mòn - Burnss and corrosions,6-10 tuổi,1.0512820512820513,66,1.1547153411560191
+Bỏng và sự ăn mòn - Burnss and corrosions,Dưới 1 tuổi,1.435897435897436,74,1.1547153411560191
+Bỏng và sự ăn mòn - Burnss and corrosions,Không rõ,0.0,0,1.1547153411560191
+Bỏng và sự ăn mòn - Burnss and corrosions,Trên 15 tuổi,0.05128205128205128,1,1.1547153411560191
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,1-5 tuổi,11.538461538461538,542,1.1547153411560191
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,11-15 tuổi,2.2564102564102564,108,1.1547153411560191
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,6-10 tuổi,6.641025641025641,292,1.1547153411560191
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,Dưới 1 tuổi,9.743589743589743,443,1.1547153411560191
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,Không rõ,0.05128205128205128,2,1.1547153411560191
+COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,Trên 15 tuổi,13.948717948717949,564,1.1547153411560191
+Chảy máu não - Intracerebral haemorrhage,1-5 tuổi,0.5384615384615384,12,1.1547153411560191
+Chảy máu não - Intracerebral haemorrhage,11-15 tuổi,0.3076923076923077,7,1.1547153411560191
+Chảy máu não - Intracerebral haemorrhage,6-10 tuổi,0.5384615384615384,16,1.1547153411560191
+Chảy máu não - Intracerebral haemorrhage,Dưới 1 tuổi,0.5897435897435898,16,1.1547153411560191
+Chảy máu não - Intracerebral haemorrhage,Không rõ,0.0,0,1.1547153411560191
+Chảy máu não - Intracerebral haemorrhage,Trên 15 tuổi,0.0,0,1.1547153411560191
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,1-5 tuổi,0.0,0,1.1547153411560191
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,11-15 tuổi,0.0,0,1.1547153411560191
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,6-10 tuổi,0.0,0,1.1547153411560191
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,Không rõ,0.0,0,1.1547153411560191
+Chấn thương dập nát và cắt cụt đã xác định và nhiều vùng trong cơ thể - Fracture of other lim bones,Trên 15 tuổi,0.0,0,1.1547153411560191
+Chậm phát triển tâm thần - Mental retardation,1-5 tuổi,0.717948717948718,30,1.1547153411560191
+Chậm phát triển tâm thần - Mental retardation,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Chậm phát triển tâm thần - Mental retardation,6-10 tuổi,0.3076923076923077,6,1.1547153411560191
+Chậm phát triển tâm thần - Mental retardation,Dưới 1 tuổi,0.41025641025641024,10,1.1547153411560191
+Chậm phát triển tâm thần - Mental retardation,Không rõ,0.0,0,1.1547153411560191
+Chậm phát triển tâm thần - Mental retardation,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,1-5 tuổi,0.0,0,1.1547153411560191
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,11-15 tuổi,0.0,0,1.1547153411560191
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,Không rõ,0.0,0,1.1547153411560191
+Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các bệnh do vi khuẩn khác - Other bacterial diseases,1-5 tuổi,0.20512820512820512,4,1.1547153411560191
+Các bệnh do vi khuẩn khác - Other bacterial diseases,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Các bệnh do vi khuẩn khác - Other bacterial diseases,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Các bệnh do vi khuẩn khác - Other bacterial diseases,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Các bệnh do vi khuẩn khác - Other bacterial diseases,Không rõ,0.0,0,1.1547153411560191
+Các bệnh do vi khuẩn khác - Other bacterial diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,1-5 tuổi,1.3846153846153846,65,1.1547153411560191
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,11-15 tuổi,0.7692307692307693,27,1.1547153411560191
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,6-10 tuổi,1.0769230769230769,41,1.1547153411560191
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,Dưới 1 tuổi,0.5641025641025641,14,1.1547153411560191
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,Không rõ,0.0,0,1.1547153411560191
+Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các bệnh khác của gan - Other diseases of liver,1-5 tuổi,4.102564102564102,326,1.1547153411560191
+Các bệnh khác của gan - Other diseases of liver,11-15 tuổi,1.794871794871795,94,1.1547153411560191
+Các bệnh khác của gan - Other diseases of liver,6-10 tuổi,2.051282051282051,171,1.1547153411560191
+Các bệnh khác của gan - Other diseases of liver,Dưới 1 tuổi,4.384615384615385,689,1.1547153411560191
+Các bệnh khác của gan - Other diseases of liver,Không rõ,0.0,0,1.1547153411560191
+Các bệnh khác của gan - Other diseases of liver,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,1-5 tuổi,0.46153846153846156,12,1.1547153411560191
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,11-15 tuổi,0.3076923076923077,7,1.1547153411560191
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,6-10 tuổi,0.358974358974359,11,1.1547153411560191
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,Không rõ,0.0,0,1.1547153411560191
+Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,1-5 tuổi,31.794871794871796,4425,1.1547153411560191
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,11-15 tuổi,2.282051282051282,152,1.1547153411560191
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,6-10 tuổi,4.205128205128205,557,1.1547153411560191
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,Dưới 1 tuổi,14.666666666666666,2882,1.1547153411560191
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,Không rõ,0.0,0,1.1547153411560191
+Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các bệnh viêm phổi - Pneumonia,1-5 tuổi,109.56410256410257,16817,1.1547153411560191
+Các bệnh viêm phổi - Pneumonia,11-15 tuổi,3.8974358974358974,407,1.1547153411560191
+Các bệnh viêm phổi - Pneumonia,6-10 tuổi,17.487179487179485,1862,1.1547153411560191
+Các bệnh viêm phổi - Pneumonia,Dưới 1 tuổi,47.282051282051285,9384,1.1547153411560191
+Các bệnh viêm phổi - Pneumonia,Không rõ,0.0,0,1.1547153411560191
+Các bệnh viêm phổi - Pneumonia,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các chấn thương sản khoa - Birth trauma,1-5 tuổi,0.0,0,1.1547153411560191
+Các chấn thương sản khoa - Birth trauma,11-15 tuổi,0.0,0,1.1547153411560191
+Các chấn thương sản khoa - Birth trauma,6-10 tuổi,0.0,0,1.1547153411560191
+Các chấn thương sản khoa - Birth trauma,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Các chấn thương sản khoa - Birth trauma,Không rõ,0.0,0,1.1547153411560191
+Các chấn thương sản khoa - Birth trauma,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các dạng lao khác - Other tuberculosis,1-5 tuổi,0.7948717948717948,19,1.1547153411560191
+Các dạng lao khác - Other tuberculosis,11-15 tuổi,0.7692307692307693,24,1.1547153411560191
+Các dạng lao khác - Other tuberculosis,6-10 tuổi,0.358974358974359,9,1.1547153411560191
+Các dạng lao khác - Other tuberculosis,Dưới 1 tuổi,0.358974358974359,10,1.1547153411560191
+Các dạng lao khác - Other tuberculosis,Không rõ,0.0,0,1.1547153411560191
+Các dạng lao khác - Other tuberculosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các dạng uốn ván khác - Other tetanus,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Các dạng uốn ván khác - Other tetanus,11-15 tuổi,0.0,0,1.1547153411560191
+Các dạng uốn ván khác - Other tetanus,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Các dạng uốn ván khác - Other tetanus,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Các dạng uốn ván khác - Other tetanus,Không rõ,0.0,0,1.1547153411560191
+Các dạng uốn ván khác - Other tetanus,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các nhiễm khuẩn do sán lá - Other fluke infections,1-5 tuổi,0.0,0,1.1547153411560191
+Các nhiễm khuẩn do sán lá - Other fluke infections,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Các nhiễm khuẩn do sán lá - Other fluke infections,6-10 tuổi,0.0,0,1.1547153411560191
+Các nhiễm khuẩn do sán lá - Other fluke infections,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Các nhiễm khuẩn do sán lá - Other fluke infections,Không rõ,0.0,0,1.1547153411560191
+Các nhiễm khuẩn do sán lá - Other fluke infections,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các thoát vị khác - Other hernia,1-5 tuổi,1.3076923076923077,93,1.1547153411560191
+Các thoát vị khác - Other hernia,11-15 tuổi,0.15384615384615385,3,1.1547153411560191
+Các thoát vị khác - Other hernia,6-10 tuổi,0.5641025641025641,19,1.1547153411560191
+Các thoát vị khác - Other hernia,Dưới 1 tuổi,0.7692307692307693,25,1.1547153411560191
+Các thoát vị khác - Other hernia,Không rõ,0.0,0,1.1547153411560191
+Các thoát vị khác - Other hernia,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",1-5 tuổi,10.948717948717949,1482,1.1547153411560191
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",11-15 tuổi,4.051282051282051,306,1.1547153411560191
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",6-10 tuổi,4.076923076923077,611,1.1547153411560191
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",Dưới 1 tuổi,4.358974358974359,503,1.1547153411560191
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",Không rõ,0.05128205128205128,1,1.1547153411560191
+"Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",Trên 15 tuổi,0.0,0,1.1547153411560191
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,1-5 tuổi,0.10256410256410256,2,1.1547153411560191
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,11-15 tuổi,0.0,0,1.1547153411560191
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,6-10 tuổi,0.0,0,1.1547153411560191
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,Dưới 1 tuổi,0.358974358974359,8,1.1547153411560191
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,Không rõ,0.0,0,1.1547153411560191
+Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",1-5 tuổi,4.487179487179487,592,1.1547153411560191
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",11-15 tuổi,2.6153846153846154,203,1.1547153411560191
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",6-10 tuổi,4.076923076923077,451,1.1547153411560191
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",Dưới 1 tuổi,1.0512820512820513,40,1.1547153411560191
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",Không rõ,0.0,0,1.1547153411560191
+"Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",Trên 15 tuổi,0.0,0,1.1547153411560191
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,1-5 tuổi,1.9743589743589745,139,1.1547153411560191
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,11-15 tuổi,0.9230769230769231,65,1.1547153411560191
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,6-10 tuổi,0.7692307692307693,36,1.1547153411560191
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,Dưới 1 tuổi,0.5897435897435898,24,1.1547153411560191
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,Không rõ,0.0,0,1.1547153411560191
+Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic,Trên 15 tuổi,0.0,0,1.1547153411560191
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,1-5 tuổi,0.0,0,1.1547153411560191
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,11-15 tuổi,0.0,0,1.1547153411560191
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,6-10 tuổi,0.2564102564102564,6,1.1547153411560191
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,Không rõ,0.0,0,1.1547153411560191
+Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+Cúm - Influenza,1-5 tuổi,0.0,0,1.1547153411560191
+Cúm - Influenza,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Cúm - Influenza,6-10 tuổi,0.0,0,1.1547153411560191
+Cúm - Influenza,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Cúm - Influenza,Không rõ,0.0,0,1.1547153411560191
+Cúm - Influenza,Trên 15 tuổi,0.0,0,1.1547153411560191
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,1-5 tuổi,0.0,0,1.1547153411560191
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,11-15 tuổi,0.15384615384615385,3,1.1547153411560191
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,6-10 tuổi,0.20512820512820512,4,1.1547153411560191
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,Không rõ,0.0,0,1.1547153411560191
+Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",11-15 tuổi,0.0,0,1.1547153411560191
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",Không rõ,0.0,0,1.1547153411560191
+"Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",Trên 15 tuổi,0.0,0,1.1547153411560191
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,1-5 tuổi,0.5384615384615384,17,1.1547153411560191
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,11-15 tuổi,0.15384615384615385,4,1.1547153411560191
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,6-10 tuổi,0.46153846153846156,12,1.1547153411560191
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,Không rõ,0.0,0,1.1547153411560191
+Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,1-5 tuổi,0.6153846153846154,17,1.1547153411560191
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,11-15 tuổi,0.2564102564102564,7,1.1547153411560191
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,6-10 tuổi,0.41025641025641024,9,1.1547153411560191
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,Dưới 1 tuổi,0.9487179487179487,31,1.1547153411560191
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,Không rõ,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh bàn chân - Congenital deformities of feet,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,1-5 tuổi,10.538461538461538,1527,1.1547153411560191
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,11-15 tuổi,3.5128205128205128,179,1.1547153411560191
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,6-10 tuổi,5.102564102564102,421,1.1547153411560191
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,Dưới 1 tuổi,4.256410256410256,331,1.1547153411560191
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,Không rõ,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh hông - Congenital deformities of hip,1-5 tuổi,1.205128205128205,50,1.1547153411560191
+Dị dạng bẩm sinh hông - Congenital deformities of hip,11-15 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh hông - Congenital deformities of hip,6-10 tuổi,0.5128205128205128,12,1.1547153411560191
+Dị dạng bẩm sinh hông - Congenital deformities of hip,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh hông - Congenital deformities of hip,Không rõ,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh hông - Congenital deformities of hip,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh khác - Other congenital malformations,1-5 tuổi,5.82051282051282,528,1.1547153411560191
+Dị dạng bẩm sinh khác - Other congenital malformations,11-15 tuổi,1.7692307692307692,96,1.1547153411560191
+Dị dạng bẩm sinh khác - Other congenital malformations,6-10 tuổi,4.948717948717949,291,1.1547153411560191
+Dị dạng bẩm sinh khác - Other congenital malformations,Dưới 1 tuổi,2.3333333333333335,129,1.1547153411560191
+Dị dạng bẩm sinh khác - Other congenital malformations,Không rõ,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh khác - Other congenital malformations,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,1-5 tuổi,5.0256410256410255,410,1.1547153411560191
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,11-15 tuổi,1.435897435897436,70,1.1547153411560191
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,6-10 tuổi,1.2820512820512822,58,1.1547153411560191
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,Dưới 1 tuổi,1.9743589743589745,117,1.1547153411560191
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,Không rõ,0.0,0,1.1547153411560191
+Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",1-5 tuổi,0.2564102564102564,6,1.1547153411560191
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",Dưới 1 tuổi,0.1282051282051282,4,1.1547153411560191
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",Không rõ,0.0,0,1.1547153411560191
+"Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,1-5 tuổi,37.53846153846154,5324,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,11-15 tuổi,1.8974358974358974,92,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,6-10 tuổi,6.743589743589744,596,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,Dưới 1 tuổi,16.025641025641026,2375,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,Không rõ,0.0,0,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,1-5 tuổi,5.897435897435898,577,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,11-15 tuổi,1.435897435897436,83,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,6-10 tuổi,2.3846153846153846,169,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,Dưới 1 tuổi,5.256410256410256,761,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,Không rõ,0.0,0,1.1547153411560191
+Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,1-5 tuổi,0.9743589743589743,29,1.1547153411560191
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,11-15 tuổi,0.15384615384615385,4,1.1547153411560191
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,6-10 tuổi,0.46153846153846156,13,1.1547153411560191
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,Dưới 1 tuổi,1.5128205128205128,75,1.1547153411560191
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,Không rõ,0.0,0,1.1547153411560191
+Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma,Trên 15 tuổi,0.0,0,1.1547153411560191
+Dịch hạch - Plague,1-5 tuổi,0.0,0,1.1547153411560191
+Dịch hạch - Plague,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Dịch hạch - Plague,6-10 tuổi,0.0,0,1.1547153411560191
+Dịch hạch - Plague,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Dịch hạch - Plague,Không rõ,0.0,0,1.1547153411560191
+Dịch hạch - Plague,Trên 15 tuổi,0.0,0,1.1547153411560191
+Gai đôi cột sống - Spina bifida,1-5 tuổi,0.15384615384615385,3,1.1547153411560191
+Gai đôi cột sống - Spina bifida,11-15 tuổi,0.0,0,1.1547153411560191
+Gai đôi cột sống - Spina bifida,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Gai đôi cột sống - Spina bifida,Dưới 1 tuổi,0.5641025641025641,18,1.1547153411560191
+Gai đôi cột sống - Spina bifida,Không rõ,0.0,0,1.1547153411560191
+Gai đôi cột sống - Spina bifida,Trên 15 tuổi,0.0,0,1.1547153411560191
+Giang mai bẩm sinh - Congenital syphilis,1-5 tuổi,0.3333333333333333,7,1.1547153411560191
+Giang mai bẩm sinh - Congenital syphilis,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Giang mai bẩm sinh - Congenital syphilis,6-10 tuổi,0.358974358974359,11,1.1547153411560191
+Giang mai bẩm sinh - Congenital syphilis,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Giang mai bẩm sinh - Congenital syphilis,Không rõ,0.0,0,1.1547153411560191
+Giang mai bẩm sinh - Congenital syphilis,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",11-15 tuổi,0.0,0,1.1547153411560191
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",6-10 tuổi,0.0,0,1.1547153411560191
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",Dưới 1 tuổi,0.5897435897435898,26,1.1547153411560191
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",Không rõ,0.0,0,1.1547153411560191
+"Giang mai sớm (Giang mai I, II và kín) - Early syphilis",Trên 15 tuổi,0.0,0,1.1547153411560191
+Glôcôm - Glaucoma,1-5 tuổi,0.0,0,1.1547153411560191
+Glôcôm - Glaucoma,11-15 tuổi,0.0,0,1.1547153411560191
+Glôcôm - Glaucoma,6-10 tuổi,0.0,0,1.1547153411560191
+Glôcôm - Glaucoma,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Glôcôm - Glaucoma,Không rõ,0.0,0,1.1547153411560191
+Glôcôm - Glaucoma,Trên 15 tuổi,0.0,0,1.1547153411560191
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,1-5 tuổi,7.615384615384615,1196,1.1547153411560191
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,11-15 tuổi,5.0256410256410255,730,1.1547153411560191
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,6-10 tuổi,6.384615384615385,1165,1.1547153411560191
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,Dưới 1 tuổi,0.3333333333333333,10,1.1547153411560191
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,Không rõ,0.0,0,1.1547153411560191
+Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",1-5 tuổi,0.2564102564102564,5,1.1547153411560191
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",11-15 tuổi,0.15384615384615385,5,1.1547153411560191
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",6-10 tuổi,0.15384615384615385,3,1.1547153411560191
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",Không rõ,0.0,0,1.1547153411560191
+"Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",Trên 15 tuổi,0.0,0,1.1547153411560191
+Gãy xương đùi - Fracture of femur,1-5 tuổi,1.1025641025641026,106,1.1547153411560191
+Gãy xương đùi - Fracture of femur,11-15 tuổi,2.0,139,1.1547153411560191
+Gãy xương đùi - Fracture of femur,6-10 tuổi,2.3333333333333335,148,1.1547153411560191
+Gãy xương đùi - Fracture of femur,Dưới 1 tuổi,0.5641025641025641,14,1.1547153411560191
+Gãy xương đùi - Fracture of femur,Không rõ,0.0,0,1.1547153411560191
+Gãy xương đùi - Fracture of femur,Trên 15 tuổi,0.0,0,1.1547153411560191
+Hen - Asthma,1-5 tuổi,28.692307692307693,4115,1.1547153411560191
+Hen - Asthma,11-15 tuổi,1.5897435897435896,69,1.1547153411560191
+Hen - Asthma,6-10 tuổi,7.717948717948718,638,1.1547153411560191
+Hen - Asthma,Dưới 1 tuổi,2.948717948717949,275,1.1547153411560191
+Hen - Asthma,Không rõ,0.0,0,1.1547153411560191
+Hen - Asthma,Trên 15 tuổi,0.0,0,1.1547153411560191
+Ho gà - Whooping cough,1-5 tuổi,0.02564102564102564,1,1.1547153411560191
+Ho gà - Whooping cough,11-15 tuổi,0.0,0,1.1547153411560191
+Ho gà - Whooping cough,6-10 tuổi,0.0,0,1.1547153411560191
+Ho gà - Whooping cough,Dưới 1 tuổi,0.20512820512820512,10,1.1547153411560191
+Ho gà - Whooping cough,Không rõ,0.0,0,1.1547153411560191
+Ho gà - Whooping cough,Trên 15 tuổi,0.0,0,1.1547153411560191
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,1-5 tuổi,1.4102564102564104,74,1.1547153411560191
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,11-15 tuổi,0.5128205128205128,21,1.1547153411560191
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,6-10 tuổi,1.1025641025641026,52,1.1547153411560191
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,Dưới 1 tuổi,1.0769230769230769,60,1.1547153411560191
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,Không rõ,0.0,0,1.1547153411560191
+Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes,Trên 15 tuổi,0.0,0,1.1547153411560191
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,1-5 tuổi,2.641025641025641,265,1.1547153411560191
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,11-15 tuổi,0.41025641025641024,18,1.1547153411560191
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,6-10 tuổi,1.7692307692307692,117,1.1547153411560191
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,Dưới 1 tuổi,0.8974358974358975,37,1.1547153411560191
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,Không rõ,0.0,0,1.1547153411560191
+Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice,Trên 15 tuổi,0.0,0,1.1547153411560191
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,1-5 tuổi,0.358974358974359,9,1.1547153411560191
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,11-15 tuổi,0.7692307692307693,39,1.1547153411560191
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,6-10 tuổi,0.7948717948717948,31,1.1547153411560191
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,Không rõ,0.0,0,1.1547153411560191
+Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",1-5 tuổi,0.0,0,1.1547153411560191
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",11-15 tuổi,0.0,0,1.1547153411560191
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",Không rõ,0.0,0,1.1547153411560191
+"Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",Trên 15 tuổi,0.0,0,1.1547153411560191
+Không rõ nhóm bệnh,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Không rõ nhóm bệnh,11-15 tuổi,0.0,0,1.1547153411560191
+Không rõ nhóm bệnh,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Không rõ nhóm bệnh,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Không rõ nhóm bệnh,Không rõ,0.0,0,1.1547153411560191
+Không rõ nhóm bệnh,Trên 15 tuổi,0.0,0,1.1547153411560191
+Lao bộ máy hô hấp - Respiratory tuberculosis,1-5 tuổi,0.20512820512820512,5,1.1547153411560191
+Lao bộ máy hô hấp - Respiratory tuberculosis,11-15 tuổi,0.6666666666666666,16,1.1547153411560191
+Lao bộ máy hô hấp - Respiratory tuberculosis,6-10 tuổi,0.41025641025641024,9,1.1547153411560191
+Lao bộ máy hô hấp - Respiratory tuberculosis,Dưới 1 tuổi,0.3076923076923077,6,1.1547153411560191
+Lao bộ máy hô hấp - Respiratory tuberculosis,Không rõ,0.0,0,1.1547153411560191
+Lao bộ máy hô hấp - Respiratory tuberculosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",1-5 tuổi,0.3076923076923077,8,1.1547153411560191
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",11-15 tuổi,0.15384615384615385,3,1.1547153411560191
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",6-10 tuổi,0.15384615384615385,4,1.1547153411560191
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",Dưới 1 tuổi,0.2564102564102564,6,1.1547153411560191
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",Không rõ,0.0,0,1.1547153411560191
+"Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",Trên 15 tuổi,0.0,0,1.1547153411560191
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,1-5 tuổi,0.23076923076923078,6,1.1547153411560191
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,11-15 tuổi,1.7435897435897436,180,1.1547153411560191
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,6-10 tuổi,1.641025641025641,85,1.1547153411560191
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,Không rõ,0.0,0,1.1547153411560191
+Loét dạ dày và tá tràng - Gastric and duodenal ulcer,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",11-15 tuổi,0.717948717948718,32,1.1547153411560191
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",6-10 tuổi,1.358974358974359,58,1.1547153411560191
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",Không rõ,0.0,0,1.1547153411560191
+"Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",Trên 15 tuổi,0.0,0,1.1547153411560191
+Lác mắt - Strabismus,1-5 tuổi,0.3076923076923077,8,1.1547153411560191
+Lác mắt - Strabismus,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Lác mắt - Strabismus,6-10 tuổi,0.20512820512820512,7,1.1547153411560191
+Lác mắt - Strabismus,Dưới 1 tuổi,0.23076923076923078,5,1.1547153411560191
+Lác mắt - Strabismus,Không rõ,0.0,0,1.1547153411560191
+Lác mắt - Strabismus,Trên 15 tuổi,0.0,0,1.1547153411560191
+Lỵ Amip - Amoebiasis,1-5 tuổi,0.2564102564102564,5,1.1547153411560191
+Lỵ Amip - Amoebiasis,11-15 tuổi,0.3076923076923077,11,1.1547153411560191
+Lỵ Amip - Amoebiasis,6-10 tuổi,0.1794871794871795,4,1.1547153411560191
+Lỵ Amip - Amoebiasis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Lỵ Amip - Amoebiasis,Không rõ,0.0,0,1.1547153411560191
+Lỵ Amip - Amoebiasis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Mất thính giác - Hearing loss,1-5 tuổi,0.0,0,1.1547153411560191
+Mất thính giác - Hearing loss,11-15 tuổi,0.0,0,1.1547153411560191
+Mất thính giác - Hearing loss,6-10 tuổi,0.0,0,1.1547153411560191
+Mất thính giác - Hearing loss,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Mất thính giác - Hearing loss,Không rõ,0.0,0,1.1547153411560191
+Mất thính giác - Hearing loss,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",1-5 tuổi,0.8717948717948718,62,1.1547153411560191
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",11-15 tuổi,0.8461538461538461,31,1.1547153411560191
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",6-10 tuổi,1.2564102564102564,49,1.1547153411560191
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",Dưới 1 tuổi,0.8461538461538461,31,1.1547153411560191
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",Không rõ,0.0,0,1.1547153411560191
+"Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",Trên 15 tuổi,0.0,0,1.1547153411560191
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,1-5 tuổi,1.3076923076923077,95,1.1547153411560191
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,11-15 tuổi,0.15384615384615385,6,1.1547153411560191
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,6-10 tuổi,0.7692307692307693,63,1.1547153411560191
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,Dưới 1 tuổi,0.3076923076923077,8,1.1547153411560191
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,Không rõ,0.0,0,1.1547153411560191
+Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,1-5 tuổi,0.1282051282051282,3,1.1547153411560191
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,11-15 tuổi,0.02564102564102564,1,1.1547153411560191
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,6-10 tuổi,0.15384615384615385,4,1.1547153411560191
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,Không rõ,0.0,0,1.1547153411560191
+Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,11-15 tuổi,0.0,0,1.1547153411560191
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,6-10 tuổi,0.0,0,1.1547153411560191
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,Không rõ,0.0,0,1.1547153411560191
+Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,1-5 tuổi,0.5128205128205128,10,1.1547153411560191
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,11-15 tuổi,0.05128205128205128,2,1.1547153411560191
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,Dưới 1 tuổi,0.6153846153846154,14,1.1547153411560191
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,Không rõ,0.0,0,1.1547153411560191
+Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation,Trên 15 tuổi,0.05128205128205128,1,1.1547153411560191
+Nhiễm HIV - Human immuno deficiency virus disease,1-5 tuổi,0.10256410256410256,3,1.1547153411560191
+Nhiễm HIV - Human immuno deficiency virus disease,11-15 tuổi,0.15384615384615385,3,1.1547153411560191
+Nhiễm HIV - Human immuno deficiency virus disease,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Nhiễm HIV - Human immuno deficiency virus disease,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Nhiễm HIV - Human immuno deficiency virus disease,Không rõ,0.0,0,1.1547153411560191
+Nhiễm HIV - Human immuno deficiency virus disease,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn huyết - Septicemia,1-5 tuổi,1.7692307692307692,130,1.1547153411560191
+Nhiễm khuẩn huyết - Septicemia,11-15 tuổi,0.7948717948717948,33,1.1547153411560191
+Nhiễm khuẩn huyết - Septicemia,6-10 tuổi,1.2564102564102564,50,1.1547153411560191
+Nhiễm khuẩn huyết - Septicemia,Dưới 1 tuổi,1.8205128205128205,139,1.1547153411560191
+Nhiễm khuẩn huyết - Septicemia,Không rõ,0.0,0,1.1547153411560191
+Nhiễm khuẩn huyết - Septicemia,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,1-5 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,11-15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,Không rõ,0.0,0,1.1547153411560191
+Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn não mô cầu - Meningococcal infection,1-5 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn não mô cầu - Meningococcal infection,11-15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn não mô cầu - Meningococcal infection,6-10 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn não mô cầu - Meningococcal infection,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn não mô cầu - Meningococcal infection,Không rõ,0.0,0,1.1547153411560191
+Nhiễm khuẩn não mô cầu - Meningococcal infection,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,1-5 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,11-15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,6-10 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,Dưới 1 tuổi,4.717948717948718,403,1.1547153411560191
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,Không rõ,0.0,0,1.1547153411560191
+Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,1-5 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,11-15 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,6-10 tuổi,0.0,0,1.1547153411560191
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,Dưới 1 tuổi,1.0769230769230769,63,1.1547153411560191
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,Không rõ,0.0,0,1.1547153411560191
+Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm virut Héc-pét - Herpesviral infections,1-5 tuổi,0.10256410256410256,2,1.1547153411560191
+Nhiễm virut Héc-pét - Herpesviral infections,11-15 tuổi,0.0,0,1.1547153411560191
+Nhiễm virut Héc-pét - Herpesviral infections,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Nhiễm virut Héc-pét - Herpesviral infections,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Nhiễm virut Héc-pét - Herpesviral infections,Không rõ,0.0,0,1.1547153411560191
+Nhiễm virut Héc-pét - Herpesviral infections,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,1-5 tuổi,0.15384615384615385,3,1.1547153411560191
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,11-15 tuổi,0.6410256410256411,22,1.1547153411560191
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,6-10 tuổi,0.6153846153846154,19,1.1547153411560191
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,Không rõ,0.0,0,1.1547153411560191
+Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,1-5 tuổi,0.46153846153846156,17,1.1547153411560191
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,11-15 tuổi,0.41025641025641024,10,1.1547153411560191
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,6-10 tuổi,0.20512820512820512,4,1.1547153411560191
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,Dưới 1 tuổi,0.10256410256410256,3,1.1547153411560191
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,Không rõ,0.0,0,1.1547153411560191
+Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nhồi máu não - Cerebral infarction,1-5 tuổi,0.48717948717948717,16,1.1547153411560191
+Nhồi máu não - Cerebral infarction,11-15 tuổi,0.6410256410256411,15,1.1547153411560191
+Nhồi máu não - Cerebral infarction,6-10 tuổi,0.6153846153846154,14,1.1547153411560191
+Nhồi máu não - Cerebral infarction,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Nhồi máu não - Cerebral infarction,Không rõ,0.0,0,1.1547153411560191
+Nhồi máu não - Cerebral infarction,Trên 15 tuổi,0.0,0,1.1547153411560191
+Nấm - Mycoses,1-5 tuổi,0.20512820512820512,4,1.1547153411560191
+Nấm - Mycoses,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Nấm - Mycoses,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Nấm - Mycoses,Dưới 1 tuổi,0.2564102564102564,5,1.1547153411560191
+Nấm - Mycoses,Không rõ,0.0,0,1.1547153411560191
+Nấm - Mycoses,Trên 15 tuổi,0.0,0,1.1547153411560191
+Quai bị - Mumps,1-5 tuổi,0.0,0,1.1547153411560191
+Quai bị - Mumps,11-15 tuổi,0.0,0,1.1547153411560191
+Quai bị - Mumps,6-10 tuổi,0.0,0,1.1547153411560191
+Quai bị - Mumps,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Quai bị - Mumps,Không rõ,0.0,0,1.1547153411560191
+Quai bị - Mumps,Trên 15 tuổi,0.0,0,1.1547153411560191
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,1-5 tuổi,0.0,0,1.1547153411560191
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,11-15 tuổi,0.0,0,1.1547153411560191
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,Không rõ,0.0,0,1.1547153411560191
+Quá sản tuyến tiền liệt - Hyperplasia of prostate,Trên 15 tuổi,0.0,0,1.1547153411560191
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,1-5 tuổi,1.4615384615384615,48,1.1547153411560191
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,11-15 tuổi,0.6410256410256411,32,1.1547153411560191
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,6-10 tuổi,1.1794871794871795,54,1.1547153411560191
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,Dưới 1 tuổi,0.8205128205128205,19,1.1547153411560191
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,Không rõ,0.0,0,1.1547153411560191
+Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias,Trên 15 tuổi,0.0,0,1.1547153411560191
+Rối loạn khí sắc - Mood ( affective) disorders.,1-5 tuổi,0.0,0,1.1547153411560191
+Rối loạn khí sắc - Mood ( affective) disorders.,11-15 tuổi,0.23076923076923078,7,1.1547153411560191
+Rối loạn khí sắc - Mood ( affective) disorders.,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Rối loạn khí sắc - Mood ( affective) disorders.,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Rối loạn khí sắc - Mood ( affective) disorders.,Không rõ,0.0,0,1.1547153411560191
+Rối loạn khí sắc - Mood ( affective) disorders.,Trên 15 tuổi,0.0,0,1.1547153411560191
+Rối loạn kinh nguyệt - Disorders of menstruation,1-5 tuổi,0.0,0,1.1547153411560191
+Rối loạn kinh nguyệt - Disorders of menstruation,11-15 tuổi,0.20512820512820512,9,1.1547153411560191
+Rối loạn kinh nguyệt - Disorders of menstruation,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Rối loạn kinh nguyệt - Disorders of menstruation,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Rối loạn kinh nguyệt - Disorders of menstruation,Không rõ,0.0,0,1.1547153411560191
+Rối loạn kinh nguyệt - Disorders of menstruation,Trên 15 tuổi,0.0,0,1.1547153411560191
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,1-5 tuổi,1.0,42,1.1547153411560191
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,11-15 tuổi,0.9487179487179487,28,1.1547153411560191
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,6-10 tuổi,1.4102564102564104,70,1.1547153411560191
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,Dưới 1 tuổi,0.10256410256410256,3,1.1547153411560191
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,Không rõ,0.0,0,1.1547153411560191
+Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders,Trên 15 tuổi,0.05128205128205128,1,1.1547153411560191
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,1-5 tuổi,0.0,0,1.1547153411560191
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,11-15 tuổi,0.0,0,1.1547153411560191
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,6-10 tuổi,0.0,0,1.1547153411560191
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,Không rõ,0.0,0,1.1547153411560191
+Rối loạn tâm thần và ứng xử liên quan dùng các chất kích thích tâm lí khác - Mental and behavioural disorders due to other psychoactive substances use,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",1-5 tuổi,0.15384615384615385,4,1.1547153411560191
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",11-15 tuổi,0.28205128205128205,8,1.1547153411560191
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",6-10 tuổi,0.23076923076923078,9,1.1547153411560191
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",Không rõ,0.0,0,1.1547153411560191
+"Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",Trên 15 tuổi,0.0,0,1.1547153411560191
+Suy dinh dưỡng - Malnutrition,1-5 tuổi,0.8717948717948718,34,1.1547153411560191
+Suy dinh dưỡng - Malnutrition,11-15 tuổi,0.3076923076923077,6,1.1547153411560191
+Suy dinh dưỡng - Malnutrition,6-10 tuổi,0.15384615384615385,5,1.1547153411560191
+Suy dinh dưỡng - Malnutrition,Dưới 1 tuổi,0.5128205128205128,20,1.1547153411560191
+Suy dinh dưỡng - Malnutrition,Không rõ,0.0,0,1.1547153411560191
+Suy dinh dưỡng - Malnutrition,Trên 15 tuổi,0.0,0,1.1547153411560191
+Suy thận - Renal failure,1-5 tuổi,0.8717948717948718,27,1.1547153411560191
+Suy thận - Renal failure,11-15 tuổi,2.230769230769231,294,1.1547153411560191
+Suy thận - Renal failure,6-10 tuổi,2.128205128205128,127,1.1547153411560191
+Suy thận - Renal failure,Dưới 1 tuổi,0.4358974358974359,12,1.1547153411560191
+Suy thận - Renal failure,Không rõ,0.0,0,1.1547153411560191
+Suy thận - Renal failure,Trên 15 tuổi,0.05128205128205128,1,1.1547153411560191
+Suy tim - Heart failure,1-5 tuổi,0.28205128205128205,8,1.1547153411560191
+Suy tim - Heart failure,11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+Suy tim - Heart failure,6-10 tuổi,0.41025641025641024,8,1.1547153411560191
+Suy tim - Heart failure,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Suy tim - Heart failure,Không rõ,0.0,0,1.1547153411560191
+Suy tim - Heart failure,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sán Echinococ - Echinococcosis,1-5 tuổi,0.0,0,1.1547153411560191
+Sán Echinococ - Echinococcosis,11-15 tuổi,0.0,0,1.1547153411560191
+Sán Echinococ - Echinococcosis,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Sán Echinococ - Echinococcosis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Sán Echinococ - Echinococcosis,Không rõ,0.0,0,1.1547153411560191
+Sán Echinococ - Echinococcosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sâu răng - Dental caries,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Sâu răng - Dental caries,11-15 tuổi,0.0,0,1.1547153411560191
+Sâu răng - Dental caries,6-10 tuổi,0.0,0,1.1547153411560191
+Sâu răng - Dental caries,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Sâu răng - Dental caries,Không rõ,0.0,0,1.1547153411560191
+Sâu răng - Dental caries,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,1-5 tuổi,0.3333333333333333,14,1.1547153411560191
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,11-15 tuổi,1.0256410256410255,35,1.1547153411560191
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,6-10 tuổi,0.717948717948718,19,1.1547153411560191
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,Dưới 1 tuổi,0.15384615384615385,4,1.1547153411560191
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,Không rõ,0.0,0,1.1547153411560191
+Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sỏi tiết niệu - Urolithiasis,1-5 tuổi,0.9230769230769231,58,1.1547153411560191
+Sỏi tiết niệu - Urolithiasis,11-15 tuổi,0.6153846153846154,26,1.1547153411560191
+Sỏi tiết niệu - Urolithiasis,6-10 tuổi,1.1025641025641026,57,1.1547153411560191
+Sỏi tiết niệu - Urolithiasis,Dưới 1 tuổi,0.20512820512820512,5,1.1547153411560191
+Sỏi tiết niệu - Urolithiasis,Không rõ,0.0,0,1.1547153411560191
+Sỏi tiết niệu - Urolithiasis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sốt Rickettsia - Typhus fever,1-5 tuổi,0.5897435897435898,25,1.1547153411560191
+Sốt Rickettsia - Typhus fever,11-15 tuổi,0.0,0,1.1547153411560191
+Sốt Rickettsia - Typhus fever,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Sốt Rickettsia - Typhus fever,Dưới 1 tuổi,0.9230769230769231,34,1.1547153411560191
+Sốt Rickettsia - Typhus fever,Không rõ,0.0,0,1.1547153411560191
+Sốt Rickettsia - Typhus fever,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sốt không rõ nguyên nhân - Fever of unknown origin,1-5 tuổi,0.46153846153846156,15,1.1547153411560191
+Sốt không rõ nguyên nhân - Fever of unknown origin,11-15 tuổi,0.358974358974359,9,1.1547153411560191
+Sốt không rõ nguyên nhân - Fever of unknown origin,6-10 tuổi,0.46153846153846156,11,1.1547153411560191
+Sốt không rõ nguyên nhân - Fever of unknown origin,Dưới 1 tuổi,0.41025641025641024,10,1.1547153411560191
+Sốt không rõ nguyên nhân - Fever of unknown origin,Không rõ,0.0,0,1.1547153411560191
+Sốt không rõ nguyên nhân - Fever of unknown origin,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,1-5 tuổi,14.692307692307692,1606,1.1547153411560191
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,11-15 tuổi,12.487179487179487,1292,1.1547153411560191
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,6-10 tuổi,17.17948717948718,2285,1.1547153411560191
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,Dưới 1 tuổi,4.589743589743589,408,1.1547153411560191
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,Không rõ,0.0,0,1.1547153411560191
+Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sởi - Measles,1-5 tuổi,0.0,0,1.1547153411560191
+Sởi - Measles,11-15 tuổi,0.0,0,1.1547153411560191
+Sởi - Measles,6-10 tuổi,0.0,0,1.1547153411560191
+Sởi - Measles,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Sởi - Measles,Không rõ,0.0,0,1.1547153411560191
+Sởi - Measles,Trên 15 tuổi,0.0,0,1.1547153411560191
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,1-5 tuổi,4.9743589743589745,419,1.1547153411560191
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,6-10 tuổi,0.6666666666666666,22,1.1547153411560191
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,Dưới 1 tuổi,2.3076923076923075,171,1.1547153411560191
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,Không rõ,0.0,0,1.1547153411560191
+Sứt môi và hở hàm ếch - Cleft lip and cleft palate,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,1-5 tuổi,5.589743589743589,469,1.1547153411560191
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,11-15 tuổi,0.2564102564102564,5,1.1547153411560191
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,6-10 tuổi,0.5128205128205128,11,1.1547153411560191
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,Dưới 1 tuổi,4.794871794871795,460,1.1547153411560191
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,Không rõ,0.0,0,1.1547153411560191
+Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",1-5 tuổi,0.0,0,1.1547153411560191
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",11-15 tuổi,0.0,0,1.1547153411560191
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",Không rõ,0.0,0,1.1547153411560191
+"Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",1-5 tuổi,0.20512820512820512,4,1.1547153411560191
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",11-15 tuổi,0.0,0,1.1547153411560191
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",Không rõ,0.0,0,1.1547153411560191
+"Tai nạn chết đuối, chết chìm - Accident drowning and submersion",Trên 15 tuổi,0.0,0,1.1547153411560191
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,1-5 tuổi,0.5641025641025641,16,1.1547153411560191
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,11-15 tuổi,0.3076923076923077,6,1.1547153411560191
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,6-10 tuổi,0.358974358974359,9,1.1547153411560191
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,Dưới 1 tuổi,0.20512820512820512,4,1.1547153411560191
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,Không rõ,0.0,0,1.1547153411560191
+Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",1-5 tuổi,0.0,0,1.1547153411560191
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",11-15 tuổi,0.0,0,1.1547153411560191
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",6-10 tuổi,0.0,0,1.1547153411560191
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",Không rõ,0.0,0,1.1547153411560191
+"Tai nạn do khói, lửa, đám cháy - expossure to smoke, fire and fpames",Trên 15 tuổi,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,1-5 tuổi,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,11-15 tuổi,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,6-10 tuổi,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,Không rõ,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với các chất nóng - contact with heat and hot,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,1-5 tuổi,0.358974358974359,8,1.1547153411560191
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,11-15 tuổi,0.20512820512820512,8,1.1547153411560191
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,6-10 tuổi,0.358974358974359,11,1.1547153411560191
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,Không rõ,0.0,0,1.1547153411560191
+Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tai nạn giao thông - Transport accidént,1-5 tuổi,0.20512820512820512,4,1.1547153411560191
+Tai nạn giao thông - Transport accidént,11-15 tuổi,0.0,0,1.1547153411560191
+Tai nạn giao thông - Transport accidént,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Tai nạn giao thông - Transport accidént,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tai nạn giao thông - Transport accidént,Không rõ,0.0,0,1.1547153411560191
+Tai nạn giao thông - Transport accidént,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,1-5 tuổi,0.20512820512820512,8,1.1547153411560191
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,11-15 tuổi,0.0,0,1.1547153411560191
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,6-10 tuổi,0.0,0,1.1547153411560191
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,Không rõ,0.0,0,1.1547153411560191
+Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",11-15 tuổi,0.0,0,1.1547153411560191
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",6-10 tuổi,0.0,0,1.1547153411560191
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",Dưới 1 tuổi,2.7435897435897436,143,1.1547153411560191
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",Không rõ,0.0,0,1.1547153411560191
+"Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",Trên 15 tuổi,0.0,0,1.1547153411560191
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,1-5 tuổi,4.358974358974359,425,1.1547153411560191
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,11-15 tuổi,0.717948717948718,45,1.1547153411560191
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,6-10 tuổi,1.4102564102564104,51,1.1547153411560191
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,Dưới 1 tuổi,1.1794871794871795,48,1.1547153411560191
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,Không rõ,0.0,0,1.1547153411560191
+Thiếu máu do thiếu sắt - Iron deficiency anaemia,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thiếu máu khác - Other anaemias,1-5 tuổi,4.0,610,1.1547153411560191
+Thiếu máu khác - Other anaemias,11-15 tuổi,4.717948717948718,840,1.1547153411560191
+Thiếu máu khác - Other anaemias,6-10 tuổi,4.435897435897436,854,1.1547153411560191
+Thiếu máu khác - Other anaemias,Dưới 1 tuổi,1.9487179487179487,156,1.1547153411560191
+Thiếu máu khác - Other anaemias,Không rõ,0.0,0,1.1547153411560191
+Thiếu máu khác - Other anaemias,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thiếu vitamin khác - Other vitamin deficiencies.,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Thiếu vitamin khác - Other vitamin deficiencies.,11-15 tuổi,0.0,0,1.1547153411560191
+Thiếu vitamin khác - Other vitamin deficiencies.,6-10 tuổi,0.0,0,1.1547153411560191
+Thiếu vitamin khác - Other vitamin deficiencies.,Dưới 1 tuổi,0.2564102564102564,5,1.1547153411560191
+Thiếu vitamin khác - Other vitamin deficiencies.,Không rõ,0.0,0,1.1547153411560191
+Thiếu vitamin khác - Other vitamin deficiencies.,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thoát vị bẹn - Inguinal hernia,1-5 tuổi,13.333333333333334,1743,1.1547153411560191
+Thoát vị bẹn - Inguinal hernia,11-15 tuổi,1.1794871794871795,54,1.1547153411560191
+Thoát vị bẹn - Inguinal hernia,6-10 tuổi,5.102564102564102,379,1.1547153411560191
+Thoát vị bẹn - Inguinal hernia,Dưới 1 tuổi,5.0,589,1.1547153411560191
+Thoát vị bẹn - Inguinal hernia,Không rõ,0.0,0,1.1547153411560191
+Thoát vị bẹn - Inguinal hernia,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thuỷ đậu và zôna - Varicella and Zoster,1-5 tuổi,0.7948717948717948,23,1.1547153411560191
+Thuỷ đậu và zôna - Varicella and Zoster,11-15 tuổi,0.28205128205128205,6,1.1547153411560191
+Thuỷ đậu và zôna - Varicella and Zoster,6-10 tuổi,0.358974358974359,13,1.1547153411560191
+Thuỷ đậu và zôna - Varicella and Zoster,Dưới 1 tuổi,0.7692307692307693,31,1.1547153411560191
+Thuỷ đậu và zôna - Varicella and Zoster,Không rõ,0.0,0,1.1547153411560191
+Thuỷ đậu và zôna - Varicella and Zoster,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",1-5 tuổi,0.0,0,1.1547153411560191
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",11-15 tuổi,0.0,0,1.1547153411560191
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",6-10 tuổi,0.0,0,1.1547153411560191
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",Không rõ,0.0,0,1.1547153411560191
+"Thương hàn, phó thương hàn - Typhoid and paratyphoid fevers",Trên 15 tuổi,0.0,0,1.1547153411560191
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,1-5 tuổi,0.8717948717948718,25,1.1547153411560191
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,11-15 tuổi,0.6153846153846154,23,1.1547153411560191
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,6-10 tuổi,0.7948717948717948,25,1.1547153411560191
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,Không rõ,0.0,0,1.1547153411560191
+Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thương tổn do chấn thương trong sọ - Intracranial injury,1-5 tuổi,3.051282051282051,348,1.1547153411560191
+Thương tổn do chấn thương trong sọ - Intracranial injury,11-15 tuổi,2.1025641025641026,143,1.1547153411560191
+Thương tổn do chấn thương trong sọ - Intracranial injury,6-10 tuổi,2.358974358974359,219,1.1547153411560191
+Thương tổn do chấn thương trong sọ - Intracranial injury,Dưới 1 tuổi,1.4871794871794872,82,1.1547153411560191
+Thương tổn do chấn thương trong sọ - Intracranial injury,Không rõ,0.0,0,1.1547153411560191
+Thương tổn do chấn thương trong sọ - Intracranial injury,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,1-5 tuổi,0.0,0,1.1547153411560191
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,6-10 tuổi,0.15384615384615385,3,1.1547153411560191
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,Không rõ,0.0,0,1.1547153411560191
+Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit,Trên 15 tuổi,0.0,0,1.1547153411560191
+Thấp khớp cấp - Acute rheumatic heart disease,1-5 tuổi,0.0,0,1.1547153411560191
+Thấp khớp cấp - Acute rheumatic heart disease,11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+Thấp khớp cấp - Acute rheumatic heart disease,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Thấp khớp cấp - Acute rheumatic heart disease,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Thấp khớp cấp - Acute rheumatic heart disease,Không rõ,0.0,0,1.1547153411560191
+Thấp khớp cấp - Acute rheumatic heart disease,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",1-5 tuổi,5.153846153846154,413,1.1547153411560191
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",11-15 tuổi,2.923076923076923,160,1.1547153411560191
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",6-10 tuổi,8.58974358974359,674,1.1547153411560191
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",Không rõ,0.0,0,1.1547153411560191
+"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",Trên 15 tuổi,0.0,0,1.1547153411560191
+Tinh hoàn lạc chỗ - Undescended testicle,1-5 tuổi,8.23076923076923,926,1.1547153411560191
+Tinh hoàn lạc chỗ - Undescended testicle,11-15 tuổi,0.6923076923076923,34,1.1547153411560191
+Tinh hoàn lạc chỗ - Undescended testicle,6-10 tuổi,2.8974358974358974,192,1.1547153411560191
+Tinh hoàn lạc chỗ - Undescended testicle,Dưới 1 tuổi,2.5384615384615383,173,1.1547153411560191
+Tinh hoàn lạc chỗ - Undescended testicle,Không rõ,0.0,0,1.1547153411560191
+Tinh hoàn lạc chỗ - Undescended testicle,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",1-5 tuổi,6.794871794871795,855,1.1547153411560191
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",11-15 tuổi,0.2564102564102564,6,1.1547153411560191
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",6-10 tuổi,0.7692307692307693,57,1.1547153411560191
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",Dưới 1 tuổi,0.2564102564102564,9,1.1547153411560191
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",Không rõ,0.0,0,1.1547153411560191
+"Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",Trên 15 tuổi,0.0,0,1.1547153411560191
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,1-5 tuổi,0.0,0,1.1547153411560191
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,11-15 tuổi,0.2564102564102564,8,1.1547153411560191
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,6-10 tuổi,0.0,0,1.1547153411560191
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,Không rõ,0.0,0,1.1547153411560191
+Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,1-5 tuổi,0.5384615384615384,26,1.1547153411560191
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,11-15 tuổi,0.20512820512820512,7,1.1547153411560191
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,6-10 tuổi,0.4358974358974359,11,1.1547153411560191
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,Không rõ,0.0,0,1.1547153411560191
+Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",11-15 tuổi,0.07692307692307693,4,1.1547153411560191
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",Không rõ,0.0,0,1.1547153411560191
+"Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",Trên 15 tuổi,0.0,0,1.1547153411560191
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,1-5 tuổi,0.3076923076923077,8,1.1547153411560191
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,11-15 tuổi,1.4871794871794872,100,1.1547153411560191
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,6-10 tuổi,0.5897435897435898,35,1.1547153411560191
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,Không rõ,0.0,0,1.1547153411560191
+Tăng huyết áp nguyên phát - Essential (primary) hypertension,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tả - Cholera,1-5 tuổi,0.0,0,1.1547153411560191
+Tả - Cholera,11-15 tuổi,0.0,0,1.1547153411560191
+Tả - Cholera,6-10 tuổi,0.0,0,1.1547153411560191
+Tả - Cholera,Dưới 1 tuổi,0.07692307692307693,2,1.1547153411560191
+Tả - Cholera,Không rõ,0.0,0,1.1547153411560191
+Tả - Cholera,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",1-5 tuổi,0.0,0,1.1547153411560191
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",11-15 tuổi,0.02564102564102564,1,1.1547153411560191
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",Không rõ,0.0,0,1.1547153411560191
+"Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",1-5 tuổi,14.282051282051283,2642,1.1547153411560191
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",11-15 tuổi,0.6923076923076923,29,1.1547153411560191
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",6-10 tuổi,1.641025641025641,127,1.1547153411560191
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",Dưới 1 tuổi,2.5384615384615383,409,1.1547153411560191
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",Không rõ,0.05128205128205128,1,1.1547153411560191
+"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",1-5 tuổi,6.435897435897436,1488,1.1547153411560191
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",11-15 tuổi,2.6666666666666665,553,1.1547153411560191
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",6-10 tuổi,5.333333333333333,830,1.1547153411560191
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",Dưới 1 tuổi,3.8974358974358974,332,1.1547153411560191
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",Không rõ,0.0,0,1.1547153411560191
+"Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương các mô mềm - Soft tissue disorders,1-5 tuổi,2.8461538461538463,309,1.1547153411560191
+Tổn thương các mô mềm - Soft tissue disorders,11-15 tuổi,1.0512820512820513,63,1.1547153411560191
+Tổn thương các mô mềm - Soft tissue disorders,6-10 tuổi,2.358974358974359,104,1.1547153411560191
+Tổn thương các mô mềm - Soft tissue disorders,Dưới 1 tuổi,1.0,28,1.1547153411560191
+Tổn thương các mô mềm - Soft tissue disorders,Không rõ,0.0,0,1.1547153411560191
+Tổn thương các mô mềm - Soft tissue disorders,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương của vú - Disorders of breast,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Tổn thương của vú - Disorders of breast,11-15 tuổi,0.3333333333333333,13,1.1547153411560191
+Tổn thương của vú - Disorders of breast,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Tổn thương của vú - Disorders of breast,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tổn thương của vú - Disorders of breast,Không rõ,0.0,0,1.1547153411560191
+Tổn thương của vú - Disorders of breast,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,1-5 tuổi,4.153846153846154,557,1.1547153411560191
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,11-15 tuổi,0.38461538461538464,10,1.1547153411560191
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,6-10 tuổi,1.1282051282051282,55,1.1547153411560191
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,Dưới 1 tuổi,8.846153846153847,1556,1.1547153411560191
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,Không rõ,0.0,0,1.1547153411560191
+Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,1-5 tuổi,0.4358974358974359,15,1.1547153411560191
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,11-15 tuổi,0.7692307692307693,38,1.1547153411560191
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,6-10 tuổi,0.8205128205128205,27,1.1547153411560191
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,Dưới 1 tuổi,0.358974358974359,8,1.1547153411560191
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,Không rõ,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến giáp - Other disorders of thyroid.,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,1-5 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,11-15 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,6-10 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,Không rõ,0.0,0,1.1547153411560191
+Tổn thương khác của tuyến tiền liệt - Other disorders of prostate,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,1-5 tuổi,1.2820512820512822,68,1.1547153411560191
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,11-15 tuổi,0.20512820512820512,4,1.1547153411560191
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,6-10 tuổi,1.0,42,1.1547153411560191
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,Không rõ,0.0,0,1.1547153411560191
+Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",1-5 tuổi,0.8717948717948718,32,1.1547153411560191
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",11-15 tuổi,2.8461538461538463,239,1.1547153411560191
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",6-10 tuổi,1.3846153846153846,80,1.1547153411560191
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",Dưới 1 tuổi,0.46153846153846156,15,1.1547153411560191
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",Không rõ,0.0,0,1.1547153411560191
+"Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",1-5 tuổi,0.9487179487179487,34,1.1547153411560191
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",11-15 tuổi,0.38461538461538464,12,1.1547153411560191
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",6-10 tuổi,0.6153846153846154,13,1.1547153411560191
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",Dưới 1 tuổi,0.7948717948717948,22,1.1547153411560191
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",Không rõ,0.0,0,1.1547153411560191
+"Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,1-5 tuổi,0.0,0,1.1547153411560191
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,6-10 tuổi,0.0,0,1.1547153411560191
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,Không rõ,0.0,0,1.1547153411560191
+Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,1-5 tuổi,0.5897435897435898,22,1.1547153411560191
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,11-15 tuổi,0.1794871794871795,5,1.1547153411560191
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,6-10 tuổi,0.5641025641025641,13,1.1547153411560191
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,Không rõ,0.0,0,1.1547153411560191
+Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+Tự tử - Intentional self-harm,1-5 tuổi,0.0,0,1.1547153411560191
+Tự tử - Intentional self-harm,11-15 tuổi,0.0,0,1.1547153411560191
+Tự tử - Intentional self-harm,6-10 tuổi,0.0,0,1.1547153411560191
+Tự tử - Intentional self-harm,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Tự tử - Intentional self-harm,Không rõ,0.0,0,1.1547153411560191
+Tự tử - Intentional self-harm,Trên 15 tuổi,0.0,0,1.1547153411560191
+U buồng trứng lành - Benign neoplasm of ovary,1-5 tuổi,0.717948717948718,29,1.1547153411560191
+U buồng trứng lành - Benign neoplasm of ovary,11-15 tuổi,1.9487179487179487,142,1.1547153411560191
+U buồng trứng lành - Benign neoplasm of ovary,6-10 tuổi,1.4615384615384615,74,1.1547153411560191
+U buồng trứng lành - Benign neoplasm of ovary,Dưới 1 tuổi,0.1282051282051282,3,1.1547153411560191
+U buồng trứng lành - Benign neoplasm of ovary,Không rõ,0.0,0,1.1547153411560191
+U buồng trứng lành - Benign neoplasm of ovary,Trên 15 tuổi,0.0,0,1.1547153411560191
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,1-5 tuổi,2.4871794871794872,293,1.1547153411560191
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,11-15 tuổi,2.358974358974359,343,1.1547153411560191
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,6-10 tuổi,2.58974358974359,274,1.1547153411560191
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,Không rõ,0.0,0,1.1547153411560191
+U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma,Trên 15 tuổi,0.0,0,1.1547153411560191
+U cơ trơn tử cung - Leiomyoma of uterus,1-5 tuổi,0.0,0,1.1547153411560191
+U cơ trơn tử cung - Leiomyoma of uterus,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+U cơ trơn tử cung - Leiomyoma of uterus,6-10 tuổi,0.0,0,1.1547153411560191
+U cơ trơn tử cung - Leiomyoma of uterus,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U cơ trơn tử cung - Leiomyoma of uterus,Không rõ,0.0,0,1.1547153411560191
+U cơ trơn tử cung - Leiomyoma of uterus,Trên 15 tuổi,0.0,0,1.1547153411560191
+U da lành - Benign neoplasm of skin,1-5 tuổi,1.8205128205128205,144,1.1547153411560191
+U da lành - Benign neoplasm of skin,11-15 tuổi,2.128205128205128,85,1.1547153411560191
+U da lành - Benign neoplasm of skin,6-10 tuổi,2.4871794871794872,136,1.1547153411560191
+U da lành - Benign neoplasm of skin,Dưới 1 tuổi,1.0,30,1.1547153411560191
+U da lành - Benign neoplasm of skin,Không rõ,0.0,0,1.1547153411560191
+U da lành - Benign neoplasm of skin,Trên 15 tuổi,0.0,0,1.1547153411560191
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",1-5 tuổi,7.538461538461538,1006,1.1547153411560191
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",11-15 tuổi,4.871794871794871,505,1.1547153411560191
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",6-10 tuổi,6.538461538461538,821,1.1547153411560191
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",Dưới 1 tuổi,2.58974358974359,319,1.1547153411560191
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",Không rõ,0.0,0,1.1547153411560191
+"U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",Trên 15 tuổi,0.0,0,1.1547153411560191
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,1-5 tuổi,0.0,0,1.1547153411560191
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,11-15 tuổi,0.20512820512820512,4,1.1547153411560191
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,Không rõ,0.0,0,1.1547153411560191
+U lành cơ quan tiết niệu - Benign neoplasm of urinary organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,1-5 tuổi,1.2307692307692308,75,1.1547153411560191
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,11-15 tuổi,1.5384615384615385,59,1.1547153411560191
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,6-10 tuổi,1.564102564102564,88,1.1547153411560191
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,Dưới 1 tuổi,1.205128205128205,56,1.1547153411560191
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,Không rõ,0.0,0,1.1547153411560191
+U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system,Trên 15 tuổi,0.0,0,1.1547153411560191
+U vú lành - Benign neoplasm of breast,1-5 tuổi,0.0,0,1.1547153411560191
+U vú lành - Benign neoplasm of breast,11-15 tuổi,1.2820512820512822,46,1.1547153411560191
+U vú lành - Benign neoplasm of breast,6-10 tuổi,0.1282051282051282,3,1.1547153411560191
+U vú lành - Benign neoplasm of breast,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U vú lành - Benign neoplasm of breast,Không rõ,0.0,0,1.1547153411560191
+U vú lành - Benign neoplasm of breast,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác bàng quang - Malignant neoplasm of bladder,1-5 tuổi,0.7435897435897436,47,1.1547153411560191
+U ác bàng quang - Malignant neoplasm of bladder,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+U ác bàng quang - Malignant neoplasm of bladder,6-10 tuổi,0.20512820512820512,5,1.1547153411560191
+U ác bàng quang - Malignant neoplasm of bladder,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U ác bàng quang - Malignant neoplasm of bladder,Không rõ,0.0,0,1.1547153411560191
+U ác bàng quang - Malignant neoplasm of bladder,Trên 15 tuổi,0.0,0,1.1547153411560191
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",11-15 tuổi,0.05128205128205128,4,1.1547153411560191
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",6-10 tuổi,0.0,0,1.1547153411560191
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",Không rõ,0.0,0,1.1547153411560191
+"U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",Trên 15 tuổi,0.0,0,1.1547153411560191
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",1-5 tuổi,1.7435897435897436,173,1.1547153411560191
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",11-15 tuổi,1.641025641025641,73,1.1547153411560191
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",6-10 tuổi,1.5384615384615385,105,1.1547153411560191
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",Dưới 1 tuổi,0.7692307692307693,58,1.1547153411560191
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",Không rõ,0.0,0,1.1547153411560191
+"U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,1-5 tuổi,0.20512820512820512,4,1.1547153411560191
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,6-10 tuổi,0.358974358974359,7,1.1547153411560191
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,Không rõ,0.0,0,1.1547153411560191
+U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,1-5 tuổi,0.717948717948718,33,1.1547153411560191
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,11-15 tuổi,1.435897435897436,122,1.1547153411560191
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,6-10 tuổi,1.3846153846153846,134,1.1547153411560191
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,Dưới 1 tuổi,0.10256410256410256,11,1.1547153411560191
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,Không rõ,0.0,0,1.1547153411560191
+U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác dạ dày - Malignant neoplasm of stomach,1-5 tuổi,0.0,0,1.1547153411560191
+U ác dạ dày - Malignant neoplasm of stomach,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+U ác dạ dày - Malignant neoplasm of stomach,6-10 tuổi,0.0,0,1.1547153411560191
+U ác dạ dày - Malignant neoplasm of stomach,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U ác dạ dày - Malignant neoplasm of stomach,Không rõ,0.0,0,1.1547153411560191
+U ác dạ dày - Malignant neoplasm of stomach,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,1-5 tuổi,1.9743589743589745,200,1.1547153411560191
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,11-15 tuổi,0.38461538461538464,16,1.1547153411560191
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,6-10 tuổi,0.6410256410256411,55,1.1547153411560191
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,Dưới 1 tuổi,0.9230769230769231,87,1.1547153411560191
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,Không rõ,0.0,0,1.1547153411560191
+U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác hắc tố da - Malignant melanoma of skin,1-5 tuổi,0.10256410256410256,2,1.1547153411560191
+U ác hắc tố da - Malignant melanoma of skin,11-15 tuổi,0.15384615384615385,5,1.1547153411560191
+U ác hắc tố da - Malignant melanoma of skin,6-10 tuổi,0.15384615384615385,3,1.1547153411560191
+U ác hắc tố da - Malignant melanoma of skin,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U ác hắc tố da - Malignant melanoma of skin,Không rõ,0.0,0,1.1547153411560191
+U ác hắc tố da - Malignant melanoma of skin,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,1-5 tuổi,0.41025641025641024,21,1.1547153411560191
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,11-15 tuổi,0.0,0,1.1547153411560191
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,Dưới 1 tuổi,0.20512820512820512,10,1.1547153411560191
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,Không rõ,0.0,0,1.1547153411560191
+U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,1-5 tuổi,0.717948717948718,54,1.1547153411560191
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,11-15 tuổi,0.10256410256410256,2,1.1547153411560191
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,Dưới 1 tuổi,0.3333333333333333,11,1.1547153411560191
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,Không rõ,0.0,0,1.1547153411560191
+U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,1-5 tuổi,3.8974358974358974,618,1.1547153411560191
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,11-15 tuổi,0.41025641025641024,14,1.1547153411560191
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,6-10 tuổi,1.5897435897435896,106,1.1547153411560191
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,Dưới 1 tuổi,0.717948717948718,35,1.1547153411560191
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,Không rõ,0.0,0,1.1547153411560191
+U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract,Trên 15 tuổi,0.0,0,1.1547153411560191
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",1-5 tuổi,0.0,0,1.1547153411560191
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",6-10 tuổi,0.0,0,1.1547153411560191
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",Không rõ,0.0,0,1.1547153411560191
+"U ác khí quản, phế quản và phổi - Malignant neoplasms of trachea, bronchus and lung",Trên 15 tuổi,0.0,0,1.1547153411560191
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",1-5 tuổi,0.6666666666666666,22,1.1547153411560191
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",11-15 tuổi,0.1794871794871795,6,1.1547153411560191
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",6-10 tuổi,0.41025641025641024,11,1.1547153411560191
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",Không rõ,0.0,0,1.1547153411560191
+"U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",Trên 15 tuổi,0.0,0,1.1547153411560191
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",1-5 tuổi,0.3076923076923077,6,1.1547153411560191
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",11-15 tuổi,0.5128205128205128,11,1.1547153411560191
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",6-10 tuổi,0.3076923076923077,8,1.1547153411560191
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",Không rõ,0.0,0,1.1547153411560191
+"U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,1-5 tuổi,4.769230769230769,704,1.1547153411560191
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,11-15 tuổi,1.8974358974358974,189,1.1547153411560191
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,6-10 tuổi,2.8974358974358974,315,1.1547153411560191
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,Dưới 1 tuổi,1.5897435897435896,99,1.1547153411560191
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,Không rõ,0.0,0,1.1547153411560191
+U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,1-5 tuổi,0.46153846153846156,9,1.1547153411560191
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,11-15 tuổi,0.0,0,1.1547153411560191
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,6-10 tuổi,0.0,0,1.1547153411560191
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,Không rõ,0.0,0,1.1547153411560191
+U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác não - Malignant neoplasm of brain,1-5 tuổi,2.076923076923077,131,1.1547153411560191
+U ác não - Malignant neoplasm of brain,11-15 tuổi,1.5897435897435896,101,1.1547153411560191
+U ác não - Malignant neoplasm of brain,6-10 tuổi,1.9230769230769231,169,1.1547153411560191
+U ác não - Malignant neoplasm of brain,Dưới 1 tuổi,0.7692307692307693,31,1.1547153411560191
+U ác não - Malignant neoplasm of brain,Không rõ,0.0,0,1.1547153411560191
+U ác não - Malignant neoplasm of brain,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác tụy - Malignant neoplasm of pancreas,1-5 tuổi,0.10256410256410256,2,1.1547153411560191
+U ác tụy - Malignant neoplasm of pancreas,11-15 tuổi,0.20512820512820512,4,1.1547153411560191
+U ác tụy - Malignant neoplasm of pancreas,6-10 tuổi,0.15384615384615385,3,1.1547153411560191
+U ác tụy - Malignant neoplasm of pancreas,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U ác tụy - Malignant neoplasm of pancreas,Không rõ,0.0,0,1.1547153411560191
+U ác tụy - Malignant neoplasm of pancreas,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác vú - Malignant neoplasm of breast,1-5 tuổi,0.0,0,1.1547153411560191
+U ác vú - Malignant neoplasm of breast,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+U ác vú - Malignant neoplasm of breast,6-10 tuổi,0.0,0,1.1547153411560191
+U ác vú - Malignant neoplasm of breast,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U ác vú - Malignant neoplasm of breast,Không rõ,0.0,0,1.1547153411560191
+U ác vú - Malignant neoplasm of breast,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,1-5 tuổi,1.2307692307692308,48,1.1547153411560191
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,11-15 tuổi,2.230769230769231,206,1.1547153411560191
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,6-10 tuổi,1.4871794871794872,174,1.1547153411560191
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,Dưới 1 tuổi,0.38461538461538464,15,1.1547153411560191
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,Không rõ,0.0,0,1.1547153411560191
+U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage,Trên 15 tuổi,0.0,0,1.1547153411560191
+U ác đại tràng - Malignant neoplasm of colon,1-5 tuổi,0.0,0,1.1547153411560191
+U ác đại tràng - Malignant neoplasm of colon,11-15 tuổi,0.0,0,1.1547153411560191
+U ác đại tràng - Malignant neoplasm of colon,6-10 tuổi,0.0,0,1.1547153411560191
+U ác đại tràng - Malignant neoplasm of colon,Dưới 1 tuổi,0.0,0,1.1547153411560191
+U ác đại tràng - Malignant neoplasm of colon,Không rõ,0.0,0,1.1547153411560191
+U ác đại tràng - Malignant neoplasm of colon,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm bàng quang - Cystitis,1-5 tuổi,0.5641025641025641,20,1.1547153411560191
+Viêm bàng quang - Cystitis,11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+Viêm bàng quang - Cystitis,6-10 tuổi,0.6410256410256411,20,1.1547153411560191
+Viêm bàng quang - Cystitis,Dưới 1 tuổi,0.3076923076923077,8,1.1547153411560191
+Viêm bàng quang - Cystitis,Không rõ,0.0,0,1.1547153411560191
+Viêm bàng quang - Cystitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,1-5 tuổi,9.076923076923077,1061,1.1547153411560191
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,11-15 tuổi,1.1025641025641026,54,1.1547153411560191
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,6-10 tuổi,3.1025641025641026,249,1.1547153411560191
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,Dưới 1 tuổi,4.435897435897436,491,1.1547153411560191
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,Không rõ,0.0,0,1.1547153411560191
+Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,1-5 tuổi,1.9230769230769231,139,1.1547153411560191
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,11-15 tuổi,6.256410256410256,593,1.1547153411560191
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,6-10 tuổi,8.076923076923077,808,1.1547153411560191
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,Dưới 1 tuổi,0.20512820512820512,4,1.1547153411560191
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,Không rõ,0.0,0,1.1547153411560191
+Viêm dạ dày và tá tràng - Gastritis and duodenitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm gan B cấp - Acute hepatitis B,1-5 tuổi,0.05128205128205128,1,1.1547153411560191
+Viêm gan B cấp - Acute hepatitis B,11-15 tuổi,0.0,0,1.1547153411560191
+Viêm gan B cấp - Acute hepatitis B,6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+Viêm gan B cấp - Acute hepatitis B,Dưới 1 tuổi,0.07692307692307693,2,1.1547153411560191
+Viêm gan B cấp - Acute hepatitis B,Không rõ,0.0,0,1.1547153411560191
+Viêm gan B cấp - Acute hepatitis B,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm gan virut khác - Other viral hepatitis,1-5 tuổi,0.23076923076923078,6,1.1547153411560191
+Viêm gan virut khác - Other viral hepatitis,11-15 tuổi,0.20512820512820512,5,1.1547153411560191
+Viêm gan virut khác - Other viral hepatitis,6-10 tuổi,0.2564102564102564,5,1.1547153411560191
+Viêm gan virut khác - Other viral hepatitis,Dưới 1 tuổi,0.10256410256410256,3,1.1547153411560191
+Viêm gan virut khác - Other viral hepatitis,Không rõ,0.0,0,1.1547153411560191
+Viêm gan virut khác - Other viral hepatitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",1-5 tuổi,0.2564102564102564,5,1.1547153411560191
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",11-15 tuổi,0.0,0,1.1547153411560191
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",6-10 tuổi,0.05128205128205128,1,1.1547153411560191
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",Dưới 1 tuổi,0.05128205128205128,1,1.1547153411560191
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",Không rõ,0.0,0,1.1547153411560191
+"Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,1-5 tuổi,3.3846153846153846,274,1.1547153411560191
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,11-15 tuổi,1.4871794871794872,78,1.1547153411560191
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,6-10 tuổi,2.6666666666666665,199,1.1547153411560191
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,Dưới 1 tuổi,3.5641025641025643,259,1.1547153411560191
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,Không rõ,0.0,0,1.1547153411560191
+Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,1-5 tuổi,39.07692307692308,6444,1.1547153411560191
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,11-15 tuổi,3.3333333333333335,185,1.1547153411560191
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,6-10 tuổi,9.564102564102564,1395,1.1547153411560191
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,Dưới 1 tuổi,6.410256410256411,700,1.1547153411560191
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,Không rõ,0.0,0,1.1547153411560191
+Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",1-5 tuổi,1.435897435897436,86,1.1547153411560191
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",11-15 tuổi,4.538461538461538,351,1.1547153411560191
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",6-10 tuổi,2.7435897435897436,242,1.1547153411560191
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",Dưới 1 tuổi,0.0,0,1.1547153411560191
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",Không rõ,0.0,0,1.1547153411560191
+"Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",1-5 tuổi,0.38461538461538464,8,1.1547153411560191
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",11-15 tuổi,0.05128205128205128,1,1.1547153411560191
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",6-10 tuổi,0.2564102564102564,5,1.1547153411560191
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",Dưới 1 tuổi,0.8205128205128205,28,1.1547153411560191
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",Không rõ,0.0,0,1.1547153411560191
+"Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm mi mắt - Inflammation of eyelid,1-5 tuổi,0.5128205128205128,15,1.1547153411560191
+Viêm mi mắt - Inflammation of eyelid,11-15 tuổi,0.0,0,1.1547153411560191
+Viêm mi mắt - Inflammation of eyelid,6-10 tuổi,0.10256410256410256,2,1.1547153411560191
+Viêm mi mắt - Inflammation of eyelid,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Viêm mi mắt - Inflammation of eyelid,Không rõ,0.0,0,1.1547153411560191
+Viêm mi mắt - Inflammation of eyelid,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm não Virut - Viral encephalitis,1-5 tuổi,0.5897435897435898,14,1.1547153411560191
+Viêm não Virut - Viral encephalitis,11-15 tuổi,0.3076923076923077,8,1.1547153411560191
+Viêm não Virut - Viral encephalitis,6-10 tuổi,0.41025641025641024,15,1.1547153411560191
+Viêm não Virut - Viral encephalitis,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Viêm não Virut - Viral encephalitis,Không rõ,0.0,0,1.1547153411560191
+Viêm não Virut - Viral encephalitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",1-5 tuổi,0.5128205128205128,24,1.1547153411560191
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",11-15 tuổi,0.0,0,1.1547153411560191
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",6-10 tuổi,0.0,0,1.1547153411560191
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",Dưới 1 tuổi,0.15384615384615385,4,1.1547153411560191
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",Không rõ,0.0,0,1.1547153411560191
+"Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,1-5 tuổi,27.487179487179485,4515,1.1547153411560191
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,11-15 tuổi,1.1282051282051282,80,1.1547153411560191
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,6-10 tuổi,4.769230769230769,494,1.1547153411560191
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,Dưới 1 tuổi,30.615384615384617,5854,1.1547153411560191
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,Không rõ,0.0,0,1.1547153411560191
+Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",1-5 tuổi,2.2051282051282053,100,1.1547153411560191
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",11-15 tuổi,0.15384615384615385,3,1.1547153411560191
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",6-10 tuổi,0.1794871794871795,17,1.1547153411560191
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",Dưới 1 tuổi,0.7948717948717948,26,1.1547153411560191
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",Không rõ,0.0,0,1.1547153411560191
+"Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",1-5 tuổi,5.717948717948718,493,1.1547153411560191
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",11-15 tuổi,0.2564102564102564,6,1.1547153411560191
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",6-10 tuổi,0.9487179487179487,30,1.1547153411560191
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",Dưới 1 tuổi,4.589743589743589,300,1.1547153411560191
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",Không rõ,0.0,0,1.1547153411560191
+"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,1-5 tuổi,1.3076923076923077,72,1.1547153411560191
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,11-15 tuổi,1.4871794871794872,116,1.1547153411560191
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,6-10 tuổi,1.8205128205128205,127,1.1547153411560191
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,Dưới 1 tuổi,0.10256410256410256,2,1.1547153411560191
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,Không rõ,0.0,0,1.1547153411560191
+Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",1-5 tuổi,0.41025641025641024,12,1.1547153411560191
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",11-15 tuổi,0.358974358974359,8,1.1547153411560191
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",6-10 tuổi,0.41025641025641024,10,1.1547153411560191
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",Dưới 1 tuổi,0.15384615384615385,4,1.1547153411560191
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",Không rõ,0.0,0,1.1547153411560191
+"Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",Trên 15 tuổi,0.20512820512820512,4,1.1547153411560191
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,1-5 tuổi,0.10256410256410256,3,1.1547153411560191
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,11-15 tuổi,0.20512820512820512,4,1.1547153411560191
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,6-10 tuổi,0.0,0,1.1547153411560191
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,Không rõ,0.0,0,1.1547153411560191
+Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm xoang mạn tính - Chronic sinusitis,1-5 tuổi,0.0,0,1.1547153411560191
+Viêm xoang mạn tính - Chronic sinusitis,11-15 tuổi,0.1282051282051282,6,1.1547153411560191
+Viêm xoang mạn tính - Chronic sinusitis,6-10 tuổi,0.20512820512820512,4,1.1547153411560191
+Viêm xoang mạn tính - Chronic sinusitis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Viêm xoang mạn tính - Chronic sinusitis,Không rõ,0.0,0,1.1547153411560191
+Viêm xoang mạn tính - Chronic sinusitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Viêm xương tuỷ - Osteomyelitis,1-5 tuổi,1.0512820512820513,79,1.1547153411560191
+Viêm xương tuỷ - Osteomyelitis,11-15 tuổi,1.0256410256410255,50,1.1547153411560191
+Viêm xương tuỷ - Osteomyelitis,6-10 tuổi,1.1538461538461537,44,1.1547153411560191
+Viêm xương tuỷ - Osteomyelitis,Dưới 1 tuổi,0.1794871794871795,5,1.1547153411560191
+Viêm xương tuỷ - Osteomyelitis,Không rõ,0.0,0,1.1547153411560191
+Viêm xương tuỷ - Osteomyelitis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,1-5 tuổi,1.2564102564102564,181,1.1547153411560191
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,11-15 tuổi,1.9230769230769231,110,1.1547153411560191
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,6-10 tuổi,1.4871794871794872,84,1.1547153411560191
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,Dưới 1 tuổi,0.8461538461538461,24,1.1547153411560191
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,Không rõ,0.0,0,1.1547153411560191
+Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones,Trên 15 tuổi,0.0,0,1.1547153411560191
+Xơ cứng nhiều nơi - Multiple sclerosis,1-5 tuổi,0.0,0,1.1547153411560191
+Xơ cứng nhiều nơi - Multiple sclerosis,11-15 tuổi,0.28205128205128205,8,1.1547153411560191
+Xơ cứng nhiều nơi - Multiple sclerosis,6-10 tuổi,0.15384615384615385,3,1.1547153411560191
+Xơ cứng nhiều nơi - Multiple sclerosis,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Xơ cứng nhiều nơi - Multiple sclerosis,Không rõ,0.0,0,1.1547153411560191
+Xơ cứng nhiều nơi - Multiple sclerosis,Trên 15 tuổi,0.0,0,1.1547153411560191
+Đau bụng và khung chậu - Abdominal and pelvic pain,1-5 tuổi,2.0,110,1.1547153411560191
+Đau bụng và khung chậu - Abdominal and pelvic pain,11-15 tuổi,1.6923076923076923,99,1.1547153411560191
+Đau bụng và khung chậu - Abdominal and pelvic pain,6-10 tuổi,2.7948717948717947,246,1.1547153411560191
+Đau bụng và khung chậu - Abdominal and pelvic pain,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Đau bụng và khung chậu - Abdominal and pelvic pain,Không rõ,0.0,0,1.1547153411560191
+Đau bụng và khung chậu - Abdominal and pelvic pain,Trên 15 tuổi,0.0,0,1.1547153411560191
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,1-5 tuổi,0.41025641025641024,8,1.1547153411560191
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,11-15 tuổi,0.717948717948718,40,1.1547153411560191
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,6-10 tuổi,1.0256410256410255,54,1.1547153411560191
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,Dưới 1 tuổi,0.0,0,1.1547153411560191
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,Không rõ,0.0,0,1.1547153411560191
+Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.,Trên 15 tuổi,0.0,0,1.1547153411560191
+Đái tháo đường - Diabetes mellitus.,1-5 tuổi,1.564102564102564,54,1.1547153411560191
+Đái tháo đường - Diabetes mellitus.,11-15 tuổi,3.230769230769231,218,1.1547153411560191
+Đái tháo đường - Diabetes mellitus.,6-10 tuổi,1.794871794871795,134,1.1547153411560191
+Đái tháo đường - Diabetes mellitus.,Dưới 1 tuổi,0.15384615384615385,3,1.1547153411560191
+Đái tháo đường - Diabetes mellitus.,Không rõ,0.0,0,1.1547153411560191
+Đái tháo đường - Diabetes mellitus.,Trên 15 tuổi,0.0,0,1.1547153411560191
+Động kinh - Epilepsy,1-5 tuổi,5.641025641025641,836,1.1547153411560191
+Động kinh - Epilepsy,11-15 tuổi,2.0256410256410255,205,1.1547153411560191
+Động kinh - Epilepsy,6-10 tuổi,4.538461538461538,405,1.1547153411560191
+Động kinh - Epilepsy,Dưới 1 tuổi,4.0256410256410255,485,1.1547153411560191
+Động kinh - Epilepsy,Không rõ,0.0,0,1.1547153411560191
+Động kinh - Epilepsy,Trên 15 tuổi,0.0,0,1.1547153411560191
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",1-5 tuổi,24.46153846153846,3182,1.1547153411560191
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",11-15 tuổi,1.3846153846153846,112,1.1547153411560191
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",6-10 tuổi,4.410256410256411,686,1.1547153411560191
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",Dưới 1 tuổi,7.358974358974359,972,1.1547153411560191
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",Không rõ,0.0,0,1.1547153411560191
+"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",Trên 15 tuổi,0.0,0,1.1547153411560191

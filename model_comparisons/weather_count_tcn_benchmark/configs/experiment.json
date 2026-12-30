@@ -1,0 +1,10 @@
+{
+  "inherit": "model_comparisons/weather_count_gru_benchmark/configs/experiment.json",
+  "family": "multioutput_tcn",
+  "kernel_size": 3,
+  "dilations": [1, 2],
+  "trials": [
+    {"name": "tcn_c32", "channels": 32},
+    {"name": "tcn_c64", "channels": 64}
+  ]
+}

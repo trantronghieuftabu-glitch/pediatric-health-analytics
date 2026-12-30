@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "full_candidate_networks": 2,
+  "full_final_refit_networks": 1,
+  "full_epoch_checkpoints": 152,
+  "smoke_epoch_checkpoints": 8,
+  "final_epoch": 36,
+  "final_reload_max_error": 0.0,
+  "receptive_field": 7,
+  "Test_shape": [
+    2772,
+    221
+  ],
+  "Test_labels_IDs_match_original_M2_and_GRU": true,
+  "five_previous_actual_ID_metrics_parity": true,
+  "normalized_prediction_rows": 612612,
+  "CSV_roundtrip_max_error": 5.684341886080802e-14,
+  "Test_evaluation_once": true,
+  "post_Test_fitting": false,
+  "scientific_code_data_preprocessor_and_borrowed_benchmarks_unchanged": true,
+  "figure_QA": "four PNGs inspected, readable labels, no clipping"
+}

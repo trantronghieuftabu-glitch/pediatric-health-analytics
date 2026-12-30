@@ -1,0 +1,11 @@
+{
+  "purpose": "CPU feasibility profile only, before full, no Test and no config selection by score",
+  "disease_id": "279",
+  "encoding": "Native one-hot for all three low-cardinality categorical inputs; same raw information,45 input columns",
+  "one_hot_max_size": 10,
+  "best_iteration": 1000,
+  "selection_seconds": 7.793363200034946,
+  "refit_seconds": 7.068024699925445,
+  "Test_used": false,
+  "fit_count": 2
+}

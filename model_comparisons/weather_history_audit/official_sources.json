@@ -1,0 +1,26 @@
+{
+  "checked_on_client_date": "2026-11-06",
+  "sources": [
+    {
+      "URL": "https://open-meteo.com/en/docs/historical-weather-api",
+      "supports": "Archive options, reanalysis distinction, response grid coordinates, hourly parameter periods"
+    },
+    {
+      "URL": "https://open-meteo.com/en/docs/historical-forecast-api",
+      "supports": "Stitched early-run hourly series is not a fixed-issuance run"
+    },
+    {
+      "URL": "https://open-meteo.com/en/docs/previous-runs-api",
+      "supports": "Fixed lead-time offsets differ from historical stitched timeseries"
+    },
+    {
+      "URL": "https://open-meteo.com/en/docs",
+      "supports": "Runtime API defaults, past_days, units and daily-code/rain semantics"
+    },
+    {
+      "URL": "https://open-meteo.com/en/docs/geocoding-api",
+      "supports": "Public city reference response, not validation of original requested weather coordinates"
+    }
+  ],
+  "source_classification_of_local_CSV": "UNKNOWN"
+}

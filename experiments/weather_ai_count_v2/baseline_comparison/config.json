@@ -1,0 +1,48 @@
+{
+  "experiment": "count_v2_five_disease_baseline_comparison_v1",
+  "date_local": "2026-10-22",
+  "disease_ids": ["169", "170", "165", "6", "176"],
+  "target": "case_count_h14",
+  "horizon_days": 14,
+  "feature_count": 45,
+  "baseline_fit_partition": "train",
+  "selection_partition": "validation",
+  "evaluation_partition": "test",
+  "historical_mean": {
+    "group_by": ["age_group", "gender"],
+    "fallback": [["age_group"], []],
+    "minimum_cell_queries": 20,
+    "smoothing": "none",
+    "selection": "predeclared; not selected using validation or test"
+  },
+  "poisson_regression": {
+    "categorical_columns": ["age_group", "gender", "month", "season", "weather_code_current"],
+    "encoding": "OneHotEncoder(handle_unknown=ignore), fitted only on TRAIN",
+    "numeric_scaling": "StandardScaler fitted only on TRAIN",
+    "alpha_candidates": [0.01, 0.1, 1.0],
+    "selection_rule": "one global alpha minimizing equal-disease mean validation MAE; ties prefer larger alpha",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "tol": 0.0000001,
+    "fit_intercept": true,
+    "warm_start": false
+  },
+  "lightgbm": {
+    "matched_training_comparator": "existing TRAIN-only poisson candidate; inference only",
+    "deployed_reference": "existing final TRAIN+VALIDATION model, byte-identical to runtime bundle; inference only",
+    "no_retraining": true,
+    "no_rounding": true
+  },
+  "metrics": {
+    "names": ["MAE", "RMSE", "mean_poisson_deviance"],
+    "poisson_prediction_floor": 1e-12,
+    "floor_scope": "Poisson deviance only; MAE/RMSE use original unrounded predictions",
+    "aggregation": "report per disease; macro is arithmetic mean of the five disease metrics; pooled RMSE reported separately"
+  },
+  "seed": 42,
+  "threads": 2,
+  "test_not_used_for_configuration": true,
+  "test_previously_examined_in_existing_research": true,
+  "uncertainty": "descriptive comparison; overlapping H14 windows are not independent; no significance or clinical reliability claim",
+  "output_files": ["protocol_lock.json", "audit.json", "metrics.csv", "summary.json", "comparison.png", "comparison.svg", "REPORT.md", "safety_closure.json"]
+}

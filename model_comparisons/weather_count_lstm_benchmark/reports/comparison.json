@@ -1,0 +1,112 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "selected_trial": "lstm_h64",
+  "recommendation_by_Validation": "Giữ LightGBM M2: LSTM chưa vượt chỉ số chính trên Validation trong ngân sách đã khai báo.",
+  "summary": [
+    {
+      "algorithm": "lightgbm",
+      "Validation_NDCG@5": 0.7442696299447822,
+      "MAE": 0.5497951064541445,
+      "RMSE": 2.518806424932143,
+      "Mean_Poisson_Deviance": 0.760537868425837,
+      "NDCG@5": 0.7673129564458552,
+      "Precision@5": 0.7434343434343434,
+      "Recall@5": 0.0967085851478353,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    },
+    {
+      "algorithm": "xgboost",
+      "Validation_NDCG@5": 0.7278514435208724,
+      "MAE": 0.5455607296717274,
+      "RMSE": 2.462387680657894,
+      "Mean_Poisson_Deviance": 0.755263057336212,
+      "NDCG@5": 0.7572183861818635,
+      "Precision@5": 0.7281385281385282,
+      "Recall@5": 0.09125212201597652,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    },
+    {
+      "algorithm": "catboost",
+      "Validation_NDCG@5": 0.7144158773588772,
+      "MAE": 0.5739401957378832,
+      "RMSE": 2.8010066784491907,
+      "Mean_Poisson_Deviance": 0.944938587520935,
+      "NDCG@5": 0.7536437101143054,
+      "Precision@5": 0.7290043290043289,
+      "Recall@5": 0.09120711956501307,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    },
+    {
+      "algorithm": "multioutput_gru",
+      "Validation_NDCG@5": 0.6917567086381133,
+      "MAE": 0.723453930528988,
+      "RMSE": 3.9434170338241796,
+      "Mean_Poisson_Deviance": 2.086953787445754,
+      "NDCG@5": 0.7055576348827957,
+      "Precision@5": 0.7233044733044733,
+      "Recall@5": 0.09606716098997714,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    },
+    {
+      "algorithm": "multioutput_lstm",
+      "Validation_NDCG@5": 0.7038450336821854,
+      "MAE": 0.6770975345178577,
+      "RMSE": 3.595676865700176,
+      "Mean_Poisson_Deviance": 1.675098653605692,
+      "NDCG@5": 0.7319412163264734,
+      "Precision@5": 0.7319624819624819,
+      "Recall@5": 0.09719642237307799,
+      "queries": 2772,
+      "valid_ranking_queries": 2310,
+      "zero_relevance_queries": 462,
+      "diseases": 221,
+      "gain": "linear actual H14 count",
+      "tie_break": "stable locked M2 disease order",
+      "Precision_includes_zero_queries": true,
+      "Recall_NDCG_exclude_zero_queries": true
+    }
+  ],
+  "improvement_counts": {
+    "GRU": {
+      "improved": 130,
+      "degraded": 91,
+      "tied": 0
+    },
+    "LightGBM": {
+      "improved": 53,
+      "degraded": 168,
+      "tied": 0
+    }
+  },
+  "historical_Test_previously_seen": true,
+  "selection_changed_after_Test": false,
+  "production_integration": false
+}

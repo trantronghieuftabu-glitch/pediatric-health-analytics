@@ -1,0 +1,86 @@
+{
+  "recommended_candidate": "random_forest",
+  "convincing_replacement_for_rf": false,
+  "comparisons": [
+    {
+      "model": "extra_trees",
+      "passes_all_gates": false,
+      "normalized_score": 0.9564983542422116,
+      "checks": {
+        "A_WAPE_improves_3pct": false,
+        "A_RMSE_stable": true,
+        "A_without_Apr_RMSE": true,
+        "A_recursive_h3": true,
+        "B_WAPE_improves_3pct": true,
+        "B_RMSE_stable": true,
+        "B_without_Apr_RMSE": true,
+        "B_recursive_h3": true,
+        "low_support_MASE": true
+      }
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "passes_all_gates": false,
+      "normalized_score": 1.0727993103544535,
+      "checks": {
+        "A_WAPE_improves_3pct": false,
+        "A_RMSE_stable": false,
+        "A_without_Apr_RMSE": false,
+        "A_recursive_h3": true,
+        "B_WAPE_improves_3pct": false,
+        "B_RMSE_stable": false,
+        "B_without_Apr_RMSE": false,
+        "B_recursive_h3": true,
+        "low_support_MASE": true
+      }
+    },
+    {
+      "model": "lightgbm",
+      "passes_all_gates": false,
+      "normalized_score": 1.0597261245998983,
+      "checks": {
+        "A_WAPE_improves_3pct": false,
+        "A_RMSE_stable": false,
+        "A_without_Apr_RMSE": true,
+        "A_recursive_h3": true,
+        "B_WAPE_improves_3pct": false,
+        "B_RMSE_stable": false,
+        "B_without_Apr_RMSE": false,
+        "B_recursive_h3": true,
+        "low_support_MASE": true
+      }
+    },
+    {
+      "model": "xgboost",
+      "passes_all_gates": false,
+      "normalized_score": 0.9649984991408795,
+      "checks": {
+        "A_WAPE_improves_3pct": false,
+        "A_RMSE_stable": true,
+        "A_without_Apr_RMSE": true,
+        "A_recursive_h3": true,
+        "B_WAPE_improves_3pct": false,
+        "B_RMSE_stable": true,
+        "B_without_Apr_RMSE": true,
+        "B_recursive_h3": true,
+        "low_support_MASE": true
+      }
+    },
+    {
+      "model": "catboost",
+      "passes_all_gates": false,
+      "normalized_score": 0.9918261714975241,
+      "checks": {
+        "A_WAPE_improves_3pct": false,
+        "A_RMSE_stable": true,
+        "A_without_Apr_RMSE": true,
+        "A_recursive_h3": true,
+        "B_WAPE_improves_3pct": false,
+        "B_RMSE_stable": true,
+        "B_without_Apr_RMSE": true,
+        "B_recursive_h3": true,
+        "low_support_MASE": true
+      }
+    }
+  ]
+}

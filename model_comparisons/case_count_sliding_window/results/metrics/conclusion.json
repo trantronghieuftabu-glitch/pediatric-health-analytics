@@ -1,0 +1,33 @@
+{
+  "M3_minus_references": [
+    {
+      "reference": "M2_original_45",
+      "Precision@5": 0.020418470418470225,
+      "Recall@5": 0.007057162923342394,
+      "NDCG@5": 0.0697387622700899,
+      "MAE": -0.10552636899683171,
+      "RMSE": -0.8640352938131448,
+      "Mean_Poisson_Deviance": -0.1798659826061858
+    },
+    {
+      "reference": "M2_matched_45",
+      "Precision@5": 0.03816738816738807,
+      "Recall@5": 0.013306602012778196,
+      "NDCG@5": 0.09329877263612174,
+      "MAE": -0.09822814620680037,
+      "RMSE": -0.7351294365817451,
+      "Mean_Poisson_Deviance": -0.14549566659597146
+    }
+  ],
+  "diseases_improved_MAE_vs_matched": 118,
+  "diseases_degraded_MAE_vs_matched": 85,
+  "diseases_tied_MAE_vs_matched": 18,
+  "train_exclusions": 1428,
+  "history_window": [
+    -14,
+    -1
+  ],
+  "test_reused_historical": true,
+  "seed_count": 1,
+  "recommendation": "Offline evidence only; no production integration; retrospective data-availability assumptions remain unverified"
+}

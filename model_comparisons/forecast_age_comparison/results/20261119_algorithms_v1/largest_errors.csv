@@ -1,0 +1,421 @@
+period,disease_target,actual,prediction,abs_error,signed_error,model,level,age_group,forecast_available
+2024-10,Các bệnh viêm phổi - Pneumonia,1366,1002.0,364.0,-364.0,naive_last_month,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,479,817.0,338.0,338.0,naive_last_month,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,227.0,273.0,-273.0,naive_last_month,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1281.0,249.0,249.0,naive_last_month,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,397.0,219.0,-219.0,naive_last_month,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,296.0,192.0,192.0,naive_last_month,A,,
+2024-11,Sởi - Measles,276,95.0,181.0,-181.0,naive_last_month,A,,
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,386.0,174.0,174.0,naive_last_month,A,,
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,443,616.0,173.0,173.0,naive_last_month,A,,
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,87,257.0,170.0,170.0,naive_last_month,A,,
+2025-01,Các bệnh viêm phổi - Pneumonia,868,1032.0,164.0,164.0,naive_last_month,A,,
+2025-01,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,162,323.0,161.0,161.0,naive_last_month,A,,
+2024-12,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,298,445.0,147.0,147.0,naive_last_month,A,,
+2025-02,Các bệnh viêm phổi - Pneumonia,724,868.0,144.0,144.0,naive_last_month,A,,
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",235,379.0,144.0,144.0,naive_last_month,A,,
+2024-05,Các bệnh viêm phổi - Pneumonia,803,660.0,143.0,-143.0,naive_last_month,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,269.0,137.0,-137.0,naive_last_month,A,,
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,509,376.0,133.0,-133.0,naive_last_month,A,,
+2024-06,Các bệnh viêm phổi - Pneumonia,932,803.0,129.0,-129.0,naive_last_month,A,,
+2024-08,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,257,384.0,127.0,127.0,naive_last_month,A,,
+2024-06,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,349,469.0,120.0,120.0,naive_last_month,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,281.0,119.0,119.0,naive_last_month,A,,
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,384,500.0,116.0,116.0,naive_last_month,A,,
+2024-09,"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",46,162.0,116.0,116.0,naive_last_month,A,,
+2025-01,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,270,382.0,112.0,112.0,naive_last_month,A,,
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",286,396.0,110.0,110.0,naive_last_month,A,,
+2025-04,Bệnh bạch cầu - Leukaemia,124,233.0,109.0,109.0,naive_last_month,A,,
+2025-02,Sởi - Measles,201,309.0,108.0,108.0,naive_last_month,A,,
+2024-05,Bệnh virut khác - Other viral diseases,266,160.0,106.0,-106.0,naive_last_month,A,,
+2024-12,Bệnh bạch cầu - Leukaemia,267,164.0,103.0,-103.0,naive_last_month,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,104.0,205.0,-205.0,naive_last_month,B,6-10 tuổi,True
+2024-10,Các bệnh viêm phổi - Pneumonia,648,462.0,186.0,-186.0,naive_last_month,B,1-5 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,254,434.0,180.0,180.0,naive_last_month,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,408,570.0,162.0,162.0,naive_last_month,B,Dưới 1 tuổi,True
+2024-10,Các bệnh viêm phổi - Pneumonia,625,482.0,143.0,-143.0,naive_last_month,B,Dưới 1 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,195,334.0,139.0,139.0,naive_last_month,B,Dưới 1 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,323,443.0,120.0,120.0,naive_last_month,B,1-5 tuổi,True
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,244,357.0,113.0,113.0,naive_last_month,B,Dưới 1 tuổi,True
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,27,138.0,111.0,111.0,naive_last_month,B,6-10 tuổi,True
+2025-03,Các bệnh viêm phổi - Pneumonia,434,323.0,111.0,-111.0,naive_last_month,B,1-5 tuổi,True
+2024-06,Các bệnh viêm phổi - Pneumonia,503,396.0,107.0,-107.0,naive_last_month,B,1-5 tuổi,True
+2024-05,Các bệnh viêm phổi - Pneumonia,356,250.0,106.0,-106.0,naive_last_month,B,Dưới 1 tuổi,True
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,213,107.0,106.0,-106.0,naive_last_month,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,521,621.0,100.0,100.0,naive_last_month,B,1-5 tuổi,True
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,359,260.0,99.0,-99.0,naive_last_month,B,1-5 tuổi,True
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,173.0,99.0,-99.0,naive_last_month,B,1-5 tuổi,True
+2025-01,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,77,175.0,98.0,98.0,naive_last_month,B,1-5 tuổi,True
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",163,261.0,98.0,98.0,naive_last_month,B,1-5 tuổi,True
+2024-08,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,138,234.0,96.0,96.0,naive_last_month,B,6-10 tuổi,True
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,121,217.0,96.0,96.0,naive_last_month,B,1-5 tuổi,True
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,357,264.0,93.0,-93.0,naive_last_month,B,Dưới 1 tuổi,True
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,44,136.0,92.0,92.0,naive_last_month,B,Dưới 1 tuổi,True
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,56,146.0,90.0,90.0,naive_last_month,B,1-5 tuổi,True
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,303,217.0,86.0,-86.0,naive_last_month,B,Dưới 1 tuổi,True
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,79,159.0,80.0,80.0,naive_last_month,B,Dưới 1 tuổi,True
+2024-11,Sởi - Measles,115,36.0,79.0,-79.0,naive_last_month,B,Dưới 1 tuổi,True
+2025-01,Các bệnh viêm phổi - Pneumonia,443,521.0,78.0,78.0,naive_last_month,B,1-5 tuổi,True
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",184,261.0,77.0,77.0,naive_last_month,B,1-5 tuổi,True
+2024-10,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",222,145.0,77.0,-77.0,naive_last_month,B,1-5 tuổi,True
+2024-12,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,213,289.0,76.0,76.0,naive_last_month,B,1-5 tuổi,True
+2024-12,Sởi - Measles,376,0.0,376.0,-376.0,random_forest,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,479,815.964791005291,336.964791005291,336.964791005291,random_forest,A,,
+2025-01,Sởi - Measles,309,0.0,309.0,-309.0,random_forest,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1325.6671481481485,293.6671481481485,293.6671481481485,random_forest,A,,
+2024-11,Sởi - Measles,276,0.0,276.0,-276.0,random_forest,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,241.5433425925925,258.45665740740753,-258.45665740740753,random_forest,A,,
+2025-02,Sởi - Measles,201,0.0,201.0,-201.0,random_forest,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,424.8995988455988,191.1004011544012,-191.1004011544012,random_forest,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,288.624873015873,184.624873015873,184.624873015873,random_forest,A,,
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,87,260.17561928811926,173.17561928811926,173.17561928811926,random_forest,A,,
+2025-03,Sởi - Measles,173,0.0,173.0,-173.0,random_forest,A,,
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,443,607.1973095238094,164.1973095238094,164.1973095238094,random_forest,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,248.6854234006734,157.3145765993266,-157.3145765993266,random_forest,A,,
+2025-02,Các bệnh viêm phổi - Pneumonia,724,872.839886243386,148.839886243386,148.839886243386,random_forest,A,,
+2024-10,Các bệnh viêm phổi - Pneumonia,1366,1217.9265793650793,148.0734206349207,-148.0734206349207,random_forest,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,298.47347486772514,136.47347486772514,136.47347486772514,random_forest,A,,
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,384,516.192,132.192,132.192,random_forest,A,,
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",286,415.8976622174122,129.89766221741218,129.89766221741218,random_forest,A,,
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,336.1975800865801,124.1975800865801,124.1975800865801,random_forest,A,,
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,509,388.20042195767206,120.79957804232794,-120.79957804232794,random_forest,A,,
+2024-08,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,257,377.15063275613284,120.15063275613284,120.15063275613284,random_forest,A,,
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",235,352.998511904762,117.99851190476198,117.99851190476198,random_forest,A,,
+2024-06,Bệnh virut khác - Other viral diseases,175,289.8939285714286,114.8939285714286,114.8939285714286,random_forest,A,,
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,350,235.4947187349688,114.50528126503119,-114.50528126503119,random_forest,A,,
+2024-06,Các bệnh viêm phổi - Pneumonia,932,817.6699541847042,114.33004581529576,-114.33004581529576,random_forest,A,,
+2024-05,Bệnh virut khác - Other viral diseases,266,156.05648677248675,109.94351322751325,-109.94351322751325,random_forest,A,,
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,458,351.5914885762386,106.40851142376141,-106.40851142376141,random_forest,A,,
+2024-06,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,349,454.15770021644994,105.15770021644994,105.15770021644994,random_forest,A,,
+2025-01,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,162,266.2892711640212,104.28927116402122,104.28927116402122,random_forest,A,,
+2024-07,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,458,356.4201865079364,101.57981349206358,-101.57981349206358,random_forest,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,115.53871825396818,193.46128174603183,-193.46128174603183,random_forest,B,6-10 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,408,581.8555634920634,173.85556349206342,173.85556349206342,random_forest,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,167,0.0,167.0,-167.0,random_forest,B,Dưới 1 tuổi,False
+2025-04,Các bệnh viêm phổi - Pneumonia,254,407.6524523809524,153.6524523809524,153.6524523809524,random_forest,B,1-5 tuổi,True
+2024-12,Sởi - Measles,150,0.0,150.0,-150.0,random_forest,B,1-5 tuổi,False
+2025-04,Các bệnh viêm phổi - Pneumonia,195,342.2028867243867,147.2028867243867,147.2028867243867,random_forest,B,Dưới 1 tuổi,True
+2025-01,Sởi - Measles,146,0.0,146.0,-146.0,random_forest,B,Dưới 1 tuổi,False
+2024-12,Các bệnh viêm phổi - Pneumonia,521,651.3398769841274,130.3398769841274,130.3398769841274,random_forest,B,1-5 tuổi,True
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,144.70685185185184,127.29314814814816,-127.29314814814816,random_forest,B,1-5 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,482,356.7836362433864,125.21636375661359,-125.21636375661359,random_forest,B,Dưới 1 tuổi,True
+2025-03,Các bệnh viêm phổi - Pneumonia,434,309.75061111111114,124.24938888888886,-124.24938888888886,random_forest,B,1-5 tuổi,True
+2024-06,Các bệnh viêm phổi - Pneumonia,503,381.3341031746031,121.66589682539689,-121.66589682539689,random_forest,B,1-5 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,323,443.5426944444443,120.5426944444443,120.5426944444443,random_forest,B,1-5 tuổi,True
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,234,350.94509656084665,116.94509656084665,116.94509656084665,random_forest,B,6-10 tuổi,True
+2024-11,Sởi - Measles,115,0.0,115.0,-115.0,random_forest,B,Dưới 1 tuổi,False
+2024-11,Sởi - Measles,110,0.0,110.0,-110.0,random_forest,B,1-5 tuổi,False
+2025-01,Sởi - Measles,107,0.0,107.0,-107.0,random_forest,B,1-5 tuổi,False
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,244,350.8405793650793,106.8405793650793,106.8405793650793,random_forest,B,Dưới 1 tuổi,True
+2025-02,Sởi - Measles,102,0.0,102.0,-102.0,random_forest,B,Dưới 1 tuổi,False
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,213,116.7954748677248,96.2045251322752,-96.2045251322752,random_forest,B,1-5 tuổi,True
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,56,148.58989417989417,92.58989417989417,92.58989417989417,random_forest,B,1-5 tuổi,True
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,79,170.8673214285716,91.86732142857161,91.86732142857161,random_forest,B,Dưới 1 tuổi,True
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,27,116.52436111111108,89.52436111111108,89.52436111111108,random_forest,B,6-10 tuổi,True
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,303,216.53573015873008,86.46426984126992,-86.46426984126992,random_forest,B,Dưới 1 tuổi,True
+2025-03,Sởi - Measles,86,0.0,86.0,-86.0,random_forest,B,Dưới 1 tuổi,False
+2024-08,Các bệnh viêm phổi - Pneumonia,424,339.5503703703705,84.4496296296295,-84.4496296296295,random_forest,B,Dưới 1 tuổi,True
+2024-08,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,138,221.92061904761903,83.92061904761903,83.92061904761903,random_forest,B,6-10 tuổi,True
+2025-01,Các bệnh viêm phổi - Pneumonia,443,524.4152222222224,81.41522222222238,81.41522222222238,random_forest,B,1-5 tuổi,True
+2025-02,Sởi - Measles,80,0.0,80.0,-80.0,random_forest,B,1-5 tuổi,False
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,44,123.54410052910052,79.54410052910052,79.54410052910052,random_forest,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,376,0.0,376.0,-376.0,extra_trees,A,,
+2025-01,Sởi - Measles,309,0.0,309.0,-309.0,extra_trees,A,,
+2024-10,Các bệnh viêm phổi - Pneumonia,1366,1085.0696605339103,280.93033946608966,-280.93033946608966,extra_trees,A,,
+2024-11,Sởi - Measles,276,0.0,276.0,-276.0,extra_trees,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,479,754.7498222703222,275.74982227032217,275.74982227032217,extra_trees,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,229.84026948051945,270.15973051948055,-270.15973051948055,extra_trees,A,,
+2025-02,Sởi - Measles,201,0.0,201.0,-201.0,extra_trees,A,,
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,87,284.45524867724873,197.45524867724873,197.45524867724873,extra_trees,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,432.3657605820105,183.63423941798948,-183.63423941798948,extra_trees,A,,
+2025-03,Sởi - Measles,173,0.0,173.0,-173.0,extra_trees,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1201.572534872535,169.57253487253502,169.57253487253502,extra_trees,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,238.9204555074554,167.0795444925446,-167.0795444925446,extra_trees,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,268.5799761904762,164.5799761904762,164.5799761904762,extra_trees,A,,
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,443,589.4685343915345,146.4685343915345,146.4685343915345,extra_trees,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,303.47208333333333,141.47208333333333,141.47208333333333,extra_trees,A,,
+2024-06,Bệnh virut khác - Other viral diseases,175,305.7654473304473,130.76544733044727,130.76544733044727,extra_trees,A,,
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,509,380.6605846560847,128.33941534391528,-128.33941534391528,extra_trees,A,,
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,384,508.74103968253974,124.74103968253974,124.74103968253974,extra_trees,A,,
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",286,402.9646322751323,116.96463227513232,116.96463227513232,extra_trees,A,,
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,324.11891907166904,112.11891907166904,112.11891907166904,extra_trees,A,,
+2024-08,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,257,367.5529775132277,110.55297751322769,110.55297751322769,extra_trees,A,,
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,350,240.0780018315018,109.92199816849819,-109.92199816849819,extra_trees,A,,
+2024-07,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,458,349.0520634920635,108.9479365079365,-108.9479365079365,extra_trees,A,,
+2024-09,Hen - Asthma,290,182.4227582972583,107.5772417027417,-107.5772417027417,extra_trees,A,,
+2025-01,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,162,267.15656024531035,105.15656024531035,105.15656024531035,extra_trees,A,,
+2024-06,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,349,450.9415542328043,101.94155423280432,101.94155423280432,extra_trees,A,,
+2024-10,Sởi - Measles,95,0.0,95.0,-95.0,extra_trees,A,,
+2024-05,Bệnh virut khác - Other viral diseases,266,172.40636520886517,93.59363479113483,-93.59363479113483,extra_trees,A,,
+2025-04,Bệnh bạch cầu - Leukaemia,124,217.53967688044526,93.53967688044526,93.53967688044526,extra_trees,A,,
+2024-09,"Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",46,137.10795367132872,91.10795367132872,91.10795367132872,extra_trees,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,111.05272619047612,197.9472738095239,-197.9472738095239,extra_trees,B,6-10 tuổi,True
+2024-12,Sởi - Measles,167,0.0,167.0,-167.0,extra_trees,B,Dưới 1 tuổi,False
+2024-10,Các bệnh viêm phổi - Pneumonia,625,471.9090822510823,153.09091774891772,-153.09091774891772,extra_trees,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,150,0.0,150.0,-150.0,extra_trees,B,1-5 tuổi,False
+2025-01,Sởi - Measles,146,0.0,146.0,-146.0,extra_trees,B,Dưới 1 tuổi,False
+2025-04,Các bệnh viêm phổi - Pneumonia,254,396.8017380952379,142.8017380952379,142.8017380952379,extra_trees,B,1-5 tuổi,True
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,140.6077961760461,131.3922038239539,-131.3922038239539,extra_trees,B,1-5 tuổi,True
+2024-11,Sởi - Measles,115,0.0,115.0,-115.0,extra_trees,B,Dưới 1 tuổi,False
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,27,139.30895899470903,112.30895899470903,112.30895899470903,extra_trees,B,6-10 tuổi,True
+2024-11,Sởi - Measles,110,0.0,110.0,-110.0,extra_trees,B,1-5 tuổi,False
+2025-01,Sởi - Measles,107,0.0,107.0,-107.0,extra_trees,B,1-5 tuổi,False
+2025-04,Các bệnh viêm phổi - Pneumonia,195,297.1922923280424,102.19229232804241,102.19229232804241,extra_trees,B,Dưới 1 tuổi,True
+2025-02,Sởi - Measles,102,0.0,102.0,-102.0,extra_trees,B,Dưới 1 tuổi,False
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,234,334.04272883597883,100.04272883597883,100.04272883597883,extra_trees,B,6-10 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,408,506.94804389129393,98.94804389129393,98.94804389129393,extra_trees,B,Dưới 1 tuổi,True
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,79,171.75953703703703,92.75953703703703,92.75953703703703,extra_trees,B,Dưới 1 tuổi,True
+2024-10,Các bệnh viêm phổi - Pneumonia,648,556.1279420394418,91.87205796055821,-91.87205796055821,extra_trees,B,1-5 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,323,410.8623955026453,87.86239550264531,87.86239550264531,extra_trees,B,1-5 tuổi,True
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,359,271.31857671957675,87.68142328042325,-87.68142328042325,extra_trees,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,521,608.2485531505532,87.24855315055322,87.24855315055322,extra_trees,B,1-5 tuổi,True
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,213,125.81759656084658,87.18240343915342,-87.18240343915342,extra_trees,B,1-5 tuổi,True
+2025-03,Sởi - Measles,86,0.0,86.0,-86.0,extra_trees,B,Dưới 1 tuổi,False
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,56,138.85490873015874,82.85490873015874,82.85490873015874,extra_trees,B,1-5 tuổi,True
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,244,325.90610714285714,81.90610714285714,81.90610714285714,extra_trees,B,Dưới 1 tuổi,True
+2025-02,Sởi - Measles,80,0.0,80.0,-80.0,extra_trees,B,1-5 tuổi,False
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,303,223.2814391534391,79.7185608465609,-79.7185608465609,extra_trees,B,Dưới 1 tuổi,True
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,134.03331613756612,77.96668386243388,-77.96668386243388,extra_trees,B,1-5 tuổi,True
+2024-05,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,320,243.2144828042329,76.78551719576711,-76.78551719576711,extra_trees,B,1-5 tuổi,True
+2025-03,Các bệnh viêm phổi - Pneumonia,434,357.68921825396825,76.31078174603175,-76.31078174603175,extra_trees,B,1-5 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,462,537.1919063251561,75.19190632515608,75.19190632515608,extra_trees,B,1-5 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,479,887.3116703174962,408.31167031749624,408.31167031749624,hist_gradient_boosting,A,,
+2024-12,Sởi - Measles,376,0.0,376.0,-376.0,hist_gradient_boosting,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1379.8698077008755,347.8698077008755,347.8698077008755,hist_gradient_boosting,A,,
+2025-01,Sởi - Measles,309,0.0,309.0,-309.0,hist_gradient_boosting,A,,
+2024-11,Sởi - Measles,276,0.0,276.0,-276.0,hist_gradient_boosting,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,250.6227984555723,249.3772015444277,-249.3772015444277,hist_gradient_boosting,A,,
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,443,659.7437014053764,216.74370140537644,216.74370140537644,hist_gradient_boosting,A,,
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,384,587.5043730240745,203.50437302407454,203.50437302407454,hist_gradient_boosting,A,,
+2025-02,Sởi - Measles,201,0.0,201.0,-201.0,hist_gradient_boosting,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,213.78633002791662,192.21366997208338,-192.21366997208338,hist_gradient_boosting,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,435.43672334118804,180.56327665881196,-180.56327665881196,hist_gradient_boosting,A,,
+2024-06,Bệnh virut khác - Other viral diseases,175,348.2241187608002,173.2241187608002,173.2241187608002,hist_gradient_boosting,A,,
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,87,260.0498228203105,173.0498228203105,173.0498228203105,hist_gradient_boosting,A,,
+2025-03,Sởi - Measles,173,0.0,173.0,-173.0,hist_gradient_boosting,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,263.2338060781147,159.2338060781147,159.2338060781147,hist_gradient_boosting,A,,
+2024-11,Các bệnh viêm phổi - Pneumonia,1281,1428.0810240418373,147.08102404183728,147.08102404183728,hist_gradient_boosting,A,,
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,350,209.3047333819205,140.6952666180795,-140.6952666180795,hist_gradient_boosting,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,302.3969722980815,140.3969722980815,140.3969722980815,hist_gradient_boosting,A,,
+2024-08,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,263,402.50857097146513,139.50857097146513,139.50857097146513,hist_gradient_boosting,A,,
+2024-05,Các bệnh viêm phổi - Pneumonia,803,928.04507379547,125.04507379546999,125.04507379546999,hist_gradient_boosting,A,,
+2024-09,Hen - Asthma,290,167.3086070397925,122.69139296020751,-122.69139296020751,hist_gradient_boosting,A,,
+2024-08,Các bệnh viêm phổi - Pneumonia,955,1074.2859143650405,119.28591436504053,119.28591436504053,hist_gradient_boosting,A,,
+2025-02,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,255,140.28857193483606,114.71142806516394,-114.71142806516394,hist_gradient_boosting,A,,
+2025-01,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,270,384.20403177599826,114.20403177599826,114.20403177599826,hist_gradient_boosting,A,,
+2024-11,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",307,420.00857132650054,113.00857132650054,113.00857132650054,hist_gradient_boosting,A,,
+2024-07,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,458,347.2097133442487,110.79028665575129,-110.79028665575129,hist_gradient_boosting,A,,
+2024-12,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,298,408.45026493321575,110.45026493321575,110.45026493321575,hist_gradient_boosting,A,,
+2024-07,Các bệnh viêm phổi - Pneumonia,919,1026.253897118004,107.25389711800403,107.25389711800403,hist_gradient_boosting,A,,
+2024-10,Sởi - Measles,95,0.0,95.0,-95.0,hist_gradient_boosting,A,,
+2024-05,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,469,376.69983906634593,92.30016093365407,-92.30016093365407,hist_gradient_boosting,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,254,571.7355442551326,317.7355442551326,317.7355442551326,hist_gradient_boosting,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,521,745.551553418832,224.551553418832,224.551553418832,hist_gradient_boosting,B,1-5 tuổi,True
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,123.86484235758854,185.13515764241146,-185.13515764241146,hist_gradient_boosting,B,6-10 tuổi,True
+2024-12,Sởi - Measles,167,0.0,167.0,-167.0,hist_gradient_boosting,B,Dưới 1 tuổi,False
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,234,399.18471745858267,165.18471745858267,165.18471745858267,hist_gradient_boosting,B,6-10 tuổi,True
+2024-11,Các bệnh viêm phổi - Pneumonia,621,780.5292787541878,159.52927875418777,159.52927875418777,hist_gradient_boosting,B,1-5 tuổi,True
+2024-07,Các bệnh viêm phổi - Pneumonia,473,631.7837707139213,158.78377071392129,158.78377071392129,hist_gradient_boosting,B,1-5 tuổi,True
+2024-08,Các bệnh viêm phổi - Pneumonia,477,632.7467120787057,155.74671207870574,155.74671207870574,hist_gradient_boosting,B,1-5 tuổi,True
+2024-12,Sởi - Measles,150,0.0,150.0,-150.0,hist_gradient_boosting,B,1-5 tuổi,False
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,122.00122461445916,149.99877538554085,-149.99877538554085,hist_gradient_boosting,B,1-5 tuổi,True
+2025-01,Sởi - Measles,146,0.0,146.0,-146.0,hist_gradient_boosting,B,Dưới 1 tuổi,False
+2024-11,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",172,311.44626115000545,139.44626115000545,139.44626115000545,hist_gradient_boosting,B,1-5 tuổi,True
+2024-05,Các bệnh viêm phổi - Pneumonia,396,532.1733275352435,136.17332753524352,136.17332753524352,hist_gradient_boosting,B,1-5 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,482,355.6638902884709,126.3361097115291,-126.3361097115291,hist_gradient_boosting,B,Dưới 1 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,408,533.9889648377383,125.98896483773831,125.98896483773831,hist_gradient_boosting,B,Dưới 1 tuổi,True
+2024-09,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,27,150.4916435879383,123.49164358793831,123.49164358793831,hist_gradient_boosting,B,6-10 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,462,583.8689521956222,121.86895219562223,121.86895219562223,hist_gradient_boosting,B,1-5 tuổi,True
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,153,274.8421406482539,121.84214064825392,121.84214064825392,hist_gradient_boosting,B,1-5 tuổi,True
+2024-10,Các bệnh viêm phổi - Pneumonia,625,503.1675687691995,121.83243123080052,-121.83243123080052,hist_gradient_boosting,B,Dưới 1 tuổi,True
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,213,96.375563364014,116.624436635986,-116.624436635986,hist_gradient_boosting,B,1-5 tuổi,True
+2024-11,Sởi - Measles,115,0.0,115.0,-115.0,hist_gradient_boosting,B,Dưới 1 tuổi,False
+2024-11,Sởi - Measles,110,0.0,110.0,-110.0,hist_gradient_boosting,B,1-5 tuổi,False
+2025-01,Sởi - Measles,107,0.0,107.0,-107.0,hist_gradient_boosting,B,1-5 tuổi,False
+2025-02,Sởi - Measles,102,0.0,102.0,-102.0,hist_gradient_boosting,B,Dưới 1 tuổi,False
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,244,344.9491517582102,100.94915175821018,100.94915175821018,hist_gradient_boosting,B,Dưới 1 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,346,245.36226086209143,100.63773913790857,-100.63773913790857,hist_gradient_boosting,B,Dưới 1 tuổi,True
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,111.68242405491846,100.31757594508154,-100.31757594508154,hist_gradient_boosting,B,1-5 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,323,421.5907970595234,98.59079705952342,98.59079705952342,hist_gradient_boosting,B,1-5 tuổi,True
+2024-06,Các bệnh viêm phổi - Pneumonia,503,600.967713909631,97.96771390963102,97.96771390963102,hist_gradient_boosting,B,1-5 tuổi,True
+2024-06,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",264,168.70261611798722,95.29738388201278,-95.29738388201278,hist_gradient_boosting,B,1-5 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,479,1065.9414889171237,586.9414889171237,586.9414889171237,lightgbm,A,,
+2024-12,Sởi - Measles,376,0.0,376.0,-376.0,lightgbm,A,,
+2025-01,Sởi - Measles,309,0.0,309.0,-309.0,lightgbm,A,,
+2024-11,Sởi - Measles,276,0.0,276.0,-276.0,lightgbm,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,242.29021094059073,257.7097890594093,-257.7097890594093,lightgbm,A,,
+2024-09,Các bệnh viêm phổi - Pneumonia,1002,1254.533935442243,252.5339354422431,252.5339354422431,lightgbm,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1256.2035348628986,224.20353486289855,224.20353486289855,lightgbm,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,200.4513993802423,205.5486006197577,-205.5486006197577,lightgbm,A,,
+2025-02,Sởi - Measles,201,0.0,201.0,-201.0,lightgbm,A,,
+2024-06,Các bệnh viêm phổi - Pneumonia,932,748.5087313657373,183.49126863426272,-183.49126863426272,lightgbm,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,286.2059786678061,182.2059786678061,182.2059786678061,lightgbm,A,,
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",286,463.08444146365395,177.08444146365395,177.08444146365395,lightgbm,A,,
+2025-03,Sởi - Measles,173,0.0,173.0,-173.0,lightgbm,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,453.8234009739504,162.1765990260496,-162.1765990260496,lightgbm,A,,
+2024-06,Bệnh virut khác - Other viral diseases,175,326.9976423772838,151.9976423772838,151.9976423772838,lightgbm,A,,
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",235,380.40455763544736,145.40455763544736,145.40455763544736,lightgbm,A,,
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,350,210.66320640936954,139.33679359063046,-139.33679359063046,lightgbm,A,,
+2025-03,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",379,513.7726298873717,134.77262988737175,134.77262988737175,lightgbm,A,,
+2025-02,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,255,127.44923652139569,127.55076347860431,-127.55076347860431,lightgbm,A,,
+2024-09,Hen - Asthma,290,170.3334221883697,119.6665778116303,-119.6665778116303,lightgbm,A,,
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,328.02623989848587,116.02623989848587,116.02623989848587,lightgbm,A,,
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,384,499.512296483017,115.512296483017,115.512296483017,lightgbm,A,,
+2025-02,Các bệnh viêm phổi - Pneumonia,724,609.6662203799926,114.33377962000736,-114.33377962000736,lightgbm,A,,
+2024-05,Các bệnh viêm phổi - Pneumonia,803,690.4740886426732,112.52591135732678,-112.52591135732678,lightgbm,A,,
+2024-08,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,263,375.43552547329875,112.43552547329875,112.43552547329875,lightgbm,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,269.8295397088088,107.8295397088088,107.8295397088088,lightgbm,A,,
+2024-12,Bệnh bạch cầu - Leukaemia,267,162.67102981487915,104.32897018512085,-104.32897018512085,lightgbm,A,,
+2025-01,Các bệnh viêm phổi - Pneumonia,868,763.7016014692696,104.29839853073042,-104.29839853073042,lightgbm,A,,
+2024-12,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,298,398.81495283230157,100.81495283230157,100.81495283230157,lightgbm,A,,
+2025-02,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,292,192.90639559132435,99.09360440867565,-99.09360440867565,lightgbm,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,254,662.233962703717,408.233962703717,408.233962703717,lightgbm,B,1-5 tuổi,True
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,117.37943047888282,191.62056952111718,-191.62056952111718,lightgbm,B,6-10 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,346,165.63488497994808,180.36511502005192,-180.36511502005192,lightgbm,B,Dưới 1 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,482,661.6835295256998,179.68352952569978,179.68352952569978,lightgbm,B,Dưới 1 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,408,576.7820236526376,168.78202365263758,168.78202365263758,lightgbm,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,167,0.0,167.0,-167.0,lightgbm,B,Dưới 1 tuổi,False
+2024-06,Các bệnh viêm phổi - Pneumonia,503,339.73260990795507,163.26739009204493,-163.26739009204493,lightgbm,B,1-5 tuổi,True
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,112.09934893261168,159.9006510673883,-159.9006510673883,lightgbm,B,1-5 tuổi,True
+2025-01,Các bệnh viêm phổi - Pneumonia,379,221.5718351329884,157.4281648670116,-157.4281648670116,lightgbm,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,150,0.0,150.0,-150.0,lightgbm,B,1-5 tuổi,False
+2025-04,Các bệnh viêm phổi - Pneumonia,195,344.86038042764073,149.86038042764073,149.86038042764073,lightgbm,B,Dưới 1 tuổi,True
+2025-01,Sởi - Measles,146,0.0,146.0,-146.0,lightgbm,B,Dưới 1 tuổi,False
+2024-08,Các bệnh viêm phổi - Pneumonia,477,620.8141350808406,143.81413508084063,143.81413508084063,lightgbm,B,1-5 tuổi,True
+2024-07,Các bệnh viêm phổi - Pneumonia,473,611.3297671516036,138.32976715160362,138.32976715160362,lightgbm,B,1-5 tuổi,True
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",184,300.4243993692469,116.42439936924688,116.42439936924688,lightgbm,B,1-5 tuổi,True
+2024-11,Sởi - Measles,115,0.0,115.0,-115.0,lightgbm,B,Dưới 1 tuổi,False
+2024-11,Sởi - Measles,110,0.0,110.0,-110.0,lightgbm,B,1-5 tuổi,False
+2025-01,Sởi - Measles,107,0.0,107.0,-107.0,lightgbm,B,1-5 tuổi,False
+2025-02,Sởi - Measles,102,0.0,102.0,-102.0,lightgbm,B,Dưới 1 tuổi,False
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,113.84661669792654,98.15338330207346,-98.15338330207346,lightgbm,B,1-5 tuổi,True
+2025-03,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",261,356.99003670374566,95.99003670374566,95.99003670374566,lightgbm,B,1-5 tuổi,True
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",163,255.64019599747755,92.64019599747755,92.64019599747755,lightgbm,B,1-5 tuổi,True
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,303,210.8255294211996,92.1744705788004,-92.1744705788004,lightgbm,B,Dưới 1 tuổi,True
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,44,133.96454077675523,89.96454077675523,89.96454077675523,lightgbm,B,Dưới 1 tuổi,True
+2025-03,Các bệnh viêm phổi - Pneumonia,434,344.8783965486679,89.12160345133208,-89.12160345133208,lightgbm,B,1-5 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,462,549.4187858259663,87.41878582596632,87.41878582596632,lightgbm,B,1-5 tuổi,True
+2024-06,Bệnh virut khác - Other viral diseases,121,208.3475849955342,87.34758499553419,87.34758499553419,lightgbm,B,1-5 tuổi,True
+2025-03,Sởi - Measles,86,0.0,86.0,-86.0,lightgbm,B,Dưới 1 tuổi,False
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,234,319.60595263795267,85.60595263795267,85.60595263795267,lightgbm,B,6-10 tuổi,True
+2024-08,Các bệnh viêm phổi - Pneumonia,424,341.6765911401681,82.32340885983189,-82.32340885983189,lightgbm,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,376,0.0,376.0,-376.0,xgboost,A,,
+2025-01,Sởi - Measles,309,0.0,309.0,-309.0,xgboost,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,479,779.2965717315674,300.2965717315674,300.2965717315674,xgboost,A,,
+2024-11,Sởi - Measles,276,0.0,276.0,-276.0,xgboost,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,227.56020164489746,272.43979835510254,-272.43979835510254,xgboost,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,401.1544966697693,214.8455033302307,-214.8455033302307,xgboost,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1241.9611625671387,209.96116256713867,209.96116256713867,xgboost,A,,
+2025-02,Sởi - Measles,201,0.0,201.0,-201.0,xgboost,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,284.89323925971985,180.89323925971985,180.89323925971985,xgboost,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,232.5867462158203,173.4132537841797,-173.4132537841797,xgboost,A,,
+2025-03,Sởi - Measles,173,0.0,173.0,-173.0,xgboost,A,,
+2024-09,Các bệnh viêm phổi - Pneumonia,1002,836.1150703430176,165.88492965698242,-165.88492965698242,xgboost,A,,
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",286,416.8095874786377,130.8095874786377,130.8095874786377,xgboost,A,,
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,458,327.96004343032837,130.03995656967163,-130.03995656967163,xgboost,A,,
+2024-06,Bệnh virut khác - Other viral diseases,175,301.22909474372864,126.22909474372864,126.22909474372864,xgboost,A,,
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,350,223.9937720298767,126.00622797012329,-126.00622797012329,xgboost,A,,
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,335.4266424179077,123.42664241790771,123.42664241790771,xgboost,A,,
+2024-07,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,458,334.89435863494873,123.10564136505127,-123.10564136505127,xgboost,A,,
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,509,385.905818939209,123.09418106079102,-123.09418106079102,xgboost,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,284.0944867134094,122.09448671340942,122.09448671340942,xgboost,A,,
+2024-05,Bệnh virut khác - Other viral diseases,266,160.35237073898315,105.64762926101685,-105.64762926101685,xgboost,A,,
+2025-01,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,162,266.2668511867523,104.26685118675232,104.26685118675232,xgboost,A,,
+2024-10,Các bệnh viêm phổi - Pneumonia,1366,1264.4212703704834,101.5787296295166,-101.5787296295166,xgboost,A,,
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",235,335.42715072631836,100.42715072631836,100.42715072631836,xgboost,A,,
+2025-02,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,255,154.94996738433838,100.05003261566162,-100.05003261566162,xgboost,A,,
+2024-08,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,257,356.2845649719238,99.28456497192383,99.28456497192383,xgboost,A,,
+2025-04,Bệnh bạch cầu - Leukaemia,124,221.34263807535172,97.34263807535172,97.34263807535172,xgboost,A,,
+2024-09,Hen - Asthma,290,193.10883355140686,96.89116644859314,-96.89116644859314,xgboost,A,,
+2024-05,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,469,372.36309909820557,96.63690090179443,-96.63690090179443,xgboost,A,,
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,384,479.49920654296875,95.49920654296875,95.49920654296875,xgboost,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,104.47249603271484,204.52750396728516,-204.52750396728516,xgboost,B,6-10 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,254,429.0007019042969,175.00070190429688,175.00070190429688,xgboost,B,1-5 tuổi,True
+2024-09,Các bệnh viêm phổi - Pneumonia,482,314.8808898925781,167.11911010742188,-167.11911010742188,xgboost,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,167,0.0,167.0,-167.0,xgboost,B,Dưới 1 tuổi,False
+2024-12,Sởi - Measles,150,0.0,150.0,-150.0,xgboost,B,1-5 tuổi,False
+2025-01,Sởi - Measles,146,0.0,146.0,-146.0,xgboost,B,Dưới 1 tuổi,False
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,137.65286254882812,134.34713745117188,-134.34713745117188,xgboost,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,521,640.37548828125,119.37548828125,119.37548828125,xgboost,B,1-5 tuổi,True
+2024-11,Sởi - Measles,115,0.0,115.0,-115.0,xgboost,B,Dưới 1 tuổi,False
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,303,189.94102478027344,113.05897521972656,-113.05897521972656,xgboost,B,Dưới 1 tuổi,True
+2024-11,Sởi - Measles,110,0.0,110.0,-110.0,xgboost,B,1-5 tuổi,False
+2025-01,Sởi - Measles,107,0.0,107.0,-107.0,xgboost,B,1-5 tuổi,False
+2024-12,Các bệnh viêm phổi - Pneumonia,408,513.9205932617188,105.92059326171875,105.92059326171875,xgboost,B,Dưới 1 tuổi,True
+2024-10,Các bệnh viêm phổi - Pneumonia,625,520.8798217773438,104.12017822265625,-104.12017822265625,xgboost,B,Dưới 1 tuổi,True
+2025-02,Sởi - Measles,102,0.0,102.0,-102.0,xgboost,B,Dưới 1 tuổi,False
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,357,258.4476623535156,98.55233764648438,-98.55233764648438,xgboost,B,Dưới 1 tuổi,True
+2025-02,Các bệnh viêm phổi - Pneumonia,346,248.22276306152344,97.77723693847656,-97.77723693847656,xgboost,B,Dưới 1 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,195,290.98358154296875,95.98358154296875,95.98358154296875,xgboost,B,Dưới 1 tuổi,True
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,56,151.84677124023438,95.84677124023438,95.84677124023438,xgboost,B,1-5 tuổi,True
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,213,117.98915100097656,95.01084899902344,-95.01084899902344,xgboost,B,1-5 tuổi,True
+2024-07,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,266,172.83799743652344,93.16200256347656,-93.16200256347656,xgboost,B,1-5 tuổi,True
+2024-10,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,359,266.8555603027344,92.14443969726562,-92.14443969726562,xgboost,B,1-5 tuổi,True
+2024-05,Các bệnh viêm phổi - Pneumonia,396,484.45123291015625,88.45123291015625,88.45123291015625,xgboost,B,1-5 tuổi,True
+2024-05,Các bệnh viêm phổi - Pneumonia,356,268.95892333984375,87.04107666015625,-87.04107666015625,xgboost,B,Dưới 1 tuổi,True
+2025-03,Sởi - Measles,86,0.0,86.0,-86.0,xgboost,B,Dưới 1 tuổi,False
+2024-08,Các bệnh viêm phổi - Pneumonia,424,340.062744140625,83.937255859375,-83.937255859375,xgboost,B,Dưới 1 tuổi,True
+2024-11,Các bệnh viêm phổi - Pneumonia,570,486.7085266113281,83.29147338867188,-83.29147338867188,xgboost,B,Dưới 1 tuổi,True
+2024-05,Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis,320,239.18052673339844,80.81947326660156,-80.81947326660156,xgboost,B,1-5 tuổi,True
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,131.7689666748047,80.23103332519531,-80.23103332519531,xgboost,B,1-5 tuổi,True
+2025-02,Sởi - Measles,80,0.0,80.0,-80.0,xgboost,B,1-5 tuổi,False
+2024-12,Sởi - Measles,376,0.0,376.0,-376.0,catboost,A,,
+2025-01,Sởi - Measles,309,0.0,309.0,-309.0,catboost,A,,
+2025-04,Các bệnh viêm phổi - Pneumonia,479,775.9995269051179,296.99952690511793,296.99952690511793,catboost,A,,
+2024-12,Các bệnh viêm phổi - Pneumonia,1032,1313.2069344737017,281.2069344737017,281.2069344737017,catboost,A,,
+2024-11,Sởi - Measles,276,0.0,276.0,-276.0,catboost,A,,
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,500,255.82514981469643,244.17485018530357,-244.17485018530357,catboost,A,,
+2025-02,Sởi - Measles,201,0.0,201.0,-201.0,catboost,A,,
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,104,289.82383017340453,185.82383017340453,185.82383017340453,catboost,A,,
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,616,440.1383074971671,175.8616925028329,-175.8616925028329,catboost,A,,
+2025-03,Sởi - Measles,173,0.0,173.0,-173.0,catboost,A,,
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",406,234.63694144591304,171.36305855408696,-171.36305855408696,catboost,A,,
+2024-07,Các bệnh viêm phổi - Pneumonia,919,1076.2763258685643,157.2763258685643,157.2763258685643,catboost,A,,
+2024-06,Bệnh virut khác - Other viral diseases,175,331.6075891769341,156.60758917693408,156.60758917693408,catboost,A,,
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,443,589.1034331022777,146.10343310227768,146.10343310227768,catboost,A,,
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",286,420.98730859293335,134.98730859293335,134.98730859293335,catboost,A,,
+2024-10,Các bệnh viêm phổi - Pneumonia,1366,1496.4984373804346,130.49843738043455,130.49843738043455,catboost,A,,
+2025-04,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,162,283.58001667231434,121.58001667231434,121.58001667231434,catboost,A,,
+2025-04,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,331.4162818334942,119.41628183349422,119.41628183349422,catboost,A,,
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,350,232.76471587857546,117.23528412142454,-117.23528412142454,catboost,A,,
+2025-01,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,162,274.79019836034485,112.79019836034485,112.79019836034485,catboost,A,,
+2024-08,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,263,371.72530129868727,108.72530129868727,108.72530129868727,catboost,A,,
+2025-04,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",235,343.0599610561461,108.05996105614611,108.05996105614611,catboost,A,,
+2024-10,Hen - Asthma,219,326.0204819265051,107.02048192650511,107.02048192650511,catboost,A,,
+2024-05,Các bệnh viêm phổi - Pneumonia,803,698.272790224049,104.727209775951,-104.727209775951,catboost,A,,
+2024-09,Hen - Asthma,290,185.9878578337994,104.01214216620059,-104.01214216620059,catboost,A,,
+2024-12,Bệnh bạch cầu - Leukaemia,267,163.8575224223518,103.14247757764821,-103.14247757764821,catboost,A,,
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,458,355.36005758330145,102.63994241669855,-102.63994241669855,catboost,A,,
+2025-04,Bệnh bạch cầu - Leukaemia,124,223.53405041506429,99.53405041506429,99.53405041506429,catboost,A,,
+2024-11,Các bệnh viêm phổi - Pneumonia,1281,1379.3538601125415,98.3538601125415,98.3538601125415,catboost,A,,
+2024-07,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,458,361.20042458923456,96.79957541076544,-96.79957541076544,catboost,A,,
+2024-07,Các bệnh viêm phổi - Pneumonia,473,663.392985405333,190.39298540533298,190.39298540533298,catboost,B,1-5 tuổi,True
+2024-06,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,309,131.42845383639383,177.57154616360617,-177.57154616360617,catboost,B,6-10 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,254,422.6573316116541,168.65733161165412,168.65733161165412,catboost,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,408,575.4767532739428,167.4767532739428,167.4767532739428,catboost,B,Dưới 1 tuổi,True
+2024-12,Sởi - Measles,167,0.0,167.0,-167.0,catboost,B,Dưới 1 tuổi,False
+2024-08,Các bệnh viêm phổi - Pneumonia,477,630.5132336927037,153.5132336927037,153.5132336927037,catboost,B,1-5 tuổi,True
+2024-12,Sởi - Measles,150,0.0,150.0,-150.0,catboost,B,1-5 tuổi,False
+2025-01,Sởi - Measles,146,0.0,146.0,-146.0,catboost,B,Dưới 1 tuổi,False
+2024-09,Các bệnh viêm phổi - Pneumonia,482,338.79862695592084,143.20137304407916,-143.20137304407916,catboost,B,Dưới 1 tuổi,True
+2025-02,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",272,134.49613410092553,137.50386589907447,-137.50386589907447,catboost,B,1-5 tuổi,True
+2024-12,Các bệnh viêm phổi - Pneumonia,521,652.1521135368934,131.15211353689335,131.15211353689335,catboost,B,1-5 tuổi,True
+2025-03,Các bệnh viêm phổi - Pneumonia,434,308.28062130121225,125.71937869878775,-125.71937869878775,catboost,B,1-5 tuổi,True
+2024-11,Sởi - Measles,115,0.0,115.0,-115.0,catboost,B,Dưới 1 tuổi,False
+2024-06,Các bệnh viêm phổi - Pneumonia,503,392.6359632627777,110.3640367372223,-110.3640367372223,catboost,B,1-5 tuổi,True
+2024-11,Sởi - Measles,110,0.0,110.0,-110.0,catboost,B,1-5 tuổi,False
+2024-10,Các bệnh viêm phổi - Pneumonia,648,755.9888435081037,107.98884350810374,107.98884350810374,catboost,B,1-5 tuổi,True
+2025-01,Sởi - Measles,107,0.0,107.0,-107.0,catboost,B,1-5 tuổi,False
+2024-09,Các bệnh viêm phổi - Pneumonia,462,568.5766920545544,106.57669205455443,106.57669205455443,catboost,B,1-5 tuổi,True
+2025-02,Sởi - Measles,102,0.0,102.0,-102.0,catboost,B,Dưới 1 tuổi,False
+2025-04,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,56,155.86602236313522,99.86602236313522,99.86602236313522,catboost,B,1-5 tuổi,True
+2025-01,Các bệnh viêm phổi - Pneumonia,379,280.0916869274952,98.90831307250482,-98.90831307250482,catboost,B,Dưới 1 tuổi,True
+2025-04,Các bệnh viêm phổi - Pneumonia,195,292.7449325826253,97.74493258262532,97.74493258262532,catboost,B,Dưới 1 tuổi,True
+2024-11,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,244,341.61534216148397,97.61534216148397,97.61534216148397,catboost,B,Dưới 1 tuổi,True
+2024-10,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,213,116.09665952605047,96.90334047394953,-96.90334047394953,catboost,B,1-5 tuổi,True
+2024-07,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,234,325.77047126121676,91.77047126121676,91.77047126121676,catboost,B,6-10 tuổi,True
+2024-07,Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis,303,214.4098828852238,88.5901171147762,-88.5901171147762,catboost,B,Dưới 1 tuổi,True
+2024-08,"Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",184,272.29519989728806,88.29519989728806,88.29519989728806,catboost,B,1-5 tuổi,True
+2025-02,Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases,212,124.24532664114048,87.75467335885952,-87.75467335885952,catboost,B,1-5 tuổi,True
+2024-05,Các bệnh viêm phổi - Pneumonia,356,268.8757049973034,87.12429500269661,-87.12429500269661,catboost,B,Dưới 1 tuổi,True
+2025-03,Sởi - Measles,86,0.0,86.0,-86.0,catboost,B,Dưới 1 tuổi,False

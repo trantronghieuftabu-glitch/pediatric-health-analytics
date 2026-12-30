@@ -1,0 +1,24 @@
+{
+  "rf_old_rule": {
+    "fit_seconds": 199.16650400008075,
+    "prediction_seconds": 0.3211842000018805,
+    "train_rows": 33813,
+    "prediction_rows": 10404,
+    "prediction_seconds_per_1000_rows": 0.030871222606870485
+  },
+  "rf_new_rule": {
+    "fit_seconds": 162.86801209999248,
+    "prediction_seconds": 0.24042179994285107,
+    "train_rows": 29367,
+    "prediction_rows": 9036,
+    "prediction_seconds_per_1000_rows": 0.026607104907354035
+  },
+  "candidate_new_full_history": {
+    "fit_seconds": 281.9468828000827,
+    "train_rows": 40953,
+    "independent_test": false,
+    "cohort_combinations": 803,
+    "cohort_known_by": "2025-04",
+    "unforecastable_future_encounters": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "compiled_python_files": 22,
+  "whitespace": "PASS",
+  "native_full_counts": {
+    "selection": {
+      "lightgbm": 442,
+      "xgboost": 442,
+      "catboost": 442
+    },
+    "final": {
+      "lightgbm": 221,
+      "xgboost": 221,
+      "catboost": 221
+    }
+  },
+  "M2_original_Test_max_prediction_error": 0.0,
+  "Test_prediction_shape": [
+    2772,
+    221
+  ],
+  "scientific_fitting_dataset_metric_sources_unchanged_since_selection": true,
+  "nontraining_helpers_updated_after_recipe": {
+    "src\\poisson_bench\\runner\\cli.py": "report/safety/CLI recovery dispatch only",
+    "src\\poisson_bench\\runner\\report.py": "report/safety/CLI recovery dispatch only",
+    "src\\poisson_bench\\runner\\safety.py": "report/safety/CLI recovery dispatch only"
+  },
+  "new_recovery_helper": "runner/recovery.py",
+  "Test_evaluated_once": true,
+  "plot_visual_QA": "four PNGs inspected, no clipping",
+  "recommended_by_validation_unchanged": true
+}

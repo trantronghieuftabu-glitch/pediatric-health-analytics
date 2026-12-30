@@ -1,0 +1,81 @@
+[
+  {
+    "id": "adults_with_background_children",
+    "title": "Other intestinal infectious diseases associated with relative humidity and weather in adults",
+    "abstract": "BACKGROUND: Children are vulnerable to intestinal diseases. METHODS: Only adults aged 40 to 70 were enrolled. RESULTS: Relative humidity was associated with other intestinal infectious diseases in adults.",
+    "classification": "UNRELATED", "reason": "ADULT_ONLY_POPULATION"
+  },
+  {
+    "id": "unstructured_adults_with_background_children",
+    "title": "Other intestinal infectious diseases associated with relative humidity and weather in adults",
+    "abstract": "Children are mentioned for context. We enrolled only adults aged 40 to 70. Relative humidity was associated with other intestinal infectious diseases in adults.",
+    "classification": "UNRELATED", "reason": "ADULT_ONLY_POPULATION"
+  },
+  {
+    "id": "sensor_and_independent_disease",
+    "title": "Other intestinal infectious diseases in children",
+    "abstract": "RESULTS: Relative humidity was associated with outdoor sensor calibration. Other intestinal infectious diseases in children were catalogued independently. No disease incidence relationship was evaluated.",
+    "classification": "INDIRECT", "reason": "DIRECT_DISEASE_FACTOR_RELATION_UNCONFIRMED"
+  },
+  {
+    "id": "sensor_joined_with_disease",
+    "title": "Other intestinal infectious diseases in children",
+    "abstract": "Relative humidity was associated with outdoor sensor calibration and other intestinal infectious diseases in children were documented independently.",
+    "classification": "INDIRECT", "reason": "DIRECT_DISEASE_FACTOR_RELATION_UNCONFIRMED"
+  },
+  {
+    "id": "direct_pediatric_relationship",
+    "title": "Weather and other intestinal infectious diseases in children",
+    "abstract": "METHODS: We enrolled children aged 1 to 5 years. RESULTS: Relative humidity was associated with other intestinal infectious diseases during ambient weather changes.",
+    "classification": "DIRECT", "reason": "DIRECT_PEDIATRIC_TOPIC_STUDY"
+  },
+  {
+    "id": "negative_association_is_still_a_relevant_study",
+    "title": "Other intestinal infectious diseases in children and weather",
+    "abstract": "METHODS: We studied children. RESULTS: No association was found between relative humidity and other intestinal infectious diseases after accounting for weather.",
+    "classification": "DIRECT", "reason": "DIRECT_PEDIATRIC_TOPIC_STUDY"
+  },
+  {
+    "id": "background_only_relationship",
+    "title": "Other intestinal infectious diseases in children",
+    "abstract": "BACKGROUND: Relative humidity and weather are associated with other intestinal infectious diseases in children. METHODS: We evaluated laboratory equipment. RESULTS: The equipment worked reliably.",
+    "classification": "INSUFFICIENT_EVIDENCE", "reason": "PEDIATRIC_POPULATION_UNCONFIRMED"
+  },
+  {
+    "id": "background_only_population",
+    "title": "Other intestinal infectious diseases and weather",
+    "abstract": "BACKGROUND: Children have been discussed previously. METHODS: The participants were not described. RESULTS: Relative humidity was associated with other intestinal infectious diseases in ambient weather.",
+    "classification": "INSUFFICIENT_EVIDENCE", "reason": "PEDIATRIC_POPULATION_UNCONFIRMED"
+  },
+  {
+    "id": "missing_abstract_and_excerpt",
+    "title": "Other intestinal infectious diseases in children associated with humidity and weather",
+    "abstract": null, "excerpt": null,
+    "classification": "INSUFFICIENT_EVIDENCE", "reason": "STUDY_METADATA_MISSING"
+  },
+  {
+    "id": "provider_excerpt_instead_of_abstract",
+    "title": "Other intestinal infectious diseases in children",
+    "abstract": null,
+    "excerpt": "METHODS: The cohort consisted of children. RESULTS: Relative humidity was associated with other intestinal infectious diseases during ambient weather changes.",
+    "classification": "DIRECT", "reason": "DIRECT_PEDIATRIC_TOPIC_STUDY"
+  },
+  {
+    "id": "wrong_disease",
+    "title": "Pneumonia in children associated with humidity and weather",
+    "abstract": "Relative humidity was associated with pneumonia in children in ambient weather.",
+    "classification": "UNRELATED", "reason": "DISEASE_NOT_ESTABLISHED"
+  },
+  {
+    "id": "population_not_reported",
+    "title": "Other intestinal infectious diseases and weather",
+    "abstract": "Relative humidity was associated with other intestinal infectious diseases during ambient weather changes.",
+    "classification": "INSUFFICIENT_EVIDENCE", "reason": "PEDIATRIC_POPULATION_UNCONFIRMED"
+  },
+  {
+    "id": "factor_not_studied",
+    "title": "Other intestinal infectious diseases in children",
+    "abstract": "Other intestinal infectious diseases in children were associated with ambient temperature. Humidity was not studied in this weather investigation.",
+    "classification": "INDIRECT", "reason": "DIRECT_DISEASE_FACTOR_RELATION_UNCONFIRMED"
+  }
+]

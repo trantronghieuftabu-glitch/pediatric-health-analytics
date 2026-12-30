@@ -1,0 +1,4 @@
+phase,seconds,epochs
+gru_h32 selection,14.667347200214863,24
+gru_h64 selection,60.37889679975342,82
+final Train+Validation refit,50.9685699994443,70

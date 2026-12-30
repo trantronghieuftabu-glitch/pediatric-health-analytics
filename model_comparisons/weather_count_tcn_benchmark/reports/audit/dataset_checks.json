@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "access_log": [
+    {
+      "split": "train",
+      "contexts": 12864,
+      "labels_parsed": true
+    },
+    {
+      "split": "validation",
+      "contexts": 2748,
+      "labels_parsed": true
+    }
+  ],
+  "Test_labels_opened": false,
+  "weather_shapes": [
+    [
+      12864,
+      7,
+      13
+    ],
+    [
+      2748,
+      7,
+      13
+    ]
+  ],
+  "target_shapes": [
+    [
+      12864,
+      221
+    ],
+    [
+      2748,
+      221
+    ]
+  ],
+  "Train_only_scaler_and_mappings": "exact read-only GRU state, no refit",
+  "unknown_hospital_coverage_days_preserved": 40
+}

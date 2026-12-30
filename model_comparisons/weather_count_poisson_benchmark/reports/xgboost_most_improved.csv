@@ -1,0 +1,11 @@
+disease_group_id,catboost,lightgbm,xgboost,disease_group_name,train_nonzero_count,descriptive_support_group,xgboost_minus_lightgbm_MAE
+169,15.391104981255818,12.582122882427594,12.144811895309072,Các bệnh viêm phổi - Pneumonia,7583,very_high_support,-0.4373109871185221
+41,2.387244744282825,3.402210420790357,3.186072237305827,Bệnh virut khác - Other viral diseases,6744,very_high_support,-0.21613818348453018
+190,1.3097609756973048,1.3634425787548623,1.2684458743882987,"Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",5352,very_high_support,-0.0949967043665636
+313,0.2820337633153675,0.7504184923572066,0.6654458703435844,COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.,3672,high_support,-0.08497262201362221
+259,5.559904926692423,4.950949273751367,4.886649615240175,Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system,6302,very_high_support,-0.06429965851119235
+173,2.196834390079568,2.2808098762453044,2.230718810217452,Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids,3996,high_support,-0.05009106602785218
+176,2.642644512443993,2.41301050175291,2.374339641301663,Hen - Asthma,5445,very_high_support,-0.038670860451247346
+166,0.8959858528978084,0.8802153084671028,0.8421929276603426,"Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",3325,high_support,-0.038022380806760236
+87,2.6180943711774733,2.655806169989232,2.61911398091207,Bệnh bạch cầu - Leukaemia,6642,very_high_support,-0.03669218907716232
+206,0.2028341463973624,0.2079214876019212,0.1766833721004,Bệnh khác của cột sống - Other dorsopathies,1592,high_support,-0.031238115501521196

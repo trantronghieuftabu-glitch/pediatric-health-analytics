@@ -1,0 +1,158 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "client_date": "2026-11-07",
+  "branch": "feature/graduation-shap-explanation",
+  "HEAD": "1a479e073d3d8c128d56f81beeb528df5ac352e3",
+  "module": "model_comparisons/weather_count_tcn_benchmark",
+  "shared_dataset": {
+    "source": "frozen M2, exact GRU/LSTM SequenceDataset/windows/targets/preprocessing",
+    "train": 12864,
+    "validation": 2748,
+    "test": 2772,
+    "weather_shape": [
+      "N",
+      7,
+      13
+    ],
+    "static_semantic_features": 6,
+    "output_shape": [
+      "N",
+      221
+    ],
+    "purge_days": 13,
+    "uncertain_hospital_coverage_dates_retained": 40
+  },
+  "preprocessor": "exact GRU Train-only scaler and categorical mappings via read-only LSTM interface; no refit",
+  "architecture": {
+    "Conv1d_layers": 2,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2
+    ],
+    "left_padding": [
+      2,
+      4
+    ],
+    "receptive_field": 7,
+    "readout": "D",
+    "residual": false,
+    "temporal_pooling_or_normalization": false
+  },
+  "parameters": {
+    "c32": 22109,
+    "c64": 34685
+  },
+  "reuse": [
+    "GRU SequenceDataset/window/partition",
+    "LSTM preprocessing reference to GRU Train-only state",
+    "shared optimizer epoch, clipping, loss, stopping, seed, checkpoint reader",
+    "canonical evaluator"
+  ],
+  "old_module_globals_patched": false,
+  "old_networks_fitted": false,
+  "full_candidates": 2,
+  "full_final_refit_networks": 1,
+  "full_epoch_checkpoints": 152,
+  "smoke_epoch_checkpoints": 8,
+  "candidate_results": [
+    {
+      "trial": "tcn_c32",
+      "epochs_ran": 68,
+      "best_epoch": 56,
+      "Validation_NDCG@5": 0.6903602265168695,
+      "Validation_MAE": 0.7324199687749517
+    },
+    {
+      "trial": "tcn_c64",
+      "epochs_ran": 48,
+      "best_epoch": 36,
+      "Validation_NDCG@5": 0.6933617640662332,
+      "Validation_MAE": 0.7155376722046933
+    }
+  ],
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu",
+  "chosen": {
+    "name": "tcn_c64",
+    "channels": 64
+  },
+  "best_epoch": 36,
+  "best_Validation_metrics": {
+    "MAE": 0.7155376722046933,
+    "RMSE": 3.306516948402263,
+    "Mean_Poisson_Deviance": 1.8559484197222547,
+    "NDCG@5": 0.6933617640662332,
+    "Precision@5": 0.7328238719068414,
+    "Recall@5": 0.10038024307512138,
+    "queries": 2748,
+    "valid_ranking_queries": 2304,
+    "zero_relevance_queries": 444,
+    "diseases": 221,
+    "gain": "linear actual H14 count",
+    "tie_break": "stable locked M2 disease order",
+    "Precision_includes_zero_queries": true,
+    "Recall_NDCG_exclude_zero_queries": true
+  },
+  "Test_metrics": {
+    "MAE": 0.664712047464456,
+    "RMSE": 3.444259486227319,
+    "Mean_Poisson_Deviance": 1.7307268081191416,
+    "NDCG@5": 0.7259006522054215,
+    "Precision@5": 0.7245310245310246,
+    "Recall@5": 0.09614188038733543,
+    "queries": 2772,
+    "valid_ranking_queries": 2310,
+    "zero_relevance_queries": 462,
+    "diseases": 221,
+    "gain": "linear actual H14 count",
+    "tie_break": "stable locked M2 disease order",
+    "Precision_includes_zero_queries": true,
+    "Recall_NDCG_exclude_zero_queries": true
+  },
+  "Test_open_count": 1,
+  "post_Test_fitting_or_tuning": false,
+  "final_refit": "fresh seed42, Train+Validation,36 fixed epochs; preprocessing remains Train-only",
+  "checkpoint_reload_max_error": 0.0,
+  "normalized_prediction_rows": 612612,
+  "CSV_roundtrip_max_error": 5.684341886080802e-14,
+  "five_previous_actual_ID_metric_archives_match": true,
+  "validation": {
+    "targeted_tests_passed": 39,
+    "failed": 0,
+    "log": "reports/audit/tests.log",
+    "compile": "PASS (14 Python files)",
+    "pip_check": "PASS",
+    "git_diff_check": "PASS (pre-existing CRLF warnings only)"
+  },
+  "environment_versions_identical_to_GRU": {
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.11.2"
+  },
+  "figures": "4 PNG +4 SVG; all PNGs visually inspected, readable, no clipping",
+  "recommendation": "Keep LightGBM M2. TCN did not exceed primary NDCG@5 of the tree models; no model integration.",
+  "limitations": [
+    "causal convolutions do not establish prospective forecast validity with whole-day D historical weather",
+    "weather historical endpoint/model provenance UNKNOWN; HCM/hospital representativeness limited",
+    "40 uncertain hospital coverage dates and H14 overlap preserved",
+    "one seed, two small configurations; no multi-seed significance claim",
+    "different parameters/compute and multitask sharing versus independent tree models",
+    "historical Test has been seen repeatedly; not a new holdout"
+  ],
+  "safety": {
+    "protected_existing_files_unchanged": 66117,
+    "preexisting_dirty_Git_status_preserved": true,
+    "index_empty": true,
+    "production_DB_env_flags_eligibility_M2_M3_V3_Poisson_GRU_LSTM_unchanged": true,
+    "app_servers_started_or_stopped": false,
+    "all_task_training_processes_completed": true
+  },
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

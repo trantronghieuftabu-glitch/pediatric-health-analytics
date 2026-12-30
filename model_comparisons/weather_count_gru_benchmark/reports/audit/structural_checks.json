@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "compiled_python_files": 13,
+  "new_source_whitespace": "PASS",
+  "git_diff_check": "PASS",
+  "preexisting_CRLF_warnings_only": true,
+  "only_new_GRU_module_written": true
+}

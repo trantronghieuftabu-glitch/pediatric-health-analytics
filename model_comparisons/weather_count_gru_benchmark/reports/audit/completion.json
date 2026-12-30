@@ -1,0 +1,119 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "client_date": "2026-11-06",
+  "branch": "feature/graduation-shap-explanation",
+  "HEAD": "1a479e073d3d8c128d56f81beeb528df5ac352e3",
+  "experiment": "model_comparisons/weather_count_gru_benchmark",
+  "shared_data": {
+    "source": "frozen original M2; canonical loader and evaluator borrowed from Poisson benchmark",
+    "train": 12864,
+    "validation": 2748,
+    "test": 2772,
+    "purge_days": 13,
+    "canonical_disease_ids": 221,
+    "unknown_hospital_coverage_dates_preserved": 40
+  },
+  "inputs": {
+    "weather": [
+      "N",
+      7,
+      13
+    ],
+    "static_semantic_features": 6,
+    "category_IDs": [
+      "N",
+      3
+    ],
+    "normalized_static_numeric": [
+      "N",
+      3
+    ]
+  },
+  "output": [
+    "N",
+    221
+  ],
+  "full_configurations": 2,
+  "full_candidate_networks": 2,
+  "full_final_refit_networks": 1,
+  "full_epoch_checkpoints": 176,
+  "smoke_epoch_checkpoints": 9,
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu",
+  "selected_configuration": {
+    "name": "gru_h64",
+    "hidden_size": 64
+  },
+  "best_epoch": 70,
+  "best_Validation_metrics": {
+    "MAE": 0.6983951574904117,
+    "RMSE": 3.382128822455739,
+    "Mean_Poisson_Deviance": 1.8637880146550494,
+    "NDCG@5": 0.6917567086381133,
+    "Precision@5": 0.7348617176128093,
+    "Recall@5": 0.10166548829899831,
+    "queries": 2748,
+    "valid_ranking_queries": 2304,
+    "zero_relevance_queries": 444,
+    "diseases": 221,
+    "gain": "linear actual H14 count",
+    "tie_break": "stable locked M2 disease order",
+    "Precision_includes_zero_queries": true,
+    "Recall_NDCG_exclude_zero_queries": true
+  },
+  "Test_metrics": {
+    "MAE": 0.723453930528988,
+    "RMSE": 3.9434170338241796,
+    "Mean_Poisson_Deviance": 2.086953787445754,
+    "NDCG@5": 0.7055576348827957,
+    "Precision@5": 0.7233044733044733,
+    "Recall@5": 0.09606716098997714,
+    "queries": 2772,
+    "valid_ranking_queries": 2310,
+    "zero_relevance_queries": 462,
+    "diseases": 221,
+    "gain": "linear actual H14 count",
+    "tie_break": "stable locked M2 disease order",
+    "Precision_includes_zero_queries": true,
+    "Recall_NDCG_exclude_zero_queries": true
+  },
+  "Test_open_count": 1,
+  "post_Test_training": false,
+  "final_refit": "fresh seed42, Train+Validation, 70 fixed epochs; normalization and mapping kept Train-only",
+  "Test_labels_IDs_match_existing_M2": true,
+  "old_tree_models_retrained": false,
+  "normalized_prediction_rows": 612612,
+  "CSV_roundtrip_max_error": 5.684341886080802e-14,
+  "checkpoint_reload_error": 0.0,
+  "targeted_tests": {
+    "passed": 41,
+    "failed": 0,
+    "log": "reports/audit/tests_final.log"
+  },
+  "compile": "PASS (13 Python files)",
+  "pip_check": "PASS",
+  "git_diff_check": "PASS (only pre-existing CRLF warnings)",
+  "figures": "4 PNG and4 SVG inspected, no clipping",
+  "recommendation": "Keep LightGBM M2. This bounded shared multioutput GRU did not improve Validation or Test NDCG@5.",
+  "limitations": [
+    "one seed, two small configurations; no claim about all GRU architectures",
+    "shared221 outputs and daily sequences differ from221 independent tree models using aggregate features",
+    "historical Test previously seen; retrospective additional check, not new holdout",
+    "whole-day D historical weather differs from forecast/as-of runtime",
+    "source endpoint/model UNKNOWN, HCM/hospital representativeness limited",
+    "H14 overlap and40 uncertain hospital coverage dates retained"
+  ],
+  "safety": {
+    "protected_files_unchanged": 65493,
+    "preexisting_dirty_Git_state_preserved": true,
+    "index_empty": true,
+    "production_DB_env_flags_eligibility_models_and_old_benchmarks_unchanged": true,
+    "patient_workbook_copied_or_parsed": false,
+    "app_servers_started_or_stopped": false,
+    "all_task_training_processes_completed": true
+  },
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

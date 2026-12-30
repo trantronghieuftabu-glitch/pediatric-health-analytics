@@ -1,0 +1,77 @@
+{
+  "status": "PASS_WITH_FINDINGS",
+  "date": "2026-11-04",
+  "weather_files_moved_verified": 15554,
+  "weather_original_scientific_outputs_preserved": true,
+  "weather_retrained": false,
+  "full_M3_models": 221,
+  "matched_control_models": 221,
+  "smoke_diseases": 3,
+  "new_tests_passed": 16,
+  "weather_path_tests_passed": 8,
+  "new_notebooks": [
+    {
+      "notebook": "01_sliding_window_explained.ipynb",
+      "status": "PASS",
+      "code_cells": 4
+    },
+    {
+      "notebook": "02_count_v2_baseline.ipynb",
+      "status": "PASS",
+      "code_cells": 4
+    },
+    {
+      "notebook": "03_count_v2_with_case_history.ipynb",
+      "status": "PASS",
+      "code_cells": 3
+    },
+    {
+      "notebook": "04_model_comparison.ipynb",
+      "status": "PASS",
+      "code_cells": 4
+    }
+  ],
+  "moved_notebooks": [
+    {
+      "notebook": "01_v3_comparison.ipynb",
+      "status": "PASS",
+      "execution_in_memory_only": true
+    },
+    {
+      "notebook": "02_count_v2_comparison.ipynb",
+      "status": "PASS",
+      "execution_in_memory_only": true
+    },
+    {
+      "notebook": "03_summary.ipynb",
+      "status": "PASS",
+      "execution_in_memory_only": true
+    }
+  ],
+  "shap_max_log_error": 6.039613253960852e-14,
+  "git_diff_check": "PASS",
+  "protected_files_unchanged": 57624,
+  "source_hashes": {
+    "scripts\\build_analysis.py": "bf0c44e45b64853bd406838d23b47c6b0811d02918a492ec89367795ae9205be",
+    "scripts\\execute_notebooks.py": "f04fe3bea25c6748f2272b6ff59fa1c2678277ab567e2fb64a98e68bab0680f1",
+    "scripts\\research.py": "4d81b3cb398e9a64dbd8be8e49e37fcba8abd15d8bfab7993a2c701da62f579a",
+    "scripts\\validate_relocation.py": "bc636ef0b48e5326ea32523fb302950982624e9a796f965993c9eb5f2b37251d",
+    "scripts\\verify_safety.py": "dff5e7f7e21e1806619c911ce8abf3670db1e04bd386e08bbf9d1f84db31a7b2",
+    "tests\\test_sliding_window.py": "f202f38da149d07c227c7d393eac93d0e80c7c9ba98caf104d95fe222e37dc3b"
+  },
+  "findings": [
+    "40 globally unobserved days treated unknown, 1428 Train contexts excluded",
+    "D-1 data availability/reporting latency unverified assumption",
+    "Whole-day D weather retrospective timing",
+    "One seed, overlapping H14, historical Test reused",
+    "85 diseases have higher MAE than matched control"
+  ],
+  "production_integration": false,
+  "real_database_opened": false,
+  "application_servers_started_stopped": false,
+  "task_notebook_kernels": "all managed and closed; no ipykernel process remained at final check",
+  "packages_installed": false,
+  "COMMIT": "NO",
+  "PUSH": "NO",
+  "STAGE": "NO"
+}

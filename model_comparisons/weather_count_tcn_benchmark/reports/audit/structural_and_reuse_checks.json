@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "python_files_compiled": 14,
+  "whitespace": "PASS",
+  "git_diff_check": "PASS (pre-existing CRLF warnings only)",
+  "package_versions_identical_to_GRU": {
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.11.2"
+  },
+  "optimization_and_preprocessing_protocol_identical": true,
+  "encoder": {
+    "Conv1d_layers": 2,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2
+    ],
+    "left_padding": [
+      2,
+      4
+    ],
+    "receptive_field": 7,
+    "readout": "D",
+    "residual": false,
+    "temporal_pooling_or_normalization": false
+  },
+  "split_membership_locked_in_reference_manifest": {
+    "train": {
+      "path": "weather_disease_ai_count_v2/data/splits/train_query_ids.csv",
+      "sha256": "181a8a84be64b2fc64ceab744adefddd4877433da390c487fa4674067b8c4443",
+      "contexts": 12864
+    },
+    "validation": {
+      "path": "weather_disease_ai_count_v2/data/splits/validation_query_ids.csv",
+      "sha256": "f09171ac42c6b68efc1cb7b2ce4069a80d4db35d29ecba1d561a3ddf2c0a8bd8",
+      "contexts": 2748
+    },
+    "test": {
+      "path": "weather_disease_ai_count_v2/data/splits/test_query_ids.csv",
+      "sha256": "2c536a615db278f381c1d13ad3a8cb90e8a92286a5646806d5574e763d76d986",
+      "contexts": 2772
+    }
+  },
+  "audit_path_separator_normalization": "Windows backslash keys normalized for presentation, no dataset change",
+  "reuse": [
+    "GRU SequenceDataset/window/partition",
+    "LSTM preprocessing reference to GRU Train-only state",
+    "shared optimizer epoch, clipping, loss, stopping, seed, checkpoint reader",
+    "canonical evaluator"
+  ],
+  "old_module_globals_monkeypatched": false,
+  "old_networks_fitted": false
+}

@@ -1,0 +1,27 @@
+{
+  "purpose": "Public city reference only, not reproduction of original weather data",
+  "URL": "https://geocoding-api.open-meteo.com/v1/search?name=Ho%20Chi%20Minh%20City&count=1&language=en&format=json",
+  "attempts": 1,
+  "response": {
+    "results": [
+      {
+        "id": 1566083,
+        "name": "Ho Chi Minh City",
+        "latitude": 10.82302,
+        "longitude": 106.62965,
+        "elevation": 7.0,
+        "feature_code": "PPL",
+        "country_code": "VN",
+        "admin1_id": 13494358,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "population": 14002598,
+        "country_id": 1562822,
+        "country": "Vietnam",
+        "admin1": "Ho Chi Minh City (HCMC)"
+      }
+    ],
+    "generationtime_ms": 0.20003319
+  },
+  "distance_to_city_marker_km": 3.5804560352788357,
+  "status": "PASS_PUBLIC_CITY_REFERENCE"
+}

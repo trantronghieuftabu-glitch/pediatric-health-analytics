@@ -1,0 +1,1577 @@
+{
+  "space": "log expected H14 count",
+  "models_checked": 221,
+  "queries_per_model": 12,
+  "max_log_additivity_error": 6.039613253960852e-14,
+  "max_count_reconstruction_error": 6.821210263296962e-13,
+  "interpretation": "SHAP changes log expected count; exp(base + sum SHAP) reconstructs predicted count. Contributions are NOT count deltas, probability, rank movements or medical causality.",
+  "checks": [
+    {
+      "disease_group_id": "1",
+      "queries": 12,
+      "max_log_error": 4.263256414560601e-14,
+      "max_count_error": 1.2332799712022613e-18
+    },
+    {
+      "disease_group_id": "4",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 2.0816681711721685e-17
+    },
+    {
+      "disease_group_id": "5",
+      "queries": 12,
+      "max_log_error": 3.1086244689504383e-15,
+      "max_count_error": 2.1316282072803006e-14
+    },
+    {
+      "disease_group_id": "6",
+      "queries": 12,
+      "max_log_error": 6.439293542825908e-15,
+      "max_count_error": 1.2079226507921703e-13
+    },
+    {
+      "disease_group_id": "7",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 3.469446951953614e-17
+    },
+    {
+      "disease_group_id": "8",
+      "queries": 12,
+      "max_log_error": 1.5987211554602254e-14,
+      "max_count_error": 1.457167719820518e-16
+    },
+    {
+      "disease_group_id": "9",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 8.131516293641283e-19
+    },
+    {
+      "disease_group_id": "13",
+      "queries": 12,
+      "max_log_error": 2.4868995751603507e-14,
+      "max_count_error": 2.930733997499879e-19
+    },
+    {
+      "disease_group_id": "17",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-14,
+      "max_count_error": 1.3322676295501878e-15
+    },
+    {
+      "disease_group_id": "18",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 9.215718466126788e-18
+    },
+    {
+      "disease_group_id": "19",
+      "queries": 12,
+      "max_log_error": 4.085620730620576e-14,
+      "max_count_error": 5.421010862427522e-17
+    },
+    {
+      "disease_group_id": "20",
+      "queries": 12,
+      "max_log_error": 5.329070518200751e-15,
+      "max_count_error": 2.2551405187698492e-17
+    },
+    {
+      "disease_group_id": "24",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 8.673617379884035e-19
+    },
+    {
+      "disease_group_id": "27",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 1.249000902703301e-16
+    },
+    {
+      "disease_group_id": "30",
+      "queries": 12,
+      "max_log_error": 1.5987211554602254e-14,
+      "max_count_error": 9.992007221626409e-16
+    },
+    {
+      "disease_group_id": "32",
+      "queries": 12,
+      "max_log_error": 1.942890293094024e-15,
+      "max_count_error": 1.5987211554602254e-14
+    },
+    {
+      "disease_group_id": "33",
+      "queries": 12,
+      "max_log_error": 2.4868995751603507e-14,
+      "max_count_error": 2.3310346708438345e-18
+    },
+    {
+      "disease_group_id": "34",
+      "queries": 12,
+      "max_log_error": 1.865174681370263e-14,
+      "max_count_error": 2.0816681711721685e-16
+    },
+    {
+      "disease_group_id": "37",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-15,
+      "max_count_error": 1.0408340855860843e-17
+    },
+    {
+      "disease_group_id": "38",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 3.209238430557093e-17
+    },
+    {
+      "disease_group_id": "39",
+      "queries": 12,
+      "max_log_error": 3.019806626980426e-14,
+      "max_count_error": 6.437450399132683e-19
+    },
+    {
+      "disease_group_id": "41",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 1.0658141036401503e-14
+    },
+    {
+      "disease_group_id": "42",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 1.214306433183765e-17
+    },
+    {
+      "disease_group_id": "47",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 2.0667603913004928e-19
+    },
+    {
+      "disease_group_id": "48",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 1.8126505071242027e-19
+    },
+    {
+      "disease_group_id": "53",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-15,
+      "max_count_error": 2.0816681711721685e-17
+    },
+    {
+      "disease_group_id": "57",
+      "queries": 12,
+      "max_log_error": 1.509903313490213e-14,
+      "max_count_error": 2.886579864025407e-15
+    },
+    {
+      "disease_group_id": "58",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-15,
+      "max_count_error": 3.469446951953614e-17
+    },
+    {
+      "disease_group_id": "60",
+      "queries": 12,
+      "max_log_error": 1.5987211554602254e-14,
+      "max_count_error": 3.3457801416544863e-20
+    },
+    {
+      "disease_group_id": "62",
+      "queries": 12,
+      "max_log_error": 3.552713678800501e-14,
+      "max_count_error": 2.0837010502455788e-19
+    },
+    {
+      "disease_group_id": "63",
+      "queries": 12,
+      "max_log_error": 5.440092820663267e-15,
+      "max_count_error": 2.4980018054066022e-15
+    },
+    {
+      "disease_group_id": "64",
+      "queries": 12,
+      "max_log_error": 2.1316282072803006e-14,
+      "max_count_error": 7.453889935837843e-19
+    },
+    {
+      "disease_group_id": "65",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-15,
+      "max_count_error": 2.2551405187698492e-17
+    },
+    {
+      "disease_group_id": "68",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 6.245004513516506e-17
+    },
+    {
+      "disease_group_id": "69",
+      "queries": 12,
+      "max_log_error": 3.552713678800501e-15,
+      "max_count_error": 6.661338147750939e-16
+    },
+    {
+      "disease_group_id": "70",
+      "queries": 12,
+      "max_log_error": 5.861977570020827e-14,
+      "max_count_error": 5.89534931288993e-19
+    },
+    {
+      "disease_group_id": "72",
+      "queries": 12,
+      "max_log_error": 5.773159728050814e-15,
+      "max_count_error": 2.220446049250313e-14
+    },
+    {
+      "disease_group_id": "73",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-14,
+      "max_count_error": 8.809142651444724e-20
+    },
+    {
+      "disease_group_id": "74",
+      "queries": 12,
+      "max_log_error": 3.375077994860476e-14,
+      "max_count_error": 1.734723475976807e-17
+    },
+    {
+      "disease_group_id": "76",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 3.608224830031759e-16
+    },
+    {
+      "disease_group_id": "78",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-15,
+      "max_count_error": 4.6629367034256575e-15
+    },
+    {
+      "disease_group_id": "79",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 1.4016565685892601e-15
+    },
+    {
+      "disease_group_id": "80",
+      "queries": 12,
+      "max_log_error": 4.884981308350689e-15,
+      "max_count_error": 2.398081733190338e-14
+    },
+    {
+      "disease_group_id": "81",
+      "queries": 12,
+      "max_log_error": 3.019806626980426e-14,
+      "max_count_error": 6.38378239159465e-16
+    },
+    {
+      "disease_group_id": "82",
+      "queries": 12,
+      "max_log_error": 3.1086244689504383e-15,
+      "max_count_error": 1.3322676295501878e-15
+    },
+    {
+      "disease_group_id": "83",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 1.214306433183765e-17
+    },
+    {
+      "disease_group_id": "84",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 2.886579864025407e-15
+    },
+    {
+      "disease_group_id": "85",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 1.6653345369377348e-16
+    },
+    {
+      "disease_group_id": "86",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-15,
+      "max_count_error": 1.1102230246251565e-15
+    },
+    {
+      "disease_group_id": "87",
+      "queries": 12,
+      "max_log_error": 2.609024107869118e-15,
+      "max_count_error": 3.552713678800501e-14
+    },
+    {
+      "disease_group_id": "88",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-14,
+      "max_count_error": 4.996003610813204e-16
+    },
+    {
+      "disease_group_id": "90",
+      "queries": 12,
+      "max_log_error": 4.884981308350689e-15,
+      "max_count_error": 6.661338147750939e-16
+    },
+    {
+      "disease_group_id": "91",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-14,
+      "max_count_error": 9.575673587391975e-16
+    },
+    {
+      "disease_group_id": "92",
+      "queries": 12,
+      "max_log_error": 1.2434497875801753e-14,
+      "max_count_error": 2.8189256484623115e-18
+    },
+    {
+      "disease_group_id": "93",
+      "queries": 12,
+      "max_log_error": 5.329070518200751e-15,
+      "max_count_error": 1.5543122344752192e-15
+    },
+    {
+      "disease_group_id": "94",
+      "queries": 12,
+      "max_log_error": 0.0,
+      "max_count_error": 0.0
+    },
+    {
+      "disease_group_id": "95",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-14,
+      "max_count_error": 7.771561172376096e-16
+    },
+    {
+      "disease_group_id": "96",
+      "queries": 12,
+      "max_log_error": 3.3306690738754696e-15,
+      "max_count_error": 6.217248937900877e-15
+    },
+    {
+      "disease_group_id": "97",
+      "queries": 12,
+      "max_log_error": 1.0658141036401503e-14,
+      "max_count_error": 9.159339953157541e-16
+    },
+    {
+      "disease_group_id": "98",
+      "queries": 12,
+      "max_log_error": 1.9984014443252818e-15,
+      "max_count_error": 6.661338147750939e-15
+    },
+    {
+      "disease_group_id": "99",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 4.440892098500626e-14
+    },
+    {
+      "disease_group_id": "100",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-15,
+      "max_count_error": 1.2212453270876722e-15
+    },
+    {
+      "disease_group_id": "101",
+      "queries": 12,
+      "max_log_error": 4.796163466380676e-14,
+      "max_count_error": 3.7438856268640075e-19
+    },
+    {
+      "disease_group_id": "102",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 4.5102810375396984e-17
+    },
+    {
+      "disease_group_id": "103",
+      "queries": 12,
+      "max_log_error": 1.1546319456101628e-14,
+      "max_count_error": 3.0531133177191805e-16
+    },
+    {
+      "disease_group_id": "104",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 2.7755575615628914e-16
+    },
+    {
+      "disease_group_id": "105",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-14,
+      "max_count_error": 2.498001805406602e-16
+    },
+    {
+      "disease_group_id": "107",
+      "queries": 12,
+      "max_log_error": 3.552713678800501e-14,
+      "max_count_error": 1.0164395367051604e-18
+    },
+    {
+      "disease_group_id": "109",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 6.7220534694101275e-18
+    },
+    {
+      "disease_group_id": "111",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 1.5543122344752192e-15
+    },
+    {
+      "disease_group_id": "115",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-14,
+      "max_count_error": 2.688821387764051e-17
+    },
+    {
+      "disease_group_id": "116",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 3.496552006265752e-18
+    },
+    {
+      "disease_group_id": "117",
+      "queries": 12,
+      "max_log_error": 6.217248937900877e-15,
+      "max_count_error": 9.71445146547012e-17
+    },
+    {
+      "disease_group_id": "118",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-15,
+      "max_count_error": 5.551115123125783e-17
+    },
+    {
+      "disease_group_id": "119",
+      "queries": 12,
+      "max_log_error": 1.554312234475219e-14,
+      "max_count_error": 8.881784197001252e-16
+    },
+    {
+      "disease_group_id": "120",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 1.7763568394002505e-15
+    },
+    {
+      "disease_group_id": "123",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 2.636779683484747e-16
+    },
+    {
+      "disease_group_id": "124",
+      "queries": 12,
+      "max_log_error": 2.4424906541753444e-15,
+      "max_count_error": 1.509903313490213e-14
+    },
+    {
+      "disease_group_id": "125",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 4.440892098500626e-16
+    },
+    {
+      "disease_group_id": "126",
+      "queries": 12,
+      "max_log_error": 3.197442310920451e-14,
+      "max_count_error": 1.0909784360635388e-18
+    },
+    {
+      "disease_group_id": "127",
+      "queries": 12,
+      "max_log_error": 2.1316282072803006e-14,
+      "max_count_error": 3.191891195797325e-16
+    },
+    {
+      "disease_group_id": "128",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 1.8735013540549517e-16
+    },
+    {
+      "disease_group_id": "129",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 5.551115123125783e-16
+    },
+    {
+      "disease_group_id": "130",
+      "queries": 12,
+      "max_log_error": 3.907985046680551e-14,
+      "max_count_error": 2.2985086056692694e-17
+    },
+    {
+      "disease_group_id": "131",
+      "queries": 12,
+      "max_log_error": 3.375077994860476e-14,
+      "max_count_error": 1.1275702593849246e-16
+    },
+    {
+      "disease_group_id": "132",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 9.825582188149884e-20
+    },
+    {
+      "disease_group_id": "135",
+      "queries": 12,
+      "max_log_error": 1.5987211554602254e-14,
+      "max_count_error": 1.2027867851011065e-19
+    },
+    {
+      "disease_group_id": "136",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 1.0408340855860843e-17
+    },
+    {
+      "disease_group_id": "137",
+      "queries": 12,
+      "max_log_error": 5.5067062021407764e-14,
+      "max_count_error": 2.693564772268675e-19
+    },
+    {
+      "disease_group_id": "139",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 1.3877787807814457e-17
+    },
+    {
+      "disease_group_id": "140",
+      "queries": 12,
+      "max_log_error": 1.5987211554602254e-14,
+      "max_count_error": 4.440892098500626e-15
+    },
+    {
+      "disease_group_id": "141",
+      "queries": 12,
+      "max_log_error": 0.0,
+      "max_count_error": 0.0
+    },
+    {
+      "disease_group_id": "142",
+      "queries": 12,
+      "max_log_error": 4.085620730620576e-14,
+      "max_count_error": 4.445228907190568e-18
+    },
+    {
+      "disease_group_id": "143",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 5.082197683525802e-19
+    },
+    {
+      "disease_group_id": "144",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 1.6696713456276768e-17
+    },
+    {
+      "disease_group_id": "145",
+      "queries": 12,
+      "max_log_error": 6.217248937900877e-15,
+      "max_count_error": 4.3021142204224816e-16
+    },
+    {
+      "disease_group_id": "146",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 1.3010426069826053e-18
+    },
+    {
+      "disease_group_id": "148",
+      "queries": 12,
+      "max_log_error": 3.019806626980426e-14,
+      "max_count_error": 3.3542504711270293e-19
+    },
+    {
+      "disease_group_id": "150",
+      "queries": 12,
+      "max_log_error": 9.769962616701378e-15,
+      "max_count_error": 2.7755575615628914e-16
+    },
+    {
+      "disease_group_id": "151",
+      "queries": 12,
+      "max_log_error": 4.263256414560601e-14,
+      "max_count_error": 6.765421556309548e-17
+    },
+    {
+      "disease_group_id": "152",
+      "queries": 12,
+      "max_log_error": 1.0658141036401503e-14,
+      "max_count_error": 6.106226635438361e-16
+    },
+    {
+      "disease_group_id": "153",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-14,
+      "max_count_error": 4.163336342344337e-17
+    },
+    {
+      "disease_group_id": "154",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-15,
+      "max_count_error": 6.245004513516506e-17
+    },
+    {
+      "disease_group_id": "155",
+      "queries": 12,
+      "max_log_error": 3.197442310920451e-14,
+      "max_count_error": 1.9989977555201488e-19
+    },
+    {
+      "disease_group_id": "156",
+      "queries": 12,
+      "max_log_error": 1.687538997430238e-14,
+      "max_count_error": 2.6454533008646308e-17
+    },
+    {
+      "disease_group_id": "159",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 3.0357660829594124e-18
+    },
+    {
+      "disease_group_id": "160",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 4.336808689942018e-18
+    },
+    {
+      "disease_group_id": "161",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-15,
+      "max_count_error": 5.551115123125783e-17
+    },
+    {
+      "disease_group_id": "164",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-15,
+      "max_count_error": 3.885780586188048e-16
+    },
+    {
+      "disease_group_id": "165",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 2.984279490192421e-13
+    },
+    {
+      "disease_group_id": "166",
+      "queries": 12,
+      "max_log_error": 1.9539925233402755e-14,
+      "max_count_error": 3.8191672047105385e-14
+    },
+    {
+      "disease_group_id": "167",
+      "queries": 12,
+      "max_log_error": 3.552713678800501e-15,
+      "max_count_error": 1.734723475976807e-16
+    },
+    {
+      "disease_group_id": "168",
+      "queries": 12,
+      "max_log_error": 2.4868995751603507e-14,
+      "max_count_error": 1.7279472123987727e-19
+    },
+    {
+      "disease_group_id": "169",
+      "queries": 12,
+      "max_log_error": 1.176836406102666e-14,
+      "max_count_error": 6.821210263296962e-13
+    },
+    {
+      "disease_group_id": "170",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 1.7763568394002505e-13
+    },
+    {
+      "disease_group_id": "171",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 1.5612511283791264e-17
+    },
+    {
+      "disease_group_id": "172",
+      "queries": 12,
+      "max_log_error": 1.9539925233402755e-14,
+      "max_count_error": 5.48172618408671e-16
+    },
+    {
+      "disease_group_id": "173",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 8.881784197001252e-15
+    },
+    {
+      "disease_group_id": "174",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 1.3877787807814457e-17
+    },
+    {
+      "disease_group_id": "175",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 1.3877787807814457e-17
+    },
+    {
+      "disease_group_id": "176",
+      "queries": 12,
+      "max_log_error": 5.773159728050814e-15,
+      "max_count_error": 9.237055564881302e-14
+    },
+    {
+      "disease_group_id": "179",
+      "queries": 12,
+      "max_log_error": 1.865174681370263e-14,
+      "max_count_error": 4.496403249731884e-15
+    },
+    {
+      "disease_group_id": "180",
+      "queries": 12,
+      "max_log_error": 3.907985046680551e-14,
+      "max_count_error": 2.702035101741218e-19
+    },
+    {
+      "disease_group_id": "181",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-14,
+      "max_count_error": 1.1379786002407855e-15
+    },
+    {
+      "disease_group_id": "182",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 1.2434497875801753e-14
+    },
+    {
+      "disease_group_id": "183",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 5.273559366969494e-16
+    },
+    {
+      "disease_group_id": "184",
+      "queries": 12,
+      "max_log_error": 1.1934897514720433e-15,
+      "max_count_error": 9.992007221626409e-16
+    },
+    {
+      "disease_group_id": "185",
+      "queries": 12,
+      "max_log_error": 1.887379141862766e-15,
+      "max_count_error": 2.6645352591003757e-15
+    },
+    {
+      "disease_group_id": "186",
+      "queries": 12,
+      "max_log_error": 1.5543122344752192e-15,
+      "max_count_error": 7.771561172376096e-16
+    },
+    {
+      "disease_group_id": "187",
+      "queries": 12,
+      "max_log_error": 3.1086244689504383e-15,
+      "max_count_error": 7.105427357601002e-15
+    },
+    {
+      "disease_group_id": "188",
+      "queries": 12,
+      "max_log_error": 2.398081733190338e-14,
+      "max_count_error": 3.9968028886505635e-15
+    },
+    {
+      "disease_group_id": "189",
+      "queries": 12,
+      "max_log_error": 6.217248937900877e-15,
+      "max_count_error": 2.220446049250313e-16
+    },
+    {
+      "disease_group_id": "190",
+      "queries": 12,
+      "max_log_error": 5.329070518200751e-15,
+      "max_count_error": 7.283063041541027e-14
+    },
+    {
+      "disease_group_id": "191",
+      "queries": 12,
+      "max_log_error": 3.552713678800501e-14,
+      "max_count_error": 3.8624702394796095e-19
+    },
+    {
+      "disease_group_id": "192",
+      "queries": 12,
+      "max_log_error": 4.884981308350689e-15,
+      "max_count_error": 1.4210854715202004e-14
+    },
+    {
+      "disease_group_id": "194",
+      "queries": 12,
+      "max_log_error": 5.329070518200751e-15,
+      "max_count_error": 2.220446049250313e-15
+    },
+    {
+      "disease_group_id": "195",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 4.440892098500626e-16
+    },
+    {
+      "disease_group_id": "196",
+      "queries": 12,
+      "max_log_error": 3.9968028886505635e-15,
+      "max_count_error": 1.1657341758564144e-15
+    },
+    {
+      "disease_group_id": "197",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 4.440892098500626e-16
+    },
+    {
+      "disease_group_id": "198",
+      "queries": 12,
+      "max_log_error": 2.4424906541753444e-15,
+      "max_count_error": 5.329070518200751e-15
+    },
+    {
+      "disease_group_id": "199",
+      "queries": 12,
+      "max_log_error": 2.220446049250313e-15,
+      "max_count_error": 6.217248937900877e-15
+    },
+    {
+      "disease_group_id": "200",
+      "queries": 12,
+      "max_log_error": 1.2212453270876722e-15,
+      "max_count_error": 5.551115123125783e-16
+    },
+    {
+      "disease_group_id": "201",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 1.8550021544869177e-19
+    },
+    {
+      "disease_group_id": "202",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 1.3877787807814457e-17
+    },
+    {
+      "disease_group_id": "203",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 1.0755285551056204e-16
+    },
+    {
+      "disease_group_id": "204",
+      "queries": 12,
+      "max_log_error": 1.6653345369377348e-15,
+      "max_count_error": 3.552713678800501e-15
+    },
+    {
+      "disease_group_id": "205",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-14,
+      "max_count_error": 1.7618285302889447e-18
+    },
+    {
+      "disease_group_id": "206",
+      "queries": 12,
+      "max_log_error": 1.2434497875801753e-14,
+      "max_count_error": 1.1102230246251565e-15
+    },
+    {
+      "disease_group_id": "207",
+      "queries": 12,
+      "max_log_error": 5.329070518200751e-15,
+      "max_count_error": 1.1102230246251565e-15
+    },
+    {
+      "disease_group_id": "208",
+      "queries": 12,
+      "max_log_error": 1.9539925233402755e-14,
+      "max_count_error": 9.540979117872439e-17
+    },
+    {
+      "disease_group_id": "209",
+      "queries": 12,
+      "max_log_error": 1.0658141036401503e-14,
+      "max_count_error": 6.106226635438361e-16
+    },
+    {
+      "disease_group_id": "210",
+      "queries": 12,
+      "max_log_error": 1.2434497875801753e-14,
+      "max_count_error": 7.48099499014998e-18
+    },
+    {
+      "disease_group_id": "211",
+      "queries": 12,
+      "max_log_error": 5.329070518200751e-15,
+      "max_count_error": 1.7208456881689926e-15
+    },
+    {
+      "disease_group_id": "212",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-15,
+      "max_count_error": 8.881784197001252e-16
+    },
+    {
+      "disease_group_id": "213",
+      "queries": 12,
+      "max_log_error": 7.993605777301127e-15,
+      "max_count_error": 6.938893903907228e-16
+    },
+    {
+      "disease_group_id": "214",
+      "queries": 12,
+      "max_log_error": 2.220446049250313e-15,
+      "max_count_error": 8.881784197001252e-16
+    },
+    {
+      "disease_group_id": "215",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 2.220446049250313e-16
+    },
+    {
+      "disease_group_id": "216",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 2.7755575615628914e-17
+    },
+    {
+      "disease_group_id": "217",
+      "queries": 12,
+      "max_log_error": 1.9984014443252818e-15,
+      "max_count_error": 7.105427357601002e-15
+    },
+    {
+      "disease_group_id": "218",
+      "queries": 12,
+      "max_log_error": 5.684341886080802e-14,
+      "max_count_error": 3.5575383784680614e-19
+    },
+    {
+      "disease_group_id": "220",
+      "queries": 12,
+      "max_log_error": 3.885780586188048e-15,
+      "max_count_error": 9.769962616701378e-15
+    },
+    {
+      "disease_group_id": "221",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 4.085620730620576e-14
+    },
+    {
+      "disease_group_id": "222",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 1.1102230246251565e-16
+    },
+    {
+      "disease_group_id": "223",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 4.198030811863873e-16
+    },
+    {
+      "disease_group_id": "224",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 5.095750210681871e-18
+    },
+    {
+      "disease_group_id": "226",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-16,
+      "max_count_error": 2.7755575615628914e-17
+    },
+    {
+      "disease_group_id": "229",
+      "queries": 12,
+      "max_log_error": 4.884981308350689e-15,
+      "max_count_error": 1.609823385706477e-15
+    },
+    {
+      "disease_group_id": "230",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 7.979727989493313e-17
+    },
+    {
+      "disease_group_id": "233",
+      "queries": 12,
+      "max_log_error": 9.325873406851315e-15,
+      "max_count_error": 3.3306690738754696e-16
+    },
+    {
+      "disease_group_id": "242",
+      "queries": 12,
+      "max_log_error": 0.0,
+      "max_count_error": 0.0
+    },
+    {
+      "disease_group_id": "245",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 8.673617379884035e-19
+    },
+    {
+      "disease_group_id": "246",
+      "queries": 12,
+      "max_log_error": 3.552713678800501e-15,
+      "max_count_error": 5.551115123125783e-17
+    },
+    {
+      "disease_group_id": "247",
+      "queries": 12,
+      "max_log_error": 6.039613253960852e-14,
+      "max_count_error": 2.7376104855258987e-18
+    },
+    {
+      "disease_group_id": "249",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 1.0191500421363742e-17
+    },
+    {
+      "disease_group_id": "250",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 9.974659986866641e-18
+    },
+    {
+      "disease_group_id": "251",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 8.782037597132586e-18
+    },
+    {
+      "disease_group_id": "253",
+      "queries": 12,
+      "max_log_error": 6.217248937900877e-15,
+      "max_count_error": 1.1723955140041653e-13
+    },
+    {
+      "disease_group_id": "254",
+      "queries": 12,
+      "max_log_error": 4.973799150320701e-14,
+      "max_count_error": 2.9544509200229996e-18
+    },
+    {
+      "disease_group_id": "255",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 1.457167719820518e-16
+    },
+    {
+      "disease_group_id": "256",
+      "queries": 12,
+      "max_log_error": 3.1086244689504383e-15,
+      "max_count_error": 5.773159728050814e-15
+    },
+    {
+      "disease_group_id": "257",
+      "queries": 12,
+      "max_log_error": 3.3306690738754696e-15,
+      "max_count_error": 6.217248937900877e-15
+    },
+    {
+      "disease_group_id": "258",
+      "queries": 12,
+      "max_log_error": 4.973799150320701e-14,
+      "max_count_error": 1.111307226797642e-18
+    },
+    {
+      "disease_group_id": "259",
+      "queries": 12,
+      "max_log_error": 7.993605777301127e-15,
+      "max_count_error": 4.263256414560601e-14
+    },
+    {
+      "disease_group_id": "260",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 3.552713678800501e-14
+    },
+    {
+      "disease_group_id": "261",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 2.4868995751603507e-14
+    },
+    {
+      "disease_group_id": "262",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 2.7755575615628914e-17
+    },
+    {
+      "disease_group_id": "263",
+      "queries": 12,
+      "max_log_error": 4.618527782440651e-14,
+      "max_count_error": 9.71445146547012e-17
+    },
+    {
+      "disease_group_id": "264",
+      "queries": 12,
+      "max_log_error": 4.440892098500626e-15,
+      "max_count_error": 7.549516567451064e-15
+    },
+    {
+      "disease_group_id": "265",
+      "queries": 12,
+      "max_log_error": 5.773159728050814e-15,
+      "max_count_error": 1.9095836023552692e-14
+    },
+    {
+      "disease_group_id": "266",
+      "queries": 12,
+      "max_log_error": 1.7763568394002505e-14,
+      "max_count_error": 2.914335439641036e-16
+    },
+    {
+      "disease_group_id": "267",
+      "queries": 12,
+      "max_log_error": 2.220446049250313e-15,
+      "max_count_error": 1.0547118733938987e-15
+    },
+    {
+      "disease_group_id": "268",
+      "queries": 12,
+      "max_log_error": 2.4868995751603507e-14,
+      "max_count_error": 2.914335439641036e-16
+    },
+    {
+      "disease_group_id": "270",
+      "queries": 12,
+      "max_log_error": 4.884981308350689e-15,
+      "max_count_error": 1.0302869668521453e-13
+    },
+    {
+      "disease_group_id": "271",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 8.881784197001252e-16
+    },
+    {
+      "disease_group_id": "272",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 1.214306433183765e-17
+    },
+    {
+      "disease_group_id": "273",
+      "queries": 12,
+      "max_log_error": 2.220446049250313e-15,
+      "max_count_error": 5.551115123125783e-16
+    },
+    {
+      "disease_group_id": "274",
+      "queries": 12,
+      "max_log_error": 2.886579864025407e-15,
+      "max_count_error": 3.552713678800501e-15
+    },
+    {
+      "disease_group_id": "276",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 3.642919299551295e-17
+    },
+    {
+      "disease_group_id": "277",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 3.469446951953614e-18
+    },
+    {
+      "disease_group_id": "278",
+      "queries": 12,
+      "max_log_error": 2.6645352591003757e-15,
+      "max_count_error": 2.6645352591003757e-15
+    },
+    {
+      "disease_group_id": "279",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 1.7694179454963432e-16
+    },
+    {
+      "disease_group_id": "281",
+      "queries": 12,
+      "max_log_error": 7.549516567451064e-15,
+      "max_count_error": 3.2862601528904634e-14
+    },
+    {
+      "disease_group_id": "282",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 6.217248937900877e-15
+    },
+    {
+      "disease_group_id": "283",
+      "queries": 12,
+      "max_log_error": 7.105427357601002e-15,
+      "max_count_error": 1.554312234475219e-14
+    },
+    {
+      "disease_group_id": "284",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 4.163336342344337e-17
+    },
+    {
+      "disease_group_id": "285",
+      "queries": 12,
+      "max_log_error": 2.1316282072803006e-14,
+      "max_count_error": 7.771561172376096e-16
+    },
+    {
+      "disease_group_id": "287",
+      "queries": 12,
+      "max_log_error": 3.8191672047105385e-14,
+      "max_count_error": 1.9984014443252818e-15
+    },
+    {
+      "disease_group_id": "288",
+      "queries": 12,
+      "max_log_error": 1.4210854715202004e-14,
+      "max_count_error": 1.5543122344752192e-15
+    },
+    {
+      "disease_group_id": "289",
+      "queries": 12,
+      "max_log_error": 2.3092638912203256e-14,
+      "max_count_error": 7.860465750519907e-19
+    },
+    {
+      "disease_group_id": "290",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 1.6263032587282567e-18
+    },
+    {
+      "disease_group_id": "291",
+      "queries": 12,
+      "max_log_error": 3.019806626980426e-14,
+      "max_count_error": 3.0357660829594124e-17
+    },
+    {
+      "disease_group_id": "292",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 6.071532165918825e-18
+    },
+    {
+      "disease_group_id": "296",
+      "queries": 12,
+      "max_log_error": 3.730349362740526e-14,
+      "max_count_error": 9.84455572616838e-17
+    },
+    {
+      "disease_group_id": "297",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 1.7753810574450135e-18
+    },
+    {
+      "disease_group_id": "299",
+      "queries": 12,
+      "max_log_error": 8.881784197001252e-16,
+      "max_count_error": 2.42861286636753e-17
+    },
+    {
+      "disease_group_id": "300",
+      "queries": 12,
+      "max_log_error": 6.8833827526759706e-15,
+      "max_count_error": 2.930988785010413e-14
+    },
+    {
+      "disease_group_id": "304",
+      "queries": 12,
+      "max_log_error": 2.842170943040401e-14,
+      "max_count_error": 9.020562075079397e-16
+    },
+    {
+      "disease_group_id": "306",
+      "queries": 12,
+      "max_log_error": 0.0,
+      "max_count_error": 0.0
+    },
+    {
+      "disease_group_id": "311",
+      "queries": 12,
+      "max_log_error": 7.771561172376096e-16,
+      "max_count_error": 2.220446049250313e-15
+    },
+    {
+      "disease_group_id": "312",
+      "queries": 12,
+      "max_log_error": 7.327471962526033e-15,
+      "max_count_error": 1.7763568394002505e-15
+    },
+    {
+      "disease_group_id": "313",
+      "queries": 12,
+      "max_log_error": 1.3322676295501878e-14,
+      "max_count_error": 1.3322676295501878e-15
+    }
+  ],
+  "example": {
+    "query_id": "Q20241219_C06",
+    "disease_group_id": "169",
+    "predicted_count_h14": 101.25693670961763,
+    "actual_count_h14": 124,
+    "base_log_count": 1.0273776294228298,
+    "raw_log_count": 4.61766121435217,
+    "features": [
+      {
+        "feature": "age_group",
+        "value": 3.0,
+        "shap_log_count": 0.7549168155598223
+      },
+      {
+        "feature": "gender",
+        "value": 0.0,
+        "shap_log_count": 0.02538597395468198
+      },
+      {
+        "feature": "month",
+        "value": 12.0,
+        "shap_log_count": 0.024981758529370176
+      },
+      {
+        "feature": "season",
+        "value": 0.0,
+        "shap_log_count": -0.0006511485439115308
+      },
+      {
+        "feature": "day_of_year_sin",
+        "value": -0.1923215052390948,
+        "shap_log_count": -0.013688734825598578
+      },
+      {
+        "feature": "day_of_year_cos",
+        "value": 0.9813319716704276,
+        "shap_log_count": -0.048877076942993876
+      },
+      {
+        "feature": "weather_code_current",
+        "value": 3.0,
+        "shap_log_count": 0.0008619754481832219
+      },
+      {
+        "feature": "temperature_mean_current",
+        "value": 26.15,
+        "shap_log_count": 0.0002436382724330268
+      },
+      {
+        "feature": "temperature_max_current",
+        "value": 30.5,
+        "shap_log_count": -0.0005099622625970969
+      },
+      {
+        "feature": "temperature_min_current",
+        "value": 22.3,
+        "shap_log_count": 2.593268813467677e-05
+      },
+      {
+        "feature": "humidity_mean_current",
+        "value": 78.041667,
+        "shap_log_count": 0.0011879668394825576
+      },
+      {
+        "feature": "humidity_max_current",
+        "value": 99.0,
+        "shap_log_count": -2.8193648871932318e-06
+      },
+      {
+        "feature": "humidity_min_current",
+        "value": 57.0,
+        "shap_log_count": -6.285259478807257e-05
+      },
+      {
+        "feature": "wind_speed_mean_current",
+        "value": 6.6375,
+        "shap_log_count": 0.004392669575079602
+      },
+      {
+        "feature": "wind_speed_max_current",
+        "value": 11.9,
+        "shap_log_count": -0.00010304711825326896
+      },
+      {
+        "feature": "precipitation_sum_current",
+        "value": 0.1,
+        "shap_log_count": 0.00012498928670466963
+      },
+      {
+        "feature": "rain_sum_current",
+        "value": 0.1,
+        "shap_log_count": 0.0
+      },
+      {
+        "feature": "wind_gust_max_current",
+        "value": 29.2,
+        "shap_log_count": -0.00021653911614568866
+      },
+      {
+        "feature": "rain_day_current",
+        "value": 1.0,
+        "shap_log_count": 0.0
+      },
+      {
+        "feature": "temperature_mean_3d",
+        "value": 25.805556,
+        "shap_log_count": 0.0014218967657771827
+      },
+      {
+        "feature": "temperature_max_3d",
+        "value": 30.8,
+        "shap_log_count": -0.00012708122313861232
+      },
+      {
+        "feature": "temperature_min_3d",
+        "value": 21.4,
+        "shap_log_count": 0.00036160553807847943
+      },
+      {
+        "feature": "humidity_mean_3d",
+        "value": 78.611111,
+        "shap_log_count": 0.0002912873706731294
+      },
+      {
+        "feature": "humidity_max_3d",
+        "value": 99.0,
+        "shap_log_count": -2.9934407257896734e-06
+      },
+      {
+        "feature": "humidity_min_3d",
+        "value": 57.0,
+        "shap_log_count": 0.004834985005693472
+      },
+      {
+        "feature": "wind_speed_mean_3d",
+        "value": 5.997222,
+        "shap_log_count": 0.001511541965817189
+      },
+      {
+        "feature": "wind_speed_max_3d",
+        "value": 11.9,
+        "shap_log_count": -0.0006007419778455218
+      },
+      {
+        "feature": "precipitation_sum_3d",
+        "value": 0.2,
+        "shap_log_count": -0.003435588991135786
+      },
+      {
+        "feature": "rain_sum_3d",
+        "value": 0.2,
+        "shap_log_count": 0.0
+      },
+      {
+        "feature": "rain_days_3d",
+        "value": 2.0,
+        "shap_log_count": -0.0006298654256619683
+      },
+      {
+        "feature": "rain_max_daily_3d",
+        "value": 0.1,
+        "shap_log_count": -0.004324892616313235
+      },
+      {
+        "feature": "wind_gust_max_3d",
+        "value": 29.2,
+        "shap_log_count": -0.000375388859745926
+      },
+      {
+        "feature": "temperature_mean_7d",
+        "value": 25.72619,
+        "shap_log_count": 0.010269177071116924
+      },
+      {
+        "feature": "temperature_max_7d",
+        "value": 30.8,
+        "shap_log_count": -0.006515184032148769
+      },
+      {
+        "feature": "temperature_min_7d",
+        "value": 21.4,
+        "shap_log_count": 0.0007131503896520436
+      },
+      {
+        "feature": "humidity_mean_7d",
+        "value": 83.761905,
+        "shap_log_count": -0.0035930684584709856
+      },
+      {
+        "feature": "humidity_max_7d",
+        "value": 100.0,
+        "shap_log_count": -0.008384255577272251
+      },
+      {
+        "feature": "humidity_min_7d",
+        "value": 57.0,
+        "shap_log_count": 0.002808035236764512
+      },
+      {
+        "feature": "wind_speed_mean_7d",
+        "value": 5.829762,
+        "shap_log_count": 0.009881495235419403
+      },
+      {
+        "feature": "wind_speed_max_7d",
+        "value": 15.3,
+        "shap_log_count": -0.00801370959066768
+      },
+      {
+        "feature": "precipitation_sum_7d",
+        "value": 40.2,
+        "shap_log_count": 0.0017973877370421824
+      },
+      {
+        "feature": "rain_sum_7d",
+        "value": 40.2,
+        "shap_log_count": 0.0001452639546313947
+      },
+      {
+        "feature": "rain_days_7d",
+        "value": 5.0,
+        "shap_log_count": -0.0011318988971206426
+      },
+      {
+        "feature": "rain_max_daily_7d",
+        "value": 21.0,
+        "shap_log_count": 0.01096475587060086
+      },
+      {
+        "feature": "wind_gust_max_7d",
+        "value": 41.4,
+        "shap_log_count": 0.012846809102292252
+      },
+      {
+        "feature": "hospital_encounters_previous_14d",
+        "value": 111.0,
+        "shap_log_count": 2.8215613233913137
+      }
+    ],
+    "selection": "Middle Test query; highest M3 predicted disease, not selected by smallest error"
+  }
+}

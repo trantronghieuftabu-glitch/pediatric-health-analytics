@@ -1,0 +1,4 @@
+stage,epochs,seconds
+tcn_c32 selection,68,26.702942799776793
+tcn_c64 selection,48,21.07320979970973
+final Train+Validation refit,36,14.018798300530761

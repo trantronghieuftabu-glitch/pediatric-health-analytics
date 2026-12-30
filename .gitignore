@@ -1,0 +1,61 @@
+# =====================================================================
+# Graduation — Official Submission .gitignore
+# =====================================================================
+# Database & Backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.mdf
+*.ldf
+
+# Large/temporary model binaries (allow ONLY official Extra Trees model)
+*.pkl
+*.joblib
+!seasonal_disease_backend/app/ml/seasonal_disease_extra_trees.joblib
+*.h5
+*.onnx
+*.cbm
+
+# Uploads & private local data
+seasonal_disease_backend/uploads/
+uploads/
+data/
+!weather_disease_ai_v3/data/
+!weather_disease_ai_v3/data/processed/
+!weather_disease_ai_v3/data/processed/disease_catalog.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# Secrets / local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# OS / IDE / Logs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+*.log
+*.tmp

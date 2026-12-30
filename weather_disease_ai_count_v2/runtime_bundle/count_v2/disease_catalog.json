@@ -1,0 +1,1330 @@
+{
+  "diseases": [
+    {
+      "disease_group_id": "1",
+      "disease_name": "Tả - Cholera",
+      "model_sha256": "1d88340d36c697d9f23ef2eb79fd14701e526658bbf90c40a6455e8baf9de099",
+      "report_group_code": "A00"
+    },
+    {
+      "disease_group_id": "4",
+      "disease_name": "Lỵ Amip - Amoebiasis",
+      "model_sha256": "b3a86877ce7181d81fdc44fef51f2d2f6f017f9ecfe1c2c742dd8d9ac27d14f4",
+      "report_group_code": "A06"
+    },
+    {
+      "disease_group_id": "5",
+      "disease_name": "Ỉa chảy, viêm dạy dày, ruột non có nguồn gốc nhiễm khuẩn - Diarrhoea and gastroenteritis of presumed infectious origin.",
+      "model_sha256": "23fb5fe7b77276e8fdd1dec8b5f9d095f2d3222930f287a6171bc0fccc189efb",
+      "report_group_code": "A09"
+    },
+    {
+      "disease_group_id": "6",
+      "disease_name": "Các bệnh nhiễm khuẩn ruột khác - Other intestinal infectious diseases",
+      "model_sha256": "bd2614af2449a2a1d8072dd3456e04048c1e99e07c5e7b4ed6ec72a7076deea1",
+      "report_group_code": "A02,A04-A05,A07-A08"
+    },
+    {
+      "disease_group_id": "7",
+      "disease_name": "Lao bộ máy hô hấp - Respiratory tuberculosis",
+      "model_sha256": "4cb8a0e1d316733d189be685ad1bf66b049d8b43cd7d4a32b5ad68738209b376",
+      "report_group_code": "A15-A16"
+    },
+    {
+      "disease_group_id": "8",
+      "disease_name": "Các dạng lao khác - Other tuberculosis",
+      "model_sha256": "7decc27edd1bb8ea46e670f9c6a46cada2b1ab617d46658dbac1e5b2455a6c70",
+      "report_group_code": "A17-A19"
+    },
+    {
+      "disease_group_id": "9",
+      "disease_name": "Dịch hạch - Plague",
+      "model_sha256": "78f0e9acaadf5a0818e4c36854e558ff90f6698c7bcad494400cbaa052e19af9",
+      "report_group_code": "A20"
+    },
+    {
+      "disease_group_id": "13",
+      "disease_name": "Các dạng uốn ván khác - Other tetanus",
+      "model_sha256": "33743a90d19fa2dec5fe25dde878b5b733c6f72462a017e32e535a8acfb3f54a",
+      "report_group_code": "A34-A35"
+    },
+    {
+      "disease_group_id": "17",
+      "disease_name": "Nhiễm khuẩn huyết - Septicemia",
+      "model_sha256": "13b07f8c850c750b170db8cbb6e98d790b3a285fdd4c7694790669a050216fb7",
+      "report_group_code": "A40-A41"
+    },
+    {
+      "disease_group_id": "18",
+      "disease_name": "Các bệnh do vi khuẩn khác - Other bacterial diseases",
+      "model_sha256": "e903c5bc74499928b15a8e2f02f60c2d155074a100cd73f13fb4fcaf245238e5",
+      "report_group_code": "A21-A22,A24-A28,A31-A32,A38,A42-A49"
+    },
+    {
+      "disease_group_id": "19",
+      "disease_name": "Giang mai bẩm sinh - Congenital syphilis",
+      "model_sha256": "794dd2148a83a4661436155e172c2efbf48109ed89ccc04f52f7661d0118f011",
+      "report_group_code": "A49"
+    },
+    {
+      "disease_group_id": "20",
+      "disease_name": "Giang mai sớm (Giang mai I, II và kín) - Early syphilis",
+      "model_sha256": "70663bcd49b36c1ee4a8d17dc6e239f15573de251b08ee739fe170a8c976472b",
+      "report_group_code": "A50"
+    },
+    {
+      "disease_group_id": "24",
+      "disease_name": "Nhiễm khuẩn khác lây truyền qua đường tình dục - Other infection with a predominantly sexual mode of transmission",
+      "model_sha256": "b355779e8a832ec3bd81a32638223ff5705513b49c4188530c0fddce65047b04",
+      "report_group_code": "A57-A64"
+    },
+    {
+      "disease_group_id": "27",
+      "disease_name": "Sốt Rickettsia - Typhus fever",
+      "model_sha256": "072a082453cddd678640bdd25d3d3c42879554d2fcd53ffe2b2a4d03490be1d4",
+      "report_group_code": "A75"
+    },
+    {
+      "disease_group_id": "30",
+      "disease_name": "Viêm não Virut - Viral encephalitis",
+      "model_sha256": "103df1a8a96a471b93259af3f3a3892f565b3b92483a541fd8cdf301a7295d84",
+      "report_group_code": "A83-A86"
+    },
+    {
+      "disease_group_id": "32",
+      "disease_name": "Sốt virut khác do tiết túc truyền và sốt virus xuất huyết - Other arthropod",
+      "model_sha256": "d450c003e46632027b114ced8f788c186352a8c06cfbbb9a986c1bb6fed751bb",
+      "report_group_code": "A90-A94,A96-A99"
+    },
+    {
+      "disease_group_id": "33",
+      "disease_name": "Nhiễm virut Héc-pét - Herpesviral infections",
+      "model_sha256": "6bfdb7b499ae4986e85310565b40459d82f0d37e1c750501ea42ef221220725f",
+      "report_group_code": "B00"
+    },
+    {
+      "disease_group_id": "34",
+      "disease_name": "Thuỷ đậu và zôna - Varicella and Zoster",
+      "model_sha256": "8821b4db36150d293260d90c2f561831f952bd33841bc85b3800198db492bf61",
+      "report_group_code": "B01-B02"
+    },
+    {
+      "disease_group_id": "37",
+      "disease_name": "Viêm gan B cấp - Acute hepatitis B",
+      "model_sha256": "186302811de19e62ff80cc01ecb6956aaca15ffae0423238a9a4031e125682fe",
+      "report_group_code": "B16"
+    },
+    {
+      "disease_group_id": "38",
+      "disease_name": "Viêm gan virut khác - Other viral hepatitis",
+      "model_sha256": "9b4a5d5d0c44280856e43accb6b657ae8788e240f45955497c4227fab7f177ae",
+      "report_group_code": "B15,B17-B19"
+    },
+    {
+      "disease_group_id": "39",
+      "disease_name": "Nhiễm HIV - Human immuno deficiency virus disease",
+      "model_sha256": "758a09e5bc1fb920d6e06b41ea1adb95693591cfe2f23ab4d7bdd72d930a255b",
+      "report_group_code": "B20-B24"
+    },
+    {
+      "disease_group_id": "41",
+      "disease_name": "Bệnh virut khác - Other viral diseases",
+      "model_sha256": "1d86327ee97270b6a0758bfb1042e36432ec1f52cec4187b890f5f86c39fd60a",
+      "report_group_code": "A81,A87-A89,B03-B04,B07-B09,B25,B27-B34"
+    },
+    {
+      "disease_group_id": "42",
+      "disease_name": "Nấm - Mycoses",
+      "model_sha256": "d20ae163f4f7d3b5bd6116f41c5cc587e4ac08b5ce46c317145147cb4c716e2a",
+      "report_group_code": "B35-B49"
+    },
+    {
+      "disease_group_id": "47",
+      "disease_name": "Các nhiễm khuẩn do sán lá - Other fluke infections",
+      "model_sha256": "3bb1388ad95815e58b9b5c7033d8d1687936e9f82f3a0c377bcb855b0aa4f975",
+      "report_group_code": "B66"
+    },
+    {
+      "disease_group_id": "48",
+      "disease_name": "Sán Echinococ - Echinococcosis",
+      "model_sha256": "d4f82d7f6036e33a85afab1f1e25e11cf29efb7826cc4ff68387a289a8bbbd18",
+      "report_group_code": "B67"
+    },
+    {
+      "disease_group_id": "53",
+      "disease_name": "Bệnh giun sán khác - Other Helminthiases",
+      "model_sha256": "516cf6fc0625566c7b881d6cf30c8724410dc2a933d71e895746d858a0caee93",
+      "report_group_code": "B68-B71,B75,B77-B83"
+    },
+    {
+      "disease_group_id": "57",
+      "disease_name": "Bệnh nhiễm khuẩn và kí sinh vật khác - Other infectious and parasitic diseases",
+      "model_sha256": "a1a06a967b342dfe8d2b464e37a741a4f4c7ef7d869caebb6020c07b71135bda",
+      "report_group_code": "A65-A67,A69-A70,A74,A77-A79,B58-B64,B85-B89,B94-B99"
+    },
+    {
+      "disease_group_id": "58",
+      "disease_name": "U ác môi, khoang miệng, họng - Malignant neoplasm of lip, oral cavity and pharynx",
+      "model_sha256": "c67ac872da6591e5a067daf43ac4fd3e3c710b5879b402b3305b67767904eff2",
+      "report_group_code": "C00-C14"
+    },
+    {
+      "disease_group_id": "60",
+      "disease_name": "U ác dạ dày - Malignant neoplasm of stomach",
+      "model_sha256": "017ce6cbf6d7da52133700810a75a692dd6c7bc543d6db34caf9973f130d2a1c",
+      "report_group_code": "C16"
+    },
+    {
+      "disease_group_id": "62",
+      "disease_name": "U ác chỗ nối trực tràng sigma, trực tràng, hậu môn và ống hậu môn - Malignant neoplasm of rectosigmoid function, rectum, anus and anal canal",
+      "model_sha256": "9d07069ed023ee15d3bdb9129d957e6c7a9188974955ce6230f2070308727700",
+      "report_group_code": "C19-C21"
+    },
+    {
+      "disease_group_id": "63",
+      "disease_name": "U ác gan và đường mật trong gan - Malignant neoplasm of liver and intrahepatic bile ducts",
+      "model_sha256": "4bb02e53e57ad8b8a2a2690c7a5aa08fce913b782ab081f108ef5cda9fe29d1e",
+      "report_group_code": "C22"
+    },
+    {
+      "disease_group_id": "64",
+      "disease_name": "U ác tụy - Malignant neoplasm of pancreas",
+      "model_sha256": "f8a8ab34c4a62ea57369e3f12bc22292d041f0264064b4ac5515065fd5a75397",
+      "report_group_code": "C25"
+    },
+    {
+      "disease_group_id": "65",
+      "disease_name": "Các u khác cơ quan tiêu hoá - Other malignant neoplasms of digestive organs",
+      "model_sha256": "88d9f99198b4ff1aacc04ddfc83d512f7bf030c6c1e0c08e3176b4b79e870890",
+      "report_group_code": "C17,C23-C24,C26"
+    },
+    {
+      "disease_group_id": "68",
+      "disease_name": "Các u khác cơ quan hô hấp và lồng ngực - Other malignant neplasm of respiratory and intrathoracic",
+      "model_sha256": "cdb280acdbaee77bf60b75c871301d0bae2ce6cca50d9b4aefdacfcf0f57d863",
+      "report_group_code": "C30-C31,C37-C39"
+    },
+    {
+      "disease_group_id": "69",
+      "disease_name": "U ác xương và sụn khớp - Malignant neoplasms of bone and articular cartilage",
+      "model_sha256": "422d200435da2d39f2922175e4025cbc3506f34966f5db926fe12dd82bfe8152",
+      "report_group_code": "C40-C41"
+    },
+    {
+      "disease_group_id": "70",
+      "disease_name": "U ác hắc tố da - Malignant melanoma of skin",
+      "model_sha256": "aae304271bf57c86f7bc0db006d721e7e4b09a6d422a5fdc2c3ef020ee0c5e43",
+      "report_group_code": "C43"
+    },
+    {
+      "disease_group_id": "72",
+      "disease_name": "U ác mạc treo và các mô mềm - Malignantneoplasms of mesothelial and soft tissue",
+      "model_sha256": "a91a69ba53bd87730211411658d0320943c274696867de6dad75c9eb810c2f85",
+      "report_group_code": "C45-C49"
+    },
+    {
+      "disease_group_id": "73",
+      "disease_name": "U ác vú - Malignant neoplasm of breast",
+      "model_sha256": "d6faff327075e9f89e86476709a38e4d4fc67b777ff9bdc8b618759e0260d3f2",
+      "report_group_code": "C50"
+    },
+    {
+      "disease_group_id": "74",
+      "disease_name": "U ác khác cơ quan sinh dục nữ - Malignant neoplasms of female genital organs",
+      "model_sha256": "b5971af6fc81f5cc84eff91e4f3a7e13e4069f119bbbc765922a097f831f9404",
+      "report_group_code": "C51-C52,C57-C58"
+    },
+    {
+      "disease_group_id": "76",
+      "disease_name": "U ác các phần khác và không xác định của tử cung - Malignant neoplasms of other and unspecified parts of uterus",
+      "model_sha256": "529613f2bc16639243056496516664f4e6550c767153b3c9d7f981acbdbedb9e",
+      "report_group_code": "C54-C55"
+    },
+    {
+      "disease_group_id": "78",
+      "disease_name": "U ác khác của cơ quan sinh dục nam - Other malignant neoplasms of male genital organs",
+      "model_sha256": "41f0cf32f432e23b12fcbbf18ccd0b248c91ead6782385fecdff9a6bdd49432e",
+      "report_group_code": "C60,C62-C63"
+    },
+    {
+      "disease_group_id": "79",
+      "disease_name": "U ác bàng quang - Malignant neoplasm of bladder",
+      "model_sha256": "b4557fe5691f50661a311c90fdaae051344f2714cd1fdd76cc90433e12de5eab",
+      "report_group_code": "C67"
+    },
+    {
+      "disease_group_id": "80",
+      "disease_name": "U ác khác của đường tiết niệu - Other malignant neoplasms of uterinary tract",
+      "model_sha256": "52ed9f0ef26e44aaa141a9b1f372f6f5124096ac7a82d270408c88a58efecc7c",
+      "report_group_code": "C64-C66,C68"
+    },
+    {
+      "disease_group_id": "81",
+      "disease_name": "U ác mắt và các phần phụ - Malignant neoplasm of eye and adnexa",
+      "model_sha256": "f4c1313be98161632a1085e8f9ce1a354e736603f837571b78b840f8233659d3",
+      "report_group_code": "C69"
+    },
+    {
+      "disease_group_id": "82",
+      "disease_name": "U ác não - Malignant neoplasm of brain",
+      "model_sha256": "4595ee54fdb35482c8e0aa33209edcad507fce9fefba249ae455f720b3d51c4c",
+      "report_group_code": "C71"
+    },
+    {
+      "disease_group_id": "83",
+      "disease_name": "U ác các phần khác của hệ thần kinh trung ương - Malignant neoplasm of other parts of central nervous system",
+      "model_sha256": "e1874c27556a7a3c9029267aee4c83e92532699bb04964122110f64a165bb2cb",
+      "report_group_code": "C70,C72"
+    },
+    {
+      "disease_group_id": "84",
+      "disease_name": "U ác các khu trú khác, khó định nghĩa, thứ phát, không xác định rõ và phức hợp - Malignant neoplasm of other and ill",
+      "model_sha256": "8640929f1b1ff3a29a60476f2929b35f76d6552b883a352102f1551ca7f78306",
+      "report_group_code": "C73-C80,C97"
+    },
+    {
+      "disease_group_id": "85",
+      "disease_name": "Bệnh Hodgkin - Hodgkin disease",
+      "model_sha256": "5e55c0465d65fd4633e12b1a7d9389256634c87530beb65f04652eaaf50868ae",
+      "report_group_code": "C81"
+    },
+    {
+      "disease_group_id": "86",
+      "disease_name": "U bạch huyết không phải Hodgkin - Non-Hodgkin's lymphoma",
+      "model_sha256": "e43d21bb17a199b47c352d3e5c1015de60d9f2c77efe722a53b5f6f3bedea8af",
+      "report_group_code": "C82-C85"
+    },
+    {
+      "disease_group_id": "87",
+      "disease_name": "Bệnh bạch cầu - Leukaemia",
+      "model_sha256": "82a7599c0aae97498aa61bc96c0a4359301a2f297adc16ce907c6c394cc07983",
+      "report_group_code": "C91-C95"
+    },
+    {
+      "disease_group_id": "88",
+      "disease_name": "U ác limphô khác, cơ quan tạo máu và tổ chức có liên quan - Other malignant neoplasms of lymphoid, haematopoietic and related tissue",
+      "model_sha256": "af58d5a080933531a54df0102f61161ad36f06d59b32dd356022036f0db8c88a",
+      "report_group_code": "C86,C88-C90,C96"
+    },
+    {
+      "disease_group_id": "90",
+      "disease_name": "U da lành - Benign neoplasm of skin",
+      "model_sha256": "2f15ef8a1582d78f3c911e567305a505b98530e6adfc2a52c1ba12c0c377115a",
+      "report_group_code": "D22-D23"
+    },
+    {
+      "disease_group_id": "91",
+      "disease_name": "U vú lành - Benign neoplasm of breast",
+      "model_sha256": "bbd8394d8345c36efef781adca8de88b08abfa957386b58dd7c2984f2b4b0c14",
+      "report_group_code": "D24"
+    },
+    {
+      "disease_group_id": "92",
+      "disease_name": "U cơ trơn tử cung - Leiomyoma of uterus",
+      "model_sha256": "60a0b1566d8173219bb66ee630249e08b845ad4fcfa2e61b549a7ecfe078d771",
+      "report_group_code": "D25"
+    },
+    {
+      "disease_group_id": "93",
+      "disease_name": "U buồng trứng lành - Benign neoplasm of ovary",
+      "model_sha256": "91268c910ac29894f34a9b71b850953fc7fe5754ea82162a9107ebba776ab945",
+      "report_group_code": "D27"
+    },
+    {
+      "disease_group_id": "94",
+      "disease_name": "U lành cơ quan tiết niệu - Benign neoplasm of urinary organs",
+      "model_sha256": "d365ee75d0bb71bfcbd862bc6db1029c96bd5ad312518e97ec1d6a5652edc7eb",
+      "report_group_code": "D30"
+    },
+    {
+      "disease_group_id": "95",
+      "disease_name": "U lành não và các phần khác của hệ thần kinh trung ương - Benign neoplasm of brain and other parts of central nervous system",
+      "model_sha256": "dec0c5618149f1d3738854c7a5035278f6d14d742f5b2ce126d1ab8849b16668",
+      "report_group_code": "D33"
+    },
+    {
+      "disease_group_id": "96",
+      "disease_name": "U khác insitu, lành tính và các u tiến triển không chắc chắn hoặc chưa rõ - Other insitus and benign neoplasms and neoplasms of uncertain or unknown behaviour",
+      "model_sha256": "4bf59208fc36e267d0974f2eb297b8fa19f116518897038874db3ea29f3188c8",
+      "report_group_code": "D00-D05,D07-D21,D26,D28-D29,D31-D32,D34-D48"
+    },
+    {
+      "disease_group_id": "97",
+      "disease_name": "Thiếu máu do thiếu sắt - Iron deficiency anaemia",
+      "model_sha256": "c3ba6436befc73e7579c0f53fa90be1eabc49dc96e25635ffb5c8bc0b6f90984",
+      "report_group_code": "D50"
+    },
+    {
+      "disease_group_id": "98",
+      "disease_name": "Thiếu máu khác - Other anaemias",
+      "model_sha256": "0486825fe530b7f3a61dc8d04adda02437ac23a46c1b62f19ff8b1decb784fc1",
+      "report_group_code": "D51-D64"
+    },
+    {
+      "disease_group_id": "99",
+      "disease_name": "Tổn thương chảy máu, bệnh khác của máu và cơ quan tạo máu - Haemorrhagic conditions and other diseases of blood, blood",
+      "model_sha256": "876eceeb825f754eba31a68d1ef0601c26cdab1969177d4dd0e2764970e45c4a",
+      "report_group_code": "D65-D77"
+    },
+    {
+      "disease_group_id": "100",
+      "disease_name": "Một số rối loạn hệ miễn dịch - Certain disorders involving the immune mechanism",
+      "model_sha256": "71638ad87a59baddd66def2bcd3c901ec0d3c6c4e18084cf84e595a54aef8586",
+      "report_group_code": "D80-D89"
+    },
+    {
+      "disease_group_id": "101",
+      "disease_name": "Tổn thương tuyến giáp liên quan đến thiếu iod - Iodine deficiency- related thyroid disorders",
+      "model_sha256": "174bf255c3787a5b8ea8643d136114d334fe84c106416978aeb4656a7a75b2d6",
+      "report_group_code": "E00-E02"
+    },
+    {
+      "disease_group_id": "102",
+      "disease_name": "Nhiễm độc do tuyến giáp (cường giáp) - Thyrotoxicosis",
+      "model_sha256": "33e0b3c77baec19a1f553b2060dda13cb14eebae49195d13f03bdd62b2cad92f",
+      "report_group_code": "E05"
+    },
+    {
+      "disease_group_id": "103",
+      "disease_name": "Tổn thương khác của tuyến giáp - Other disorders of thyroid.",
+      "model_sha256": "342c7de032acc2834310911c7e2354c4bb5a22a1fa755b635051a042b7e184ae",
+      "report_group_code": "E03-E04,E06-E07"
+    },
+    {
+      "disease_group_id": "104",
+      "disease_name": "Đái tháo đường - Diabetes mellitus.",
+      "model_sha256": "50c9016d2ba25da9e642bcba3350b2ecdd18a3b6593a1ea14e66c688f97237dd",
+      "report_group_code": "E10-E14"
+    },
+    {
+      "disease_group_id": "105",
+      "disease_name": "Suy dinh dưỡng - Malnutrition",
+      "model_sha256": "f69d70113929f3624623636a8b5a404b876fb4101affff7ccb069d15ca3192f0",
+      "report_group_code": "E40-E46"
+    },
+    {
+      "disease_group_id": "107",
+      "disease_name": "Thiếu vitamin khác - Other vitamin deficiencies.",
+      "model_sha256": "3b3f14681b8e416ad581d027a1f76eea3c73f116eeda53d874c67c28c4c88d57",
+      "report_group_code": "E51-E56"
+    },
+    {
+      "disease_group_id": "109",
+      "disease_name": "Béo phì - Obesity",
+      "model_sha256": "f9ec76edd28bab4a1688de67d778677199f046175d29768dcfb4f2df4fdec737",
+      "report_group_code": "E66"
+    },
+    {
+      "disease_group_id": "111",
+      "disease_name": "Bệnh khác về nội tiết, dinh dưỡng và chuyển hoá - Other endocrine, nutritional and metabolic disorders",
+      "model_sha256": "7867146a030b77b2c184f043c59b26ca97e62c1eaacee4fc2ccff26f1184779f",
+      "report_group_code": "E15-E35,E58-E63,E65,E67-E84,E85,E87,E88-E89,E90"
+    },
+    {
+      "disease_group_id": "115",
+      "disease_name": "Tâm thần phân liệt, rối loạn dạng phân liệt và hoang tưởng - Schizophrenia, schiztypal and delusional disorders",
+      "model_sha256": "5eddc9f2a583cd65173dd8a6a4c2e3121b43ed88e5fc9d9ae4831ace88100dec",
+      "report_group_code": "F20-F29"
+    },
+    {
+      "disease_group_id": "116",
+      "disease_name": "Rối loạn khí sắc - Mood ( affective) disorders.",
+      "model_sha256": "84c740d64b4fcbeb2b909b161fc84fef35671d2b9ca2d9399ae35a8a1005b48e",
+      "report_group_code": "F30-F39"
+    },
+    {
+      "disease_group_id": "117",
+      "disease_name": "Loạn thần kinh, rối loạn gắn liền với các yếu tố stress và các rối loạn thuộc thân thể - Neurotic, sterss - related and somatoform disorders",
+      "model_sha256": "fb4ed175d2e66161f61f5d818048679d521d845990d3400a4bb0f5f0875344a3",
+      "report_group_code": "F40-F48"
+    },
+    {
+      "disease_group_id": "118",
+      "disease_name": "Chậm phát triển tâm thần - Mental retardation",
+      "model_sha256": "10a9d4b6119fad7024ba46343da5b680cb209344ec8aaae8931566ea600c0f4e",
+      "report_group_code": "F70-F79"
+    },
+    {
+      "disease_group_id": "119",
+      "disease_name": "Rối loạn tâm thần và nhân cách khác - Other mental and behavioural disorders",
+      "model_sha256": "d837ee309f15132f2ce5124f0359dd32d850b0201aed68c7d4886e4adc2a5c73",
+      "report_group_code": "F04-F09,F50-F69,F80-F99"
+    },
+    {
+      "disease_group_id": "120",
+      "disease_name": "Viêm hệ thần kinh trung ương - Inflamatory diseases of the central nervous system",
+      "model_sha256": "88622a44a13a38fbad26d831932a91336c9864f8a44a6edd602c5f064ece54d2",
+      "report_group_code": "G00-G09"
+    },
+    {
+      "disease_group_id": "123",
+      "disease_name": "Xơ cứng nhiều nơi - Multiple sclerosis",
+      "model_sha256": "6c896469067f27c9340f00c96fb8e1e7e58f7e88ed59fec0f647d4f57950616b",
+      "report_group_code": "G35"
+    },
+    {
+      "disease_group_id": "124",
+      "disease_name": "Động kinh - Epilepsy",
+      "model_sha256": "f36d52c5e6116f952d88bac0983d6391df8b156a332f5b7f8d8e35b95cc8cf21",
+      "report_group_code": "G40-G41"
+    },
+    {
+      "disease_group_id": "125",
+      "disease_name": "Đau nửa đầu và các hội chứng đau đầu khác - Migraine and other headache syndromes.",
+      "model_sha256": "ae5adbbf14fe21d8f9015eefa5abed4d8d81f92a57cc434dc54f6b6d3c07ba6e",
+      "report_group_code": "G43-G44"
+    },
+    {
+      "disease_group_id": "126",
+      "disease_name": "Cơn thiếu máu não thoáng qua và các hội chứng tương tự - Transient cerebral ischaemic attacks and related syndromes",
+      "model_sha256": "bf417a2ff752f5fd5266ba71a7ada90d73fd35594b5388d9488232726bffd8b7",
+      "report_group_code": "G45"
+    },
+    {
+      "disease_group_id": "127",
+      "disease_name": "Tổn thương thần kinh, rễ và đám rối thần kinh - Nerve, nerve root and plexus disorders",
+      "model_sha256": "ab16122899abe92813c0a2fe291c4e7e6445a2675415d1c55aae973b772d9e79",
+      "report_group_code": "G50-G59"
+    },
+    {
+      "disease_group_id": "128",
+      "disease_name": "Liệt não, hội chứng liệt khác - Cerebral palsy and other paralytic syndromes",
+      "model_sha256": "68b60bdf78758f721653a0499cf4953e86a2323b0bcc1a153c1b8073269f5460",
+      "report_group_code": "G80-G83"
+    },
+    {
+      "disease_group_id": "129",
+      "disease_name": "Bệnh khác của hệ thần kinh - Other diseases of the nervous system",
+      "model_sha256": "8a0724567f982059af42bcf89b3d18a4b4297836ffa3120a024ec2efe171cfb7",
+      "report_group_code": "G10-G14,G21-G26,G31-G32,G36-G37,G46-G47,G60-G73,G90-G99"
+    },
+    {
+      "disease_group_id": "130",
+      "disease_name": "Viêm mi mắt - Inflammation of eyelid",
+      "model_sha256": "d6ec618c92dcc016443010e7d40d7ac77bc285151fe45bd4145080d9d307589b",
+      "report_group_code": "H00-H01"
+    },
+    {
+      "disease_group_id": "131",
+      "disease_name": "Viêm kết mạc, tổn thương khác của kết mạc - Conjunctivitis and other disoders of conjunctiva",
+      "model_sha256": "83f75033590c4c2ad157eef06dba2aaf523eb169eddc1b64549b9730af55ee74",
+      "report_group_code": "H10-H13"
+    },
+    {
+      "disease_group_id": "132",
+      "disease_name": "Viêm giác mạc, tổn thương khác của củng mạc và giác mạc - Keratitis and other disorders of sclera and cornea.",
+      "model_sha256": "9af35ce1a69b263a6c48d907adbd2c8bd0190947b13844a5a479cc590672c188",
+      "report_group_code": "H15-H22"
+    },
+    {
+      "disease_group_id": "135",
+      "disease_name": "Glôcôm - Glaucoma",
+      "model_sha256": "2d6746b24c1fa8be47cce1c5b046df92cd386f1c885a761636ab3300ec1e61be",
+      "report_group_code": "H40-H42"
+    },
+    {
+      "disease_group_id": "136",
+      "disease_name": "Lác mắt - Strabismus",
+      "model_sha256": "8d45a55ed8212a37969649dc67bc269fdfa006f28e29cd6cfb9cf2140d09eb33",
+      "report_group_code": "H49-H50"
+    },
+    {
+      "disease_group_id": "137",
+      "disease_name": "Tật khúc xạ, các rối loạn điều tiết - Disorders of refraction and accomodation",
+      "model_sha256": "8ed2768d5416694da0a2cee20d709cee5ecd08b7cfcc4b5dc1ca2f8c54d1ee86",
+      "report_group_code": "H52"
+    },
+    {
+      "disease_group_id": "139",
+      "disease_name": "Các bệnh khác của mắt và phần phụ mắt - Other diseases of the eye and adnexa",
+      "model_sha256": "520fbb8413a2093094d7c9723929df6930ae7f21bf266ef7b4e44f30e9639a43",
+      "report_group_code": "H30-H32,H34-H36,H43-H48,H51,H53-H55,H57-H59"
+    },
+    {
+      "disease_group_id": "140",
+      "disease_name": "Viêm tai giữa, bệnh khác của tai giữa và xương chũm - Otitis media and other disorders of middle ear and mastoid",
+      "model_sha256": "f77b0d6ba795aac527b5b08b2615460f01cb30cc1c6c5915a5fd8fdcc1bd48a5",
+      "report_group_code": "H65-H75"
+    },
+    {
+      "disease_group_id": "141",
+      "disease_name": "Mất thính giác - Hearing loss",
+      "model_sha256": "a2b549340fd98c0c98d458f27c58d2a0702cafd528eafcf496616f0d43b873d3",
+      "report_group_code": "H90-H91"
+    },
+    {
+      "disease_group_id": "142",
+      "disease_name": "Bệnh khác của tai và xương chũm - Other diseases of the ear and mastoid process",
+      "model_sha256": "08cb042706a10769141e79d69923199b89c1eb5c7d2eefc174b48b5b45a0eb3b",
+      "report_group_code": "H60-H62,H80-H83,H92-H95"
+    },
+    {
+      "disease_group_id": "143",
+      "disease_name": "Thấp khớp cấp - Acute rheumatic heart disease",
+      "model_sha256": "0f9cf83288544a27739b041528da5b97a69c74b5644c6aaefc28e28f4046ad3a",
+      "report_group_code": "I00-I02"
+    },
+    {
+      "disease_group_id": "144",
+      "disease_name": "Bệnh thấp tim mãn - Chronic rheumatic disease",
+      "model_sha256": "6e12f5d3979f8ef41cb6bed3afcef54808b9590296c6551c26912d64393e01ce",
+      "report_group_code": "I05-I09"
+    },
+    {
+      "disease_group_id": "145",
+      "disease_name": "Tăng huyết áp nguyên phát - Essential (primary) hypertension",
+      "model_sha256": "2adadebad819f8d59ee66141f8bbd45792bb627999c6e8f6bb29a2a1e0cc1eae",
+      "report_group_code": "I10"
+    },
+    {
+      "disease_group_id": "146",
+      "disease_name": "Bệnh tăng huyết áp khác - Other hypertensive diseases",
+      "model_sha256": "a0e2c2b44b23fbfc36c3a2487ef9ca3812d285455463bc3e3acde96d54a43635",
+      "report_group_code": "I11-I15"
+    },
+    {
+      "disease_group_id": "148",
+      "disease_name": "Bệnh tim thiếu máu cục bộ khác - Other ischaemic heart diseases",
+      "model_sha256": "dcf7186f3f6ca714ca95f55de14a81bbc644e695a4ec75320203ea3e9b5e74de",
+      "report_group_code": "I20,I23-I25"
+    },
+    {
+      "disease_group_id": "150",
+      "disease_name": "Rối loạn dẫn truyền và loạn nhịp tim - Conduction disorders and cardiac arrhythymias",
+      "model_sha256": "fde7accb284ca4a6e89bf9b003277210bd9e632b4a0984e3efbec9ad92375449",
+      "report_group_code": "I44-I49"
+    },
+    {
+      "disease_group_id": "151",
+      "disease_name": "Suy tim - Heart failure",
+      "model_sha256": "8540b0592a6b68f8da62aca7438db541e70cc47196e1b2b43b84c9af491d085e",
+      "report_group_code": "I50"
+    },
+    {
+      "disease_group_id": "152",
+      "disease_name": "Bệnh tim khác - Other heart diseases",
+      "model_sha256": "0b8758da1d2b5f3f2826ecab2cd20d4a227d6f45ebbfc895837bba4dd0c88428",
+      "report_group_code": "I27-I43,I51-I52"
+    },
+    {
+      "disease_group_id": "153",
+      "disease_name": "Chảy máu não - Intracerebral haemorrhage",
+      "model_sha256": "97b44b67532225107b5e81af058b7a1e0e23d6cea8b227b83217b71d0e828570",
+      "report_group_code": "I60-I62"
+    },
+    {
+      "disease_group_id": "154",
+      "disease_name": "Nhồi máu não - Cerebral infarction",
+      "model_sha256": "542ad89646e02843613805276f7871724544e579187c1deaa468fdd79abff1fe",
+      "report_group_code": "I63"
+    },
+    {
+      "disease_group_id": "155",
+      "disease_name": "Tai biến mạch máu não, không xác định rõ chảy máu hoặc do nhồi máu - Stroke, not specified as haemorrhage or infarction",
+      "model_sha256": "3c9773d7047ba54e64c38228d2724ed66b260c88ba525757cdf2df8eddd2dc66",
+      "report_group_code": "I64"
+    },
+    {
+      "disease_group_id": "156",
+      "disease_name": "Bệnh mạch máu não khác - Other cerebrovascular diseases",
+      "model_sha256": "588b326e116a0c1598835ed956018234c965e49e9efc2f76d2e3664d4c94070e",
+      "report_group_code": "I65-I69"
+    },
+    {
+      "disease_group_id": "159",
+      "disease_name": "Nghẽn và huyết khối động mạch - Arterial embolism and thrombosis",
+      "model_sha256": "1b8644193241d801a9e0522a48b6d4d4ef3b8ecd6bdf04f8478ef8d10a34ed6e",
+      "report_group_code": "I74"
+    },
+    {
+      "disease_group_id": "160",
+      "disease_name": "Bệnh khác của động mạch, tiểu động mạch và mao mạch - Other diseases of arteries, arterioles and capillaries",
+      "model_sha256": "3c2e5ff390793163170c8e638b1549c1c9e08a34b073227b9c721c1b56982b11",
+      "report_group_code": "I71-I72"
+    },
+    {
+      "disease_group_id": "161",
+      "disease_name": "Viêm tĩnh mạch, viêm tĩnh mạch huyết khối, nghẽn mạch và huyết khối tĩnh mạch - Phlebitis, thrombophlebitis,venous embolism and thrombosis",
+      "model_sha256": "f52d9f1069e931525d0c5b07b18b9b08b615665f9d2e6000172777855f43abd1",
+      "report_group_code": "I80-I82"
+    },
+    {
+      "disease_group_id": "164",
+      "disease_name": "Các bệnh khác của bộ máy tuần hoàn - Other diseases of the circulatory system",
+      "model_sha256": "04637e6ff5de0a45d449c81b591adec4c5263c77a00ef286530358d7fbb28647",
+      "report_group_code": "I85-I99, I77-I79,I95-I99"
+    },
+    {
+      "disease_group_id": "165",
+      "disease_name": "Viêm họng và viêm amidan cấp - Acute pharyngitis and acute tonsillitis",
+      "model_sha256": "9b9537986b3ca443aab703f6818e27b9518006d89e3642edeab27f2966fb806f",
+      "report_group_code": "J02-J03"
+    },
+    {
+      "disease_group_id": "166",
+      "disease_name": "Viêm thanh, khí quản cấp - Acute laryngitis and tracheitis",
+      "model_sha256": "3fa937f88e3d15b480ee92e51496753aab8fe9e6412c42755590ed0b57c3ea82",
+      "report_group_code": "J04"
+    },
+    {
+      "disease_group_id": "167",
+      "disease_name": "Viêm cấp đường hô hấp trên khác - Other acute upper respiratory infections",
+      "model_sha256": "04b65194bd9bd7ab9d6812af5312273bd3e7ff1125ad88567b226558dc0f7161",
+      "report_group_code": "J00-J01,J05-J06"
+    },
+    {
+      "disease_group_id": "168",
+      "disease_name": "Cúm - Influenza",
+      "model_sha256": "042340fc737e4b8bc277bdf043e0e61e7f2ce63143eb5493923c973b24501f81",
+      "report_group_code": "J09-J11"
+    },
+    {
+      "disease_group_id": "169",
+      "disease_name": "Các bệnh viêm phổi - Pneumonia",
+      "model_sha256": "425dbf3721dba6dca7178f0c2cdde8fccc7122d3194002ba69db1915648beeb6",
+      "report_group_code": "J12-J18"
+    },
+    {
+      "disease_group_id": "170",
+      "disease_name": "Viêm phế quản và viêm tiểu phế quản cấp - Acute bronchitis and acute bronchiolitis",
+      "model_sha256": "baa8981d5da28efc2b1b637a68651890cf14e87e9430775f57a66117deb1c4be",
+      "report_group_code": "J20-J21"
+    },
+    {
+      "disease_group_id": "171",
+      "disease_name": "Viêm xoang mạn tính - Chronic sinusitis",
+      "model_sha256": "67424d4022bf8536ae00c82e4746365509478dbf9e045b6398ca23b3ea8428de",
+      "report_group_code": "J32"
+    },
+    {
+      "disease_group_id": "172",
+      "disease_name": "Bệnh của mũi và các xoang phụ của mũi - Other diseases of nose and nasal sinuses",
+      "model_sha256": "e63ab0c3680ad7a39cffd592f15094ee264d26497eafb20057ab8118ad7987ac",
+      "report_group_code": "J30-J31,J33-J34"
+    },
+    {
+      "disease_group_id": "173",
+      "disease_name": "Bệnh mạn tính của amidan và của VA - Chronic diseases of tonsils and adenoids",
+      "model_sha256": "cab5755d7602ad6a6c2dcb2d8577e28bec0960737dcf3f265269a7c709959171",
+      "report_group_code": "J35"
+    },
+    {
+      "disease_group_id": "174",
+      "disease_name": "Bệnh khác đường hô hấp trên - Other diseases of upper respiratory tract",
+      "model_sha256": "72b0e0131055bdf7e72ab36f7bac0012939074dec5e9d52a3757087a85c81a20",
+      "report_group_code": "J36-J39"
+    },
+    {
+      "disease_group_id": "175",
+      "disease_name": "Viêm phế quản tràn khí và các bệnh phổi tắc nghẽn mạn tính - Bronchitis, emphysema and other chronic obstructive diseases",
+      "model_sha256": "343213afc9e07188aad4c686d1b0c190db3b6752f90932e963613c00c0e6c3a9",
+      "report_group_code": "J40-J44"
+    },
+    {
+      "disease_group_id": "176",
+      "disease_name": "Hen - Asthma",
+      "model_sha256": "2bbc391eb56da109d06e71866da78b7920c861e01b7ea50566ea82adfd5920bb",
+      "report_group_code": "J45-J46"
+    },
+    {
+      "disease_group_id": "179",
+      "disease_name": "Bệnh khác của bộ máy hô hấp - Other diseases of respiratory system.",
+      "model_sha256": "602c6b654063cd4da418bce1deaf3acd8b45214ad91748871b954de92ca2e891",
+      "report_group_code": "J22,J61-J99"
+    },
+    {
+      "disease_group_id": "180",
+      "disease_name": "Sâu răng - Dental caries",
+      "model_sha256": "7dad5b02baaba21c31f7b587cbb4b135c30a8248406439309327ad9681236dda",
+      "report_group_code": "K02"
+    },
+    {
+      "disease_group_id": "181",
+      "disease_name": "Tổn thương khác liên quan đến răng và mô quanh răng - Other disorders of teeth and supporting structures",
+      "model_sha256": "e7d2cb70227d991e59e29863c33ae20410b51a51e179b9ddc4773b8ac14e573f",
+      "report_group_code": "K03-K08,K00-K01"
+    },
+    {
+      "disease_group_id": "182",
+      "disease_name": "Bệnh khác của khoang miệng, tuyến nước bọt và hàm - Other diseases of the oral cavity, salivary glands and jaws",
+      "model_sha256": "8216cacae5ce0c15b880a978683f6bd2f4add4937fcd63d070f7f783ccd336b6",
+      "report_group_code": "K09-K14"
+    },
+    {
+      "disease_group_id": "183",
+      "disease_name": "Loét dạ dày và tá tràng - Gastric and duodenal ulcer",
+      "model_sha256": "d9c429ea2a0f128c698bc1ca2922fae04e68599edbc647748e65f3e9022cf9d8",
+      "report_group_code": "K25-K27"
+    },
+    {
+      "disease_group_id": "184",
+      "disease_name": "Viêm dạ dày và tá tràng - Gastritis and duodenitis",
+      "model_sha256": "8889ce827f85fddcfab685dd95df3fe39d4917afe41f724d98b648aba1b896f3",
+      "report_group_code": "K29"
+    },
+    {
+      "disease_group_id": "185",
+      "disease_name": "Bệnh khác của thực quản, dạ dày và tá tràng - Other diseases of oesophagus, stomach, duodenum",
+      "model_sha256": "2e571582675305e2d5939486aa3678d0aa743e6d8526332361ff0374e4ecdd4d",
+      "report_group_code": "K20-K23,K28,K30-K31"
+    },
+    {
+      "disease_group_id": "186",
+      "disease_name": "Bệnh của ruột thừa - Diseases of appendix",
+      "model_sha256": "ebee126fe97052097aa15e56608ff7dc703fc755e361e61a4dc65c6d2c771cd5",
+      "report_group_code": "K35-K38"
+    },
+    {
+      "disease_group_id": "187",
+      "disease_name": "Thoát vị bẹn - Inguinal hernia",
+      "model_sha256": "9e325c8f058cfbca36d31a6cc4a25420315642f38313cc6f8183af6ce3b915a6",
+      "report_group_code": "K40"
+    },
+    {
+      "disease_group_id": "188",
+      "disease_name": "Các thoát vị khác - Other hernia",
+      "model_sha256": "55036941adc881ab7994240682369123da3400116e90bb6e4a21504a92dc3117",
+      "report_group_code": "K41-K46"
+    },
+    {
+      "disease_group_id": "189",
+      "disease_name": "Bệnh Crohn (viêm ruột non từng vùng) và viêm loét đại tràng - Crohn’s disease and ulcerative colitis",
+      "model_sha256": "a9a81037c55db52cd37f7633eef7ca64f751f2ee8abe98ee770980b4b282846d",
+      "report_group_code": "K50-K51"
+    },
+    {
+      "disease_group_id": "190",
+      "disease_name": "Tắc liệt ruột và tắc ruột không do thoát vị - Paralytic ileus, intestinal obstruction without hernia",
+      "model_sha256": "1598d5e981df7808b2ede2d7da2c2289f407a4b0dae229f06d5509fcdda1ac7e",
+      "report_group_code": "K56"
+    },
+    {
+      "disease_group_id": "191",
+      "disease_name": "Bệnh túi thừa của ruột non - Diverticular disease of intestine",
+      "model_sha256": "a1e629b05502883ed7569ddb20e9e283a0702a4738949ffd9a7177bd5646f557",
+      "report_group_code": "K57"
+    },
+    {
+      "disease_group_id": "192",
+      "disease_name": "Bệnh khác của ruột non và màng bụng - Other diseases of intestine peritoneum",
+      "model_sha256": "dcb212560a9c04278f924d6e17b897bd5f6ffd43c04230257a7b517453977a14",
+      "report_group_code": "K52-K55,K58-K67"
+    },
+    {
+      "disease_group_id": "194",
+      "disease_name": "Các bệnh khác của gan - Other diseases of liver",
+      "model_sha256": "d7cd29a403e370550a2f0c592f63723b0f44ddfb0c432cbb86d1d61c569bb7de",
+      "report_group_code": "K71-K77"
+    },
+    {
+      "disease_group_id": "195",
+      "disease_name": "Sỏi mật và viêm túi mật - Cholelithiasis and cholecystitis",
+      "model_sha256": "c62989861cd85ac8ed744b7239a07f730ec604616a683c902b6f46f2e01d1ba6",
+      "report_group_code": "K80-K81"
+    },
+    {
+      "disease_group_id": "196",
+      "disease_name": "Viêm tuỵ cấp và bệnh khác của tuỵ - Acute pancreatitis and other diseases of pancreas",
+      "model_sha256": "159797cc1bc31e5cad2038ad1cbdb32b4c5355092ca6fa67d0ee87885cce9e98",
+      "report_group_code": "K85-K86"
+    },
+    {
+      "disease_group_id": "197",
+      "disease_name": "Bệnh khác của bộ máy tiêu hoá - Other diseases of the digestive system",
+      "model_sha256": "a4c665b4c1fcd3cb3ad939ab99bed6c4d1e69b331b6702fab2c7358ee34b6ebf",
+      "report_group_code": "K87-K93,K82-K83"
+    },
+    {
+      "disease_group_id": "198",
+      "disease_name": "Bệnh nhiễm khuẩn da và mô tế bào dưới da - Infections of skin and subcutaneous tissue",
+      "model_sha256": "613489666d238b265b47cae3d959b682bc2a0a11817cb2f3f03e26dd753f7f27",
+      "report_group_code": "L00-L08"
+    },
+    {
+      "disease_group_id": "199",
+      "disease_name": "Bệnh khác của da và mô tế bào dưới da - Other diseases of skin and subcutaneous tissue",
+      "model_sha256": "47a12b13cf8eca80cdaec38f20e1720f04843a076d9b0d3580ffa8d35d10f3d5",
+      "report_group_code": "L10-L99"
+    },
+    {
+      "disease_group_id": "200",
+      "disease_name": "Viêm khớp dạng thấp và viêm khớp khác - Rheumatoid arthritis, other inflamatory polyarthropaties",
+      "model_sha256": "9b2221fec3e0556a21145b5ad59f1ed179061b55611d0af5f17fb295bc22f789",
+      "report_group_code": "M05-M14"
+    },
+    {
+      "disease_group_id": "201",
+      "disease_name": "Bệnh thoái hoá khớp - Arthrosis",
+      "model_sha256": "6b1b552453af8b2bf0a9e929973c80b58f070af1a43963fcc59dbcba054fe332",
+      "report_group_code": "M15-M19"
+    },
+    {
+      "disease_group_id": "202",
+      "disease_name": "Biến dạng các chi mắc phải - Accquired deformities of limbs",
+      "model_sha256": "d1d12017b21cc20ee994c49719301ee834b281867eca5b82870a17bad8da1b11",
+      "report_group_code": "M20-M21"
+    },
+    {
+      "disease_group_id": "203",
+      "disease_name": "Bệnh khác của khớp - Other joint disorders",
+      "model_sha256": "5f1e578e04fe8da7d646136102ddb45ab0df5f37a869b16973026e8fff463273",
+      "report_group_code": "M00-M03,M22-M25"
+    },
+    {
+      "disease_group_id": "204",
+      "disease_name": "Bệnh của hệ thống tổ chức liên kết - Systematic connective tissue disorders",
+      "model_sha256": "1182e4a9822aabab2e5f95c26142f6f64a38a378a4ec7fa000b7c02b37b1ab70",
+      "report_group_code": "M30-M36"
+    },
+    {
+      "disease_group_id": "205",
+      "disease_name": "Trật đốt sống cổ và các đốt sống khác - Cervical and other interverbral disc disorders",
+      "model_sha256": "5182eb0b3a6612b24b153bb01e1902c68d55c35c5eeac394d679f6e78b94b02e",
+      "report_group_code": "M50-M51"
+    },
+    {
+      "disease_group_id": "206",
+      "disease_name": "Bệnh khác của cột sống - Other dorsopathies",
+      "model_sha256": "df7620f3d40f418472452bef8afb539cabf7b055641762102f6ede61415e7761",
+      "report_group_code": "M40-M49,M53-M54"
+    },
+    {
+      "disease_group_id": "207",
+      "disease_name": "Tổn thương các mô mềm - Soft tissue disorders",
+      "model_sha256": "1609bf562bfa29d00ae5ba9e21664e20f059cd64b9069ec22f7585e15c3a097f",
+      "report_group_code": "M60-M79"
+    },
+    {
+      "disease_group_id": "208",
+      "disease_name": "Di tật về mật độ và cấu trúc của xương - Disorders of bone density and structure",
+      "model_sha256": "b6dddf3b339f9b133a7aea9b817ecba3db266574399e0f473871365c98cbb6a4",
+      "report_group_code": "M80-M85"
+    },
+    {
+      "disease_group_id": "209",
+      "disease_name": "Viêm xương tuỷ - Osteomyelitis",
+      "model_sha256": "ade46abdac7b0823af463e242ff89990615da34f762792ec67074447b13a91b9",
+      "report_group_code": "M86"
+    },
+    {
+      "disease_group_id": "210",
+      "disease_name": "Bệnh khác của hệ xương khớp, cơ và mô liên kết - Other diseases of the musculo-skeletal system and connective tissue",
+      "model_sha256": "c2e6c6e14836ea3cb667e9333fa310fce89d6137ed56f415c4fe90ffa7f4fa0c",
+      "report_group_code": "M87-M99"
+    },
+    {
+      "disease_group_id": "211",
+      "disease_name": "Hội chứng viêm thận cấp và tiến triển nhanh - Acute and rapidly prograssive nephritis syndromes",
+      "model_sha256": "11d526354c0c9433fc83bd8ebdc5e3970c6fc6f45d30be1d40b916bf1b30d9ab",
+      "report_group_code": "N00-N01"
+    },
+    {
+      "disease_group_id": "212",
+      "disease_name": "Bệnh cầu thận khác - Other glomerular diseases",
+      "model_sha256": "273abbfab40e2436958d07ea6d517d621f6f5cbedc1ed21c1bcf3a86652a699d",
+      "report_group_code": "N02-N08"
+    },
+    {
+      "disease_group_id": "213",
+      "disease_name": "Bệnh ống thận kẽ - Renal tubulo-interstitial diseases",
+      "model_sha256": "119c91b43f10fba51fb020e2f4d1180e3f5a5a85bcfc74550f73121c6ec50ee2",
+      "report_group_code": "N10-N16"
+    },
+    {
+      "disease_group_id": "214",
+      "disease_name": "Suy thận - Renal failure",
+      "model_sha256": "ab0078f7e389592a5b634ff64461a7e1587b90ff72a70fcbd5efd96566ca6b73",
+      "report_group_code": "N17-N19"
+    },
+    {
+      "disease_group_id": "215",
+      "disease_name": "Sỏi tiết niệu - Urolithiasis",
+      "model_sha256": "6128f43b5b8ca5d26886f36361d1391083792765b8f930e6e6d7bf3ae32c9620",
+      "report_group_code": "N20-N23"
+    },
+    {
+      "disease_group_id": "216",
+      "disease_name": "Viêm bàng quang - Cystitis",
+      "model_sha256": "0514731bcbb1a8db591ff83529429e49a7c3526e54ecf36385fed4572c67d0cb",
+      "report_group_code": "N30"
+    },
+    {
+      "disease_group_id": "217",
+      "disease_name": "Bệnh khác của bộ máy tiết niệu - Other diseases of the urnary system",
+      "model_sha256": "3d331e751b86111b3b435f463101f250103969e1dbd8402071c1a40a19b1448c",
+      "report_group_code": "N25-N29,N31-N39"
+    },
+    {
+      "disease_group_id": "218",
+      "disease_name": "Quá sản tuyến tiền liệt - Hyperplasia of prostate",
+      "model_sha256": "3d8a22bf731c412ecd75342b2cc7cab1412462cbd49fbca70f78c6fe343a6ddb",
+      "report_group_code": "N40"
+    },
+    {
+      "disease_group_id": "220",
+      "disease_name": "Tràn dịch tinh mạc, u nang tinh dịch - Hydrocele and spermatocele",
+      "model_sha256": "235a5ccd91e38bbf6ef86517da5003638450a10b9700b1913026f7f289d7fc7b",
+      "report_group_code": "N43"
+    },
+    {
+      "disease_group_id": "221",
+      "disease_name": "Thừa bao qui đầu, hẹp và nghẹt bao qui đầu - Redundant prepuce, phimosis and paraphimosis",
+      "model_sha256": "ab8ad4d0e73b68ed9f396c302aec1543032b9ec0e092824ef0563a77f37d357d",
+      "report_group_code": "N47"
+    },
+    {
+      "disease_group_id": "222",
+      "disease_name": "Bệnh khác của cơ quan sinh dục nam - Other diseases of male genital organs",
+      "model_sha256": "a93debb57cff3b55fdcd0592ea6b0771420a46a2a5807f942e1f40850172ce82",
+      "report_group_code": "N44-N46,N48,N49-N51"
+    },
+    {
+      "disease_group_id": "223",
+      "disease_name": "Tổn thương của vú - Disorders of breast",
+      "model_sha256": "ff6a5780e381042877867f77f6cffcb4704aa1c861d96c5d227945a8df285157",
+      "report_group_code": "N60-N64"
+    },
+    {
+      "disease_group_id": "224",
+      "disease_name": "Viêm vòi trứng và viêm buồng trứng - Salpingitis and oophoritis",
+      "model_sha256": "15c87edd2b95fdbc5017591a1fbb49bcb90f2de33c41e0fb1b416035aba8afd8",
+      "report_group_code": "N70"
+    },
+    {
+      "disease_group_id": "226",
+      "disease_name": "Tổn thương viêm khác của các cơ quan khung chậu nữ - Other inflamatory diseases of female pelvic organs",
+      "model_sha256": "09edd000ee05fc0bbbdf9b43a47e0b396baf43d06fec041bcd1f29a65be8704b",
+      "report_group_code": "N71,N73-N77"
+    },
+    {
+      "disease_group_id": "229",
+      "disease_name": "Tổn thương không viêm của buồng trứng, vòi fallope và dây chằng rộng - Noinflammatory disorders of ovary, fallopian tube and broad ligament",
+      "model_sha256": "a3ecfafeafdc870cbf66ce6c765c3dc591a343f702d604794d447b1cd8aa5580",
+      "report_group_code": "N83"
+    },
+    {
+      "disease_group_id": "230",
+      "disease_name": "Rối loạn kinh nguyệt - Disorders of menstruation",
+      "model_sha256": "33ad844215d8e7654beb3afdf7204dbe7f3acc66cb8be56cf51c57a3e9ff40d4",
+      "report_group_code": "N91-N92"
+    },
+    {
+      "disease_group_id": "233",
+      "disease_name": "Bệnh khác của bộ máy sinh dục tiết niệu - Other disorders of genitourinary tract",
+      "model_sha256": "4c2fe2e3a1c7af801eda7ff81a64d51d73070df57a2355e55c7070563f94f966",
+      "report_group_code": "N82,N84-N90,N93-N94,N96,N98-N99"
+    },
+    {
+      "disease_group_id": "242",
+      "disease_name": "Các biến chứng khác của chửa đẻ - Other complications pregnancy and delivery",
+      "model_sha256": "4adb93db276b913b966a229383320580dfc63d28281128120b6c34946c05d634",
+      "report_group_code": "O20-O29,O60-O63,O67-O71,O73-O75,O81-O84"
+    },
+    {
+      "disease_group_id": "245",
+      "disease_name": "Bệnh lí thai nhi và sơ sinh do biến chứng thai nghén, chửa, đẻ - Fetus and newborn affected by maternal factors and by complications of pregnancy, labour and delivery",
+      "model_sha256": "cd6c98c8c46853008c79fe8a39aadb54f1df37c43f90b8696d4271d5906ce7ff",
+      "report_group_code": "P00-P04"
+    },
+    {
+      "disease_group_id": "246",
+      "disease_name": "Thai chậm phát triển, suy dinh dưỡng, rối loạn gắn liền với thai nghén và cân nặng không đủ khi sinh - Slow fetal growth, fetal malnutrition and disorders related to short gestation and low birth weight",
+      "model_sha256": "f43753e3b4b3d11a047c6bbb38b523bc84bf199940d98764c520eedca6bd338c",
+      "report_group_code": "P05-P07"
+    },
+    {
+      "disease_group_id": "247",
+      "disease_name": "Các chấn thương sản khoa - Birth trauma",
+      "model_sha256": "00794eeee6625a8700c787f043382b3aa49a525e7ff224ecce6e229b25447393",
+      "report_group_code": "P10-P15"
+    },
+    {
+      "disease_group_id": "249",
+      "disease_name": "Các tổn thương hô hấp đặc hiệu khác của thời kỳ chu sinh - Other respiratory disorders originating in the perinatal period",
+      "model_sha256": "ca4db5aec369b46b289536da15db8336d9d06087558231dc65ba8fcfdb4a21bf",
+      "report_group_code": "P22-P28"
+    },
+    {
+      "disease_group_id": "250",
+      "disease_name": "Nhiễm khuẩn và kí sinh vật bẩm sinh - Congenital infectious and parasitic diseases",
+      "model_sha256": "fab60e8d004381f74dba02ea5d2003d749e12706857ed15ce795cc687c6bf6ee",
+      "report_group_code": "P35-P37"
+    },
+    {
+      "disease_group_id": "251",
+      "disease_name": "Nhiễm khuẩn đặc hiệu khác thời kỳ chu sinh - Other infectious specific to the perinatal period",
+      "model_sha256": "37e424a29008240fccac00e55ac12a52e0c0116364c7251b98f930350404e472",
+      "report_group_code": "P38-P39"
+    },
+    {
+      "disease_group_id": "253",
+      "disease_name": "Tổn thương khác có nguồn gốc trong thời kỳ chu sinh - Other conditions originating in the perinatal period",
+      "model_sha256": "9a691207694c19d94837115e26ec5b7bf4aa384bb75928fea85685956baa1bb8",
+      "report_group_code": "P08,P29,P50-P54,P56-P96"
+    },
+    {
+      "disease_group_id": "254",
+      "disease_name": "Gai đôi cột sống - Spina bifida",
+      "model_sha256": "ef4541580960492eb44a6d4547a698708749c2f478fa2fcc18b9be05174aefba",
+      "report_group_code": "Q05"
+    },
+    {
+      "disease_group_id": "255",
+      "disease_name": "Dị tật bẩm sinh khác của hệ thần kinh - Other congenital malforma",
+      "model_sha256": "00be4f12934ab718025d0975eb4fd42862433ba7e78ba7c0383be9dae94dbedb",
+      "report_group_code": "Q00-Q04,Q06-Q07"
+    },
+    {
+      "disease_group_id": "256",
+      "disease_name": "Dị tật bẩm sinh khác của bộ máy tuần hoàn - Congenital malfor-mation of the circulatory system",
+      "model_sha256": "97d9af2bc9cb04ea1c62be2b550cd5d020285df2be0242b62d8232dba84946e9",
+      "report_group_code": "Q20-Q28"
+    },
+    {
+      "disease_group_id": "257",
+      "disease_name": "Sứt môi và hở hàm ếch - Cleft lip and cleft palate",
+      "model_sha256": "23b88699dd064e2d62c6422c9ddb2f6208bdfb3ef086bf89c9ba5ab302c8eb36",
+      "report_group_code": "Q35-Q37"
+    },
+    {
+      "disease_group_id": "258",
+      "disease_name": "Không có, tịt hoặc hẹp ruột non - Absence, atresia and stenosis of small intestine",
+      "model_sha256": "914a1ee6cb24562ce92d87f7efc5a57eb9c745a4050382b201b12385f0e55884",
+      "report_group_code": "Q41"
+    },
+    {
+      "disease_group_id": "259",
+      "disease_name": "Dị tật bẩm sinh khác của bộ máy sinh dục tiết niệu - Other malformations of the genitourinary system",
+      "model_sha256": "a354e7f461240a65846e9b2bdefcff6efc9f9c62066c39064aaad0d32e13bc5e",
+      "report_group_code": "Q38-Q40,Q42-Q45"
+    },
+    {
+      "disease_group_id": "260",
+      "disease_name": "Tinh hoàn lạc chỗ - Undescended testicle",
+      "model_sha256": "69402f07300007ed477ff2437555340d5fedcbe69d51a95aa9f1f5ab6d2c28ca",
+      "report_group_code": "Q53"
+    },
+    {
+      "disease_group_id": "261",
+      "disease_name": "Dị dạng bẩm sinh của bộ máy sinh dục tiết niệu - Congenital malformations of genital organs",
+      "model_sha256": "e7a957db78bd16a01666a22edcf48ce1b3de491ac68724a13546b6863697acce",
+      "report_group_code": "Q50-Q52,Q54-Q64"
+    },
+    {
+      "disease_group_id": "262",
+      "disease_name": "Dị dạng bẩm sinh hông - Congenital deformities of hip",
+      "model_sha256": "0108123b9f033de5e848100738f3911ebce6181a43b9baf4aa393c1ea3f5ad83",
+      "report_group_code": "Q65"
+    },
+    {
+      "disease_group_id": "263",
+      "disease_name": "Dị dạng bẩm sinh bàn chân - Congenital deformities of feet",
+      "model_sha256": "246b9d178c0c710a38e50c334d065849d0d7e56a3b8d6aff8653cdfd5bcaa3b4",
+      "report_group_code": "Q66"
+    },
+    {
+      "disease_group_id": "264",
+      "disease_name": "Dị dạng bẩm sinh khác của hệ xương và cơ - Other congenital malformations and deformations of the musculo skeletal system",
+      "model_sha256": "fd8c2129c4033b39bf4694b116577bdca234ec380440a3eb5f264c749330694f",
+      "report_group_code": "Q67-Q79"
+    },
+    {
+      "disease_group_id": "265",
+      "disease_name": "Dị dạng bẩm sinh khác - Other congenital malformations",
+      "model_sha256": "bd142e5d890e7a5b22927b5be7c94d0821b59da5c9a6c3f1c3428d2a7e4a928c",
+      "report_group_code": "Q10-Q18,Q30-Q34,Q80-Q89"
+    },
+    {
+      "disease_group_id": "266",
+      "disease_name": "Dị thường nhiễm sắc thể, chưa xếp ở chỗ khác - Chromosomal abnormalities, not elsewhere sclassified",
+      "model_sha256": "005d9f9dde5cc235cbcfac4e5f29bf0360a9e1c825f0ed38402d20df0c12ae63",
+      "report_group_code": "Q90-Q99"
+    },
+    {
+      "disease_group_id": "267",
+      "disease_name": "Đau bụng và khung chậu - Abdominal and pelvic pain",
+      "model_sha256": "cbaf2de8c2da5f18022b5393afcbfd395cd508316ab64a4f3db7b040f000012c",
+      "report_group_code": "R10"
+    },
+    {
+      "disease_group_id": "268",
+      "disease_name": "Sốt không rõ nguyên nhân - Fever of unknown origin",
+      "model_sha256": "91255767b7704cca7aef66fd990f7f17517bbbe2b643aed254c07b8332803555",
+      "report_group_code": "R50"
+    },
+    {
+      "disease_group_id": "270",
+      "disease_name": "Các triệu chứng, dấu hiệu và kết quả bất thường về khám lâm sàng và xét nghiệm khác, chưa xếp ở chỗ khác - Other symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",
+      "model_sha256": "8410b2aedcb3b37d37873ff1aefe5414d489575176ad759a4f27db095066985f",
+      "report_group_code": "R00-R09,R11-R49,R51-R53,R55-R99"
+    },
+    {
+      "disease_group_id": "271",
+      "disease_name": "Vỡ xương sọ và các xương mặt - Fracture of skull and facial bones",
+      "model_sha256": "c968c9424662130f85fc79ac2b8bbe7cb4db13306daa4d133be6a668f3a9d269",
+      "report_group_code": "S02"
+    },
+    {
+      "disease_group_id": "272",
+      "disease_name": "Gãy xương cổ, ngực, khung chậu - Fracture of neck, thorax or pelvis.",
+      "model_sha256": "6d5713990924d7d5ea5d846c71bee8f409da84e20d0b86da648c0c5e4342db73",
+      "report_group_code": "S12,S22,S32,T08"
+    },
+    {
+      "disease_group_id": "273",
+      "disease_name": "Gãy xương đùi - Fracture of femur",
+      "model_sha256": "4499c6e0a5d48e04197d4a0fde59b4411e7dba2591b033bcea54b73a6f7e4291",
+      "report_group_code": "S72"
+    },
+    {
+      "disease_group_id": "274",
+      "disease_name": "Gãy các phần khác của chi do lao động và giao thông - Fracture of other lim bones",
+      "model_sha256": "f7059a27b72b4e7d60bfa10ad8287d06797bbb488d0e26827fe8521309ad3232",
+      "report_group_code": "S42,S52,S62,S82,S92,T10,T12"
+    },
+    {
+      "disease_group_id": "276",
+      "disease_name": "Sai khớp, bong gân, tổn thương khu trú và ở nhiều vùng cơ thể - Dislocations, sprains and strains of specified and multiple body regions",
+      "model_sha256": "f2a161c3a964e1926e30a5e0f765b3d175c25de5954b9654257297e79efbca9b",
+      "report_group_code": "S03,S13,S23,S33,S43,S53,S63,S73,S83,S93,T03"
+    },
+    {
+      "disease_group_id": "277",
+      "disease_name": "Thương tổn do chấn thương ở mắt và hốc mắt - Injury of eye and orbit",
+      "model_sha256": "3e017a25a500e25b8e8dc5f666bad68cb6c244d549d0364c468f77dc201ec93e",
+      "report_group_code": "S05"
+    },
+    {
+      "disease_group_id": "278",
+      "disease_name": "Thương tổn do chấn thương trong sọ - Intracranial injury",
+      "model_sha256": "a611ca2733bfdf54658e2bd355c71740e5b88576b7d42c60885a87537bf9dd8e",
+      "report_group_code": "S06"
+    },
+    {
+      "disease_group_id": "279",
+      "disease_name": "Thương tổn do chấn thương các nội tạng khác - Injury of other internal organs",
+      "model_sha256": "203fec80dadbd151369c388b38cf10e16d58ff06e0773dd7ead01c2f429a6c65",
+      "report_group_code": "S26-S27,S36-S37"
+    },
+    {
+      "disease_group_id": "281",
+      "disease_name": "Các tổn thương khác do chấn thương xác định và ở nhiều nơi - Other injuries of specified, unspecified and multiple body regions",
+      "model_sha256": "51680b62effd836f89433b83ae6f9c989a9176cd3a2b5f602e06b88d40c8e698",
+      "report_group_code": "S00-S01,S04,S09-S11,S14-S16,S19-S21,S24-S25,S29-S31,S34-S35,S39-S41,S44-S46,S49-S51,S54-S56,S59-S61,S64-S66,S69-S71,S74-S76,S79-S81,S84-S86,S89-S91,S94-S96,S99-T01,T06-T07,T09,T13-T14"
+    },
+    {
+      "disease_group_id": "282",
+      "disease_name": "Hậu quả do dị vật vào hốc tự nhiên - Effects of foreign body entert hrough natural orifice",
+      "model_sha256": "f6567280ee782823b84755cd33938e3409ba422e6873096f7fd6692ded7b8ef2",
+      "report_group_code": "T15-T19"
+    },
+    {
+      "disease_group_id": "283",
+      "disease_name": "Bỏng và sự ăn mòn - Burnss and corrosions",
+      "model_sha256": "70477bcb556e12f38108cb613778dde51bcdc1c22acda15c6b942ec2b346999f",
+      "report_group_code": "T20-T32"
+    },
+    {
+      "disease_group_id": "284",
+      "disease_name": "Nhiễm độc thuốc và các sinh phẩm - Poisoning by drugs and biological substances",
+      "model_sha256": "2f50399041317f75edb08677765e88caed7779389afa560f3557e1a2b224065a",
+      "report_group_code": "T36-T50"
+    },
+    {
+      "disease_group_id": "285",
+      "disease_name": "Tác hại của các chất có nguồn gốc chủ yếu không phải thuốc - Toxic effects of substances chiefly nonmedical as to source",
+      "model_sha256": "b0511ce826c63882acbe3c4ef8b1ce42794d765b1d92b49203ad9e3d99881237",
+      "report_group_code": "T51-T65"
+    },
+    {
+      "disease_group_id": "287",
+      "disease_name": "Hậu quả của các nguyên nhân bên ngoài khác và không xác định - Other and unspecified effects of external causes",
+      "model_sha256": "118d184ad6473144b54b8e7ee62ca809c4988b3718b409f626b40c859d7d1906",
+      "report_group_code": "T33-T35,T66-T73,T75-T78"
+    },
+    {
+      "disease_group_id": "288",
+      "disease_name": "Một số biến chứng sớm của chấn thương, của chăm sóc ngoại khoa và y học, chưa xếp ở nơi khác - Certain early complications of trauma and complications of surgical and medical care, not elsewhere classified",
+      "model_sha256": "4d2291e42b46f444bc7e753f46df6070a66d97b914e1c5fb4c86b60b4c91adde",
+      "report_group_code": "T79-T88"
+    },
+    {
+      "disease_group_id": "289",
+      "disease_name": "Di chứng, thương tổn do chấn thương, do ngộ độc và hậu quả khác do nguyên nhân bên ngoài - Sequalae of injuries, of poisoning and of other consequences of external causes",
+      "model_sha256": "de83573239b2765873301c50662ab6d72861b098758f59bfb56093704855371f",
+      "report_group_code": "T90-T98"
+    },
+    {
+      "disease_group_id": "290",
+      "disease_name": "Tai nạn giao thông - Transport accidént",
+      "model_sha256": "f759c216600f6bc94c8245e55219515728d19949d55bea49b901224f04793211",
+      "report_group_code": "V01-V99"
+    },
+    {
+      "disease_group_id": "291",
+      "disease_name": "Tai nạn do các nguyên nhân sức mạnh cơ học và không cố ý - exposure to inanimate mechanical forces",
+      "model_sha256": "e4b8a28f5c24f3ac9ab8f1b4f091f652e729c4a75574c651be8e77692773c6a9",
+      "report_group_code": "W00-W64"
+    },
+    {
+      "disease_group_id": "292",
+      "disease_name": "Tai nạn chết đuối, chết chìm - Accident drowning and submersion",
+      "model_sha256": "cd23423e3ed6c3fc1a16ebb4545de934e781e4a3fc9da513ce1041aa615cb52c",
+      "report_group_code": "W65-W84"
+    },
+    {
+      "disease_group_id": "296",
+      "disease_name": "Tai nạn do tiếp xúc với động vật và cây độc - Contact with venomous animals and plants",
+      "model_sha256": "c57db682c5f5732bc77412f668d5de2e679b21c82c604722400c4c38edca886f",
+      "report_group_code": "X20-X29"
+    },
+    {
+      "disease_group_id": "297",
+      "disease_name": "Tai nạn ngộ độc do các chất độc - Accident poisoning by and exposure to noxious substances",
+      "model_sha256": "138b297490aa4e93be667d678955bd622611c4e3ce90609e7136e8aa06a31bd0",
+      "report_group_code": "X40-X49"
+    },
+    {
+      "disease_group_id": "299",
+      "disease_name": "Bạo lực đánh nhau - Assault",
+      "model_sha256": "1f94b39ea3cce6b026e9bf8e921f6c2da6f3f101b9bcc25604b513dc6649a2c6",
+      "report_group_code": "X85-Y09"
+    },
+    {
+      "disease_group_id": "300",
+      "disease_name": "Tai biến của thuốc và các chất sinh học trong điều trị - Drugs medicament and biological substances causing adverseeffects in therapeutic use.",
+      "model_sha256": "e301e651e4167e11b5e1d30f231e8489e749fea3d8d47ef8db1d47f550fbdd2b",
+      "report_group_code": "Y40-Y59"
+    },
+    {
+      "disease_group_id": "304",
+      "disease_name": "Người tiếp xúc với các dịch vụ y tế làm các khám xét và điều tra - Person encountering health services for examination and investigation",
+      "model_sha256": "e094e45d5c09d3cd4e7cd693a1821f05b772c94c44702b48b48a12eba0b9bf24",
+      "report_group_code": "Z00-Z01"
+    },
+    {
+      "disease_group_id": "306",
+      "disease_name": "Người có nguy cơ liên quan đến bệnh truyền nhiễm - Other persons with potential health hazards related to communicable diseases",
+      "model_sha256": "11e431df5a66a933d461d522196bef4825bb3a8eb9c691ca8d657e295ca60e5d",
+      "report_group_code": "Z20,Z22-Z29"
+    },
+    {
+      "disease_group_id": "311",
+      "disease_name": "Bệnh do tiếp xúc với dịch vụ y tế phải chăm sóc và khám xét đặc biệt - Persons encountering health services for specific procedures and health care",
+      "model_sha256": "4594d4c36440de5933f9c94fb562cca9a6f551c29b786b9b638c987391c88bb7",
+      "report_group_code": "Z40-Z54"
+    },
+    {
+      "disease_group_id": "312",
+      "disease_name": "Bệnh do tiếp xúc với dịch vụ y tế vì những lý do khác - Person encoutering health services for other reasons",
+      "model_sha256": "158c8fdb6a5e75c277edb4f7ea4aa36aaba2d756da88d895f04b98f68c53e23e",
+      "report_group_code": "Z31-Z33,Z37,Z55-Z99"
+    },
+    {
+      "disease_group_id": "313",
+      "disease_name": "COVID-19 * U07.1 là bệnh nhân COVID-19 có kết quả xét nghiệm SARS-CoV-2 dương tính cập nhật theo hướng dẫn chẩn đoán và điều trị của Bộ Y tế.",
+      "model_sha256": "8db693b7e1472492de1f063531d1ff9bf1b32f08cf4d02e07e5e519cb362f4b1",
+      "report_group_code": "U07.1"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "patient_workbook": "Train_5/train_history.xlsx",
+  "notebook": "Train_5/seasonal_disease_forecast_notebook.ipynb",
+  "production_model": "seasonal_disease_backend/app/ml/seasonal_disease_forecast_model.pkl",
+  "train_end": "2024-04",
+  "test_start": "2024-05",
+  "test_end": "2025-04",
+  "evaluation": "rolling_one_month_ahead_with_observed_previous_months",
+  "random_forest": {
+    "n_estimators": 300,
+    "random_state": 42,
+    "min_samples_leaf": 2,
+    "n_jobs": 2
+  },
+  "final_candidate_refit": true,
+  "age_missing_policy": "invalid_or_missing_month_uses_valid_completed_months_otherwise_unknown",
+  "age_conflict_policy": "valid_excel_month_wins_conflict_is_reported_not_silently_corrected"
+}

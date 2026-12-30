@@ -1,0 +1,82 @@
+{
+  "phase": 2,
+  "research_only": true,
+  "seed": 42,
+  "client_task_date": "2026-10-15",
+  "feature_count": 45,
+  "disease_count": 221,
+  "shared_parameters": {
+    "boosting_type": "gbdt",
+    "n_estimators": 1000,
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_child_samples": 20,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "random_state": 42,
+    "verbosity": -1,
+    "n_jobs": 4,
+    "deterministic": true,
+    "force_col_wise": true,
+    "metric": "None"
+  },
+  "early_stopping": {
+    "rounds": 50,
+    "first_metric_only": true,
+    "metric": "original_count_scale_MAE_after_nonnegative_clip",
+    "eval_partition": "validation_only"
+  },
+  "candidates": [
+    {
+      "candidate": "raw_l2",
+      "objective": "regression",
+      "target_transform": "identity",
+      "inverse_transform": "identity_then_clip_zero"
+    },
+    {
+      "candidate": "poisson",
+      "objective": "poisson",
+      "target_transform": "identity",
+      "inverse_transform": "identity_then_clip_zero",
+      "poisson_max_delta_step": 0.7
+    },
+    {
+      "candidate": "log1p_l2",
+      "objective": "regression",
+      "target_transform": "log1p",
+      "inverse_transform": "expm1_then_clip_zero"
+    }
+  ],
+  "baselines": [
+    "always_zero",
+    "train_mean"
+  ],
+  "selection_rule": {
+    "one_global_recipe": true,
+    "primary": "lowest_validation_micro_MAE_among_eligible_candidates",
+    "eligible": "strictly beat BOTH baselines on validation micro_MAE and positive_only_MAE; at least 1% primary relative improvement over the stronger baseline as a predeclared pragmatic research gate, not statistical significance",
+    "primary_min_relative_improvement": 0.01,
+    "support_groups": "report all groups; do not remove rare diseases or require perfection on zero-only strata",
+    "tie_break": "micro_MAE, positive_only_MAE, RMSE, candidate_name",
+    "if_none_eligible": "NEEDS_RESEARCH; no final refit or TEST evaluation"
+  },
+  "ranking_metrics": {
+    "ndcg_gain": "linear raw count; not exponential 2^count-1",
+    "discount": "1/log2(rank+1)",
+    "zero_positive_query": "NDCG undefined; omit from valid-query means; report count",
+    "top5_overlap": "intersection of stable predicted/actual Top5 divided by 5; label ties resolved by locked disease order; all-zero truth omitted"
+  },
+  "test_protocol": "No TEST partition loaded before selection_lock and successful final refit; only one locked final candidate evaluated; no post-TEST training",
+  "final_refit": "TRAIN+VALIDATION; per-disease locked best_iteration; no early stopping",
+  "unsupported_semantics": [
+    "personal probability",
+    "unique children",
+    "community incidence",
+    "severity",
+    "medical priority"
+  ]
+}

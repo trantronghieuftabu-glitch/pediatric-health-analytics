@@ -1,0 +1,14 @@
+{
+  "v3": {
+    "rows": 18696,
+    "nonfinite_values": 0,
+    "raw_weather_missing": 0,
+    "feature_count": 45
+  },
+  "count": {
+    "rows": 18696,
+    "nonfinite_values": 0,
+    "raw_weather_missing": 0,
+    "feature_count": 45
+  }
+}

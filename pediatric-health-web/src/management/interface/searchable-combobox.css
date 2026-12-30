@@ -1,0 +1,46 @@
+.mc-app .mc-combobox-menu {
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--mc-line);
+  font: inherit;
+}
+
+.mc-app .mc-combobox-menu .mc-search-filter input {
+  height: 36px;
+  background: var(--mc-input);
+  color: var(--mc-ink);
+}
+
+.mc-app .mc-combobox-menu .mc-search-filter > svg { top: 21px; }
+
+.mc-app .mc-combobox-menu .mc-search-options > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mc-ink);
+  font-weight: 400;
+  text-align: left;
+}
+
+.mc-app .mc-combobox-menu .mc-search-options > button[aria-selected="true"] {
+  background: var(--mc-mint);
+  font-weight: 600;
+}
+
+.mc-app .mc-combobox-menu .mc-search-options > button:is(:hover, :focus-visible) {
+  background: var(--mc-soft);
+}
+
+.mc-app .mc-combobox-menu .mc-search-options > button > svg { flex-shrink: 0; color: var(--mc-green); }
+.mc-app .mc-combobox-menu .mc-search-options small { display: block; color: var(--mc-muted); }
+.mc-app .mc-combobox-menu .mc-search-options label:has(input:disabled) { opacity: .65; cursor: default; }
+.mc-app .mc-combobox-menu .mc-search-options :is(button, input):focus-visible { outline-offset: -2px; }
+.mc-app .mc-combobox-menu .mc-combobox-footer { display: grid; gap: 4px; padding: 6px 10px; }
+.mc-app .mc-combobox-footer > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mc-app .mc-combobox-footer nav { margin: 0; }

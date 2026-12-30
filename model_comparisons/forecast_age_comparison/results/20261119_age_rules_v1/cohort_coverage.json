@@ -1,0 +1,12 @@
+{
+  "rf_old_rule": {
+    "cohort_combinations": 867,
+    "cohort_known_by": "2024-04",
+    "unforecastable_future_encounters": 1693
+  },
+  "rf_new_rule": {
+    "cohort_combinations": 753,
+    "cohort_known_by": "2024-04",
+    "unforecastable_future_encounters": 1649
+  }
+}
